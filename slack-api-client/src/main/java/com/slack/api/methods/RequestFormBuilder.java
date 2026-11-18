@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.members.AdminAnalyticsMembersActivityRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
@@ -298,6 +299,21 @@ public class RequestFormBuilder {
         setIfNotNull("team_id", req.getTeamId(), form);
         setIfNotNull("privacy", req.getPrivacy(), form);
         setIfNotNull("query", req.getQuery(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminAnalyticsMembersActivityRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("date", req.getDate(), form);
+        setIfNotNull("team_id", req.getTeamId(), form);
+        if (req.getMemberTypes() != null) {
+            setIfNotNull("member_types", req.getMemberTypes().stream().collect(joining(",")), form);
+        }
+        if (req.getUserIds() != null) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
         setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("limit", req.getLimit(), form);
         return form;
