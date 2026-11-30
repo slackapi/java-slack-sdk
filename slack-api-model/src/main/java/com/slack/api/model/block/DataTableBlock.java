@@ -6,7 +6,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -22,8 +21,7 @@ public class DataTableBlock implements LayoutBlock {
     public static final String TYPE = "data_table";
     private final String type = TYPE;
 
-    @Builder.Default
-    private List<List<TableCell>> rows = new ArrayList<>();
+    private List<List<TableCell>> rows;
 
     /**
      * A caption for the table; used as the value for the HTML caption element.
