@@ -21,8 +21,5 @@ public class ActionCellObject implements TableCell {
 
     private ButtonElement element;
 
-    /**
-     * A raw_text or raw_number cell.
-     */
     private ActionCellFallback fallback;
 }
