@@ -452,7 +452,10 @@
       "slackbot_feedback_listed",
       "slackbot_traces_listed",
       "pref.slackbot_ai_memory_enabled_changed",
-      "pref.slackbot_ai_observability_api_enabled_changed"
+      "pref.slackbot_ai_observability_api_enabled_changed",
+      "app_governance_alert_resolved",
+      "app_governance_alert_snoozed",
+      "app_governance_alert_reopened"
     ],
     "user": [
       "custom_tos_accepted",
