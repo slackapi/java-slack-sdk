@@ -98,8 +98,8 @@ public class slackbot_skill_sets_Test {
             assertThat(removal.getError(), is(nullValue()));
         } finally {
             SlackbotSkillSetsDeleteResponse deletion = client.slackbotSkillSetsDelete(r -> r.skillSetId(skillSetId));
-            assertThat(deletion.getError(), is(nullValue()));
             SlackbotSkillsDeleteResponse skillDeletion = client.slackbotSkillsDelete(r -> r.skillId(skillId));
+            assertThat(deletion.getError(), is(nullValue()));
             assertThat(skillDeletion.getError(), is(nullValue()));
         }
     }
