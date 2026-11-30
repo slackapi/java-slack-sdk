@@ -24,5 +24,5 @@ public class ActionCellObject implements TableCell {
     /**
      * A raw_text or raw_number cell.
      */
-    private TableCell fallback;
+    private ActionCellFallback fallback;
 }
