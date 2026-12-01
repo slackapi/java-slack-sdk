@@ -8,11 +8,6 @@ import com.slack.api.model.block.composition.UnknownActionCellFallback;
 
 import java.lang.reflect.Type;
 
-/**
- * Factory for deserializing {@link ActionCellFallback action cell fallbacks}.
- *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-table-block">Data table block</a>
- */
 public class GsonActionCellFallbackFactory implements JsonDeserializer<ActionCellFallback>, JsonSerializer<ActionCellFallback> {
 
     private final boolean failOnUnknownProperties;
