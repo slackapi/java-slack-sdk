@@ -4,11 +4,13 @@ import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import com.slack.api.model.Message;
 import com.slack.api.model.block.*;
+import com.slack.api.model.block.composition.ActionCellFallback;
 import com.slack.api.model.block.composition.ActionCellObject;
 import com.slack.api.model.block.composition.ConfirmationDialogObject;
 import com.slack.api.model.block.composition.RawNumberObject;
 import com.slack.api.model.block.composition.RawTextObject;
 import com.slack.api.model.block.composition.TableCell;
+import com.slack.api.model.block.composition.UnknownActionCellFallback;
 import com.slack.api.model.block.composition.UnknownTableCell;
 import com.slack.api.model.block.element.*;
 import com.slack.api.model.view.View;
@@ -2548,6 +2550,71 @@ public class BlockKitTest {
             fail("throwing JsonParseException is expected here");
         } catch (JsonParseException e) {
             assertThat(e.getMessage(), is("Unknown table cell type: unknown_cell_in_the_future"));
+        }
+    }
+
+    @Test
+    public void data_table_default_behavior_with_unknown_action_cell_fallback() {
+        String json = "{\n" +
+                "  \"type\": \"data_table\",\n" +
+                "  \"rows\": [\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Task\" },\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Action\" }\n" +
+                "    ],\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Write docs\" },\n" +
+                "      {\n" +
+                "        \"type\": \"action_cell\",\n" +
+                "        \"element\": { \"type\": \"button\", \"text\": { \"type\": \"plain_text\", \"text\": \"Mark done\" }, \"action_id\": \"mark_done\" },\n" +
+                "        \"fallback\": { \"type\": \"raw_number\", \"value\": 75, \"text\": \"75%\" }\n" +
+                "      }\n" +
+                "    ],\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Review docs\" },\n" +
+                "      {\n" +
+                "        \"type\": \"action_cell\",\n" +
+                "        \"element\": { \"type\": \"button\", \"text\": { \"type\": \"plain_text\", \"text\": \"Mark done\" }, \"action_id\": \"mark_done\" },\n" +
+                "        \"fallback\": { \"type\": \"unknown_fallback_in_the_future\", \"user_id\": \"U123456\" }\n" +
+                "      }\n" +
+                "    ]\n" +
+                "  ]\n" +
+                "}";
+        Gson prodGson = GsonFactory.createSnakeCase(false, false);
+        DataTableBlock block = (DataTableBlock) prodGson.fromJson(json, LayoutBlock.class);
+        RawNumberObject numberFallback = (RawNumberObject) ((ActionCellObject) block.getRows().get(1).get(1)).getFallback();
+        assertThat(numberFallback.getValue(), is(75.0));
+        assertThat(numberFallback.getText(), is("75%"));
+        ActionCellFallback unknownFallback = ((ActionCellObject) block.getRows().get(2).get(1)).getFallback();
+        assertTrue(unknownFallback instanceof UnknownActionCellFallback);
+        assertThat(unknownFallback.getType(), is("unknown_fallback_in_the_future"));
+    }
+
+    @Test
+    public void data_table_fail_on_unknown_action_cell_fallback() {
+        String json = "{\n" +
+                "  \"type\": \"data_table\",\n" +
+                "  \"rows\": [\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Task\" },\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Action\" }\n" +
+                "    ],\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Review docs\" },\n" +
+                "      {\n" +
+                "        \"type\": \"action_cell\",\n" +
+                "        \"element\": { \"type\": \"button\", \"text\": { \"type\": \"plain_text\", \"text\": \"Mark done\" }, \"action_id\": \"mark_done\" },\n" +
+                "        \"fallback\": { \"type\": \"unknown_fallback_in_the_future\", \"user_id\": \"U123456\" }\n" +
+                "      }\n" +
+                "    ]\n" +
+                "  ]\n" +
+                "}";
+        try {
+            GsonFactory.createSnakeCaseWithoutUnknownPropertyDetection(true)
+                    .fromJson(json, LayoutBlock.class);
+            fail("throwing JsonParseException is expected here");
+        } catch (JsonParseException e) {
+            assertThat(e.getMessage(), is("Unknown action cell fallback type: unknown_fallback_in_the_future"));
         }
     }
 
