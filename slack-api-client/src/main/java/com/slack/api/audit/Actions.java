@@ -1097,6 +1097,7 @@ public class Actions {
         public static final String field_deleted = "field_deleted";
         public static final String license_assigned = "license_assigned";
         public static final String license_removed = "license_removed";
+        public static final String salesforce_app_uninstalled = "salesforce_app_uninstalled";
     }
 
     public static class WorkObjectRecord {
