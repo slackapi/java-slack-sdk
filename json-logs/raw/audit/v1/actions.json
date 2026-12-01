@@ -455,7 +455,10 @@
       "pref.slackbot_ai_observability_api_enabled_changed",
       "app_governance_alert_resolved",
       "app_governance_alert_snoozed",
-      "app_governance_alert_reopened"
+      "app_governance_alert_reopened",
+      "code_channels_github_installation_approved",
+      "code_channels_github_installation_denied",
+      "pref.salesforce_connect_requests_off"
     ],
     "user": [
       "custom_tos_accepted",
@@ -550,7 +553,14 @@
       "slack_ai_skill_deactivated",
       "slack_ai_skill_reactivated",
       "user_logout_dbsc_keyless_session",
-      "user_passkeys_bulk_removed_by_admin"
+      "user_passkeys_bulk_removed_by_admin",
+      "slack_ai_skill_set_created",
+      "slack_ai_skill_set_updated",
+      "slack_ai_skill_set_deleted",
+      "slack_ai_skill_set_skills_added",
+      "slack_ai_skill_set_skills_removed",
+      "slack_ai_skill_set_added_to_library",
+      "slack_ai_skill_set_removed_from_library"
     ],
     "file": [
       "file_downloaded",
@@ -718,7 +728,9 @@
       "app_user_connection_removed",
       "child_app_manager_connected",
       "a2a_agent_invoked",
-      "a2a_agent_oauth_client_updated"
+      "a2a_agent_oauth_client_updated",
+      "a2a_agent_binding_updated",
+      "a2a_agent_credential_replaced"
     ],
     "workflow_builder": [
       "workflow_created",
@@ -958,7 +970,8 @@
       "object_import_initiated",
       "object_import_completed",
       "object_import_failed",
-      "field_deleted"
+      "field_deleted",
+      "salesforce_app_uninstalled"
     ],
     "legal_hold": [
       "legal_hold_policy_created",
@@ -1015,7 +1028,11 @@
       "salesforce_org_slackbot_rules_grid_join_replaced",
       "salesforce_org_slackbot_rules_grid_join_locked",
       "salesforce_org_admin_config_deleted",
-      "salesforce_org_edition_updated"
+      "salesforce_org_edition_updated",
+      "salesforce_record_created",
+      "salesforce_record_updated",
+      "salesforce_record_deleted",
+      "salesforce_record_transferred"
     ]
   }
 }
