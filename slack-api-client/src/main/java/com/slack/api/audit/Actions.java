@@ -569,6 +569,13 @@ public class Actions {
         public static final String slack_ai_skill_reactivated = "slack_ai_skill_reactivated";
         public static final String user_logout_dbsc_keyless_session = "user_logout_dbsc_keyless_session";
         public static final String user_passkeys_bulk_removed_by_admin = "user_passkeys_bulk_removed_by_admin";
+        public static final String slack_ai_skill_set_created = "slack_ai_skill_set_created";
+        public static final String slack_ai_skill_set_updated = "slack_ai_skill_set_updated";
+        public static final String slack_ai_skill_set_deleted = "slack_ai_skill_set_deleted";
+        public static final String slack_ai_skill_set_skills_added = "slack_ai_skill_set_skills_added";
+        public static final String slack_ai_skill_set_skills_removed = "slack_ai_skill_set_skills_removed";
+        public static final String slack_ai_skill_set_added_to_library = "slack_ai_skill_set_added_to_library";
+        public static final String slack_ai_skill_set_removed_from_library = "slack_ai_skill_set_removed_from_library";
     }
 
     public static class File {
