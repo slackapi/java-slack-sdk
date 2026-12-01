@@ -11,5 +11,8 @@
   "warning": "",
   "error": "",
   "needed": "",
-  "provided": ""
+  "provided": "",
+  "expires_in": 12345,
+  "app_name": "",
+  "app_id": "A00000000"
 }
