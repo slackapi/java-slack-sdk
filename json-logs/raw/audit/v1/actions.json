@@ -457,7 +457,8 @@
       "app_governance_alert_snoozed",
       "app_governance_alert_reopened",
       "code_channels_github_installation_approved",
-      "code_channels_github_installation_denied"
+      "code_channels_github_installation_denied",
+      "pref.salesforce_connect_requests_off"
     ],
     "user": [
       "custom_tos_accepted",
