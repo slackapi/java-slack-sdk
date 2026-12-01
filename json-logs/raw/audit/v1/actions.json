@@ -455,7 +455,9 @@
       "pref.slackbot_ai_observability_api_enabled_changed",
       "app_governance_alert_resolved",
       "app_governance_alert_snoozed",
-      "app_governance_alert_reopened"
+      "app_governance_alert_reopened",
+      "code_channels_github_installation_approved",
+      "code_channels_github_installation_denied"
     ],
     "user": [
       "custom_tos_accepted",
@@ -718,7 +720,9 @@
       "app_user_connection_removed",
       "child_app_manager_connected",
       "a2a_agent_invoked",
-      "a2a_agent_oauth_client_updated"
+      "a2a_agent_oauth_client_updated",
+      "a2a_agent_binding_updated",
+      "a2a_agent_credential_replaced"
     ],
     "workflow_builder": [
       "workflow_created",
@@ -1015,7 +1019,11 @@
       "salesforce_org_slackbot_rules_grid_join_replaced",
       "salesforce_org_slackbot_rules_grid_join_locked",
       "salesforce_org_admin_config_deleted",
-      "salesforce_org_edition_updated"
+      "salesforce_org_edition_updated",
+      "salesforce_record_created",
+      "salesforce_record_updated",
+      "salesforce_record_deleted",
+      "salesforce_record_transferred"
     ]
   }
 }
