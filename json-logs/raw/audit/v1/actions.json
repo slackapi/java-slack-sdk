@@ -963,7 +963,8 @@
       "object_import_initiated",
       "object_import_completed",
       "object_import_failed",
-      "field_deleted"
+      "field_deleted",
+      "salesforce_app_uninstalled"
     ],
     "legal_hold": [
       "legal_hold_policy_created",

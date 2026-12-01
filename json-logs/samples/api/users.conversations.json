@@ -115,7 +115,9 @@
           "record_id": "",
           "record_type": "",
           "record_label": "",
-          "record_label_plural": ""
+          "record_label_plural": "",
+          "name_sync": false,
+          "name_override": false
         },
         "code_channel": {},
         "agent_session": {
