@@ -553,7 +553,14 @@
       "slack_ai_skill_deactivated",
       "slack_ai_skill_reactivated",
       "user_logout_dbsc_keyless_session",
-      "user_passkeys_bulk_removed_by_admin"
+      "user_passkeys_bulk_removed_by_admin",
+      "slack_ai_skill_set_created",
+      "slack_ai_skill_set_updated",
+      "slack_ai_skill_set_deleted",
+      "slack_ai_skill_set_skills_added",
+      "slack_ai_skill_set_skills_removed",
+      "slack_ai_skill_set_added_to_library",
+      "slack_ai_skill_set_removed_from_library"
     ],
     "file": [
       "file_downloaded",
