@@ -129,6 +129,7 @@ public class ConversationProperties {
         private String recordLabel;
         private String recordLabelPlural;
         private Boolean nameSync;
+        private Boolean nameOverride;
     }
 
     @Data
