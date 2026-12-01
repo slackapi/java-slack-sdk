@@ -284,6 +284,18 @@ public class Methods {
     public static final String APPS_USER_CONNECTION_UPDATE = "apps.user.connection.update";
 
     // ------------------------------
+    // apps.icon
+    // ------------------------------
+
+    public static final String APPS_ICON_SET = "apps.icon.set";
+
+    // ------------------------------
+    // apps.managed.permissions
+    // ------------------------------
+
+    public static final String APPS_MANAGED_PERMISSIONS_SET = "apps.managed.permissions.set";
+
+    // ------------------------------
     // apps.manifest
     // ------------------------------
 
@@ -322,6 +334,13 @@ public class Methods {
     public static final String APPS_PERMISSIONS_USERS_LIST = "apps.permissions.users.list";
     @Deprecated
     public static final String APPS_PERMISSIONS_USERS_REQUEST = "apps.permissions.users.request";
+
+    // ------------------------------
+    // assistant.search
+    // ------------------------------
+
+    public static final String ASSISTANT_SEARCH_CONTEXT = "assistant.search.context";
+    public static final String ASSISTANT_SEARCH_INFO = "assistant.search.info";
 
     // ------------------------------
     // assistant.threads
@@ -719,6 +738,20 @@ public class Methods {
     public static final String SLACKLISTS_ITEMS_LIST = "slackLists.items.list";
     public static final String SLACKLISTS_ITEMS_UPDATE = "slackLists.items.update";
     public static final String SLACKLISTS_UPDATE = "slackLists.update";
+
+    // ------------------------------
+    // slackbot.skillSets
+    // ------------------------------
+
+    public static final String SLACKBOT_SKILL_SETS_CREATE = "slackbot.skillSets.create";
+    public static final String SLACKBOT_SKILL_SETS_DELETE = "slackbot.skillSets.delete";
+    public static final String SLACKBOT_SKILL_SETS_INFO = "slackbot.skillSets.info";
+    public static final String SLACKBOT_SKILL_SETS_ITEMS_ADD = "slackbot.skillSets.items.add";
+    public static final String SLACKBOT_SKILL_SETS_ITEMS_REMOVE = "slackbot.skillSets.items.remove";
+    public static final String SLACKBOT_SKILL_SETS_LIBRARY_ADD = "slackbot.skillSets.library.add";
+    public static final String SLACKBOT_SKILL_SETS_LIBRARY_REMOVE = "slackbot.skillSets.library.remove";
+    public static final String SLACKBOT_SKILL_SETS_LIST = "slackbot.skillSets.list";
+    public static final String SLACKBOT_SKILL_SETS_UPDATE = "slackbot.skillSets.update";
 
     // ------------------------------
     // slackbot.skills
