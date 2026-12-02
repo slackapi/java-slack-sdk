@@ -1,0 +1,30 @@
+name: Refresh javadoc.io
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Released version to upload to javadoc.io (e.g., 1.56.0)"
+        required: true
+
+jobs:
+  refresh:
+    name: Refresh javadoc.io
+    if: github.repository == 'slackapi/java-slack-sdk' && (github.event_name == 'workflow_dispatch' || !github.event.release.prerelease)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout the repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Upload the release to javadoc.io
+        run: ./scripts/refresh_javadoc_io.sh "${VERSION#v}"
+        env:
+          VERSION: ${{ inputs.version || github.event.release.tag_name }}

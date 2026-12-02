@@ -134,6 +134,7 @@ These `-SNAPSHOT` versions are intended to be overwritten. This enables develope
   * [Look at previous releases](https://github.com/slackapi/java-slack-sdk/releases) and follow their layouts
   * If the signing key changed, announce the new fingerprint in the release notes
 * (Slack Internal) Publishing the GitHub Release runs the notify job in the [release workflow](./workflows/release.yml), which posts the release internally. Check that the announcement appears.
+* Publishing the GitHub Release also runs the [javadoc.io workflow](./workflows/javadoc-io.yml), which uploads the new version so https://javadoc.io/doc/com.slack.api/bolt/latest points at it. If it fails, open `https://javadoc.io/versions/com.slack.api/<module>` for each failed module, click "Sync from Maven", select the version, and click "Upload selected"
 * (Slack Internal) Tweet? Not necessary for patch updates, might be needed for minor updates, definitely needed for
    major updates. Include a link to the GitHub Release(s).
 * Anticipate the next version as a SNAPSHOT
