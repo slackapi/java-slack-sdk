@@ -24,7 +24,7 @@ String token = System.getenv("SLACK_ADMIN_ACCESS_TOKEN"); // `admin` scope requi
 SCIMClient scim = slack.scim(token);
 ```
 
-The `SCIMClient` supports all the available endpoints in the SCIM API. Check [the Javadoc](https://oss.sonatype.org/service/local/repositories/releases/archive/com/slack/api/slack-api-client/sdkLatestVersion/slack-api-client-sdkLatestVersion-javadoc.jar/!/com/slack/api/scim/SCIMClient.html) for the entire list of them. On this page, we share a few code snippets demonstrating how to use the SCIM API in Java.
+The `SCIMClient` supports all the available endpoints in the SCIM API. Check [the Javadoc](https://javadoc.io/doc/com.slack.api/slack-api-client/sdkLatestVersion/com/slack/api/scim/SCIMClient.html) for the entire list of them. On this page, we share a few code snippets demonstrating how to use the SCIM API in Java.
 
 ### Manage users
 
