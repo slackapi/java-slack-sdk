@@ -26,17 +26,9 @@ public class OAuthV2UserAccessResponse implements SlackApiTextResponse {
     private Integer expiresIn;
     private String userId;
     private String appId;
-    private String idToken;
-    private AuthedUser authedUser;
     private Team team;
     private Enterprise enterprise;
     private boolean isEnterpriseInstall;
-
-    @Data
-    public static class AuthedUser {
-        private String id;
-        private String scope;
-    }
 
     @Data
     public static class Team {

@@ -212,12 +212,7 @@ public class OAuthTest {
             "    \"name\": \"Example Workspace\"\n" +
             "  },\n" +
             "  \"enterprise\": null,\n" +
-            "  \"is_enterprise_install\": false,\n" +
-            "  \"id_token\": \"eyJhbGciOiJSUzI1Ni...\",\n" +
-            "  \"authed_user\": {\n" +
-            "    \"id\": \"U12345\",\n" +
-            "    \"scope\": \"openid,email,profile\"\n" +
-            "  }\n" +
+            "  \"is_enterprise_install\": false\n" +
             "}";
 
     @Test
@@ -237,9 +232,6 @@ public class OAuthTest {
         assertThat(response.getTeam().getName(), is("Example Workspace"));
         assertThat(response.getEnterprise(), is(nullValue()));
         assertThat(response.isEnterpriseInstall(), is(false));
-        assertThat(response.getIdToken(), is("eyJhbGciOiJSUzI1Ni..."));
-        assertThat(response.getAuthedUser().getId(), is("U12345"));
-        assertThat(response.getAuthedUser().getScope(), is("openid,email,profile"));
     }
 
 }
