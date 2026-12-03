@@ -40,7 +40,7 @@ If you're a beginner to using Bolt for Slack App development, consult [Getting S
 
 Bolt does many of the commonly required tasks for you. The steps you need to handle are:
 
-* Specify [the Java class](https://oss.sonatype.org/service/local/repositories/releases/archive/com/slack/api/slack-api-model/sdkLatestVersion/slack-api-model-sdkLatestVersion-javadoc.jar/!/com/slack/api/model/event/Event.html) corresponding to `event.type` (and also `event.subtype` [when necessary](/reference/events/message)) to handle
+* Specify [the Java class](https://javadoc.io/doc/com.slack.api/slack-api-model/sdkLatestVersion/com/slack/api/model/event/Event.html) corresponding to `event.type` (and also `event.subtype` [when necessary](/reference/events/message)) to handle
 * Code the desired logic you want to do with the event data
 * Call `ack()` as an acknowledgment
 
