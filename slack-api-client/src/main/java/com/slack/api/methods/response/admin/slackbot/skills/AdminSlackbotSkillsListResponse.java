@@ -32,6 +32,7 @@ public class AdminSlackbotSkillsListResponse implements SlackApiTextResponse {
         private String category;
         private String creatorId;
         private String customCategoryId;
+        private String customCategoryName;
         private Integer dateCreated;
         private Integer dateUpdated;
         private String description;
