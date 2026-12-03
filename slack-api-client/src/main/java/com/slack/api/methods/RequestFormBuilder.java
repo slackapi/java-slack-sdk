@@ -2486,7 +2486,7 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(EntityPresentCommentsRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         if (req.getComments() != null) {
-            setIfNotNull("comments", GSON.toJson(req.getComments()), form);
+            setIfNotNull("comments", getJsonWithGsonAnonymInnerClassHandling(req.getComments()), form);
         }
         setIfNotNull("trigger_id", req.getTriggerId(), form);
         setIfNotNull("cursor", req.getCursor(), form);
