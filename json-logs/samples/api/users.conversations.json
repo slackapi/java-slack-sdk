@@ -110,7 +110,38 @@
         },
         "is_dormant": false,
         "use_case": "",
-        "has_slack_connect_invite_created": false
+        "has_slack_connect_invite_created": false,
+        "record_channel": {
+          "record_id": "",
+          "record_type": "",
+          "record_label": "",
+          "record_label_plural": "",
+          "name_sync": false,
+          "name_override": false
+        },
+        "code_channel": {},
+        "agent_session": {
+          "status": "",
+          "agent_bot_user_ids": [
+            ""
+          ],
+          "encoded_agent_bot_user_ids": [
+            "U00000000"
+          ],
+          "encoded_initiator_user_id": "U00000000",
+          "title": "",
+          "origin_link": {
+            "channel_id": "D00000000",
+            "ts": "0000000000.000000"
+          },
+          "date_status_processing_expire": 12345,
+          "agent_statuses": [
+            {
+              "agent_bot_user_id": "U00000000",
+              "status": ""
+            }
+          ]
+        }
       }
     }
   ],

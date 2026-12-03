@@ -513,7 +513,9 @@
         "old_bot_scopes": [],
         "previous_permission_type": "",
         "server_id": "",
-        "manager_app_id": ""
+        "manager_app_id": "",
+        "record_id": "",
+        "credentials_returned": false
       }
     },
     {
