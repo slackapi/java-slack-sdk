@@ -237,6 +237,17 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void entityAcknowledgeCommentActionError() {
+        FormBody form = RequestFormBuilder.toForm(EntityAcknowledgeCommentActionRequest.builder()
+                .triggerId("1234567890123.1234567890123.abcdef01234567890abcdef012345689")
+                .error("The comment could not be saved")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("error"));
+        assertThat(form.value(1), is("The comment could not be saved"));
+    }
+
+    @Test
     public void entityPresentCommentsComments() {
         FormBody form = RequestFormBuilder.toForm(EntityPresentCommentsRequest.builder()
                 .comments(Arrays.asList(EntityComment.builder()
