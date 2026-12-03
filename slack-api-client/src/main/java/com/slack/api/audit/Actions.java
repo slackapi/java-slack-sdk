@@ -463,6 +463,13 @@ public class Actions {
         public static final String slackbot_feedback_listed = "slackbot_feedback_listed";
         public static final String slackbot_traces_listed = "slackbot_traces_listed";
         public static final String pref_slackbot_ai_memory_enabled_changed = "pref.slackbot_ai_memory_enabled_changed";
+        public static final String app_governance_alert_resolved = "app_governance_alert_resolved";
+        public static final String app_governance_alert_snoozed = "app_governance_alert_snoozed";
+        public static final String app_governance_alert_reopened = "app_governance_alert_reopened";
+        public static final String code_channels_github_installation_approved = "code_channels_github_installation_approved";
+        public static final String code_channels_github_installation_denied = "code_channels_github_installation_denied";
+        public static final String pref_slackbot_ai_observability_api_enabled_changed = "pref.slackbot_ai_observability_api_enabled_changed";
+        public static final String pref_salesforce_connect_requests_off = "pref.salesforce_connect_requests_off";
     }
 
     public static class User {
@@ -562,6 +569,13 @@ public class Actions {
         public static final String slack_ai_skill_reactivated = "slack_ai_skill_reactivated";
         public static final String user_logout_dbsc_keyless_session = "user_logout_dbsc_keyless_session";
         public static final String user_passkeys_bulk_removed_by_admin = "user_passkeys_bulk_removed_by_admin";
+        public static final String slack_ai_skill_set_created = "slack_ai_skill_set_created";
+        public static final String slack_ai_skill_set_updated = "slack_ai_skill_set_updated";
+        public static final String slack_ai_skill_set_deleted = "slack_ai_skill_set_deleted";
+        public static final String slack_ai_skill_set_skills_added = "slack_ai_skill_set_skills_added";
+        public static final String slack_ai_skill_set_skills_removed = "slack_ai_skill_set_skills_removed";
+        public static final String slack_ai_skill_set_added_to_library = "slack_ai_skill_set_added_to_library";
+        public static final String slack_ai_skill_set_removed_from_library = "slack_ai_skill_set_removed_from_library";
     }
 
     public static class File {
@@ -741,6 +755,9 @@ public class Actions {
         public static final String app_dwa_domain_added = "app_dwa_domain_added";
         public static final String app_dwa_domain_removed = "app_dwa_domain_removed";
         public static final String a2a_agent_invoked = "a2a_agent_invoked";
+        public static final String a2a_agent_oauth_client_updated = "a2a_agent_oauth_client_updated";
+        public static final String a2a_agent_binding_updated = "a2a_agent_binding_updated";
+        public static final String a2a_agent_credential_replaced = "a2a_agent_credential_replaced";
     }
 
     public static class Message {
@@ -1087,6 +1104,7 @@ public class Actions {
         public static final String field_deleted = "field_deleted";
         public static final String license_assigned = "license_assigned";
         public static final String license_removed = "license_removed";
+        public static final String salesforce_app_uninstalled = "salesforce_app_uninstalled";
     }
 
     public static class WorkObjectRecord {

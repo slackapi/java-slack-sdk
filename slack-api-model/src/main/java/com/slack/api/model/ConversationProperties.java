@@ -128,6 +128,8 @@ public class ConversationProperties {
         private String recordType;
         private String recordLabel;
         private String recordLabelPlural;
+        private Boolean nameSync;
+        private Boolean nameOverride;
     }
 
     @Data
@@ -161,6 +163,8 @@ public class ConversationProperties {
         private String title;
         private OriginLink originLink;
         private String encodedInitiatorUserId;
+        private Long dateStatusProcessingExpire;
+        private List<AgentStatus> agentStatuses;
     }
 
     @Data
@@ -170,5 +174,14 @@ public class ConversationProperties {
     public static class OriginLink {
         private String channelId;
         private String ts;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class AgentStatus {
+        private String agentBotUserId;
+        private String status;
     }
 }
