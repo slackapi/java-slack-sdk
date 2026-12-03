@@ -450,7 +450,7 @@ public class App {
                         ? appConfig.getSlack()
                         // Intentionally instantiating a new SlackConfig instance
                         // to avoid using the immutable singleton one
-                        : Slack.getInstance(new SlackConfig()),
+                        : Slack.getInstance(AppConfig.buildSlackConfig(System.getenv(AppConfig.EnvVariableName.SLACK_API_URL))),
                 middlewareList
         );
         this.status = Status.Stopped;
