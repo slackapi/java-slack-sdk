@@ -22,8 +22,8 @@ public class OAuthV2UserAccessResponse implements SlackApiTextResponse {
     private String accessToken;
     private String tokenType;
     private String scope;
-    private String refreshToken; // only when token rotation is on
-    private Integer expiresIn; // in seconds; only when token rotation is on
+    private String refreshToken;
+    private Integer expiresIn;
     private String userId;
     private String appId;
     private String idToken;

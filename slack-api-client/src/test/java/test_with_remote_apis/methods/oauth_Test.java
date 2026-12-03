@@ -79,25 +79,24 @@ public class oauth_Test {
     }
 
     @Test
-    public void userAccess() throws IOException, SlackApiException {
-        {
-            OAuthV2UserAccessResponse response = slack.methods().oauthV2UserAccess(r -> r
-                    .clientId("2141029472.691202649728")
-                    .clientSecret("e1b9e11dfcd19c1982d5de12921e17e8c")
-                    .code("")
-                    .redirectUri("http://example.com"));
-            assertThat(response.getError(), is("invalid_code"));
-            assertThat(response.isOk(), is(false));
-        }
-        {
-            // Without a client secret, as with PKCE
-            OAuthV2UserAccessResponse response = slack.methods().oauthV2UserAccess(r -> r
-                    .clientId("2141029472.691202649728")
-                    .code("")
-                    .codeVerifier("secret12345"));
-            assertThat(response.getError(), is("invalid_code"));
-            assertThat(response.isOk(), is(false));
-        }
+    public void userAccess_withClientSecret() throws IOException, SlackApiException {
+        OAuthV2UserAccessResponse response = slack.methods().oauthV2UserAccess(r -> r
+                .clientId("2141029472.691202649728")
+                .clientSecret("e1b9e11dfcd19c1982d5de12921e17e8c")
+                .code("")
+                .redirectUri("http://example.com"));
+        assertThat(response.getError(), is("invalid_code"));
+        assertThat(response.isOk(), is(false));
+    }
+
+    @Test
+    public void userAccess_withCodeVerifier() throws IOException, SlackApiException {
+        OAuthV2UserAccessResponse response = slack.methods().oauthV2UserAccess(r -> r
+                .clientId("2141029472.691202649728")
+                .code("")
+                .codeVerifier("secret12345"));
+        assertThat(response.getError(), is("invalid_code"));
+        assertThat(response.isOk(), is(false));
     }
 
     // TODO: valid test; currently just checking the API access

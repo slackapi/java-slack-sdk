@@ -3360,8 +3360,8 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public OAuthV2UserAccessResponse oauthV2UserAccess(OAuthV2UserAccessRequest req) throws IOException, SlackApiException {
         FormBody.Builder form = toForm(req);
-        if (req.getClientSecret() == null) {
-            // Without a client secret, such as with PKCE, the client_id is sent as a parameter
+        boolean isPublicClient = req.getClientSecret() == null;
+        if (isPublicClient) {
             if (req.getClientId() != null) {
                 form.add("client_id", req.getClientId());
             }
