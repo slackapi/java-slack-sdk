@@ -297,6 +297,20 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void entityPresentDetailsError() {
+        FormBody form = RequestFormBuilder.toForm(EntityPresentDetailsRequest.builder()
+                .triggerId("1234567890123.1234567890123.abcdef01234567890abcdef012345689")
+                .error(EntityPresentDetailsRequest.Error.builder()
+                        .status("custom")
+                        .customMessage("The details could not be loaded")
+                        .build())
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("error"));
+        assertThat(form.value(2), is("{\"status\":\"custom\",\"custom_message\":\"The details could not be loaded\"}"));
+    }
+
+    @Test
     public void testBlocksJsonSerialization() {
         // GIVEN
         List<LayoutBlock> blocks = new ArrayList<>();
