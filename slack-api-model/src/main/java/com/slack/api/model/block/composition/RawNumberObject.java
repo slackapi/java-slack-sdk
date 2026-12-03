@@ -15,13 +15,10 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class RawNumberObject implements TableCell {
+public class RawNumberObject implements TableCell, ActionCellFallback {
     public static final String TYPE = "raw_number";
     private final String type = TYPE;
 
-    /**
-     * The numeric value.
-     */
     private Double value;
 
     /**

@@ -27,6 +27,14 @@ public class Methods {
     public static final String ADMIN_APPS_CONFIG_SET = "admin.apps.config.set";
 
     // ------------------------------
+    // admin.apps.mcp.servers
+    // ------------------------------
+
+    public static final String ADMIN_APPS_MCP_SERVERS_LIST = "admin.apps.mcp.servers.list";
+    public static final String ADMIN_APPS_MCP_SERVERS_PERMISSIONS_LIST = "admin.apps.mcp.servers.permissions.list";
+    public static final String ADMIN_APPS_MCP_SERVERS_PERMISSIONS_SET = "admin.apps.mcp.servers.permissions.set";
+
+    // ------------------------------
     // admin.apps.requests
     // ------------------------------
 
@@ -137,6 +145,15 @@ public class Methods {
     public static final String ADMIN_ROLES_LIST_ASSIGNMENTS = "admin.roles.listAssignments";
     public static final String ADMIN_ROLES_ADD_ASSIGNMENTS = "admin.roles.addAssignments";
     public static final String ADMIN_ROLES_REMOVE_ASSIGNMENTS = "admin.roles.removeAssignments";
+
+    // ------------------------------
+    // admin.slackbot.skills
+    // ------------------------------
+
+    public static final String ADMIN_SLACKBOT_SKILLS_LIST = "admin.slackbot.skills.list";
+    public static final String ADMIN_SLACKBOT_SKILLS_PUBLISH = "admin.slackbot.skills.publish";
+    public static final String ADMIN_SLACKBOT_SKILLS_SET_AUTO_ENABLED = "admin.slackbot.skills.setAutoEnabled";
+    public static final String ADMIN_SLACKBOT_SKILLS_UNPUBLISH = "admin.slackbot.skills.unpublish";
 
     // ------------------------------
     // admin.teams.admins
@@ -267,6 +284,18 @@ public class Methods {
     public static final String APPS_USER_CONNECTION_UPDATE = "apps.user.connection.update";
 
     // ------------------------------
+    // apps.icon
+    // ------------------------------
+
+    public static final String APPS_ICON_SET = "apps.icon.set";
+
+    // ------------------------------
+    // apps.managed.permissions
+    // ------------------------------
+
+    public static final String APPS_MANAGED_PERMISSIONS_SET = "apps.managed.permissions.set";
+
+    // ------------------------------
     // apps.manifest
     // ------------------------------
 
@@ -305,6 +334,13 @@ public class Methods {
     public static final String APPS_PERMISSIONS_USERS_LIST = "apps.permissions.users.list";
     @Deprecated
     public static final String APPS_PERMISSIONS_USERS_REQUEST = "apps.permissions.users.request";
+
+    // ------------------------------
+    // assistant.search
+    // ------------------------------
+
+    public static final String ASSISTANT_SEARCH_CONTEXT = "assistant.search.context";
+    public static final String ASSISTANT_SEARCH_INFO = "assistant.search.info";
 
     // ------------------------------
     // assistant.threads
@@ -497,6 +533,8 @@ public class Methods {
     // entity
     // ------------------------------
 
+    public static final String ENTITY_ACKNOWLEDGE_COMMENT_ACTION = "entity.acknowledgeCommentAction";
+    public static final String ENTITY_PRESENT_COMMENTS = "entity.presentComments";
     public static final String ENTITY_PRESENT_DETAILS = "entity.presentDetails";
 
     // ------------------------------
@@ -631,6 +669,7 @@ public class Methods {
     public static final String OAUTH_ACCESS = "oauth.access";
     public static final String OAUTH_V2_ACCESS = "oauth.v2.access";
     public static final String OAUTH_V2_EXCHANGE = "oauth.v2.exchange";
+    public static final String OAUTH_V2_USER_ACCESS = "oauth.v2.user.access";
     public static final String OAUTH_TOKEN = "oauth.token";
 
     // ------------------------------
@@ -700,6 +739,32 @@ public class Methods {
     public static final String SLACKLISTS_ITEMS_LIST = "slackLists.items.list";
     public static final String SLACKLISTS_ITEMS_UPDATE = "slackLists.items.update";
     public static final String SLACKLISTS_UPDATE = "slackLists.update";
+
+    // ------------------------------
+    // slackbot.skillSets
+    // ------------------------------
+
+    public static final String SLACKBOT_SKILL_SETS_CREATE = "slackbot.skillSets.create";
+    public static final String SLACKBOT_SKILL_SETS_DELETE = "slackbot.skillSets.delete";
+    public static final String SLACKBOT_SKILL_SETS_INFO = "slackbot.skillSets.info";
+    public static final String SLACKBOT_SKILL_SETS_ITEMS_ADD = "slackbot.skillSets.items.add";
+    public static final String SLACKBOT_SKILL_SETS_ITEMS_REMOVE = "slackbot.skillSets.items.remove";
+    public static final String SLACKBOT_SKILL_SETS_LIBRARY_ADD = "slackbot.skillSets.library.add";
+    public static final String SLACKBOT_SKILL_SETS_LIBRARY_REMOVE = "slackbot.skillSets.library.remove";
+    public static final String SLACKBOT_SKILL_SETS_LIST = "slackbot.skillSets.list";
+    public static final String SLACKBOT_SKILL_SETS_UPDATE = "slackbot.skillSets.update";
+
+    // ------------------------------
+    // slackbot.skills
+    // ------------------------------
+
+    public static final String SLACKBOT_SKILLS_CREATE = "slackbot.skills.create";
+    public static final String SLACKBOT_SKILLS_DELETE = "slackbot.skills.delete";
+    public static final String SLACKBOT_SKILLS_INFO = "slackbot.skills.info";
+    public static final String SLACKBOT_SKILLS_LIBRARY_ADD = "slackbot.skills.library.add";
+    public static final String SLACKBOT_SKILLS_LIBRARY_REMOVE = "slackbot.skills.library.remove";
+    public static final String SLACKBOT_SKILLS_LIST = "slackbot.skills.list";
+    public static final String SLACKBOT_SKILLS_UPDATE = "slackbot.skills.update";
 
     // ------------------------------
     // stars

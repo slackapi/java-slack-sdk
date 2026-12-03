@@ -5,11 +5,13 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.slack.api.model.Message;
 import com.slack.api.model.block.*;
+import com.slack.api.model.block.composition.ActionCellFallback;
 import com.slack.api.model.block.composition.ActionCellObject;
 import com.slack.api.model.block.composition.ConfirmationDialogObject;
 import com.slack.api.model.block.composition.RawNumberObject;
 import com.slack.api.model.block.composition.RawTextObject;
 import com.slack.api.model.block.composition.TableCell;
+import com.slack.api.model.block.composition.UnknownActionCellFallback;
 import com.slack.api.model.block.composition.UnknownTableCell;
 import com.slack.api.model.block.element.*;
 import com.slack.api.model.view.View;
@@ -19,8 +21,11 @@ import test_locally.unit.GsonFactory;
 import java.util.Arrays;
 
 import static com.slack.api.model.block.Blocks.*;
+import static com.slack.api.model.block.composition.BlockCompositions.actionCell;
 import static com.slack.api.model.block.composition.BlockCompositions.asSectionFields;
 import static com.slack.api.model.block.composition.BlockCompositions.plainText;
+import static com.slack.api.model.block.composition.BlockCompositions.rawNumber;
+import static com.slack.api.model.block.composition.BlockCompositions.rawText;
 import static com.slack.api.model.block.element.BlockElements.checkboxes;
 import static com.slack.api.model.block.element.BlockElements.conversationsSelect;
 import static com.slack.api.model.view.Views.view;
@@ -2388,7 +2393,6 @@ public class BlockKitTest {
 
     @Test
     public void parseDataTableBlock() {
-        // https://docs.slack.dev/reference/block-kit/blocks/data-table-block
         String json = "{\n" +
                 "  \"blocks\": [\n" +
                 "    {\n" +
@@ -2471,21 +2475,20 @@ public class BlockKitTest {
                 .rowHeaderColumnIndex(0)
                 .rows(Arrays.asList(
                         Arrays.asList(
-                                RawTextObject.builder().text("Team").build(),
-                                RawTextObject.builder().text("Revenue").build(),
-                                RawTextObject.builder().text("Action").build()
+                                rawText("Team"),
+                                rawText("Revenue"),
+                                rawText("Action")
                         ),
                         Arrays.asList(
-                                RawTextObject.builder().text("Platform").build(),
-                                RawNumberObject.builder().value(1234.5).text("$1,234.50").build(),
-                                ActionCellObject.builder()
+                                rawText("Platform"),
+                                rawNumber(1234.5, "$1,234.50"),
+                                actionCell(c -> c
                                         .element(ButtonElement.builder()
                                                 .text(plainText("Mark done"))
                                                 .actionId("mark_done")
                                                 .value("task_123")
                                                 .build())
-                                        .fallback(RawTextObject.builder().text("Open").build())
-                                        .build()
+                                        .fallback(rawText("Open")))
                         )
                 )));
         assertThat(block, is(notNullValue()));
@@ -2548,6 +2551,71 @@ public class BlockKitTest {
             fail("throwing JsonParseException is expected here");
         } catch (JsonParseException e) {
             assertThat(e.getMessage(), is("Unknown table cell type: unknown_cell_in_the_future"));
+        }
+    }
+
+    @Test
+    public void data_table_default_behavior_with_unknown_action_cell_fallback() {
+        String json = "{\n" +
+                "  \"type\": \"data_table\",\n" +
+                "  \"rows\": [\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Task\" },\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Action\" }\n" +
+                "    ],\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Write docs\" },\n" +
+                "      {\n" +
+                "        \"type\": \"action_cell\",\n" +
+                "        \"element\": { \"type\": \"button\", \"text\": { \"type\": \"plain_text\", \"text\": \"Mark done\" }, \"action_id\": \"mark_done\" },\n" +
+                "        \"fallback\": { \"type\": \"raw_number\", \"value\": 75, \"text\": \"75%\" }\n" +
+                "      }\n" +
+                "    ],\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Review docs\" },\n" +
+                "      {\n" +
+                "        \"type\": \"action_cell\",\n" +
+                "        \"element\": { \"type\": \"button\", \"text\": { \"type\": \"plain_text\", \"text\": \"Mark done\" }, \"action_id\": \"mark_done\" },\n" +
+                "        \"fallback\": { \"type\": \"unknown_fallback_in_the_future\", \"user_id\": \"U123456\" }\n" +
+                "      }\n" +
+                "    ]\n" +
+                "  ]\n" +
+                "}";
+        Gson prodGson = GsonFactory.createSnakeCase(false, false);
+        DataTableBlock block = (DataTableBlock) prodGson.fromJson(json, LayoutBlock.class);
+        RawNumberObject numberFallback = (RawNumberObject) ((ActionCellObject) block.getRows().get(1).get(1)).getFallback();
+        assertThat(numberFallback.getValue(), is(75.0));
+        assertThat(numberFallback.getText(), is("75%"));
+        ActionCellFallback unknownFallback = ((ActionCellObject) block.getRows().get(2).get(1)).getFallback();
+        assertTrue(unknownFallback instanceof UnknownActionCellFallback);
+        assertThat(unknownFallback.getType(), is("unknown_fallback_in_the_future"));
+    }
+
+    @Test
+    public void data_table_fail_on_unknown_action_cell_fallback() {
+        String json = "{\n" +
+                "  \"type\": \"data_table\",\n" +
+                "  \"rows\": [\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Task\" },\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Action\" }\n" +
+                "    ],\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Review docs\" },\n" +
+                "      {\n" +
+                "        \"type\": \"action_cell\",\n" +
+                "        \"element\": { \"type\": \"button\", \"text\": { \"type\": \"plain_text\", \"text\": \"Mark done\" }, \"action_id\": \"mark_done\" },\n" +
+                "        \"fallback\": { \"type\": \"unknown_fallback_in_the_future\", \"user_id\": \"U123456\" }\n" +
+                "      }\n" +
+                "    ]\n" +
+                "  ]\n" +
+                "}";
+        try {
+            GsonFactory.createSnakeCaseWithoutUnknownPropertyDetection(true)
+                    .fromJson(json, LayoutBlock.class);
+            fail("throwing JsonParseException is expected here");
+        } catch (JsonParseException e) {
+            assertThat(e.getMessage(), is("Unknown action cell fallback type: unknown_fallback_in_the_future"));
         }
     }
 
@@ -2625,6 +2693,151 @@ public class BlockKitTest {
         assertThat(taskCard.getTitle(), is("Processing data"));
         assertThat(taskCard.getStatus(), is("in_progress"));
         assertThat(taskCard.getSources().size(), is(1));
+    }
+
+    @Test
+    public void parsePlanBlock() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"plan\",\n" +
+                "      \"title\": \"Thinking completed\",\n" +
+                "      \"tasks\": [\n" +
+                "        {\n" +
+                "          \"task_id\": \"call_001\",\n" +
+                "          \"title\": \"Fetched user profile information\",\n" +
+                "          \"status\": \"in_progress\",\n" +
+                "          \"details\": {\n" +
+                "            \"type\": \"rich_text\",\n" +
+                "            \"block_id\": \"viMWO\",\n" +
+                "            \"elements\": [\n" +
+                "              {\n" +
+                "                \"type\": \"rich_text_section\",\n" +
+                "                \"elements\": [\n" +
+                "                  {\n" +
+                "                    \"type\": \"text\",\n" +
+                "                    \"text\": \"Searched database...\"\n" +
+                "                  }\n" +
+                "                ]\n" +
+                "              }\n" +
+                "            ]\n" +
+                "          },\n" +
+                "          \"output\": {\n" +
+                "            \"type\": \"rich_text\",\n" +
+                "            \"block_id\": \"viMWO\",\n" +
+                "            \"elements\": [\n" +
+                "              {\n" +
+                "                \"type\": \"rich_text_section\",\n" +
+                "                \"elements\": [\n" +
+                "                  {\n" +
+                "                    \"type\": \"text\",\n" +
+                "                    \"text\": \"Profile data loaded\"\n" +
+                "                  }\n" +
+                "                ]\n" +
+                "              }\n" +
+                "            ]\n" +
+                "          }\n" +
+                "        },\n" +
+                "        {\n" +
+                "          \"task_id\": \"call_002\",\n" +
+                "          \"title\": \"Checked user permissions\",\n" +
+                "          \"status\": \"in_progress\"\n" +
+                "        },\n" +
+                "        {\n" +
+                "          \"task_id\": \"call_003\",\n" +
+                "          \"title\": \"Generated comprehensive user report\",\n" +
+                "          \"status\": \"complete\",\n" +
+                "          \"output\": {\n" +
+                "            \"type\": \"rich_text\",\n" +
+                "            \"block_id\": \"crsk\",\n" +
+                "            \"elements\": [\n" +
+                "              {\n" +
+                "                \"type\": \"rich_text_section\",\n" +
+                "                \"elements\": [\n" +
+                "                  {\n" +
+                "                    \"type\": \"text\",\n" +
+                "                    \"text\": \"15 data points compiled\"\n" +
+                "                  }\n" +
+                "                ]\n" +
+                "              }\n" +
+                "            ]\n" +
+                "          }\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Gson gson = GsonFactory.createSnakeCase();
+        Message message = gson.fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+
+        PlanBlock plan = (PlanBlock) message.getBlocks().get(0);
+        assertThat(plan.getType(), is("plan"));
+        assertThat(plan.getTitle(), is("Thinking completed"));
+        assertThat(plan.getTasks().size(), is(3));
+
+        assertThat(plan.getTasks().get(0).getTaskId(), is("call_001"));
+        assertThat(plan.getTasks().get(0).getTitle(), is("Fetched user profile information"));
+        assertThat(plan.getTasks().get(0).getStatus(), is("in_progress"));
+        assertThat(plan.getTasks().get(0).getDetails().getBlockId(), is("viMWO"));
+        assertThat(plan.getTasks().get(0).getOutput().getBlockId(), is("viMWO"));
+
+        assertThat(plan.getTasks().get(1).getTaskId(), is("call_002"));
+        assertThat(plan.getTasks().get(1).getTitle(), is("Checked user permissions"));
+        assertThat(plan.getTasks().get(1).getStatus(), is("in_progress"));
+
+        assertThat(plan.getTasks().get(2).getTaskId(), is("call_003"));
+        assertThat(plan.getTasks().get(2).getTitle(), is("Generated comprehensive user report"));
+        assertThat(plan.getTasks().get(2).getStatus(), is("complete"));
+        assertThat(plan.getTasks().get(2).getOutput().getBlockId(), is("crsk"));
+    }
+
+    @Test
+    public void buildPlanBlock() {
+        PlanBlock plan = Blocks.plan(p -> p
+                .title("Thinking completed")
+                .tasks(Arrays.asList(
+                        Blocks.taskCard(t -> t
+                                .taskId("call_001")
+                                .title("Fetched user profile information")
+                                .status("in_progress")
+                                .details(Blocks.richText(r -> r
+                                        .blockId("viMWO")
+                                        .elements(Arrays.asList(RichTextSectionElement.builder()
+                                                .elements(Arrays.asList(RichTextSectionElement.Text.builder()
+                                                        .text("Searched database...")
+                                                        .build()))
+                                                .build()))))
+                                .output(Blocks.richText(r -> r
+                                        .blockId("viMWO")
+                                        .elements(Arrays.asList(RichTextSectionElement.builder()
+                                                .elements(Arrays.asList(RichTextSectionElement.Text.builder()
+                                                        .text("Profile data loaded")
+                                                        .build()))
+                                                .build()))))),
+                        Blocks.taskCard(t -> t
+                                .taskId("call_002")
+                                .title("Checked user permissions")
+                                .status("in_progress")),
+                        Blocks.taskCard(t -> t
+                                .taskId("call_003")
+                                .title("Generated comprehensive user report")
+                                .status("complete")
+                                .output(Blocks.richText(r -> r
+                                        .blockId("crsk")
+                                        .elements(Arrays.asList(RichTextSectionElement.builder()
+                                                .elements(Arrays.asList(RichTextSectionElement.Text.builder()
+                                                        .text("15 data points compiled")
+                                                        .build()))
+                                                .build()))))))));
+        assertThat(plan, is(notNullValue()));
+        assertThat(plan.getType(), is("plan"));
+        assertThat(plan.getTitle(), is("Thinking completed"));
+        assertThat(plan.getTasks().size(), is(3));
+        assertThat(plan.getTasks().get(0).getTaskId(), is("call_001"));
+        assertThat(plan.getTasks().get(1).getTaskId(), is("call_002"));
+        assertThat(plan.getTasks().get(2).getTaskId(), is("call_003"));
     }
 
     @Test

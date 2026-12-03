@@ -19,13 +19,7 @@ public class ActionCellObject implements TableCell {
     public static final String TYPE = "action_cell";
     private final String type = TYPE;
 
-    /**
-     * A button element.
-     */
     private ButtonElement element;
 
-    /**
-     * A raw_text or raw_number cell.
-     */
-    private TableCell fallback;
+    private ActionCellFallback fallback;
 }

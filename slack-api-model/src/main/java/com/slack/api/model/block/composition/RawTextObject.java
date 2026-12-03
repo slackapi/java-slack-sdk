@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class RawTextObject implements TableCell {
+public class RawTextObject implements TableCell, ActionCellFallback {
     public static final String TYPE = "raw_text";
     private final String type = TYPE;
 

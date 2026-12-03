@@ -47,6 +47,7 @@
     "is_read_only": false,
     "is_thread_only": false,
     "is_non_threadable": false,
+    "is_file": false,
     "internal_team_ids": [
       "T00000000"
     ],
@@ -107,7 +108,8 @@
         "origin_link": {
           "channel_id": "C00000000",
           "ts": "0000000000.000000"
-        }
+        },
+        "encoded_initiator_user_id": "U00000000"
       }
     },
     "is_open": false
