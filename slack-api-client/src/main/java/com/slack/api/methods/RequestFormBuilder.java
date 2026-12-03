@@ -112,6 +112,8 @@ import com.slack.api.methods.request.conversations.request_shared_invite.Convers
 import com.slack.api.methods.request.dialog.DialogOpenRequest;
 import com.slack.api.methods.request.dnd.*;
 import com.slack.api.methods.request.emoji.EmojiListRequest;
+import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
+import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
 import com.slack.api.methods.request.files.*;
 import com.slack.api.methods.request.files.comments.FilesCommentsAddRequest;
@@ -127,6 +129,7 @@ import com.slack.api.methods.request.mpim.*;
 import com.slack.api.methods.request.oauth.OAuthAccessRequest;
 import com.slack.api.methods.request.oauth.OAuthTokenRequest;
 import com.slack.api.methods.request.oauth.OAuthV2ExchangeRequest;
+import com.slack.api.methods.request.oauth.OAuthV2UserAccessRequest;
 import com.slack.api.methods.request.openid.connect.OpenIDConnectUserInfoRequest;
 import com.slack.api.methods.request.pins.PinsAddRequest;
 import com.slack.api.methods.request.pins.PinsListRequest;
@@ -2482,6 +2485,33 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(EntityAcknowledgeCommentActionRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("trigger_id", req.getTriggerId(), form);
+        if (req.getComment() != null) {
+            setIfNotNull("comment", GSON.toJson(req.getComment()), form);
+        }
+        setIfNotNull("error", req.getError(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(EntityPresentCommentsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        if (req.getComments() != null) {
+            setIfNotNull("comments", getJsonWithGsonAnonymInnerClassHandling(req.getComments()), form);
+        }
+        setIfNotNull("trigger_id", req.getTriggerId(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        setIfNotNull("can_post_comment", req.getCanPostComment(), form);
+        setIfNotNull("delete_action_id", req.getDeleteActionId(), form);
+        setIfNotNull("user_auth_required", req.getUserAuthRequired(), form);
+        setIfNotNull("user_auth_url", req.getUserAuthUrl(), form);
+        if (req.getError() != null) {
+            setIfNotNull("error", GSON.toJson(req.getError()), form);
+        }
+        return form;
+    }
+
     public static FormBody.Builder toForm(EntityPresentDetailsRequest req) {
         FormBody.Builder form = new FormBody.Builder();
 
@@ -2976,6 +3006,17 @@ public class RequestFormBuilder {
         setIfNotNull("client_id", req.getClientId(), form);
         setIfNotNull("client_secret", req.getClientSecret(), form);
         setIfNotNull("token", req.getToken(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(OAuthV2UserAccessRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("code", req.getCode(), form);
+        setIfNotNull("code_verifier", req.getCodeVerifier(), form);
+        setIfNotNull("redirect_uri", req.getRedirectUri(), form);
+        setIfNotNull("grant_type", req.getGrantType(), form);
+        setIfNotNull("refresh_token", req.getRefreshToken(), form);
+        setIfNotNull("assertion", req.getAssertion(), form);
         return form;
     }
 

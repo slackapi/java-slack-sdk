@@ -26,6 +26,8 @@ import com.slack.api.methods.request.admin.conversations.whitelist.AdminConversa
 import com.slack.api.methods.request.admin.conversations.whitelist.AdminConversationsWhitelistListGroupsLinkedToChannelRequest;
 import com.slack.api.methods.request.admin.conversations.whitelist.AdminConversationsWhitelistRemoveRequest;
 import com.slack.api.methods.request.admin.emoji.*;
+import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
+import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
 import com.slack.api.methods.request.admin.functions.AdminFunctionsListRequest;
 import com.slack.api.methods.request.admin.functions.AdminFunctionsPermissionsLookupRequest;
@@ -117,6 +119,7 @@ import com.slack.api.methods.request.oauth.OAuthAccessRequest;
 import com.slack.api.methods.request.oauth.OAuthTokenRequest;
 import com.slack.api.methods.request.oauth.OAuthV2AccessRequest;
 import com.slack.api.methods.request.oauth.OAuthV2ExchangeRequest;
+import com.slack.api.methods.request.oauth.OAuthV2UserAccessRequest;
 import com.slack.api.methods.request.openid.connect.OpenIDConnectTokenRequest;
 import com.slack.api.methods.request.openid.connect.OpenIDConnectUserInfoRequest;
 import com.slack.api.methods.request.pins.PinsAddRequest;
@@ -207,6 +210,8 @@ import com.slack.api.methods.response.admin.conversations.whitelist.AdminConvers
 import com.slack.api.methods.response.admin.conversations.whitelist.AdminConversationsWhitelistListGroupsLinkedToChannelResponse;
 import com.slack.api.methods.response.admin.conversations.whitelist.AdminConversationsWhitelistRemoveResponse;
 import com.slack.api.methods.response.admin.emoji.*;
+import com.slack.api.methods.response.entity.EntityAcknowledgeCommentActionResponse;
+import com.slack.api.methods.response.entity.EntityPresentCommentsResponse;
 import com.slack.api.methods.response.entity.EntityPresentDetailsResponse;
 import com.slack.api.methods.response.admin.functions.AdminFunctionsListResponse;
 import com.slack.api.methods.response.admin.functions.AdminFunctionsPermissionsLookupResponse;
@@ -298,6 +303,7 @@ import com.slack.api.methods.response.oauth.OAuthAccessResponse;
 import com.slack.api.methods.response.oauth.OAuthTokenResponse;
 import com.slack.api.methods.response.oauth.OAuthV2AccessResponse;
 import com.slack.api.methods.response.oauth.OAuthV2ExchangeResponse;
+import com.slack.api.methods.response.oauth.OAuthV2UserAccessResponse;
 import com.slack.api.methods.response.openid.connect.OpenIDConnectTokenResponse;
 import com.slack.api.methods.response.openid.connect.OpenIDConnectUserInfoResponse;
 import com.slack.api.methods.response.pins.PinsAddResponse;
@@ -2478,6 +2484,26 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    public CompletableFuture<EntityAcknowledgeCommentActionResponse> entityAcknowledgeCommentAction(EntityAcknowledgeCommentActionRequest req) {
+        return executor.execute(ENTITY_ACKNOWLEDGE_COMMENT_ACTION, toMap(req), () -> methods.entityAcknowledgeCommentAction(req));
+    }
+
+    @Override
+    public CompletableFuture<EntityAcknowledgeCommentActionResponse> entityAcknowledgeCommentAction(RequestConfigurator<EntityAcknowledgeCommentActionRequest.EntityAcknowledgeCommentActionRequestBuilder> req) {
+        return entityAcknowledgeCommentAction(req.configure(EntityAcknowledgeCommentActionRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<EntityPresentCommentsResponse> entityPresentComments(EntityPresentCommentsRequest req) {
+        return executor.execute(ENTITY_PRESENT_COMMENTS, toMap(req), () -> methods.entityPresentComments(req));
+    }
+
+    @Override
+    public CompletableFuture<EntityPresentCommentsResponse> entityPresentComments(RequestConfigurator<EntityPresentCommentsRequest.EntityPresentCommentsRequestBuilder> req) {
+        return entityPresentComments(req.configure(EntityPresentCommentsRequest.builder()).build());
+    }
+
+    @Override
     public CompletableFuture<EntityPresentDetailsResponse> entityPresentDetails(EntityPresentDetailsRequest req) {
         return executor.execute(ENTITY_PRESENT_DETAILS, toMap(req), () -> methods.entityPresentDetails(req));
     }
@@ -2701,6 +2727,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<OAuthV2ExchangeResponse> oauthV2Exchange(RequestConfigurator<OAuthV2ExchangeRequest.OAuthV2ExchangeRequestBuilder> req) {
         return oauthV2Exchange(req.configure(OAuthV2ExchangeRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<OAuthV2UserAccessResponse> oauthV2UserAccess(OAuthV2UserAccessRequest req) {
+        return executor.execute(OAUTH_V2_USER_ACCESS, toMap(req), () -> methods.oauthV2UserAccess(req));
+    }
+
+    @Override
+    public CompletableFuture<OAuthV2UserAccessResponse> oauthV2UserAccess(RequestConfigurator<OAuthV2UserAccessRequest.OAuthV2UserAccessRequestBuilder> req) {
+        return oauthV2UserAccess(req.configure(OAuthV2UserAccessRequest.builder()).build());
     }
 
     @Override

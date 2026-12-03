@@ -405,6 +405,10 @@ public class MethodsRateLimits {
 
         setRateLimitTier(EMOJI_LIST, Tier2);
 
+        setRateLimitTier(ENTITY_ACKNOWLEDGE_COMMENT_ACTION, Tier3);
+        setRateLimitTier(ENTITY_PRESENT_COMMENTS, Tier3);
+        setRateLimitTier(ENTITY_PRESENT_DETAILS, Tier3);
+
         setRateLimitTier(FILES_COMMENTS_DELETE, Tier2);
 
         setRateLimitTier(FILES_DELETE, Tier3);
@@ -432,6 +436,7 @@ public class MethodsRateLimits {
         setRateLimitTier(OAUTH_TOKEN, Tier4);
         setRateLimitTier(OAUTH_V2_ACCESS, Tier4);
         setRateLimitTier(OAUTH_V2_EXCHANGE, Tier3);
+        setRateLimitTier(OAUTH_V2_USER_ACCESS, Tier4);
 
         setRateLimitTier(OPENID_CONNECT_TOKEN, Tier4);
         setRateLimitTier(OPENID_CONNECT_USER_INFO, Tier3);
