@@ -44,7 +44,7 @@ public class entity_Test {
     @Test
     public void acknowledgeCommentAction() throws Exception {
         EntityAcknowledgeCommentActionResponse response = slack.methods(botToken).entityAcknowledgeCommentAction(r -> r
-                .triggerId(triggerId)
+                .triggerId(invalidTriggerId)
                 .comment(EntityComment.builder()
                         .id("comment-identifier-002")
                         .sender(EntityMetadata.EntityPayload.User.builder().userId("U123456789").build())
@@ -57,7 +57,7 @@ public class entity_Test {
     @Test
     public void acknowledgeCommentActionError() throws Exception {
         EntityAcknowledgeCommentActionResponse response = slack.methods(botToken).entityAcknowledgeCommentAction(r -> r
-                .triggerId(triggerId)
+                .triggerId(invalidTriggerId)
                 .error("The comment could not be saved"));
         assertThat(response.getError(), is("invalid_trigger_id"));
     }
