@@ -2530,7 +2530,9 @@ public class RequestFormBuilder {
 
         setIfNotNull("user_auth_url", req.getUserAuthUrl(), form);
 
-        setIfNotNull("error", req.getError(), form);
+        if (req.getError() != null) {
+            setIfNotNull("error", GSON.toJson(req.getError()), form);
+        }
 
         return form;
     }

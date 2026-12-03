@@ -4,6 +4,7 @@ import com.slack.api.Slack;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
 import com.slack.api.methods.response.entity.EntityAcknowledgeCommentActionResponse;
 import com.slack.api.methods.response.entity.EntityPresentCommentsResponse;
+import com.slack.api.methods.response.entity.EntityPresentDetailsResponse;
 import com.slack.api.model.EntityComment;
 import com.slack.api.model.EntityMetadata;
 import com.slack.api.model.block.RichTextBlock;
@@ -116,6 +117,18 @@ public class entity_Test {
                         .status("custom")
                         .customTitle("Comments unavailable")
                         .customMessage("The comments could not be loaded")
+                        .build()));
+        assertThat(response.getError(), is("invalid_trigger_id"));
+    }
+
+    @Test
+    public void presentDetailsError() throws Exception {
+        EntityPresentDetailsResponse response = slack.methods(botToken).entityPresentDetails(r -> r
+                .triggerId(invalidTriggerId)
+                .error(EntityPresentDetailsRequest.Error.builder()
+                        .status("custom")
+                        .customTitle("Details unavailable")
+                        .customMessage("The details could not be loaded")
                         .build()));
         assertThat(response.getError(), is("invalid_trigger_id"));
     }
