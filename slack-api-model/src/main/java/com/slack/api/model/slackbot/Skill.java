@@ -18,6 +18,7 @@ public class Skill {
     private String access;
     private String category;
     private String creatorId;
+    private String customCategoryId;
     private Integer dateCreated;
     private Integer dateUpdated;
     private String description;
