@@ -2,6 +2,7 @@ package com.slack.api.methods.response.admin.slackbot.skills;
 
 import com.slack.api.methods.SlackApiTextResponse;
 import com.slack.api.model.ResponseMetadata;
+import com.slack.api.model.slackbot.Skill.McpServer;
 import lombok.Data;
 
 import java.util.List;
@@ -40,6 +41,7 @@ public class AdminSlackbotSkillsListResponse implements SlackApiTextResponse {
         private String id;
         private Boolean isOfficial;
         private Integer libraryCount;
+        private List<McpServer> mcpServers;
         private Integer usageCount;
         private String visibility;
     }
