@@ -124,7 +124,7 @@ public class entity_Test {
     @Test
     public void presentDetailsError() throws Exception {
         EntityPresentDetailsResponse response = slack.methods(botToken).entityPresentDetails(r -> r
-                .triggerId(triggerId)
+                .triggerId(invalidTriggerId)
                 .error(EntityPresentDetailsRequest.Error.builder()
                         .status("custom")
                         .customTitle("Details unavailable")
