@@ -71,10 +71,6 @@ public class AppConfig {
     }
 
     // We don't use SlackConfig.DEFAULT here to enable developers to customize the properties later on
-    /**
-     * The Slack instance for this app. When absent, its Web API base URL defaults to the
-     * {@code SLACK_API_URL} environment variable if set.
-     */
     @Builder.Default
     private transient Slack slack = Slack.getInstance(buildSlackConfig(System.getenv(EnvVariableName.SLACK_API_URL)), buildSlackHttpClient());
 
