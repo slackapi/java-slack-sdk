@@ -45,7 +45,7 @@ public class EntityPresentCommentsRequest implements SlackApiRequest {
     private String deleteActionId;
 
     /**
-     * Set to true (or 1) to indicate that the user must authenticate to see the comments data.
+     * Set to true to indicate that the user must authenticate to see the comments data.
      */
     private Boolean userAuthRequired;
 
