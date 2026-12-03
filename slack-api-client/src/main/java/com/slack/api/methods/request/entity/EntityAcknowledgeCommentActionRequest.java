@@ -23,7 +23,7 @@ public class EntityAcknowledgeCommentActionRequest implements SlackApiRequest {
     private String triggerId;
 
     /**
-     * The full comment data. Required for edit and post actions. See the [comment schema](https://docs.slack.dev/messaging/work-objects-comments#entity-present-comments-method) for the full list of properties.
+     * The full comment data. Required for edit and post actions. See the <a href="https://docs.slack.dev/messaging/work-objects-comments#entity-present-comments-method">comment schema</a> for the full list of properties.
      */
     private EntityComment comment;
 

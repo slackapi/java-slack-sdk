@@ -56,6 +56,14 @@ public class entity_Test {
     }
 
     @Test
+    public void acknowledgeCommentActionError() throws Exception {
+        EntityAcknowledgeCommentActionResponse response = slack.methods(botToken).entityAcknowledgeCommentAction(r -> r
+                .triggerId(triggerId)
+                .error("The comment could not be saved"));
+        assertThat(response.getError(), is("invalid_trigger_id"));
+    }
+
+    @Test
     public void presentComments() throws Exception {
         EntityPresentCommentsResponse response = slack.methods(botToken).entityPresentComments(r -> r
                 .comments(Arrays.asList(
