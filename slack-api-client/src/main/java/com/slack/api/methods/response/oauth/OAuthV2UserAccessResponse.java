@@ -22,11 +22,14 @@ public class OAuthV2UserAccessResponse implements SlackApiTextResponse {
     private String accessToken;
     private String tokenType;
     private String scope;
+    private String refreshToken; // only when token rotation is on
+    private Integer expiresIn; // in seconds; only when token rotation is on
     private String userId;
     private String appId;
     private String idToken;
     private AuthedUser authedUser;
     private Team team;
+    private Enterprise enterprise;
     private Boolean isEnterpriseInstall;
 
     @Data
@@ -37,6 +40,12 @@ public class OAuthV2UserAccessResponse implements SlackApiTextResponse {
 
     @Data
     public static class Team {
+        private String id;
+        private String name;
+    }
+
+    @Data
+    public static class Enterprise {
         private String id;
         private String name;
     }

@@ -160,12 +160,15 @@ public class OAuthTest {
             "  \"access_token\": \"xoxp-123456789...\",\n" +
             "  \"token_type\": \"Bearer\",\n" +
             "  \"scope\": \"users:read\",\n" +
+            "  \"expires_in\": 43200,\n" +
+            "  \"refresh_token\": \"xoxe-1-abcdefg\",\n" +
             "  \"user_id\": \"U12345\",\n" +
             "  \"app_id\": \"A12345\",\n" +
             "  \"team\": {\n" +
             "    \"id\": \"T012345\",\n" +
             "    \"name\": \"Example Workspace\"\n" +
             "  },\n" +
+            "  \"enterprise\": null,\n" +
             "  \"is_enterprise_install\": false\n" +
             "}";
 
@@ -178,10 +181,13 @@ public class OAuthTest {
         assertThat(response.getAccessToken(), is("xoxp-123456789..."));
         assertThat(response.getTokenType(), is("Bearer"));
         assertThat(response.getScope(), is("users:read"));
+        assertThat(response.getExpiresIn(), is(43200));
+        assertThat(response.getRefreshToken(), is("xoxe-1-abcdefg"));
         assertThat(response.getUserId(), is("U12345"));
         assertThat(response.getAppId(), is("A12345"));
         assertThat(response.getTeam().getId(), is("T012345"));
         assertThat(response.getTeam().getName(), is("Example Workspace"));
+        assertThat(response.getEnterprise(), is(nullValue()));
         assertThat(response.getIsEnterpriseInstall(), is(false));
     }
 

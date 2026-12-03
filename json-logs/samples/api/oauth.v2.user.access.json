@@ -7,6 +7,8 @@
   "access_token": "",
   "token_type": "",
   "scope": "",
+  "refresh_token": "",
+  "expires_in": 123,
   "user_id": "",
   "app_id": "",
   "id_token": "",
@@ -15,6 +17,10 @@
     "scope": ""
   },
   "team": {
+    "id": "",
+    "name": ""
+  },
+  "enterprise": {
     "id": "",
     "name": ""
   },
