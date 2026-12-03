@@ -29,7 +29,10 @@
       "is_official": false,
       "library_count": 12345,
       "usage_count": 12345,
-      "visibility": ""
+      "visibility": "",
+      "mcp_servers": [
+        ""
+      ]
     }
   ]
 }
