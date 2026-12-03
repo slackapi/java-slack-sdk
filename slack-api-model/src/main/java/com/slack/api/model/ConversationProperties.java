@@ -29,6 +29,7 @@ public class ConversationProperties {
     private RecordChannel recordChannel;
     private CodeChannel codeChannel;
     private AgentSession agentSession;
+    private Boolean isChannelSetupEligible;
 
     @Data
     @Builder
