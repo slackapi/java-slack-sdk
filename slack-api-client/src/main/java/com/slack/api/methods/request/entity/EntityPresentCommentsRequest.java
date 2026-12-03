@@ -20,7 +20,7 @@ public class EntityPresentCommentsRequest implements SlackApiRequest {
     private String token;
 
     /**
-     * Array of comments to present to the user. See the [comment schema](https://docs.slack.dev/messaging/work-objects-comments#entity-present-comments-method) for the full list of properties.
+     * Array of comments to present to the user. See the <a href="https://docs.slack.dev/messaging/work-objects-comments#entity-present-comments-method">comment schema</a> for the full list of properties.
      */
     private List<EntityComment> comments;
 
