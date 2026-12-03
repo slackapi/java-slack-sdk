@@ -6,12 +6,17 @@
   "provided": "",
   "access_token": "",
   "token_type": "",
+  "scope": "",
+  "user_id": "",
+  "app_id": "",
   "id_token": "",
   "authed_user": {
     "id": "",
     "scope": ""
   },
   "team": {
-    "id": ""
-  }
+    "id": "",
+    "name": ""
+  },
+  "is_enterprise_install": false
 }

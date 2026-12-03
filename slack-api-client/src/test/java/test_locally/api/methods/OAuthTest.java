@@ -158,15 +158,15 @@ public class OAuthTest {
     static String user_access_json = "{\n" +
             "  \"ok\": true,\n" +
             "  \"access_token\": \"xoxp-123456789...\",\n" +
-            "  \"token_type\": \"user\",\n" +
-            "  \"id_token\": \"eyJhbGciOiJSUzI1Ni...\",\n" +
-            "  \"authed_user\": {\n" +
-            "    \"id\": \"U12345\",\n" +
-            "    \"scope\": \"openid,email,profile\"\n" +
-            "  },\n" +
+            "  \"token_type\": \"Bearer\",\n" +
+            "  \"scope\": \"users:read\",\n" +
+            "  \"user_id\": \"U12345\",\n" +
+            "  \"app_id\": \"A12345\",\n" +
             "  \"team\": {\n" +
-            "    \"id\": \"T012345\"\n" +
-            "  }\n" +
+            "    \"id\": \"T012345\",\n" +
+            "    \"name\": \"Example Workspace\"\n" +
+            "  },\n" +
+            "  \"is_enterprise_install\": false\n" +
             "}";
 
     @Test
@@ -176,11 +176,13 @@ public class OAuthTest {
         OAuthV2UserAccessResponse response = gson.fromJson(user_access_json, OAuthV2UserAccessResponse.class);
         assertThat(response.getError(), is(nullValue()));
         assertThat(response.getAccessToken(), is("xoxp-123456789..."));
-        assertThat(response.getTokenType(), is("user"));
-        assertThat(response.getIdToken(), is("eyJhbGciOiJSUzI1Ni..."));
-        assertThat(response.getAuthedUser().getId(), is("U12345"));
-        assertThat(response.getAuthedUser().getScope(), is("openid,email,profile"));
+        assertThat(response.getTokenType(), is("Bearer"));
+        assertThat(response.getScope(), is("users:read"));
+        assertThat(response.getUserId(), is("U12345"));
+        assertThat(response.getAppId(), is("A12345"));
         assertThat(response.getTeam().getId(), is("T012345"));
+        assertThat(response.getTeam().getName(), is("Example Workspace"));
+        assertThat(response.getIsEnterpriseInstall(), is(false));
     }
 
 }

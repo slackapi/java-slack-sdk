@@ -20,10 +20,14 @@ public class OAuthV2UserAccessResponse implements SlackApiTextResponse {
     private transient Map<String, List<String>> httpResponseHeaders;
 
     private String accessToken;
-    private String tokenType; // "user"
+    private String tokenType;
+    private String scope;
+    private String userId;
+    private String appId;
     private String idToken;
     private AuthedUser authedUser;
     private Team team;
+    private Boolean isEnterpriseInstall;
 
     @Data
     public static class AuthedUser {
@@ -34,5 +38,6 @@ public class OAuthV2UserAccessResponse implements SlackApiTextResponse {
     @Data
     public static class Team {
         private String id;
+        private String name;
     }
 }
