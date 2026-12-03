@@ -29,7 +29,16 @@
       "is_official": false,
       "library_count": 12345,
       "usage_count": 12345,
-      "visibility": ""
+      "visibility": "",
+      "mcp_servers": [
+        {
+          "service_type": "",
+          "app_id": "",
+          "server_id": "",
+          "display_name": "",
+          "is_available": false
+        }
+      ]
     }
   ]
 }

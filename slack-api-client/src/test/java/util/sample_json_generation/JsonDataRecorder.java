@@ -463,8 +463,8 @@ public class JsonDataRecorder {
                     array.add(gson.toJsonTree(initProperties(new AppRequest())));
                 } else if (path.equals("/api/chat.scheduledMessages.list") && name.equals("scheduled_messages")) {
                     array.add(gson.toJsonTree(initProperties(new ChatScheduledMessagesListResponse.ScheduledMessage())));
-                } else if ((path.startsWith("/api/slackbot.skills.") || path.equals("/api/slackbot.skillSets.info"))
-                        && name.equals("mcp_servers")) {
+                } else if ((path.equals("/api/admin.slackbot.skills.list") || path.startsWith("/api/slackbot.skills.")
+                        || path.equals("/api/slackbot.skillSets.info")) && name.equals("mcp_servers")) {
                     array.add(gson.toJsonTree(initProperties(new Skill.McpServer())));
                 } else if (path.equals("/api/slackbot.skillSets.info") && name.equals("items")) {
                     array.add(gson.toJsonTree(initProperties(new SlackbotSkillSetsInfoResponse.Item())));

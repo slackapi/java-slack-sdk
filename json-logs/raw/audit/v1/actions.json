@@ -458,7 +458,10 @@
       "app_governance_alert_reopened",
       "code_channels_github_installation_approved",
       "code_channels_github_installation_denied",
-      "pref.salesforce_connect_requests_off"
+      "pref.salesforce_connect_requests_off",
+      "mcp_slack_validate_developer_app_manifest_tool_called",
+      "mcp_slack_create_developer_app_tool_called",
+      "mcp_slack_get_developer_app_tool_called"
     ],
     "user": [
       "custom_tos_accepted",
@@ -1032,7 +1035,8 @@
       "salesforce_record_created",
       "salesforce_record_updated",
       "salesforce_record_deleted",
-      "salesforce_record_transferred"
+      "salesforce_record_transferred",
+      "salesforce_org_slackbot_rules_kept_on_disconnect"
     ]
   }
 }
