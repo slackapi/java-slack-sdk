@@ -109,6 +109,14 @@ public class AppConfigTest {
     }
 
     @Test
+    public void slackApiUrl_withoutTrailingSlash() throws Exception {
+        Method buildSlackConfig = AppConfig.class.getDeclaredMethod("buildSlackConfig", String.class);
+        buildSlackConfig.setAccessible(true);
+        SlackConfig config = (SlackConfig) buildSlackConfig.invoke(null, "https://qa.slack.com/api");
+        assertEquals("https://qa.slack.com/api/", config.getMethodsEndpointUrlPrefix());
+    }
+
+    @Test
     public void slackApiUrl_unset() throws Exception {
         Method buildSlackConfig = AppConfig.class.getDeclaredMethod("buildSlackConfig", String.class);
         buildSlackConfig.setAccessible(true);

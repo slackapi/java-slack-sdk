@@ -84,7 +84,7 @@ public class AppConfig {
     static SlackConfig buildSlackConfig(String slackApiUrl) {
         SlackConfig config = new SlackConfig();
         if (slackApiUrl != null && !slackApiUrl.isEmpty()) {
-            config.setMethodsEndpointUrlPrefix(slackApiUrl);
+            config.setMethodsEndpointUrlPrefix(slackApiUrl.endsWith("/") ? slackApiUrl : slackApiUrl + "/");
         }
         return config;
     }
