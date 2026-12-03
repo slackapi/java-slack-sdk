@@ -30,7 +30,7 @@ public class OAuthV2UserAccessResponse implements SlackApiTextResponse {
     private AuthedUser authedUser;
     private Team team;
     private Enterprise enterprise;
-    private Boolean isEnterpriseInstall;
+    private boolean isEnterpriseInstall;
 
     @Data
     public static class AuthedUser {
