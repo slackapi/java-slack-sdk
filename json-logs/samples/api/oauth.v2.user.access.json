@@ -7,22 +7,13 @@
   "access_token": "",
   "token_type": "",
   "scope": "",
-  "refresh_token": "",
-  "expires_in": 123,
   "user_id": "",
   "app_id": "",
-  "id_token": "",
-  "authed_user": {
-    "id": "",
-    "scope": ""
-  },
   "team": {
     "id": "",
     "name": ""
   },
-  "enterprise": {
-    "id": "",
-    "name": ""
-  },
-  "is_enterprise_install": false
+  "is_enterprise_install": false,
+  "expires_in": 12345,
+  "refresh_token": ""
 }
