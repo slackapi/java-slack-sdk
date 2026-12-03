@@ -1,0 +1,19 @@
+{
+  "ok": false,
+  "warning": "",
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "access_token": "",
+  "token_type": "",
+  "scope": "",
+  "user_id": "",
+  "app_id": "",
+  "team": {
+    "id": "",
+    "name": ""
+  },
+  "is_enterprise_install": false,
+  "expires_in": 12345,
+  "refresh_token": ""
+}
