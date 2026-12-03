@@ -39,8 +39,7 @@ public class entity_Test {
         SlackTestConfig.awaitCompletion(testConfig);
     }
 
-    // A trigger_id comes from a comment action in a work object flexpane, so the example from the docs is not found
-    static String triggerId = "1234567890123.1234567890123.abcdef01234567890abcdef012345689";
+    static String invalidTriggerId = "1234567890123.1234567890123.abcdef01234567890abcdef012345689";
 
     @Test
     public void acknowledgeCommentAction() throws Exception {
@@ -103,7 +102,7 @@ public class entity_Test {
                                 .build()))
                 .canPostComment(true)
                 .deleteActionId("your-delete-action-id")
-                .triggerId(triggerId));
+                .triggerId(invalidTriggerId));
         assertThat(response.getError(), is("invalid_trigger_id"));
     }
 
@@ -112,7 +111,7 @@ public class entity_Test {
         // The error is the same object entity.presentDetails takes, and a string returns invalid_arguments
         EntityPresentCommentsResponse response = slack.methods(botToken).entityPresentComments(r -> r
                 .comments(Collections.emptyList())
-                .triggerId(triggerId)
+                .triggerId(invalidTriggerId)
                 .error(EntityPresentDetailsRequest.Error.builder()
                         .status("custom")
                         .customTitle("Comments unavailable")
