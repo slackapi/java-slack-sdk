@@ -195,6 +195,7 @@ public class OAuthTest {
         }
         assertThat(params.get("client_id"), is("2141029472.691202649728"));
         assertThat(params.get("code_verifier"), is("secret12345"));
+        assertThat(params.get("code"), is("4724469134.4644010092847.232b4e6d82c333b475fc30f5f5a341d294feb1a94392c2fd791f7ab7731a443d1a"));
     }
 
     static String user_access_json = "{\n" +
