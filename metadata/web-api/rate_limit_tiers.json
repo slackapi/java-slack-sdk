@@ -228,6 +228,7 @@
   "emoji.list": "Tier2",
   "entity.acknowledgeCommentAction": "Tier3",
   "entity.presentComments": "Tier3",
+  "entity.presentDetails": "Tier3",
   "files.comments.delete": "Tier2",
   "files.completeUploadExternal": "Tier4",
   "files.delete": "Tier3",

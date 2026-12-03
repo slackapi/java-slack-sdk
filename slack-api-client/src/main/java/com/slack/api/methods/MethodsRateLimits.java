@@ -407,6 +407,7 @@ public class MethodsRateLimits {
 
         setRateLimitTier(ENTITY_ACKNOWLEDGE_COMMENT_ACTION, Tier3);
         setRateLimitTier(ENTITY_PRESENT_COMMENTS, Tier3);
+        setRateLimitTier(ENTITY_PRESENT_DETAILS, Tier3);
 
         setRateLimitTier(FILES_COMMENTS_DELETE, Tier2);
 
