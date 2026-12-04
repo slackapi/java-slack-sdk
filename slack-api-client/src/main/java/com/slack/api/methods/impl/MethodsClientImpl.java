@@ -2339,11 +2339,6 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
-    public ChatStreamHelper chatStream(RequestConfigurator<ChatStreamHelper.ChatStreamHelperBuilder> req){
-        return req.configure(ChatStreamHelper.builder().client(this)).build();
-    }
-
-    @Override
     public ChatUpdateResponse chatUpdate(ChatUpdateRequest req) throws IOException, SlackApiException {
         return postFormWithTokenAndParseResponse(toForm(req), Methods.CHAT_UPDATE, getToken(req), ChatUpdateResponse.class);
     }
