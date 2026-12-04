@@ -4,7 +4,7 @@ lang: en
 
 # Audit Logs API
 
-The [Audit Logs API](https://api.lack.com/docs/audit-logs-api) is used for monitoring what is happening in your [Enterprise Grid](/enterprise) organization.
+The [Audit Logs API](https://api.slack.com/docs/audit-logs-api) is used for monitoring what is happening in your [Enterprise Grid](/enterprise) organization.
 
 The Audit Logs API can be used by security information and event management (SIEM) tools to provide an analysis of how your Slack organization is being accessed. You can also use this API to write your own applications to see how members of your organization are using Slack.
 
@@ -20,7 +20,7 @@ import com.slack.api.Slack;
 import com.slack.api.audit.*;
 
 Slack slack = Slack.getInstance();
-String token = System.getenv("SLACK_ADMIN_ACCESS_TOKN"); // `auditlogs:read` scope required
+String token = System.getenv("SLACK_ADMIN_ACCESS_TOKEN"); // `auditlogs:read` scope required
 AuditClient audit = slack.audit(token);
 ```
 
@@ -46,7 +46,7 @@ LogsResponse response = audit.getLogs(req -> req
 );
 ```
 
-Refer to the [Javadoc](https://oss.sonatype.org/service/local/repositories/releases/archive/com/slack/api/slack-api-client/sdkLatestVersion/slack-api-client-sdkLatestVersion-javadoc.jar/!/com/slack/api/audit/response/LogsResponse.html) to know the response data structure.
+Refer to the [Javadoc](https://javadoc.io/doc/com.slack.api/slack-api-client/sdkLatestVersion/com/slack/api/audit/response/LogsResponse.html) to know the response data structure.
 
 ### `getSchemas()`
 
@@ -58,11 +58,11 @@ import com.slack.api.audit.response.SchemasResponse;
 SchemasResponse response = audit.getSchemas();
 ```
 
-Refer to the [Javadoc](https://oss.sonatype.org/service/local/repositories/releases/archive/com/slack/api/slack-api-client/sdkLatestVersion/slack-api-client-sdkLatestVersion-javadoc.jar/!/com/slack/api/audit/response/SchemasResponse.html) to know the response data structure.
+Refer to the [Javadoc](https://javadoc.io/doc/com.slack.api/slack-api-client/sdkLatestVersion/com/slack/api/audit/response/SchemasResponse.html) to know the response data structure.
 
 ### `getActions()`
 
-This endpoint returns information about the kind of actions that the Audit Logs API returns as [a list of all actions](https://oss.sonatype.org/service/local/repositories/releases/archive/com/slack/api/slack-api-client/sdkLatestVersion/slack-api-client-sdkLatestVersion-javadoc.jar/!/com/slack/api/audit/Actions.html) and a short description of each. Authentication is not required.
+This endpoint returns information about the kind of actions that the Audit Logs API returns as [a list of all actions](https://javadoc.io/doc/com.slack.api/slack-api-client/sdkLatestVersion/com/slack/api/audit/Actions.html) and a short description of each. Authentication is not required.
 
 ```java
 import com.slack.api.audit.response.ActionsResponse;
@@ -70,7 +70,7 @@ import com.slack.api.audit.response.ActionsResponse;
 ActionsResponse response = audit.getActions();
 ```
 
-Refer to the [Javadoc](https://oss.sonatype.org/service/local/repositories/releases/archive/com/slack/api/slack-api-client/sdkLatestVersion/slack-api-client-sdkLatestVersion-javadoc.jar/!/com/slack/api/audit/response/ActionsResponse.html) to know the response data structure.
+Refer to the [Javadoc](https://javadoc.io/doc/com.slack.api/slack-api-client/sdkLatestVersion/com/slack/api/audit/response/ActionsResponse.html) to know the response data structure.
 
 
 ---
@@ -89,7 +89,7 @@ import com.slack.api.audit.*;
 import com.slack.api.audit.response.LogsResponse;
 import java.util.concurrent.CompletableFuture;
 
-String token = System.getenv("SLACK_ADMIN_ACCESS_TOKN"); // `auditlogs:read` scope required
+String token = System.getenv("SLACK_ADMIN_ACCESS_TOKEN"); // `auditlogs:read` scope required
 AsyncAuditClient audit = Slack.getInstance().auditAsync(token);
 
 CompletableFuture<LogsResponse> response = audit.getLogs(req -> req

@@ -68,10 +68,29 @@
     ],
     "slack_first_crm": [
       ""
+    ],
+    "legal_hold": [
+      ""
+    ],
+    "salesforce_mcp_server": [
+      ""
+    ],
+    "work_object_record": [
+      ""
+    ],
+    "surface": [
+      ""
+    ],
+    "slackbot_task_tool_approval": [
+      ""
+    ],
+    "salesforce_org": [
+      ""
     ]
   },
   "ok": false,
   "error": "",
   "needed": "",
-  "provided": ""
+  "provided": "",
+  "warning": ""
 }

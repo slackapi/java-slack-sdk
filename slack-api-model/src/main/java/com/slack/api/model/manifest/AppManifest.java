@@ -55,8 +55,10 @@ public class AppManifest {
         private Boolean orgDeployEnabled;
         private Boolean socketModeEnabled;
         private Boolean tokenRotationEnabled;
+        private Boolean appLevelTokenRotationEnabled;
         private String hermesAppType;
         private String functionRuntime;
+        private Boolean isMcpEnabled;
         // TODO: incoming_webhooks
     }
 
@@ -90,6 +92,7 @@ public class AppManifest {
         private List<Shortcut> shortcuts;
         private List<SlashCommand> slashCommands;
         private List<String> unfurlDomains;
+        private UserConnections userConnections;
     }
 
     @Data
@@ -109,6 +112,15 @@ public class AppManifest {
     public static class BotUser {
         private String displayName;
         private Boolean alwaysOnline;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class UserConnections {
+        private Boolean isEnabled;
+        private List<String> authHosts;
     }
 
     @Data
@@ -142,6 +154,7 @@ public class AppManifest {
         private Scopes scopes;
         private List<String> redirectUrls;
         private Boolean tokenManagementEnabled; // run-on-slack
+        private Boolean pkceEnabled;
     }
     @Data
     @Builder

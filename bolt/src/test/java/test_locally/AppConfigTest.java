@@ -1,7 +1,11 @@
 package test_locally;
 
+import com.slack.api.Slack;
+import com.slack.api.SlackConfig;
 import com.slack.api.bolt.AppConfig;
 import org.junit.Test;
+
+import java.lang.reflect.Method;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -94,6 +98,42 @@ public class AppConfigTest {
 
         assertEquals("/slack/install", config.getOauthStartPath());
         assertEquals("/slack/oauth_redirect", config.getOauthCallbackPath());
+    }
+
+    @Test
+    public void slackApiUrl_set() throws Exception {
+        Method buildSlackConfig = AppConfig.class.getDeclaredMethod("buildSlackConfig", String.class);
+        buildSlackConfig.setAccessible(true);
+        SlackConfig config = (SlackConfig) buildSlackConfig.invoke(null, "https://qa.slack.com/api/");
+        assertEquals("https://qa.slack.com/api/", config.getMethodsEndpointUrlPrefix());
+    }
+
+    @Test
+    public void slackApiUrl_withoutTrailingSlash() throws Exception {
+        Method buildSlackConfig = AppConfig.class.getDeclaredMethod("buildSlackConfig", String.class);
+        buildSlackConfig.setAccessible(true);
+        SlackConfig config = (SlackConfig) buildSlackConfig.invoke(null, "https://qa.slack.com/api");
+        assertEquals("https://qa.slack.com/api/", config.getMethodsEndpointUrlPrefix());
+    }
+
+    @Test
+    public void slackApiUrl_unset() throws Exception {
+        Method buildSlackConfig = AppConfig.class.getDeclaredMethod("buildSlackConfig", String.class);
+        buildSlackConfig.setAccessible(true);
+        SlackConfig unset = (SlackConfig) buildSlackConfig.invoke(null, (String) null);
+        assertEquals("https://slack.com/api/", unset.getMethodsEndpointUrlPrefix());
+        SlackConfig empty = (SlackConfig) buildSlackConfig.invoke(null, "");
+        assertEquals("https://slack.com/api/", empty.getMethodsEndpointUrlPrefix());
+    }
+
+    @Test
+    public void slackApiUrl_explicitSlackWins() {
+        SlackConfig slackConfig = new SlackConfig();
+        slackConfig.setMethodsEndpointUrlPrefix("https://custom.slack.com/api/");
+        AppConfig config = AppConfig.builder()
+                .slack(Slack.getInstance(slackConfig))
+                .build();
+        assertEquals("https://custom.slack.com/api/", config.getSlack().getConfig().getMethodsEndpointUrlPrefix());
     }
 
 }

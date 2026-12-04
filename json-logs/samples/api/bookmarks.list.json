@@ -11,6 +11,7 @@
   "bookmarks": [
     {
       "id": "",
+      "parent_id": "",
       "channel_id": "",
       "title": "",
       "link": "",
@@ -27,5 +28,6 @@
       "app_id": "",
       "app_action_id": ""
     }
-  ]
+  ],
+  "warning": ""
 }

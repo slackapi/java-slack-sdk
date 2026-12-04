@@ -1160,6 +1160,7 @@ public class chat_Test {
                 ));
         assertThat(stops.isOk(), is(true));
         assertThat(stops.getError(), is(nullValue()));
+        assertThat(stops.getMessage(), is(notNullValue()));
     }
 
     @Test

@@ -8,7 +8,7 @@ The [Events API](/apis/events-api/) is a streamlined way to build apps and bots 
 
 ### Slack app configuration
 
-To enable the Events API, visit the [Slack app settings page](http://api.slack.com/apps), choose the app you're working on, and go to **Features** > **Event Subscriptions** on the left pane. There are a few things to do on the page.
+To enable the Events API, visit the [Slack app settings page](https://api.slack.com/apps), choose the app you're working on, and go to **Features** > **Event Subscriptions** on the left pane. There are a few things to do on the page.
 
 * Turn on **Enable Events**
 * Set the **Request URL** to `https://{your app's public URL domain}/slack/events` (this step is not required for Socket Mode apps)
@@ -40,7 +40,7 @@ If you're a beginner to using Bolt for Slack App development, consult [Getting S
 
 Bolt does many of the commonly required tasks for you. The steps you need to handle are:
 
-* Specify [the Java class](https://oss.sonatype.org/service/local/repositories/releases/archive/com/slack/api/slack-api-model/sdkLatestVersion/slack-api-model-sdkLatestVersion-javadoc.jar/!/com/slack/api/model/event/Event.html) corresponding to `event.type` (and also `event.subtype` [when necessary](/reference/events/message)) to handle
+* Specify [the Java class](https://javadoc.io/doc/com.slack.api/slack-api-model/sdkLatestVersion/com/slack/api/model/event/Event.html) corresponding to `event.type` (and also `event.subtype` [when necessary](/reference/events/message)) to handle
 * Code the desired logic you want to do with the event data
 * Call `ack()` as an acknowledgment
 

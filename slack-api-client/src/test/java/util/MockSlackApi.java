@@ -24,19 +24,26 @@ public class MockSlackApi extends HttpServlet {
     public static final String ExpiredToken = "xoxb-this-is-expired";
     public static final String InvalidToken = "xoxb-this-is-INVALID";
     public static final String RateLimitedToken = "xoxb-this-is-ratelimited";
+    public static final String DelayedApiTestFoo = "delayed";
+    private static final long DelayedApiTestMillis = 100L;
 
     private final FileReader reader = new FileReader("../json-logs/samples/api/");
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        String requestBody;
         try (InputStream is = req.getInputStream();
              InputStreamReader isr = new InputStreamReader(is);
              BufferedReader br = new BufferedReader(isr)) {
-            String requestBody = br.lines().collect(Collectors.joining());
+            requestBody = br.lines().collect(Collectors.joining());
             log.info("request body: {}", requestBody);
         }
         String methodName = req.getRequestURI().replaceFirst("^/api/", "");
+        if (methodName.equals("api.test") && requestBody.contains("foo=" + DelayedApiTestFoo)) {
+            delayResponse();
+        }
         if (!methodName.equals("api.test")
+                && !methodName.equals("blocks.validate")
                 && !methodName.startsWith("oauth.")
                 && !methodName.startsWith("openid.connect.")) {
             String authorizationHeader = req.getHeader("Authorization");
@@ -102,6 +109,14 @@ public class MockSlackApi extends HttpServlet {
         resp.setStatus(200);
         resp.getWriter().write(body);
         resp.setContentType("application/json");
+    }
+
+    private static void delayResponse() {
+        try {
+            Thread.sleep(DelayedApiTestMillis);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
 }

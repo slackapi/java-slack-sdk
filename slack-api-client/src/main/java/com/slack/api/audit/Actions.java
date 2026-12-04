@@ -164,6 +164,7 @@ public class Actions {
         public static final String pref_enterprise_search_connectors_changed = "pref.enterprise_search_connectors_changed";
         public static final String pref_enterprise_search_enabled_changed = "pref.enterprise_search_enabled_changed";
         public static final String pref_slack_ai_allow_translations_changed = "pref.slack_ai_allow_translations_changed";
+        public static final String pref_slack_ai_allow_automatic_image_alt_text_changed = "pref.slack_ai_allow_automatic_image_alt_text_changed";
         public static final String pref_private_record_channel_retention_duration_changed = "pref.private_record_channel_retention_duration_changed";
         public static final String pref_private_record_channel_retention_changed = "pref.private_record_channel_retention_changed";
         public static final String pref_private_record_channel_redaction_duration_changed = "pref.private_record_channel_redaction_duration_changed";
@@ -277,6 +278,203 @@ public class Actions {
         public static final String search_query_audit_logs_export_deleted = "search_query_audit_logs_export_deleted";
         public static final String audit_logs_ai_summary_generated = "audit_logs_ai_summary_generated";
         public static final String search_query_audit_logs_max_rows_failure = "search_query_audit_logs_max_rows_failure";
+        public static final String migration_bulk_email_process_completed = "migration_bulk_email_process_completed";
+        public static final String migration_bulk_user_resolutions_uploaded = "migration_bulk_user_resolutions_uploaded";
+        public static final String migration_bulk_user_resolutions_undone = "migration_bulk_user_resolutions_undone";
+        public static final String migration_bulk_user_resolutions_upload_failed = "migration_bulk_user_resolutions_upload_failed";
+        public static final String data_deletion_date_changed = "data_deletion_date_changed";
+        public static final String slack_ai_message_explanation_generated = "slack_ai_message_explanation_generated";
+        public static final String quip_migration_org_mapping_deleted = "quip_migration_org_mapping_deleted";
+        public static final String quip_migration_org_mapping_updated = "quip_migration_org_mapping_updated";
+        public static final String salesforce_channels_retention_settings_synced = "salesforce_channels_retention_settings_synced";
+        public static final String mcp_slack_read_canvas_tool_called = "mcp_slack_read_canvas_tool_called";
+        public static final String mcp_slack_create_canvas_tool_called = "mcp_slack_create_canvas_tool_called";
+        public static final String mcp_slack_update_canvas_tool_called = "mcp_slack_update_canvas_tool_called";
+        public static final String mcp_slack_read_channel_tool_called = "mcp_slack_read_channel_tool_called";
+        public static final String mcp_slack_read_thread_tool_called = "mcp_slack_read_thread_tool_called";
+        public static final String mcp_slack_search_public_tool_called = "mcp_slack_search_public_tool_called";
+        public static final String mcp_slack_search_channels_tool_called = "mcp_slack_search_channels_tool_called";
+        public static final String mcp_slack_search_public_and_private_tool_called = "mcp_slack_search_public_and_private_tool_called";
+        public static final String mcp_slack_search_users_tool_called = "mcp_slack_search_users_tool_called";
+        public static final String mcp_slack_send_message_tool_called = "mcp_slack_send_message_tool_called";
+        public static final String mcp_slack_read_user_profile_tool_called = "mcp_slack_read_user_profile_tool_called";
+        public static final String mcp_slack_create_draft_tool_called = "mcp_slack_create_draft_tool_called";
+        public static final String mcp_slack_create_draft_message_tool_called = "mcp_slack_create_draft_message_tool_called";
+        public static final String mcp_slack_send_message_draft_tool_called = "mcp_slack_send_message_draft_tool_called";
+        public static final String mcp_slack_schedule_message_tool_called = "mcp_slack_schedule_message_tool_called";
+        public static final String mcp_slack_list_channel_members_tool_called = "mcp_slack_list_channel_members_tool_called";
+        public static final String mcp_slack_mark_read_tool_called = "mcp_slack_mark_read_tool_called";
+        public static final String mcp_slack_search_emojis_tool_called = "mcp_slack_search_emojis_tool_called";
+        public static final String mcp_slack_add_reaction_tool_called = "mcp_slack_add_reaction_tool_called";
+        public static final String mcp_slack_get_reactions_tool_called = "mcp_slack_get_reactions_tool_called";
+        public static final String mcp_slack_create_conversation_tool_called = "mcp_slack_create_conversation_tool_called";
+        public static final String mcp_slack_read_file_tool_called = "mcp_slack_read_file_tool_called";
+        public static final String mcp_slack_get_workflow_details_tool_called = "mcp_slack_get_workflow_details_tool_called";
+        public static final String mcp_slack_get_workflow_execution_status_tool_called = "mcp_slack_get_workflow_execution_status_tool_called";
+        public static final String mcp_slack_canvas_find_replace_tool_called = "mcp_slack_canvas_find_replace_tool_called";
+        public static final String mcp_slack_list_workflows_tool_called = "mcp_slack_list_workflows_tool_called";
+        public static final String mcp_slack_activity_list_tool_called = "mcp_slack_activity_list_tool_called";
+        public static final String mcp_slack_run_workflow_tool_called = "mcp_slack_run_workflow_tool_called";
+        public static final String mcp_slack_unreads_list_tool_called = "mcp_slack_unreads_list_tool_called";
+        public static final String mcp_slack_list_unreads_tool_called = "mcp_slack_list_unreads_tool_called";
+        public static final String mcp_slack_create_conversations_tool_called = "mcp_slack_create_conversations_tool_called";
+        public static final String mcp_slack_list_activity_tool_called = "mcp_slack_list_activity_tool_called";
+        public static final String mcp_slack_list_todos_tool_called = "mcp_slack_list_todos_tool_called";
+        public static final String mcp_slack_create_todos_tool_called = "mcp_slack_create_todos_tool_called";
+        public static final String mcp_slack_send_message_as_agent_tool_called = "mcp_slack_send_message_as_agent_tool_called";
+        public static final String mcp_slack_read_list_comments_tool_called = "mcp_slack_read_list_comments_tool_called";
+        public static final String mcp_slack_add_list_comment_tool_called = "mcp_slack_add_list_comment_tool_called";
+        public static final String mcp_slack_create_code_channel_tool_called = "mcp_slack_create_code_channel_tool_called";
+        public static final String slack_ai_mcp_tool_called = "slack_ai_mcp_tool_called";
+        public static final String slack_ai_mcp_tool_permission_changed = "slack_ai_mcp_tool_permission_changed";
+        public static final String slack_ai_mcp_connector_changed = "slack_ai_mcp_connector_changed";
+        public static final String slack_ai_mcp_resource_read = "slack_ai_mcp_resource_read";
+        public static final String slack_ai_mcp_message_sent = "slack_ai_mcp_message_sent";
+        public static final String slack_ai_mcp_link_opened = "slack_ai_mcp_link_opened";
+        public static final String slack_ai_mcp_model_context_updated = "slack_ai_mcp_model_context_updated";
+        public static final String slack_ai_api_tool_called = "slack_ai_api_tool_called";
+        public static final String slack_ai_content_safety_hard_block = "slack_ai_content_safety_hard_block";
+        public static final String custom_tos_link_clicked = "custom_tos_link_clicked";
+        public static final String prefs_setting_changed = "prefs_setting_changed";
+        public static final String auth_policy_created = "auth_policy_created";
+        public static final String auth_policy_entity_assigned = "auth_policy_entity_assigned";
+        public static final String auth_policy_entity_removed = "auth_policy_entity_removed";
+        public static final String slack_connect_guidelines_changed = "slack_connect_guidelines_changed";
+        public static final String slack_connect_pref_set = "slack_connect_pref_set";
+        public static final String slack_connect_pref_removed = "slack_connect_pref_removed";
+        public static final String slack_connect_pref_migrated = "slack_connect_pref_migrated";
+        public static final String pref_allow_cea_for_hippa_team_changed = "pref.allow_cea_for_hippa_team_changed";
+        public static final String pref_slackbot_ai_canvas_write_enabled_changed = "pref.slackbot_ai_canvas_write_enabled_changed";
+        public static final String pref_show_join_leave_changed = "pref.show_join_leave_changed";
+        public static final String pref_show_join_leave_welcome_party_changed = "pref.show_join_leave_welcome_party_changed";
+        public static final String pref_allow_native_giphy_gif_picker = "pref.allow_native_giphy_gif_picker";
+        public static final String pref_ai_feature_default_access_changed = "pref.ai_feature_default_access_changed";
+        public static final String pref_ai_guardrail_sensitivity = "pref.ai_guardrail_sensitivity";
+        public static final String pref_allow_workflow_export = "pref.allow_workflow_export";
+        public static final String pref_alt_text_reminders = "pref.alt_text_reminders";
+        public static final String pref_canvas_printing_enabled = "pref.canvas_printing_enabled";
+        public static final String pref_canvas_restricted_sharing_enabled = "pref.canvas_restricted_sharing_enabled";
+        public static final String pref_disable_email_ingestion = "pref.disable_email_ingestion";
+        public static final String pref_display_email_addresses = "pref.display_email_addresses";
+        public static final String pref_display_pronouns = "pref.display_pronouns";
+        public static final String pref_list_restricted_sharing_enabled = "pref.list_restricted_sharing_enabled";
+        public static final String pref_mobile_block_message_copy = "pref.mobile_block_message_copy";
+        public static final String pref_sso_change_email = "pref.sso_change_email";
+        public static final String pref_sso_choose_username = "pref.sso_choose_username";
+        public static final String pref_use_workspace_icon_for_single_workspace_users = "pref.use_workspace_icon_for_single_workspace_users";
+        public static final String pref_warn_before_at_channel = "pref.warn_before_at_channel";
+        public static final String pref_wfb_default_connector_visibility = "pref.wfb_default_connector_visibility";
+        public static final String pref_workflow_message_edit_delete_enabled = "pref.workflow_message_edit_delete_enabled";
+        public static final String pref_workflows_export_csv_enabled = "pref.workflows_export_csv_enabled";
+        public static final String pref_slackbot_ai_in_channels_enabled_changed = "pref.slackbot_ai_in_channels_enabled_changed";
+        public static final String pref_wfb_allow_third_party_ai_writes = "pref.wfb_allow_third_party_ai_writes";
+        public static final String pref_grace_period_early_opt_in_changed = "pref.grace_period_early_opt_in_changed";
+        public static final String pref_slackbot_ai_channel_default_instructions_changed = "pref.slackbot_ai_channel_default_instructions_changed";
+        public static final String slackbot_analytics_export_started = "slackbot_analytics_export_started";
+        public static final String enterprise_managed_auth_enabled = "enterprise_managed_auth_enabled";
+        public static final String enterprise_managed_auth_disabled = "enterprise_managed_auth_disabled";
+        public static final String enterprise_managed_auth_rebound = "enterprise_managed_auth_rebound";
+        public static final String mcp_slack_create_list_tool_called = "mcp_slack_create_list_tool_called";
+        public static final String mcp_slack_read_list_tool_called = "mcp_slack_read_list_tool_called";
+        public static final String mcp_slack_update_list_tool_called = "mcp_slack_update_list_tool_called";
+        public static final String mcp_slack_add_list_record_tool_called = "mcp_slack_add_list_record_tool_called";
+        public static final String mcp_slack_update_list_record_tool_called = "mcp_slack_update_list_record_tool_called";
+        public static final String mcp_slack_delete_list_record_tool_called = "mcp_slack_delete_list_record_tool_called";
+        public static final String mcp_slack_get_file_upload_url_tool_called = "mcp_slack_get_file_upload_url_tool_called";
+        public static final String mcp_slack_complete_file_upload_tool_called = "mcp_slack_complete_file_upload_tool_called";
+        public static final String mcp_slack_list_user_channels_tool_called = "mcp_slack_list_user_channels_tool_called";
+        public static final String mcp_slack_todos_list_tool_called = "mcp_slack_todos_list_tool_called";
+        public static final String mcp_slack_update_todos_tool_called = "mcp_slack_update_todos_tool_called";
+        public static final String ip_allowlist_enabled = "ip_allowlist_enabled";
+        public static final String ip_allowlist_disabled = "ip_allowlist_disabled";
+        public static final String team_ip_allowlist_range_added = "team_ip_allowlist_range_added";
+        public static final String team_ip_allowlist_range_removed = "team_ip_allowlist_range_removed";
+        public static final String team_ip_allowlist_enabled = "team_ip_allowlist_enabled";
+        public static final String team_ip_allowlist_disabled = "team_ip_allowlist_disabled";
+        public static final String team_ip_allowlist_sessions_invalidated = "team_ip_allowlist_sessions_invalidated";
+        public static final String team_authorized_ip_range_added = "team_authorized_ip_range_added";
+        public static final String team_authorized_ip_range_removed = "team_authorized_ip_range_removed";
+        public static final String pref_frontline_access_pause_lockout_message_changed = "pref.frontline_access_pause_lockout_message_changed";
+        public static final String pref_skill_retention_duration_changed = "pref.skill_retention_duration_changed";
+        public static final String pref_skill_retention_changed = "pref.skill_retention_changed";
+        public static final String pref_enforce_oauth_token_rotation = "pref.enforce_oauth_token_rotation";
+        public static final String pref_expire_unused_refresh_tokens = "pref.expire_unused_refresh_tokens";
+        public static final String pref_salesforce_mcp_admin_notifications_changed = "pref.salesforce_mcp_admin_notifications_changed";
+        public static final String pref_salesforce_mcp_server_defaults_changed = "pref.salesforce_mcp_server_defaults_changed";
+        public static final String pref_mpdm_add_people_default_exclude_history = "pref.mpdm_add_people_default_exclude_history";
+        public static final String pref_slackbot_ai_fedramp_web_search_enabled_changed = "pref.slackbot_ai_fedramp_web_search_enabled_changed";
+        public static final String pref_slackbot_ai_channel_settings_access = "pref.slackbot_ai_channel_settings_access";
+        public static final String mcp_slack_agentic_search_tool_called = "mcp_slack_agentic_search_tool_called";
+        public static final String mcp_servers_analytics_export_started = "mcp_servers_analytics_export_started";
+        public static final String pref_slackbot_ai_image_generation_enabled_changed = "pref.slackbot_ai_image_generation_enabled_changed";
+        public static final String pref_allow_channel_visitors = "pref.allow_channel_visitors";
+        public static final String pref_skill_categories = "pref.skill_categories";
+        public static final String pref_slackbot_ai_calendar_tools_enabled_changed = "pref.slackbot_ai_calendar_tools_enabled_changed";
+        public static final String pref_slackbot_ai_compose_email_enabled_changed = "pref.slackbot_ai_compose_email_enabled_changed";
+        public static final String pref_app_update_notifications_enabled = "pref.app_update_notifications_enabled";
+        public static final String pref_slackbot_ai_task_tool_auto_approval_enabled_changed = "pref.slackbot_ai_task_tool_auto_approval_enabled_changed";
+        public static final String mcp_slack_search_workflow_steps_tool_called = "mcp_slack_search_workflow_steps_tool_called";
+        public static final String app_governance_export_started = "app_governance_export_started";
+        public static final String app_governance_export_completed = "app_governance_export_completed";
+        public static final String mcp_slack_search_conversations_tool_called = "mcp_slack_search_conversations_tool_called";
+        public static final String mcp_slack_update_code_channel_tool_called = "mcp_slack_update_code_channel_tool_called";
+        public static final String pref_ai_inference_region = "pref.ai_inference_region";
+        public static final String mcp_slack_add_canvas_comment_tool_called = "mcp_slack_add_canvas_comment_tool_called";
+        public static final String mcp_slack_list_developer_sandboxes_tool_called = "mcp_slack_list_developer_sandboxes_tool_called";
+        public static final String pref_channel_ids_to_exclude_from_archive_leave_suggestions = "pref.channel_ids_to_exclude_from_archive_leave_suggestions";
+        public static final String pref_display_real_names_in_mentions = "pref.display_real_names_in_mentions";
+        public static final String mcp_slack_create_developer_sandbox_tool_called = "mcp_slack_create_developer_sandbox_tool_called";
+        public static final String pref_enable_dbsc_enforcement = "pref.enable_dbsc_enforcement";
+        public static final String pref_slackbot_ai_fedramp_web_search_consented_changed = "pref.slackbot_ai_fedramp_web_search_consented_changed";
+        public static final String mcp_slack_update_list_comment_tool_called = "mcp_slack_update_list_comment_tool_called";
+        public static final String archive_logs_export_started = "archive_logs_export_started";
+        public static final String archive_logs_export_completed = "archive_logs_export_completed";
+        public static final String archive_logs_export_downloaded = "archive_logs_export_downloaded";
+        public static final String archive_logs_export_expired = "archive_logs_export_expired";
+        public static final String mcp_slack_create_workflow_tool_called = "mcp_slack_create_workflow_tool_called";
+        public static final String mcp_slack_update_workflow_tool_called = "mcp_slack_update_workflow_tool_called";
+        public static final String mcp_slack_set_workflow_trigger_tool_called = "mcp_slack_set_workflow_trigger_tool_called";
+        public static final String mcp_slack_add_workflow_step_tool_called = "mcp_slack_add_workflow_step_tool_called";
+        public static final String mcp_slack_update_workflow_step_tool_called = "mcp_slack_update_workflow_step_tool_called";
+        public static final String mcp_slack_move_workflow_step_tool_called = "mcp_slack_move_workflow_step_tool_called";
+        public static final String mcp_slack_delete_workflow_step_tool_called = "mcp_slack_delete_workflow_step_tool_called";
+        public static final String mcp_slack_publish_workflow_tool_called = "mcp_slack_publish_workflow_tool_called";
+        public static final String pref_override_enforce_sha256_signature = "pref.override_enforce_sha256_signature";
+        public static final String pref_slackbot_ai_voice_mode_enabled_changed = "pref.slackbot_ai_voice_mode_enabled_changed";
+        public static final String mcp_slack_add_workflow_branches_tool_called = "mcp_slack_add_workflow_branches_tool_called";
+        public static final String mcp_slack_add_workflow_loop_tool_called = "mcp_slack_add_workflow_loop_tool_called";
+        public static final String pref_sensitivity_labels = "pref.sensitivity_labels";
+        public static final String mcp_slack_read_developer_doc_tool_called = "mcp_slack_read_developer_doc_tool_called";
+        public static final String pref_slackbot_ai_dm_instructions_changed = "pref.slackbot_ai_dm_instructions_changed";
+        public static final String mcp_slack_search_developer_docs_tool_called = "mcp_slack_search_developer_docs_tool_called";
+        public static final String pref_slackbot_ai_tool_instructions_changed = "pref.slackbot_ai_tool_instructions_changed";
+        public static final String mcp_slack_delete_workflow_tool_called = "mcp_slack_delete_workflow_tool_called";
+        public static final String mcp_slack_extend_developer_sandbox_tool_called = "mcp_slack_extend_developer_sandbox_tool_called";
+        public static final String mcp_slack_list_developer_skills_tool_called = "mcp_slack_list_developer_skills_tool_called";
+        public static final String mcp_slack_get_developer_skill_tool_called = "mcp_slack_get_developer_skill_tool_called";
+        public static final String mcp_slack_unarchive_developer_sandbox_tool_called = "mcp_slack_unarchive_developer_sandbox_tool_called";
+        public static final String pref_native_dlp_admin_notification_frequency = "pref.native_dlp_admin_notification_frequency";
+        public static final String pref_slackbot_ai_mcp_server_instructions_changed = "pref.slackbot_ai_mcp_server_instructions_changed";
+        public static final String mcp_slack_pin_message_tool_called = "mcp_slack_pin_message_tool_called";
+        public static final String mcp_slack_unpin_message_tool_called = "mcp_slack_unpin_message_tool_called";
+        public static final String mcp_slack_list_pins_tool_called = "mcp_slack_list_pins_tool_called";
+        public static final String mcp_slack_delete_developer_sandbox_tool_called = "mcp_slack_delete_developer_sandbox_tool_called";
+        public static final String mcp_slack_search_developer_samples_tool_called = "mcp_slack_search_developer_samples_tool_called";
+        public static final String mcp_slack_validate_developer_app_manifest_tool_called = "mcp_slack_validate_developer_app_manifest_tool_called";
+        public static final String mcp_slack_create_developer_app_tool_called = "mcp_slack_create_developer_app_tool_called";
+        public static final String mcp_slack_get_developer_app_tool_called = "mcp_slack_get_developer_app_tool_called";
+        public static final String mcp_slack_create_todo_tool_called = "mcp_slack_create_todo_tool_called";
+        public static final String mcp_slack_update_todo_tool_called = "mcp_slack_update_todo_tool_called";
+        public static final String slackbot_feedback_listed = "slackbot_feedback_listed";
+        public static final String slackbot_traces_listed = "slackbot_traces_listed";
+        public static final String pref_slackbot_ai_memory_enabled_changed = "pref.slackbot_ai_memory_enabled_changed";
+        public static final String app_governance_alert_resolved = "app_governance_alert_resolved";
+        public static final String app_governance_alert_snoozed = "app_governance_alert_snoozed";
+        public static final String app_governance_alert_reopened = "app_governance_alert_reopened";
+        public static final String code_channels_github_installation_approved = "code_channels_github_installation_approved";
+        public static final String code_channels_github_installation_denied = "code_channels_github_installation_denied";
+        public static final String pref_slackbot_ai_observability_api_enabled_changed = "pref.slackbot_ai_observability_api_enabled_changed";
+        public static final String pref_salesforce_connect_requests_off = "pref.salesforce_connect_requests_off";
     }
 
     public static class User {
@@ -306,6 +504,7 @@ public class Actions {
         public static final String user_logout_compromised = "user_logout_compromised";
         public static final String user_session_reset_by_admin = "user_session_reset_by_admin";
         public static final String user_logout_non_compliant_mobile_app_version = "user_logout_non_compliant_mobile_app_version";
+        public static final String user_logout_invalid_dbsc_cookie = "user_logout_invalid_dbsc_cookie";
         public static final String user_force_upgrade_non_compliant_mobile_app_version = "user_force_upgrade_non_compliant_mobile_app_version";
         public static final String connect_dm_invite_generated = "connect_dm_invite_generated";
         public static final String connect_dm_invite_revoked = "connect_dm_invite_revoked";
@@ -320,6 +519,10 @@ public class Actions {
         public static final String user_profile_updated = "user_profile_updated";
         public static final String user_profile_deleted = "user_profile_deleted";
         public static final String user_password_reset_slack_security = "user_password_reset_slack_security";
+        public static final String user_password_reset_by_admin = "user_password_reset_by_admin";
+        public static final String user_passkey_created = "user_passkey_created";
+        public static final String user_passkey_removed = "user_passkey_removed";
+        public static final String user_passkey_name_edited = "user_passkey_name_edited";
         public static final String quip_migration_user_mapping_removed = "quip_migration_user_mapping_removed";
         public static final String quip_migration_user_mapping_added = "quip_migration_user_mapping_added";
         public static final String user_sessions_reset_by_circuit_breaker = "user_sessions_reset_by_circuit_breaker";
@@ -340,6 +543,44 @@ public class Actions {
         public static final String user_anomaly_event_response_allowlist_changed = "user_anomaly_event_response_allowlist_changed";
         public static final String org_owner_created = "org_owner_created";
         public static final String slackbot_ai_shareable_prompt_created = "slackbot_ai_shareable_prompt_created";
+        public static final String user_merged = "user_merged";
+        public static final String slack_ai_calendar_read = "slack_ai_calendar_read";
+        public static final String slack_ai_calendar_create = "slack_ai_calendar_create";
+        public static final String slack_ai_calendar_update = "slack_ai_calendar_update";
+        public static final String slack_ai_calendar_delete = "slack_ai_calendar_delete";
+        public static final String slackbot_ai_canvas_approval_bypassed = "slackbot_ai_canvas_approval_bypassed";
+        public static final String slack_ai_skill_invoked = "slack_ai_skill_invoked";
+        public static final String slack_ai_skill_metadata_updated = "slack_ai_skill_metadata_updated";
+        public static final String slack_ai_skill_auto_enabled = "slack_ai_skill_auto_enabled";
+        public static final String slack_ai_skill_auto_disabled = "slack_ai_skill_auto_disabled";
+        public static final String slack_ai_skill_share_link_created = "slack_ai_skill_share_link_created";
+        public static final String slack_ai_skill_share_link_revoked = "slack_ai_skill_share_link_revoked";
+        public static final String slack_ai_skill_external_copy_added = "slack_ai_skill_external_copy_added";
+        public static final String ip_allowlist_access_denied = "ip_allowlist_access_denied";
+        public static final String team_ip_allowlist_access_denied = "team_ip_allowlist_access_denied";
+        public static final String slackbot_ai_agent_prompt_submitted = "slackbot_ai_agent_prompt_submitted";
+        public static final String frontline_access_pause_blocked = "frontline_access_pause_blocked";
+        public static final String frontline_access_paused = "frontline_access_paused";
+        public static final String frontline_access_resumed = "frontline_access_resumed";
+        public static final String user_passkey_removed_by_admin = "user_passkey_removed_by_admin";
+        public static final String user_logout_invalid_dpop_proof = "user_logout_invalid_dpop_proof";
+        public static final String frontline_fallback_email_updated = "frontline_fallback_email_updated";
+        public static final String frontline_created = "frontline_created";
+        public static final String frontline_deactivated = "frontline_deactivated";
+        public static final String frontline_reactivated = "frontline_reactivated";
+        public static final String role_change_to_frontline = "role_change_to_frontline";
+        public static final String role_change_from_frontline = "role_change_from_frontline";
+        public static final String slack_ai_skill_deactivated = "slack_ai_skill_deactivated";
+        public static final String slack_ai_skill_reactivated = "slack_ai_skill_reactivated";
+        public static final String user_logout_dbsc_keyless_session = "user_logout_dbsc_keyless_session";
+        public static final String user_passkeys_bulk_removed_by_admin = "user_passkeys_bulk_removed_by_admin";
+        public static final String slack_ai_skill_set_created = "slack_ai_skill_set_created";
+        public static final String slack_ai_skill_set_updated = "slack_ai_skill_set_updated";
+        public static final String slack_ai_skill_set_deleted = "slack_ai_skill_set_deleted";
+        public static final String slack_ai_skill_set_skills_added = "slack_ai_skill_set_skills_added";
+        public static final String slack_ai_skill_set_skills_removed = "slack_ai_skill_set_skills_removed";
+        public static final String slack_ai_skill_set_added_to_library = "slack_ai_skill_set_added_to_library";
+        public static final String slack_ai_skill_set_removed_from_library = "slack_ai_skill_set_removed_from_library";
     }
 
     public static class File {
@@ -361,6 +602,8 @@ public class Actions {
         public static final String slack_ai_file_summary_generated = "slack_ai_file_summary_generated";
         public static final String slack_ai_file_summary_deleted = "slack_ai_file_summary_deleted";
         public static final String slack_ai_file_summary_translation_generated = "slack_ai_file_summary_translation_generated";
+        public static final String slack_ai_file_context_read = "slack_ai_file_context_read";
+        public static final String slack_ai_file_image_description_generated = "slack_ai_file_image_description_generated";
     }
 
     public static class Channel {
@@ -435,6 +678,22 @@ public class Actions {
         public static final String channel_detail_flag_unassignment = "channel_detail_flag_unassignment";
         public static final String channel_detail_flag_moderated = "channel_detail_flag_moderated";
         public static final String channel_detail_flag_dismissed = "channel_detail_flag_dismissed";
+        public static final String channel_exclude_from_slack_ai_updated = "channel_exclude_from_slack_ai_updated";
+        public static final String service_owner_transferred = "service_owner_transferred";
+        public static final String channel_restrict_guests_updated = "channel_restrict_guests_updated";
+        public static final String channel_restrict_message_and_file_sharing_updated = "channel_restrict_message_and_file_sharing_updated";
+        public static final String channel_properties_updated = "channel_properties_updated";
+        public static final String slack_ai_channel_knowledge_enabled = "slack_ai_channel_knowledge_enabled";
+        public static final String slack_ai_channel_knowledge_disabled = "slack_ai_channel_knowledge_disabled";
+        public static final String slack_ai_channel_knowledge_refreshed = "slack_ai_channel_knowledge_refreshed";
+        public static final String channel_exclude_from_slackbot_in_channels_updated = "channel_exclude_from_slackbot_in_channels_updated";
+        public static final String channel_discoverability_updated = "channel_discoverability_updated";
+        public static final String slack_ai_channel_conversations_summarized = "slack_ai_channel_conversations_summarized";
+        public static final String channel_join_request_created = "channel_join_request_created";
+        public static final String channel_join_request_approved = "channel_join_request_approved";
+        public static final String channel_join_request_denied = "channel_join_request_denied";
+        public static final String channel_join_request_cancelled = "channel_join_request_cancelled";
+        public static final String channel_join_request_closed = "channel_join_request_closed";
     }
 
     public static class App {
@@ -480,6 +739,30 @@ public class Actions {
         public static final String agentforce_agent_actions_updated = "agentforce_agent_actions_updated";
         public static final String agentforce_agent_metadata_updated = "agentforce_agent_metadata_updated";
         public static final String agentforce_agent_slack_deleted = "agentforce_agent_slack_deleted";
+        public static final String child_app_auto_installed = "child_app_auto_installed";
+        public static final String child_app_auto_install_denied = "child_app_auto_install_denied";
+        public static final String child_app_auto_install_rule_created = "child_app_auto_install_rule_created";
+        public static final String child_app_manifest_created = "child_app_manifest_created";
+        public static final String child_app_manifest_updated = "child_app_manifest_updated";
+        public static final String child_app_manifest_deleted = "child_app_manifest_deleted";
+        public static final String child_app_manifest_exported = "child_app_manifest_exported";
+        public static final String child_app_manager_disconnected = "child_app_manager_disconnected";
+        public static final String child_app_manager_connected = "child_app_manager_connected";
+        public static final String app_user_connection_added = "app_user_connection_added";
+        public static final String app_user_connection_removed = "app_user_connection_removed";
+        public static final String app_mcp_server_added = "app_mcp_server_added";
+        public static final String app_mcp_server_updated = "app_mcp_server_updated";
+        public static final String app_mcp_server_removed = "app_mcp_server_removed";
+        public static final String app_mcp_server_acl_changed = "app_mcp_server_acl_changed";
+        public static final String app_mcp_server_auth_strategy_set = "app_mcp_server_auth_strategy_set";
+        public static final String app_mcp_tool_acl_changed = "app_mcp_tool_acl_changed";
+        public static final String app_mcp_tool_default_acl_changed = "app_mcp_tool_default_acl_changed";
+        public static final String app_dwa_domain_added = "app_dwa_domain_added";
+        public static final String app_dwa_domain_removed = "app_dwa_domain_removed";
+        public static final String a2a_agent_invoked = "a2a_agent_invoked";
+        public static final String a2a_agent_oauth_client_updated = "a2a_agent_oauth_client_updated";
+        public static final String a2a_agent_binding_updated = "a2a_agent_binding_updated";
+        public static final String a2a_agent_credential_replaced = "a2a_agent_credential_replaced";
     }
 
     public static class Message {
@@ -503,6 +786,8 @@ public class Actions {
         public static final String message_flag_unassignment = "message_flag_unassignment";
         public static final String thread_hidden = "thread_hidden";
         public static final String message_flag_restored = "message_flag_restored";
+        public static final String ai_message_redacted = "ai_message_redacted";
+        public static final String ai_message_redaction_restored = "ai_message_redaction_restored";
     }
 
     public static class WorkflowBuilder {
@@ -597,6 +882,7 @@ public class Actions {
         public static final String usergroup_section_updated = "usergroup_section_updated";
         public static final String user_add_to_usergroup_failed = "user_add_to_usergroup_failed";
         public static final String usergroup_anomaly_event_response_allowlist_changed = "usergroup_anomaly_event_response_allowlist_changed";
+        public static final String user_bulk_upload_to_usergroup_started = "user_bulk_upload_to_usergroup_started";
     }
 
     public static class AccountTypeRole {
@@ -625,10 +911,35 @@ public class Actions {
         }
 
         public static final String workflow_v2_published = "workflow_v2_published";
+        public static final String workflow_v2_unpublished = "workflow_v2_unpublished";
+        public static final String workflow_v2_deleted = "workflow_v2_deleted";
         public static final String workflow_trigger_permission_set = "workflow_trigger_permission_set";
         public static final String workflow_trigger_permission_added = "workflow_trigger_permission_added";
         public static final String workflow_trigger_permission_removed = "workflow_trigger_permission_removed";
         public static final String workflow_trigger_suspicious_keyword = "workflow_trigger_suspicious_keyword";
+        public static final String workflow_ai_answer_suspicious_prompt = "workflow_ai_answer_suspicious_prompt";
+        public static final String external_auth_oauth2_token_fetched = "external_auth_oauth2_token_fetched";
+        public static final String external_auth_oauth2_token_refreshed = "external_auth_oauth2_token_refreshed";
+        public static final String external_auth_oauth2_token_deleted = "external_auth_oauth2_token_deleted";
+    }
+
+    public static class SalesforceMcpServer {
+        private SalesforceMcpServer() {
+        }
+
+        public static final String salesforce_mcp_server_enabled = "salesforce_mcp_server_enabled";
+        public static final String salesforce_mcp_server_disabled = "salesforce_mcp_server_disabled";
+        public static final String salesforce_mcp_server_deleted = "salesforce_mcp_server_deleted";
+        public static final String salesforce_mcp_server_config_updated = "salesforce_mcp_server_config_updated";
+        public static final String salesforce_mcp_server_org_disconnected = "salesforce_mcp_server_org_disconnected";
+        public static final String salesforce_mcp_server_org_reconnected = "salesforce_mcp_server_org_reconnected";
+        public static final String salesforce_mcp_server_workspace_granted = "salesforce_mcp_server_workspace_granted";
+        public static final String salesforce_mcp_server_workspace_revoked = "salesforce_mcp_server_workspace_revoked";
+        public static final String salesforce_mcp_server_acl_updated = "salesforce_mcp_server_acl_updated";
+        public static final String salesforce_mcp_server_tool_acl_updated = "salesforce_mcp_server_tool_acl_updated";
+        public static final String salesforce_mcp_server_tool_default_updated = "salesforce_mcp_server_tool_default_updated";
+        public static final String salesforce_mcp_server_tool_permissions_deleted = "salesforce_mcp_server_tool_permissions_deleted";
+        public static final String salesforce_mcp_server_install_requested = "salesforce_mcp_server_install_requested";
     }
 
     public static class Canvas {
@@ -662,6 +973,11 @@ public class Actions {
         public static final String canvas_converted_to_standalone = "canvas_converted_to_standalone";
         public static final String canvas_quip_migration_undone = "canvas_quip_migration_undone";
         public static final String slack_ai_canvas_content_generated = "slack_ai_canvas_content_generated";
+        public static final String canvas_slack_ai_exclusion_enabled = "canvas_slack_ai_exclusion_enabled";
+        public static final String canvas_slack_ai_exclusion_disabled = "canvas_slack_ai_exclusion_disabled";
+        public static final String canvas_share_limit_reached = "canvas_share_limit_reached";
+        public static final String canvas_converted_to_skill = "canvas_converted_to_skill";
+        public static final String canvas_skill_reverted = "canvas_skill_reverted";
     }
 
     public static class Function {
@@ -698,6 +1014,7 @@ public class Actions {
         public static final String native_dlp_rule_reactivated = "native_dlp_rule_reactivated";
         public static final String native_dlp_rule_edited = "native_dlp_rule_edited";
         public static final String native_dlp_rule_action_applied = "native_dlp_rule_action_applied";
+        public static final String native_dlp_violation_deleted = "native_dlp_violation_deleted";
     }
 
     public static class Template {
@@ -756,5 +1073,72 @@ public class Actions {
         public static final String list_restricted_sharing_disabled = "list_restricted_sharing_disabled";
         public static final String list_rows_undeleted = "list_rows_undeleted";
         public static final String list_default_view_updated = "list_default_view_updated";
+        public static final String list_slack_ai_exclusion_enabled = "list_slack_ai_exclusion_enabled";
+        public static final String list_slack_ai_exclusion_disabled = "list_slack_ai_exclusion_disabled";
+        public static final String list_share_limit_reached = "list_share_limit_reached";
+        public static final String list_full_restored = "list_full_restored";
+    }
+
+    public static class LegalHold {
+        private LegalHold() {
+        }
+
+        public static final String legal_hold_policy_created = "legal_hold_policy_created";
+        public static final String legal_hold_policy_updated = "legal_hold_policy_updated";
+        public static final String legal_hold_policy_released = "legal_hold_policy_released";
+        public static final String legal_hold_policy_reactivated = "legal_hold_policy_reactivated";
+        public static final String legal_hold_policy_entities_added = "legal_hold_policy_entities_added";
+        public static final String legal_hold_policy_entities_deleted = "legal_hold_policy_entities_deleted";
+        public static final String legal_hold_policy_exclusion_added = "legal_hold_policy_exclusion_added";
+        public static final String legal_hold_policy_exclusion_deleted = "legal_hold_policy_exclusion_deleted";
+    }
+
+    public static class SlackFirstCrm {
+        private SlackFirstCrm() {
+        }
+
+        public static final String contacts_import_initiated = "contacts_import_initiated";
+        public static final String contacts_import_completed = "contacts_import_completed";
+        public static final String contacts_import_failed = "contacts_import_failed";
+        public static final String object_import_initiated = "object_import_initiated";
+        public static final String object_import_completed = "object_import_completed";
+        public static final String object_import_failed = "object_import_failed";
+        public static final String field_created = "field_created";
+        public static final String field_updated = "field_updated";
+        public static final String field_visibility_updated = "field_visibility_updated";
+        public static final String field_deleted = "field_deleted";
+        public static final String license_assigned = "license_assigned";
+        public static final String license_removed = "license_removed";
+        public static final String salesforce_app_uninstalled = "salesforce_app_uninstalled";
+    }
+
+    public static class WorkObjectRecord {
+        private WorkObjectRecord() {
+        }
+
+        public static final String enterprise_search_email_attachment_downloaded = "enterprise_search_email_attachment_downloaded";
+    }
+
+    public static class Surface {
+        private Surface() {
+        }
+
+        public static final String surface_created = "surface_created";
+        public static final String surface_shared = "surface_shared";
+        public static final String surface_downloaded = "surface_downloaded";
+        public static final String surface_opened = "surface_opened";
+        public static final String surface_deleted = "surface_deleted";
+        public static final String surface_refreshed = "surface_refreshed";
+        public static final String surface_edited = "surface_edited";
+        public static final String surface_sources_shared = "surface_sources_shared";
+        public static final String surface_sources_unshared = "surface_sources_unshared";
+    }
+
+    public static class SlackbotTaskToolApproval {
+        private SlackbotTaskToolApproval() {
+        }
+
+        public static final String slackbot_task_tool_approval_granted = "slackbot_task_tool_approval_granted";
+        public static final String slackbot_task_tool_approval_revoked = "slackbot_task_tool_approval_revoked";
     }
 }

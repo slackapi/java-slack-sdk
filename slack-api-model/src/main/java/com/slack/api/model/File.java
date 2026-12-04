@@ -287,6 +287,7 @@ public class File {
         private String address;
         private String name;
         private String original;
+        private String slackUserId;
     }
 
     private Map<String, PinnedInfo> pinnedInfo; // C00000000 -> {}
@@ -302,6 +303,8 @@ public class File {
 
     private Headers headers;
     private String simplifiedHtml;
+    private Map<String, Object> emailSecurity;
+    private Boolean appProvidesFileWorkObjects;
 
     // for Email App's attachments
     @Data
@@ -330,6 +333,14 @@ public class File {
         private Integer dateCompleted;
         private Integer dateDue;
         private String state;
+    }
+
+    @Data
+    public static class AiSummary {
+        private String id;
+        private Boolean unfurlEnabled;
+        private String status;
+        private String content;
     }
 
     private String quipThreadId;
@@ -362,6 +373,8 @@ public class File {
     private String templateDescription;
     private String templateIcon;
     private String canvasCreatorId;
+    private String canvasAgentCreatorId;
+    private String canvasDefaultAgentId;
 
     private Boolean teamPrefVersionHistoryEnabled;
 
@@ -389,6 +402,27 @@ public class File {
     private boolean canvasPrintingEnabled;
 
     private boolean isAiSuggested;
+    private boolean isModifiedByAi;
+    private AiSummary aiSummary;
+    private Boolean isSkill;
+    private String skillDescription;
+    private List<String> aiSkillExamplePrompts;
+
+    @Data
+    @Builder
+    @AllArgsConstructor
+    @NoArgsConstructor
+    public static class AiSkillMcpServer {
+        private String serviceType;
+        private String appId;
+        private String serverId;
+    }
+
+    private List<AiSkillMcpServer> aiSkillMcpServers;
+    private Integer aiSkillUsageCount;
+    private Integer aiSkillLibraryCount;
+    private Integer aiSkillShareLinkCount;
+    private Boolean isSkillAdminDeactivated;
 
     // ---------------------------------------
     // file comments

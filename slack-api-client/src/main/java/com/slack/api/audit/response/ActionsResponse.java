@@ -51,5 +51,11 @@ public class ActionsResponse implements AuditApiResponse {
         private List<String> nativeDlp;
         private List<String> template;
         private List<String> list;
+        private List<String> legalHold;
+        private List<String> salesforceMcpServer;
+        private List<String> workObjectRecord;
+        private List<String> surface;
+        private List<String> slackbotTaskToolApproval;
+        private List<String> salesforceOrg;
     }
 }
