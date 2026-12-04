@@ -461,7 +461,9 @@
       "pref.salesforce_connect_requests_off",
       "mcp_slack_validate_developer_app_manifest_tool_called",
       "mcp_slack_create_developer_app_tool_called",
-      "mcp_slack_get_developer_app_tool_called"
+      "mcp_slack_get_developer_app_tool_called",
+      "mcp_slack_create_todo_tool_called",
+      "mcp_slack_update_todo_tool_called"
     ],
     "user": [
       "custom_tos_accepted",
