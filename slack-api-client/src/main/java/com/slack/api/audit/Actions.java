@@ -463,6 +463,8 @@ public class Actions {
         public static final String mcp_slack_validate_developer_app_manifest_tool_called = "mcp_slack_validate_developer_app_manifest_tool_called";
         public static final String mcp_slack_create_developer_app_tool_called = "mcp_slack_create_developer_app_tool_called";
         public static final String mcp_slack_get_developer_app_tool_called = "mcp_slack_get_developer_app_tool_called";
+        public static final String mcp_slack_create_todo_tool_called = "mcp_slack_create_todo_tool_called";
+        public static final String mcp_slack_update_todo_tool_called = "mcp_slack_update_todo_tool_called";
         public static final String slackbot_feedback_listed = "slackbot_feedback_listed";
         public static final String slackbot_traces_listed = "slackbot_traces_listed";
         public static final String pref_slackbot_ai_memory_enabled_changed = "pref.slackbot_ai_memory_enabled_changed";
