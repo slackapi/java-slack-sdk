@@ -1253,6 +1253,10 @@ public interface AsyncMethodsClient {
 
     CompletableFuture<ChatStopStreamResponse> chatStopStream(RequestConfigurator<ChatStopStreamRequest.ChatStopStreamRequestBuilder> req);
 
+    default AsyncChatStreamHelper chatStream(RequestConfigurator<AsyncChatStreamHelper.AsyncChatStreamHelperBuilder> req) {
+        return req.configure(AsyncChatStreamHelper.builder().client(this)).build();
+    }
+
     CompletableFuture<ChatUpdateResponse> chatUpdate(ChatUpdateRequest req);
 
     CompletableFuture<ChatUpdateResponse> chatUpdate(RequestConfigurator<ChatUpdateRequest.ChatUpdateRequestBuilder> req);
