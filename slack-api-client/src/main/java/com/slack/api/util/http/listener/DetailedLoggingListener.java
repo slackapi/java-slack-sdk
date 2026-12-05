@@ -54,7 +54,15 @@ public class DetailedLoggingListener extends HttpResponseListener {
                     if (!state.getConfig().isLibraryMaintainerMode()) {
                         if (textRequestBody.contains("refresh_token=")) {
                             textRequestBody = textRequestBody.replaceFirst(
-                                    "refresh_token=[^\\&]+", "refresh_token=(redacted)");
+                                    "(^|&)refresh_token=[^\\&]+", "$1refresh_token=(redacted)");
+                        }
+                        if (textRequestBody.contains("client_secret=")) {
+                            textRequestBody = textRequestBody.replaceFirst(
+                                    "(^|&)client_secret=[^\\&]+", "$1client_secret=(redacted)");
+                        }
+                        if (textRequestBody.contains("token=")) {
+                            textRequestBody = textRequestBody.replaceFirst(
+                                    "(^|&)token=[^\\&]+", "$1token=(redacted)");
                         }
                     }
                 }
