@@ -467,6 +467,7 @@ public class Actions {
         public static final String mcp_slack_update_todo_tool_called = "mcp_slack_update_todo_tool_called";
         public static final String mcp_slack_delete_developer_app_tool_called = "mcp_slack_delete_developer_app_tool_called";
         public static final String mcp_slack_find_salesforce_record_tool_called = "mcp_slack_find_salesforce_record_tool_called";
+        public static final String mcp_slack_find_salesforce_channel_tool_called = "mcp_slack_find_salesforce_channel_tool_called";
         public static final String slackbot_feedback_listed = "slackbot_feedback_listed";
         public static final String slackbot_traces_listed = "slackbot_traces_listed";
         public static final String pref_slackbot_ai_memory_enabled_changed = "pref.slackbot_ai_memory_enabled_changed";
