@@ -373,4 +373,65 @@ public class SlackApiLambdaHandlerTest {
             slackApiServer.stop();
         }
     }
+
+    @Test
+    public void warmupAndDebug_logsDoNotIncludeRequestBodyOrHeaders() throws Exception {
+        AuthTestMockServer slackApiServer = new AuthTestMockServer();
+        slackApiServer.start();
+        Logger logger = (Logger) LoggerFactory.getLogger(SlackApiLambdaHandler.class);
+        ch.qos.logback.classic.Level originalLevel = logger.getLevel();
+        logger.setLevel(ch.qos.logback.classic.Level.DEBUG);
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        try {
+            SlackConfig slackConfig = new SlackConfig();
+            slackConfig.setMethodsEndpointUrlPrefix(slackApiServer.getMethodsEndpointPrefix());
+            Slack slack = Slack.getInstance(slackConfig);
+            App app = new App(AppConfig.builder().slack(slack)
+                    .singleTeamBotToken(AuthTestMockServer.ValidToken)
+                    .signingSecret(signingSecret)
+                    .build()
+            );
+            SlackApiLambdaHandler handler = new SlackApiLambdaHandler(app) {
+                @Override
+                protected boolean isWarmupRequest(ApiGatewayRequest awsReq) {
+                    return awsReq.getBody().startsWith("warmup");
+                }
+            };
+            Map<String, String> headers = new HashMap<>();
+            headers.put("Authorization", "Bearer proxy-secret");
+
+            ApiGatewayRequest warmupReq = new ApiGatewayRequest();
+            initProperties(warmupReq);
+            warmupReq.setPath("/warmup");
+            warmupReq.setHeaders(headers);
+            warmupReq.setRequestContext(initProperties(new RequestContext()));
+            warmupReq.setBody("warmup&secret=warmup-secret");
+            assertNull(handler.handleRequest(warmupReq, mock(Context.class)));
+
+            ApiGatewayRequest req = new ApiGatewayRequest();
+            initProperties(req);
+            req.setPath("/slack/events");
+            req.setHeaders(headers);
+            req.setRequestContext(initProperties(new RequestContext()));
+            req.setBody("token=super-secret-token&foo=bar");
+            handler.handleRequest(req, mock(Context.class));
+
+            String logs = appender.list.stream()
+                    .map(ILoggingEvent::getFormattedMessage)
+                    .reduce("", (a, b) -> a + "\n" + b);
+            assertTrue(logs, logs.contains("Successfully responded to a warmup request (request URI: /warmup)"));
+            assertTrue(logs, logs.contains("AWS API Gateway Request (request URI: /slack/events)"));
+            assertFalse(logs, logs.contains("warmup-secret"));
+            assertFalse(logs, logs.contains("super-secret-token"));
+            assertFalse(logs, logs.contains("foo=bar"));
+            assertFalse(logs, logs.contains("proxy-secret"));
+        } finally {
+            logger.detachAppender(appender);
+            appender.stop();
+            logger.setLevel(originalLevel);
+            slackApiServer.stop();
+        }
+    }
 }

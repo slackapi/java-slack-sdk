@@ -42,7 +42,7 @@ public abstract class SlackApiLambdaHandler implements RequestHandler<ApiGateway
         if (isWarmupRequest(input)) {
             // This one is always an internal request
             // (It's not possible to create this request body via API Gateway)
-            log.info("Successfully responded to a warmup request ({})", input);
+            log.info("Successfully responded to a warmup request (request URI: {})", input.getPath());
             return null;
         }
         Request<?> req = toSlackRequest(input);
@@ -71,7 +71,7 @@ public abstract class SlackApiLambdaHandler implements RequestHandler<ApiGateway
 
     protected Request<?> toSlackRequest(ApiGatewayRequest awsReq) {
         if (log.isDebugEnabled()) {
-            log.debug("AWS API Gateway Request: {}", awsReq);
+            log.debug("AWS API Gateway Request (request URI: {})", awsReq.getPath());
         }
         RequestContext context = awsReq.getRequestContext();
         String body = (awsReq.isBase64Encoded()) ? new String(Base64.getDecoder().decode(awsReq.getBody())) : awsReq.getBody();
