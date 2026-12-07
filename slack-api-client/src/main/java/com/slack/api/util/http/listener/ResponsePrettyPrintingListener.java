@@ -39,13 +39,20 @@ public class ResponsePrettyPrintingListener extends HttpResponseListener {
             "verification_token"
     )));
 
+    // Field names that are secrets only when nested directly under a specific parent object.
+    // e.g., incoming_webhook.url (oauth.v2.access, oauth.access) is a secret webhook URL,
+    // while "url" elsewhere (and incoming_webhook.configuration_url) is not sensitive.
+    private static final Map<String, Set<String>> SECRET_FIELD_NAMES_BY_PARENT = Collections.singletonMap(
+            "incoming_webhook", Collections.singleton("url")
+    );
+
     @Override
     public void accept(State state) {
         SlackConfig config = state.getConfig();
         String body = state.getParsedResponseBody();
         if (config.isPrettyResponseLoggingEnabled() && body != null && body.trim().startsWith("{")) {
             JsonElement jsonObj = JsonParser.parseString(body);
-            redactSecrets(jsonObj);
+            redactSecrets(jsonObj, null);
             String prettifiedJson = GsonFactory.createSnakeCase(config).toJson(jsonObj);
 
             JSON_RESPONSE_LOGGER.debug("--- Pretty printing the response ---\n" +
@@ -54,7 +61,7 @@ public class ResponsePrettyPrintingListener extends HttpResponseListener {
         }
     }
 
-    private static void redactSecrets(JsonElement element) {
+    private static void redactSecrets(JsonElement element, String parentKey) {
         if (element == null) {
             return;
         }
@@ -62,17 +69,25 @@ public class ResponsePrettyPrintingListener extends HttpResponseListener {
             JsonObject obj = element.getAsJsonObject();
             for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
                 JsonElement value = entry.getValue();
-                if (SECRET_FIELD_NAMES.contains(entry.getKey()) && value != null && value.isJsonPrimitive()) {
+                if (isSecretField(parentKey, entry.getKey()) && value != null && value.isJsonPrimitive()) {
                     entry.setValue(new JsonPrimitive(REDACTED));
                 } else {
-                    redactSecrets(value);
+                    redactSecrets(value, entry.getKey());
                 }
             }
         } else if (element.isJsonArray()) {
             JsonArray array = element.getAsJsonArray();
             for (JsonElement child : array) {
-                redactSecrets(child);
+                redactSecrets(child, parentKey);
             }
         }
+    }
+
+    private static boolean isSecretField(String parentKey, String key) {
+        if (SECRET_FIELD_NAMES.contains(key)) {
+            return true;
+        }
+        Set<String> scoped = parentKey == null ? null : SECRET_FIELD_NAMES_BY_PARENT.get(parentKey);
+        return scoped != null && scoped.contains(key);
     }
 }

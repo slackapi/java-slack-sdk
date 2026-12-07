@@ -81,4 +81,20 @@ public class ResponsePrettyPrintingListenerTest {
         String output = runListener(responseBody);
         assertFalse(output, output.contains("secret"));
     }
+
+    @Test
+    public void redactIncomingWebhookUrlOnly() {
+        String responseBody = "{\"ok\":true,\"url\":\"https://example.com/top-level\"," +
+                "\"team\":{\"id\":\"T123\",\"url\":\"https://team.example.com/\"}," +
+                "\"incoming_webhook\":{\"channel\":\"#general\",\"channel_id\":\"C123\"," +
+                "\"configuration_url\":\"https://example.slack.com/services/B123\"," +
+                "\"url\":\"https://hooks.slack.com/services/T123/B123/secret-webhook\"}}";
+        String output = runListener(responseBody);
+        assertFalse(output, output.contains("secret-webhook"));
+        assertTrue(output, output.contains("\"url\": \"[REDACTED]\""));
+        assertTrue(output, output.contains("https://example.com/top-level"));
+        assertTrue(output, output.contains("https://team.example.com/"));
+        assertTrue(output, output.contains("https://example.slack.com/services/B123"));
+        assertTrue(output, output.contains("C123"));
+    }
 }
