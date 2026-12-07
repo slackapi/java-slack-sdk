@@ -1585,6 +1585,7 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(BookmarksListRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel_id", req.getChannelId(), form);
+        setIfNotNull("include_folders", req.getIncludeFolders(), form);
         return form;
     }
 
