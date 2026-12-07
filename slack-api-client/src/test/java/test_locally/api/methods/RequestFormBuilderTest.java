@@ -6,6 +6,7 @@ import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPu
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.assistant.search.AssistantSearchContextRequest;
+import com.slack.api.methods.request.bookmarks.BookmarksListRequest;
 import com.slack.api.methods.request.calls.CallsAddRequest;
 import com.slack.api.methods.request.chat.ChatPostMessageRequest;
 import com.slack.api.methods.request.chat.ChatUnfurlRequest;
@@ -64,6 +65,20 @@ import static org.junit.Assert.assertTrue;
 public class RequestFormBuilderTest {
 
     private static final Gson GSON = GsonFactory.createSnakeCase();
+
+    @Test
+    public void bookmarksListIncludeFolders() {
+        FormBody omitted = RequestFormBuilder.toForm(BookmarksListRequest.builder().build()).build();
+        assertThat(omitted.size(), is(0));
+
+        for (Boolean include : Arrays.asList(true, false)) {
+            FormBody form = RequestFormBuilder.toForm(BookmarksListRequest.builder()
+                    .includeFolders(include).build()).build();
+            assertThat(form.size(), is(1));
+            assertThat(form.name(0), is("include_folders"));
+            assertThat(form.value(0), is(include ? "1" : "0"));
+        }
+    }
 
     @Test
     public void teamInfoSlackbotAvailability() {
