@@ -26,11 +26,11 @@ public class DetailedLoggingListener extends HttpResponseListener {
             String body = state.getParsedResponseBody();
             if (!state.getConfig().isLibraryMaintainerMode()) {
                 if (body.contains("\"access_token\":")) {
-                    body = body.replaceFirst(
+                    body = body.replaceAll(
                             "\"access_token\":\"[^\"]+?\"", "\"access_token\":\"(redacted)\"");
                 }
                 if (body.contains("\"refresh_token\":")) {
-                    body = body.replaceFirst(
+                    body = body.replaceAll(
                             "\"refresh_token\":\"[^\"]+?\"", "\"refresh_token\":\"(redacted)\"");
                 }
             }

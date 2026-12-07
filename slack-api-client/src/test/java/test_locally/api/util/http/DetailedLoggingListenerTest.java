@@ -199,4 +199,53 @@ public class DetailedLoggingListenerTest {
             logger.setLevel(originalLevel);
         }
     }
+
+    @Test
+    public void redactsMultipleTokensInOAuthV2AccessResponseBody() {
+        Logger logger = (Logger) LoggerFactory.getLogger(DetailedLoggingListener.class);
+        Level originalLevel = logger.getLevel();
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        logger.setLevel(Level.DEBUG);
+        try {
+            DetailedLoggingListener listener = new DetailedLoggingListener();
+            SlackConfig config = new SlackConfig();
+
+            FormBody formBody = new FormBody.Builder()
+                    .add("client_id", "12345.67890")
+                    .add("code", "super-secret-oauth-code")
+                    .build();
+            Request request = new Request.Builder()
+                    .url("https://slack.com/api/oauth.v2.access")
+                    .post(formBody)
+                    .build();
+            Response response = new Response.Builder()
+                    .request(request)
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(200)
+                    .message("OK")
+                    .build();
+
+            String responseBody = "{\"ok\":true,\"access_token\":\"xoxb-bot-secret-token\","
+                    + "\"refresh_token\":\"xoxe-1-bot-refresh-token\","
+                    + "\"authed_user\":{\"id\":\"U12345\","
+                    + "\"access_token\":\"xoxp-user-secret-token\","
+                    + "\"refresh_token\":\"xoxe-1-user-refresh-token\"}}";
+            HttpResponseListener.State state = new HttpResponseListener.State(config, response, responseBody);
+            listener.accept(state);
+
+            String logged = appender.list.get(0).getFormattedMessage();
+            assertThat(logged, not(containsString("xoxb-bot-secret-token")));
+            assertThat(logged, not(containsString("xoxe-1-bot-refresh-token")));
+            assertThat(logged, not(containsString("xoxp-user-secret-token")));
+            assertThat(logged, not(containsString("xoxe-1-user-refresh-token")));
+            assertThat(logged, containsString("\"access_token\":\"(redacted)\""));
+            assertThat(logged, containsString("\"refresh_token\":\"(redacted)\""));
+            assertThat(logged, containsString("\"id\":\"U12345\""));
+        } finally {
+            logger.detachAppender(appender);
+            logger.setLevel(originalLevel);
+        }
+    }
 }
