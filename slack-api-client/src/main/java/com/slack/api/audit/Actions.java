@@ -465,6 +465,9 @@ public class Actions {
         public static final String mcp_slack_get_developer_app_tool_called = "mcp_slack_get_developer_app_tool_called";
         public static final String mcp_slack_create_todo_tool_called = "mcp_slack_create_todo_tool_called";
         public static final String mcp_slack_update_todo_tool_called = "mcp_slack_update_todo_tool_called";
+        public static final String mcp_slack_delete_developer_app_tool_called = "mcp_slack_delete_developer_app_tool_called";
+        public static final String mcp_slack_find_salesforce_record_tool_called = "mcp_slack_find_salesforce_record_tool_called";
+        public static final String mcp_slack_find_salesforce_channel_tool_called = "mcp_slack_find_salesforce_channel_tool_called";
         public static final String slackbot_feedback_listed = "slackbot_feedback_listed";
         public static final String slackbot_traces_listed = "slackbot_traces_listed";
         public static final String pref_slackbot_ai_memory_enabled_changed = "pref.slackbot_ai_memory_enabled_changed";
@@ -763,6 +766,8 @@ public class Actions {
         public static final String a2a_agent_oauth_client_updated = "a2a_agent_oauth_client_updated";
         public static final String a2a_agent_binding_updated = "a2a_agent_binding_updated";
         public static final String a2a_agent_credential_replaced = "a2a_agent_credential_replaced";
+        public static final String a2a_agent_enabled = "a2a_agent_enabled";
+        public static final String a2a_agent_disabled = "a2a_agent_disabled";
     }
 
     public static class Message {
