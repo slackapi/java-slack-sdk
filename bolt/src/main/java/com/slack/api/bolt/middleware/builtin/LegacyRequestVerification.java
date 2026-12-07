@@ -49,14 +49,14 @@ public class LegacyRequestVerification implements Middleware {
             if (commandRequestDetector.isCommand(body)) {
                 actualToken = commandPayloadParser.parse(body).getToken();
             } else {
-                log.info("Failed to find a verification token - {}", body);
+                log.info("Failed to find a verification token in the request (request type: {})", req.getRequestType());
                 return Response.json(401, "{\"error\":\"invalid request\"}");
             }
         }
         if (verifier.isValid(actualToken)) {
             return chain.next(req);
         } else {
-            log.info("Invalid verification token detected - {}", actualToken);
+            log.info("Invalid verification token detected (request type: {})", req.getRequestType());
             return Response.json(401, "{\"error\":\"invalid request\"}");
         }
     }
