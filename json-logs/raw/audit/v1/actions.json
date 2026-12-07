@@ -1044,7 +1044,8 @@
       "salesforce_record_updated",
       "salesforce_record_deleted",
       "salesforce_record_transferred",
-      "salesforce_org_slackbot_rules_kept_on_disconnect"
+      "salesforce_org_slackbot_rules_kept_on_disconnect",
+      "salesforce_org_slackbot_rules_reset"
     ]
   }
 }
