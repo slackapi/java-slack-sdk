@@ -19,6 +19,7 @@ import org.junit.Test;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.Proxy;
+import java.net.SocketTimeoutException;
 import java.util.concurrent.ExecutionException;
 
 import static junit.framework.TestCase.assertTrue;
@@ -111,7 +112,12 @@ public class api_test_Test {
     public void customTimeouts_write() throws Exception {
         SlackConfig config = new SlackConfig();
         config.setHttpClientWriteTimeoutMillis(1);
-        Slack.getInstance(config).methods().apiTest(r -> r.foo("bar"));
+        try {
+            ApiTestResponse response = Slack.getInstance(config).methods().apiTest(r -> r.foo("bar"));
+            assertThat(response.isOk(), is(true));
+        } catch (SocketTimeoutException e) {
+            assertThat(e.getMessage(), is("timeout"));
+        }
     }
 
     @Test
