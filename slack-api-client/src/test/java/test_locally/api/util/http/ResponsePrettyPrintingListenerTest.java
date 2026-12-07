@@ -6,6 +6,7 @@ import ch.qos.logback.core.read.ListAppender;
 import com.slack.api.SlackConfig;
 import com.slack.api.util.http.listener.HttpResponseListener;
 import com.slack.api.util.http.listener.ResponsePrettyPrintingListener;
+import okhttp3.Request;
 import okhttp3.Response;
 import org.junit.After;
 import org.junit.Before;
@@ -17,6 +18,7 @@ import java.util.stream.Collectors;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 public class ResponsePrettyPrintingListenerTest {
 
@@ -36,10 +38,17 @@ public class ResponsePrettyPrintingListenerTest {
     }
 
     private String runListener(String responseBody) {
+        return runListener(null, responseBody);
+    }
+
+    private String runListener(String methodName, String responseBody) {
         ResponsePrettyPrintingListener listener = new ResponsePrettyPrintingListener();
         SlackConfig config = new SlackConfig();
         config.setPrettyResponseLoggingEnabled(true);
         Response response = mock(Response.class);
+        if (methodName != null) {
+            when(response.request()).thenReturn(new Request.Builder().url("https://slack.com/api/" + methodName).build());
+        }
         HttpResponseListener.State state = new HttpResponseListener.State(config, response, responseBody);
         listener.accept(state);
         return appender.list.stream().map(ILoggingEvent::getFormattedMessage).collect(Collectors.joining("\n"));
@@ -96,5 +105,32 @@ public class ResponsePrettyPrintingListenerTest {
         assertTrue(output, output.contains("https://team.example.com/"));
         assertTrue(output, output.contains("https://example.slack.com/services/B123"));
         assertTrue(output, output.contains("C123"));
+    }
+
+    @Test
+    public void redactAppsConnectionsOpenUrl() {
+        String responseBody = "{\"ok\":true,\"url\":\"wss://wss-primary.slack.com/link/?ticket=secret-ticket&app_id=A123\"}";
+        String output = runListener("apps.connections.open", responseBody);
+        assertFalse(output, output.contains("secret-ticket"));
+        assertTrue(output, output.contains("\"url\": \"[REDACTED]\""));
+    }
+
+    @Test
+    public void keepAuthTestUrl() {
+        String responseBody = "{\"ok\":true,\"url\":\"https://example.slack.com/\",\"team\":\"Example\",\"team_id\":\"T123\"}";
+        String output = runListener("auth.test", responseBody);
+        assertTrue(output, output.contains("https://example.slack.com/"));
+        assertFalse(output, output.contains("[REDACTED]"));
+    }
+
+    @Test
+    public void redactObjectAndArrayValuesUnderSecretKeys() {
+        String responseBody = "{\"ok\":true,\"token\":{\"value\":\"secret-object\"}," +
+                "\"access_token\":[\"secret-array\"],\"refresh_token\":null,\"team\":{\"id\":\"T123\"}}";
+        String output = runListener(responseBody);
+        assertFalse(output, output.contains("secret-"));
+        assertTrue(output, output.contains("\"token\": \"[REDACTED]\""));
+        assertTrue(output, output.contains("\"access_token\": \"[REDACTED]\""));
+        assertTrue(output, output.contains("T123"));
     }
 }

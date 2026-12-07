@@ -7,6 +7,8 @@ import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 import com.slack.api.SlackConfig;
 import com.slack.api.util.json.GsonFactory;
+import okhttp3.Request;
+import okhttp3.Response;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,10 +26,8 @@ public class ResponsePrettyPrintingListener extends HttpResponseListener {
 
     private static final Logger JSON_RESPONSE_LOGGER = LoggerFactory.getLogger(ResponsePrettyPrintingListener.class);
 
-    static final String REDACTED = "[REDACTED]";
+    private static final String REDACTED = "[REDACTED]";
 
-    // Field names whose values are credentials in Slack API responses
-    // (e.g., oauth.v2.access, oauth.access, openid.connect.token, tooling.tokens.rotate, apps.manifest.create)
     private static final Set<String> SECRET_FIELD_NAMES = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
             "token",
             "access_token",
@@ -40,11 +40,13 @@ public class ResponsePrettyPrintingListener extends HttpResponseListener {
     )));
 
     // Field names that are secrets only when nested directly under a specific parent object.
-    // e.g., incoming_webhook.url (oauth.v2.access, oauth.access) is a secret webhook URL,
-    // while "url" elsewhere (and incoming_webhook.configuration_url) is not sensitive.
     private static final Map<String, Set<String>> SECRET_FIELD_NAMES_BY_PARENT = Collections.singletonMap(
             "incoming_webhook", Collections.singleton("url")
     );
+
+    // The top-level "url" of apps.connections.open is a Socket Mode ticket,
+    // while it is a non-secret workspace URL in other responses such as auth.test.
+    private static final String APPS_CONNECTIONS_OPEN = "apps.connections.open";
 
     @Override
     public void accept(State state) {
@@ -53,6 +55,12 @@ public class ResponsePrettyPrintingListener extends HttpResponseListener {
         if (config.isPrettyResponseLoggingEnabled() && body != null && body.trim().startsWith("{")) {
             JsonElement jsonObj = JsonParser.parseString(body);
             redactSecrets(jsonObj, null);
+            if (jsonObj.isJsonObject() && isAppsConnectionsOpen(state.getResponse())) {
+                JsonObject topLevel = jsonObj.getAsJsonObject();
+                if (topLevel.has("url")) {
+                    topLevel.add("url", new JsonPrimitive(REDACTED));
+                }
+            }
             String prettifiedJson = GsonFactory.createSnakeCase(config).toJson(jsonObj);
 
             JSON_RESPONSE_LOGGER.debug("--- Pretty printing the response ---\n" +
@@ -69,7 +77,7 @@ public class ResponsePrettyPrintingListener extends HttpResponseListener {
             JsonObject obj = element.getAsJsonObject();
             for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
                 JsonElement value = entry.getValue();
-                if (isSecretField(parentKey, entry.getKey()) && value != null && value.isJsonPrimitive()) {
+                if (isSecretField(parentKey, entry.getKey()) && value != null && !value.isJsonNull()) {
                     entry.setValue(new JsonPrimitive(REDACTED));
                 } else {
                     redactSecrets(value, entry.getKey());
@@ -81,6 +89,14 @@ public class ResponsePrettyPrintingListener extends HttpResponseListener {
                 redactSecrets(child, parentKey);
             }
         }
+    }
+
+    private static boolean isAppsConnectionsOpen(Response response) {
+        if (response == null) {
+            return false;
+        }
+        Request request = response.request();
+        return request != null && request.url().encodedPath().endsWith(APPS_CONNECTIONS_OPEN);
     }
 
     private static boolean isSecretField(String parentKey, String key) {
