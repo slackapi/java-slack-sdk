@@ -36,14 +36,16 @@ public class SSLCheck implements Middleware {
 
                 String sslCheck = request.getPayload().getSslCheck();
                 String actualVerificationToken = request.getPayload().getToken();
-                if (!sslCheck.equals("1")
+                if (!"1".equals(sslCheck)
                         || actualVerificationToken == null
                         || !actualVerificationToken.equals(expectedVerificationToken)) {
-                    log.info("Detected an invalid ssl_check request - payload: {}, headers: {}", request.getPayload(), request.getHeaders());
+                    String reason = !"1".equals(sslCheck) ? "invalid ssl_check value"
+                            : actualVerificationToken == null ? "missing verification token" : "invalid verification token";
+                    log.info("Detected an invalid ssl_check request (reason: {}, headers: {})", reason, request.getHeaders());
                     return Response.error(401);
                 }
                 if (log.isDebugEnabled()) {
-                    log.debug("Received a valid ssl_check request - payload: {}, headers: {}", request.getPayload(), request.getHeaders());
+                    log.debug("Received a valid ssl_check request (headers: {})", request.getHeaders());
                 }
             }
             return Response.ok();
