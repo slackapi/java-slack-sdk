@@ -39,14 +39,11 @@ public class ResponsePrettyPrintingListener extends HttpResponseListener {
             "verification_token"
     )));
 
-    // Field names that are secrets only when nested directly under a specific parent object.
     private static final Map<String, Set<String>> SECRET_FIELD_NAMES_BY_PARENT = Collections.singletonMap(
             "incoming_webhook", Collections.singleton("url")
     );
 
-    // The top-level "url" of apps.connections.open is a Socket Mode ticket,
-    // while it is a non-secret workspace URL in other responses such as auth.test.
-    private static final String APPS_CONNECTIONS_OPEN = "apps.connections.open";
+    private static final String SOCKET_MODE_TICKET_METHOD = "apps.connections.open";
 
     @Override
     public void accept(State state) {
@@ -96,7 +93,7 @@ public class ResponsePrettyPrintingListener extends HttpResponseListener {
             return false;
         }
         Request request = response.request();
-        return request != null && request.url().encodedPath().endsWith(APPS_CONNECTIONS_OPEN);
+        return request != null && request.url().encodedPath().endsWith(SOCKET_MODE_TICKET_METHOD);
     }
 
     private static boolean isSecretField(String parentKey, String key) {

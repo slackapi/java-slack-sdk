@@ -71,9 +71,12 @@ public class TeamIdCacheTest {
         assertEquals("xoxp-", toTokenTypeHint("xoxp-111-222-secret"));
         assertEquals("xapp-", toTokenTypeHint("xapp-1-A111-222-secret"));
         assertEquals("xoxe.xoxp-", toTokenTypeHint("xoxe.xoxp-1-secret"));
+        assertEquals("xoxe-", toTokenTypeHint("xoxe-1-secret"));
         assertEquals("(unknown)", toTokenTypeHint(null));
         assertEquals("(unknown)", toTokenTypeHint("nodashsecret"));
         assertEquals("(unknown)", toTokenTypeHint("-secret"));
         assertEquals("(unknown)", toTokenTypeHint("longsecretvalue-111"));
+        assertEquals("(unknown)", toTokenTypeHint("abcdefgh-secret"));
+        assertEquals("(unknown)", toTokenTypeHint("xoxe.abcd-secret"));
     }
 }
