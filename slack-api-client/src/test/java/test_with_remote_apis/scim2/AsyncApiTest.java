@@ -165,7 +165,7 @@ public class AsyncApiTest {
                                 .path("userName")
                                 .stringValue(originalUserName + "_ed")
                                 .build()
-                )));
+                ))).get();
 
                 Thread.sleep(500L);
                 readResp = slack.scim2Async(orgAdminToken).readUser(req -> req.id(creation.getId())).get();
@@ -175,7 +175,7 @@ public class AsyncApiTest {
                 User modifiedUser = readResp;
                 modifiedUser.setUserName(originalUserName + "_rv");
                 modifiedUser.setNickName(originalUserName + "_rv"); // required
-                slack.scim2Async(orgAdminToken).updateUser(req -> req.id(modifiedUser.getId()).user(modifiedUser));
+                slack.scim2Async(orgAdminToken).updateUser(req -> req.id(modifiedUser.getId()).user(modifiedUser)).get();
 
                 Thread.sleep(500L);
                 readResp = slack.scim2Async(orgAdminToken).readUser(req -> req.id(modifiedUser.getId())).get();
@@ -248,7 +248,7 @@ public class AsyncApiTest {
                                 .path("userName")
                                 .stringValue(originalUserName + "_ed")
                                 .build()
-                )));
+                ))).get();
 
                 Thread.sleep(500L);
                 readResp = slack.scim2Async(orgAdminToken).readUser(req -> req.id(creation.getId())).get();
@@ -258,7 +258,7 @@ public class AsyncApiTest {
                 User modifiedUser = readResp;
                 modifiedUser.setUserName(originalUserName + "_rv");
                 modifiedUser.setNickName(originalUserName + "_rv"); // required
-                slack.scim2Async(orgAdminToken).updateUser(req -> req.id(modifiedUser.getId()).user(modifiedUser));
+                slack.scim2Async(orgAdminToken).updateUser(req -> req.id(modifiedUser.getId()).user(modifiedUser)).get();
 
                 Thread.sleep(500L);
                 readResp = slack.scim2Async(orgAdminToken).readUser(req -> req.id(modifiedUser.getId())).get();
