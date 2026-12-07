@@ -36,25 +36,17 @@ public class JsonDataRecordingListener extends HttpResponseListener {
 
     @Override
     public void accept(State state) {
+        String body = state.getParsedResponseBody();
+        String bodyPrefix = body != null && body.length() > 100 ? body.substring(0, 100) + "..." : body;
+        remaining.add(bodyPrefix);
         executorService.submit(() -> {
-            String bodyPrefix = state.getParsedResponseBody();
-            if (bodyPrefix != null && bodyPrefix.length() > 100) {
-                bodyPrefix = state.getParsedResponseBody().substring(0, 100) + "...";
-            }
             try {
-                if (remaining.contains(bodyPrefix)) {
-                    // skip the same content
-                    return;
-                }
-                remaining.add(bodyPrefix);
-                log.debug("Started for `{}` - remaining: {}", bodyPrefix, remaining.size());
                 JsonDataRecorder recorder = new JsonDataRecorder(state.getConfig(), "../json-logs");
-                recorder.writeMergedResponse(state.getResponse(), state.getParsedResponseBody());
+                recorder.writeMergedResponse(state.getResponse(), body);
             } catch (IOException e) {
                 log.error("Failed to write JSON files because {}", e.getMessage(), e);
             } finally {
                 remaining.remove(bodyPrefix);
-                log.debug("Finished for `{}` - remaining: {}", bodyPrefix, remaining.size());
             }
         });
     }
