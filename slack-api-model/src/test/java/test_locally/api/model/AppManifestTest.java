@@ -7,6 +7,7 @@ import org.junit.Test;
 import test_locally.unit.GsonFactory;
 
 import java.util.Arrays;
+import java.util.Collections;
 
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
@@ -240,5 +241,59 @@ public class AppManifestTest {
                 "\"assistant_view\":{\"assistant_description\":\"Answers questions\",\"suggested_prompts\":[{\"title\":\"Ask\",\"message\":\"What changed today?\"}]}"));
         assertThat(serialized, containsString(
                 "\"code_channels\":{\"enabled\":true,\"slash_command_url\":\"https://example.com/slack/code-channel-commands\",\"suppress_mention_ephemeral\":false}"));
+    }
+
+    @Test
+    public void mcpServers() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"agent\"\n" +
+                "    },\n" +
+                "    \"settings\": {\n" +
+                "        \"is_mcp_enabled\": true\n" +
+                "    },\n" +
+                "    \"mcp_servers\": {\n" +
+                "        \"dashboards\": {\n" +
+                "            \"auth_provider_key\": \"dashboards_oauth\",\n" +
+                "            \"auth_type\": \"manual_auth\",\n" +
+                "            \"description\": \"Query dashboards and metrics\",\n" +
+                "            \"headers\": {\"X-Team\": \"example\"},\n" +
+                "            \"icon_emoji\": \":bar_chart:\",\n" +
+                "            \"url\": \"https://example.com/mcp\"\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest appManifest = gson.fromJson(json, AppManifest.class);
+        assertThat(appManifest.getSettings().getIsMcpEnabled(), is(true));
+        AppManifest.McpServer server = appManifest.getMcpServers().get("dashboards");
+        assertThat(server.getAuthProviderKey(), is("dashboards_oauth"));
+        assertThat(server.getAuthType(), is("manual_auth"));
+        assertThat(server.getDescription(), is("Query dashboards and metrics"));
+        assertThat(server.getHeaders().get("X-Team"), is("example"));
+        assertThat(server.getIconEmoji(), is(":bar_chart:"));
+        assertThat(server.getUrl(), is("https://example.com/mcp"));
+    }
+
+    @Test
+    public void mcpServersParams() {
+        AppManifestParams params = AppManifestParams.builder()
+                .settings(AppManifestParams.Settings.builder()
+                        .isMcpEnabled(true)
+                        .build())
+                .mcpServers(Collections.singletonMap("dashboards", AppManifestParams.McpServer.builder()
+                        .authType("no_auth")
+                        .description("Query dashboards and metrics")
+                        .headers(Collections.singletonMap("X-Team", "example"))
+                        .iconEmoji(":bar_chart:")
+                        .url("https://example.com/mcp")
+                        .build()))
+                .build();
+
+        String serialized = GsonFactory.createSnakeCase(true, true).toJson(params);
+        assertThat(serialized, containsString("\"settings\":{\"is_mcp_enabled\":true}"));
+        assertThat(serialized, containsString(
+                "\"mcp_servers\":{\"dashboards\":{\"auth_type\":\"no_auth\",\"description\":\"Query dashboards and metrics\",\"headers\":{\"X-Team\":\"example\"},\"icon_emoji\":\":bar_chart:\",\"url\":\"https://example.com/mcp\"}}"));
     }
 }
