@@ -226,6 +226,7 @@ public class AppManifestTest {
                                 .build())
                         .codeChannels(AppManifestParams.CodeChannels.builder()
                                 .enabled(true)
+                                .slashCommandUrl("https://example.com/slack/code-channel-commands")
                                 .suppressMentionEphemeral(false)
                                 .build())
                         .build())
@@ -238,6 +239,6 @@ public class AppManifestTest {
         assertThat(serialized, containsString(
                 "\"assistant_view\":{\"assistant_description\":\"Answers questions\",\"suggested_prompts\":[{\"title\":\"Ask\",\"message\":\"What changed today?\"}]}"));
         assertThat(serialized, containsString(
-                "\"code_channels\":{\"enabled\":true,\"suppress_mention_ephemeral\":false}"));
+                "\"code_channels\":{\"enabled\":true,\"slash_command_url\":\"https://example.com/slack/code-channel-commands\",\"suppress_mention_ephemeral\":false}"));
     }
 }
