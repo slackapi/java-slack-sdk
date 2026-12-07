@@ -121,4 +121,21 @@ public class LegacyRequestVerificationTest {
             assertFalse(logs, logs.contains("trigger_id"));
         }
     }
+
+    @Test
+    public void missingToken_logsDoNotIncludeTokenOrBody() throws Exception {
+        // A form body without payload= and without command= reaches the "no verification token" branch
+        String requestBody = "token=super-secret-token&foo=bar";
+        LegacyRequestVerification middleware = new LegacyRequestVerification("expected");
+        BlockActionRequest req = new BlockActionRequest(requestBody, "{\"team\":{},\"user\":{}}", new RequestHeaders(new HashMap<>()));
+        try (LogCaptor captor = new LogCaptor(LegacyRequestVerification.class)) {
+            Response result = middleware.apply(req, new Response(), chain);
+            assertEquals(401L, result.getStatusCode().longValue());
+            String logs = captor.getAllMessages();
+            assertTrue(logs, logs.contains("Failed to find a verification token in the request"));
+            assertFalse(logs, logs.contains("super-secret-token"));
+            assertFalse(logs, logs.contains("expected"));
+            assertFalse(logs, logs.contains("foo=bar"));
+        }
+    }
 }

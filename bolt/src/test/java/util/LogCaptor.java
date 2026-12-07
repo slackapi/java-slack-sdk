@@ -9,9 +9,6 @@ import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/**
- * Captures log events emitted by a specific class's logger for assertions in tests.
- */
 public class LogCaptor implements AutoCloseable {
 
     private final Logger logger;

@@ -108,4 +108,18 @@ public class SSLCheckTest {
             assertNoSecrets(logs);
         }
     }
+
+    @Test
+    public void invalidSslCheckValue_logsReason() throws Exception {
+        SSLCheck middleware = new SSLCheck("expected");
+        SSLCheckRequest req = new SSLCheckRequest("token=expected&ssl_check=0", sensitiveHeaders());
+        try (LogCaptor captor = new LogCaptor(SSLCheck.class)) {
+            Response result = middleware.apply(req, new Response(), chain);
+            assertEquals(401L, result.getStatusCode().longValue());
+            String logs = captor.getAllMessages();
+            assertTrue(logs, logs.contains("invalid ssl_check value"));
+            assertNoSecrets(logs);
+            assertFalse(logs, logs.contains("ssl_check=0"));
+        }
+    }
 }
