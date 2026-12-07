@@ -15,7 +15,7 @@ public class JsonDataRecordingListener extends HttpResponseListener {
 
     private final CopyOnWriteArrayList<String> remaining = new CopyOnWriteArrayList<>();
     private final String threadGroupName = "slack-unit-test-JsonDataRecordingListener";
-    private final ExecutorService executorService = DaemonThreadExecutorServiceProvider.getInstance().createThreadPoolExecutor(threadGroupName, 5);
+    private final ExecutorService executorService = DaemonThreadExecutorServiceProvider.getInstance().createThreadPoolExecutor(threadGroupName, 1);
 
     public boolean isAllDone() {
         if (remaining.size() > 0) {
