@@ -124,8 +124,11 @@ public class slackbot_skills_Test {
 
             for (int poll = 0; poll < 10 && convertedCanvasId == null; poll++) {
                 Thread.sleep(500L);
-                if (client.slackbotSkillsInfo(r -> r.skillId(canvasId)).getError() == null) {
+                String error = client.slackbotSkillsInfo(r -> r.skillId(canvasId)).getError();
+                if (error == null) {
                     convertedCanvasId = canvasId;
+                } else {
+                    assertThat(error, is("skill_not_found"));
                 }
             }
             if (convertedCanvasId == null) {
