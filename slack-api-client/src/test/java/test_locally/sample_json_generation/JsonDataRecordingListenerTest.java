@@ -52,7 +52,7 @@ public class JsonDataRecordingListenerTest {
                     .build();
             listener.accept(new HttpResponseListener.State(config, response, body.toString()));
         }
-        assertThat(listener.isAllDone(), is(false));
+        assertThat(listener.getRemainingBackgroundJobCount() > 1, is(true));
 
         long deadline = System.currentTimeMillis() + 30_000;
         while (!listener.isAllDone() && System.currentTimeMillis() < deadline) {
