@@ -37,6 +37,9 @@ public class DetailedLoggingListenerTest {
                     .add("client_secret", "super-secret-client-secret")
                     .add("token", "xoxb-super-secret-token")
                     .add("refresh_token", "xoxe-1-super-secret-refresh")
+                    .add("code", "super-secret-oauth-code")
+                    .add("code_verifier", "super-secret-pkce-verifier")
+                    .add("assertion", "eyJhbGciOiJSUzI1NiJ9.super-secret-jwt")
                     .build();
             Request request = new Request.Builder()
                     .url("https://slack.com/api/oauth.v2.exchange")
@@ -57,9 +60,15 @@ public class DetailedLoggingListenerTest {
             assertThat(logged, containsString("client_secret=(redacted)"));
             assertThat(logged, containsString("token=(redacted)"));
             assertThat(logged, containsString("refresh_token=(redacted)"));
+            assertThat(logged, containsString("code=(redacted)"));
+            assertThat(logged, containsString("code_verifier=(redacted)"));
+            assertThat(logged, containsString("assertion=(redacted)"));
             assertThat(logged, not(containsString("super-secret-client-secret")));
             assertThat(logged, not(containsString("xoxb-super-secret-token")));
             assertThat(logged, not(containsString("xoxe-1-super-secret-refresh")));
+            assertThat(logged, not(containsString("super-secret-oauth-code")));
+            assertThat(logged, not(containsString("super-secret-pkce-verifier")));
+            assertThat(logged, not(containsString("eyJhbGciOiJSUzI1NiJ9.super-secret-jwt")));
         } finally {
             logger.detachAppender(appender);
             logger.setLevel(originalLevel);
@@ -140,6 +149,51 @@ public class DetailedLoggingListenerTest {
             String logged = appender.list.get(0).getFormattedMessage();
             assertThat(logged, containsString("client_secret=maintainer-secret"));
             assertThat(logged, containsString("token=xoxb-maintainer-token"));
+        } finally {
+            logger.detachAppender(appender);
+            logger.setLevel(originalLevel);
+        }
+    }
+
+    @Test
+    public void redactsRepeatedSecretKeysInRequestBody() {
+        Logger logger = (Logger) LoggerFactory.getLogger(DetailedLoggingListener.class);
+        Level originalLevel = logger.getLevel();
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        logger.setLevel(Level.DEBUG);
+        try {
+            DetailedLoggingListener listener = new DetailedLoggingListener();
+            SlackConfig config = new SlackConfig();
+
+            FormBody formBody = new FormBody.Builder()
+                    .add("token", "xoxb-first-secret-token")
+                    .add("token", "xoxb-second-secret-token")
+                    .add("client_secret", "first-client-secret")
+                    .add("client_secret", "second-client-secret")
+                    .build();
+            Request request = new Request.Builder()
+                    .url("https://slack.com/api/oauth.v2.exchange")
+                    .post(formBody)
+                    .build();
+            Response response = new Response.Builder()
+                    .request(request)
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(200)
+                    .message("OK")
+                    .build();
+
+            HttpResponseListener.State state = new HttpResponseListener.State(config, response, "{\"ok\":true}");
+            listener.accept(state);
+
+            String logged = appender.list.get(0).getFormattedMessage();
+            assertThat(logged, containsString("token=(redacted)&token=(redacted)"));
+            assertThat(logged, containsString("client_secret=(redacted)&client_secret=(redacted)"));
+            assertThat(logged, not(containsString("xoxb-first-secret-token")));
+            assertThat(logged, not(containsString("xoxb-second-secret-token")));
+            assertThat(logged, not(containsString("first-client-secret")));
+            assertThat(logged, not(containsString("second-client-secret")));
         } finally {
             logger.detachAppender(appender);
             logger.setLevel(originalLevel);

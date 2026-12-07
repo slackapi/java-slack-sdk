@@ -53,16 +53,28 @@ public class DetailedLoggingListener extends HttpResponseListener {
                     textRequestBody = requestBody.buffer().readUtf8();
                     if (!state.getConfig().isLibraryMaintainerMode()) {
                         if (textRequestBody.contains("refresh_token=")) {
-                            textRequestBody = textRequestBody.replaceFirst(
+                            textRequestBody = textRequestBody.replaceAll(
                                     "(^|&)refresh_token=[^\\&]+", "$1refresh_token=(redacted)");
                         }
                         if (textRequestBody.contains("client_secret=")) {
-                            textRequestBody = textRequestBody.replaceFirst(
+                            textRequestBody = textRequestBody.replaceAll(
                                     "(^|&)client_secret=[^\\&]+", "$1client_secret=(redacted)");
                         }
                         if (textRequestBody.contains("token=")) {
-                            textRequestBody = textRequestBody.replaceFirst(
+                            textRequestBody = textRequestBody.replaceAll(
                                     "(^|&)token=[^\\&]+", "$1token=(redacted)");
+                        }
+                        if (textRequestBody.contains("code=")) {
+                            textRequestBody = textRequestBody.replaceAll(
+                                    "(^|&)code=[^\\&]+", "$1code=(redacted)");
+                        }
+                        if (textRequestBody.contains("code_verifier=")) {
+                            textRequestBody = textRequestBody.replaceAll(
+                                    "(^|&)code_verifier=[^\\&]+", "$1code_verifier=(redacted)");
+                        }
+                        if (textRequestBody.contains("assertion=")) {
+                            textRequestBody = textRequestBody.replaceAll(
+                                    "(^|&)assertion=[^\\&]+", "$1assertion=(redacted)");
                         }
                     }
                 }
