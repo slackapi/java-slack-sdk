@@ -159,7 +159,7 @@ public class AsyncApiTest {
 
                 User user = new User();
                 user.setUserName(originalUserName + "_ed");
-                slack.scimAsync(orgAdminToken).patchUser(req -> req.id(creation.getId()).user(user));
+                slack.scimAsync(orgAdminToken).patchUser(req -> req.id(creation.getId()).user(user)).get();
 
                 Thread.sleep(500L);
                 readResp = slack.scimAsync(orgAdminToken).readUser(req -> req.id(creation.getId())).get();
@@ -169,7 +169,7 @@ public class AsyncApiTest {
                 User modifiedUser = readResp;
                 modifiedUser.setUserName(originalUserName + "_rv");
                 modifiedUser.setNickName(originalUserName + "_rv"); // required
-                slack.scimAsync(orgAdminToken).updateUser(req -> req.id(modifiedUser.getId()).user(modifiedUser));
+                slack.scimAsync(orgAdminToken).updateUser(req -> req.id(modifiedUser.getId()).user(modifiedUser)).get();
 
                 Thread.sleep(500L);
                 readResp = slack.scimAsync(orgAdminToken).readUser(req -> req.id(modifiedUser.getId())).get();
@@ -238,7 +238,7 @@ public class AsyncApiTest {
 
                 User user = new User();
                 user.setUserName(originalUserName + "_ed");
-                slack.scimAsync(orgAdminToken).patchUser(req -> req.id(creation.getId()).user(user));
+                slack.scimAsync(orgAdminToken).patchUser(req -> req.id(creation.getId()).user(user)).get();
 
                 Thread.sleep(500L);
                 readResp = slack.scimAsync(orgAdminToken).readUser(req -> req.id(creation.getId())).get();
@@ -248,7 +248,7 @@ public class AsyncApiTest {
                 User modifiedUser = readResp;
                 modifiedUser.setUserName(originalUserName + "_rv");
                 modifiedUser.setNickName(originalUserName + "_rv"); // required
-                slack.scimAsync(orgAdminToken).updateUser(req -> req.id(modifiedUser.getId()).user(modifiedUser));
+                slack.scimAsync(orgAdminToken).updateUser(req -> req.id(modifiedUser.getId()).user(modifiedUser)).get();
 
                 Thread.sleep(500L);
                 readResp = slack.scimAsync(orgAdminToken).readUser(req -> req.id(modifiedUser.getId())).get();
@@ -321,9 +321,9 @@ public class AsyncApiTest {
             memberOp.setOperation("delete");
             op.setMembers(Arrays.asList(memberOp));
 
-            slack.scimAsync(orgAdminToken).patchGroup(req -> req.id(group.getId()).group(op));
+            slack.scimAsync(orgAdminToken).patchGroup(req -> req.id(group.getId()).group(op)).get();
 
-            slack.scimAsync(orgAdminToken).updateGroup(req -> req.id(group.getId()).group(group));
+            slack.scimAsync(orgAdminToken).updateGroup(req -> req.id(group.getId()).group(group)).get();
 
             GroupsReadResponse read = slack.scimAsync(orgAdminToken).readGroup(req -> req.id(group.getId())).get();
             assertThat(read.getId(), is(group.getId()));
