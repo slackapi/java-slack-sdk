@@ -61,12 +61,13 @@ public class TeamIdCache {
     }
 
     /**
-     * Returns only the token type prefix (e.g., "xoxb-") so that no part of the secret is logged.
+     * Returns only the token type prefix up to and including the first "-"
+     * (e.g., "xoxb-", "xapp-", "xoxe.xoxp-") so that no part of the secret is logged.
      */
     static String toTokenTypeHint(String token) {
-        if (token != null && token.startsWith("xox")) {
+        if (token != null) {
             int idx = token.indexOf('-');
-            if (idx > 0 && idx <= 5) {
+            if (idx > 0 && idx <= 10) {
                 return token.substring(0, idx + 1);
             }
         }

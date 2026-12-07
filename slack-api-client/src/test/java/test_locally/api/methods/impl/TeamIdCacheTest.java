@@ -10,6 +10,7 @@ import org.junit.Test;
 import org.slf4j.LoggerFactory;
 import util.MockSlackApiServer;
 
+import java.lang.reflect.Method;
 import java.util.stream.Collectors;
 
 import static org.junit.Assert.*;
@@ -41,9 +42,8 @@ public class TeamIdCacheTest {
         try {
             MethodsClientImpl methods = new MethodsClientImpl(new SlackHttpClient(), ValidToken);
             methods.setEndpointUrlPrefix(server.getMethodsEndpointPrefix());
-            // A unique token so that the static cache does not already contain it
-            String token = ValidToken + "-team-id-cache-log-test";
-            String teamId = new TeamIdCache(methods).lookupOrResolve(token);
+            String uncachedToken = ValidToken + "-team-id-cache-log-test";
+            String teamId = new TeamIdCache(methods).lookupOrResolve(uncachedToken);
             assertEquals("T1234567", teamId);
 
             String logs = appender.list.stream()
@@ -51,11 +51,29 @@ public class TeamIdCacheTest {
                     .collect(Collectors.joining("\n"));
             assertTrue(logs, logs.contains("Created cache for an auth.test API call"));
             assertTrue(logs, logs.contains("xoxb-"));
-            assertFalse(logs, logs.contains("this-is"));
+            assertFalse(logs, logs.contains(uncachedToken.substring("xoxb-".length())));
         } finally {
             server.stop();
             logger.detachAppender(appender);
             appender.stop();
         }
+    }
+
+    private static String toTokenTypeHint(String token) throws Exception {
+        Method method = TeamIdCache.class.getDeclaredMethod("toTokenTypeHint", String.class);
+        method.setAccessible(true);
+        return (String) method.invoke(null, token);
+    }
+
+    @Test
+    public void tokenTypeHint() throws Exception {
+        assertEquals("xoxb-", toTokenTypeHint("xoxb-111-222-secret"));
+        assertEquals("xoxp-", toTokenTypeHint("xoxp-111-222-secret"));
+        assertEquals("xapp-", toTokenTypeHint("xapp-1-A111-222-secret"));
+        assertEquals("xoxe.xoxp-", toTokenTypeHint("xoxe.xoxp-1-secret"));
+        assertEquals("(unknown)", toTokenTypeHint(null));
+        assertEquals("(unknown)", toTokenTypeHint("nodashsecret"));
+        assertEquals("(unknown)", toTokenTypeHint("-secret"));
+        assertEquals("(unknown)", toTokenTypeHint("longsecretvalue-111"));
     }
 }
