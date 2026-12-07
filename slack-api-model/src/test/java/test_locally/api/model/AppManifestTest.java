@@ -152,4 +152,93 @@ public class AppManifestTest {
         assertThat(serialized, containsString(
                 "\"user_connections\":{\"is_enabled\":false,\"auth_hosts\":[\"example.com\"]}"));
     }
+
+    @Test
+    public void agentFeatures() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"agent\"\n" +
+                "    },\n" +
+                "    \"features\": {\n" +
+                "        \"agent_view\": {\n" +
+                "            \"agent_description\": \"Helps you get things done\",\n" +
+                "            \"suggested_prompts\": [\n" +
+                "                {\"title\": \"Summarize\", \"message\": \"Summarize this channel\"}\n" +
+                "            ],\n" +
+                "            \"actions\": [\n" +
+                "                {\"name\": \"summarize\", \"description\": \"Summarize the current view\"}\n" +
+                "            ]\n" +
+                "        },\n" +
+                "        \"app_home\": {\n" +
+                "            \"agent_tasks_enabled\": false\n" +
+                "        },\n" +
+                "        \"assistant_view\": {\n" +
+                "            \"assistant_description\": \"Answers questions\",\n" +
+                "            \"suggested_prompts\": [\n" +
+                "                {\"title\": \"Ask\", \"message\": \"What changed today?\"}\n" +
+                "            ],\n" +
+                "            \"actions\": [\n" +
+                "                {\"name\": \"ask\", \"description\": \"Ask a question\"}\n" +
+                "            ]\n" +
+                "        },\n" +
+                "        \"code_channels\": {\n" +
+                "            \"enabled\": true,\n" +
+                "            \"slash_command_url\": \"https://example.com/slack/code-channel-commands\",\n" +
+                "            \"suppress_mention_ephemeral\": false\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest.Features features = gson.fromJson(json, AppManifest.class).getFeatures();
+        assertThat(features.getAgentView().getAgentDescription(), is("Helps you get things done"));
+        assertThat(features.getAgentView().getSuggestedPrompts().get(0).getMessage(), is("Summarize this channel"));
+        assertThat(features.getAgentView().getActions().get(0).getName(), is("summarize"));
+        assertThat(features.getAppHome().getAgentTasksEnabled(), is(false));
+        assertThat(features.getAssistantView().getAssistantDescription(), is("Answers questions"));
+        assertThat(features.getAssistantView().getSuggestedPrompts().get(0).getTitle(), is("Ask"));
+        assertThat(features.getAssistantView().getActions().get(0).getDescription(), is("Ask a question"));
+        assertThat(features.getCodeChannels().getEnabled(), is(true));
+        assertThat(features.getCodeChannels().getSlashCommandUrl(), is("https://example.com/slack/code-channel-commands"));
+        assertThat(features.getCodeChannels().getSuppressMentionEphemeral(), is(false));
+    }
+
+    @Test
+    public void agentFeaturesParams() {
+        AppManifestParams params = AppManifestParams.builder()
+                .features(AppManifestParams.Features.builder()
+                        .agentView(AppManifestParams.AgentView.builder()
+                                .agentDescription("Helps you get things done")
+                                .actions(Arrays.asList(AppManifestParams.Action.builder()
+                                        .name("summarize")
+                                        .description("Summarize the current view")
+                                        .build()))
+                                .build())
+                        .appHome(AppManifestParams.AppHome.builder()
+                                .agentTasksEnabled(false)
+                                .build())
+                        .assistantView(AppManifestParams.AssistantView.builder()
+                                .assistantDescription("Answers questions")
+                                .suggestedPrompts(Arrays.asList(AppManifestParams.SuggestedPrompt.builder()
+                                        .title("Ask")
+                                        .message("What changed today?")
+                                        .build()))
+                                .build())
+                        .codeChannels(AppManifestParams.CodeChannels.builder()
+                                .enabled(true)
+                                .slashCommandUrl("https://example.com/slack/code-channel-commands")
+                                .suppressMentionEphemeral(false)
+                                .build())
+                        .build())
+                .build();
+
+        String serialized = GsonFactory.createSnakeCase(true, true).toJson(params);
+        assertThat(serialized, containsString(
+                "\"agent_view\":{\"agent_description\":\"Helps you get things done\",\"actions\":[{\"name\":\"summarize\",\"description\":\"Summarize the current view\"}]}"));
+        assertThat(serialized, containsString("\"app_home\":{\"agent_tasks_enabled\":false}"));
+        assertThat(serialized, containsString(
+                "\"assistant_view\":{\"assistant_description\":\"Answers questions\",\"suggested_prompts\":[{\"title\":\"Ask\",\"message\":\"What changed today?\"}]}"));
+        assertThat(serialized, containsString(
+                "\"code_channels\":{\"enabled\":true,\"slash_command_url\":\"https://example.com/slack/code-channel-commands\",\"suppress_mention_ephemeral\":false}"));
+    }
 }
