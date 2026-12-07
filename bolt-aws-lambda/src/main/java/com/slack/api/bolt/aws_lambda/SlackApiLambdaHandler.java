@@ -52,7 +52,7 @@ public abstract class SlackApiLambdaHandler implements RequestHandler<ApiGateway
             }
             return toApiGatewayResponse(app.run(req));
         } catch (Exception e) {
-            log.error("Failed to respond to a request (request: {}, error: {})", input.getBody(), e.getMessage(), e);
+            log.error("Failed to respond to a request (request URI: {}, error: {})", input.getPath(), e.getMessage(), e);
             // As this response body can be exposed, it should not have detailed information.
             return ApiGatewayResponse.builder().statusCode(500).rawBody("Internal Server Error").build();
         }

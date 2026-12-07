@@ -1,5 +1,8 @@
 package test_locally;
 
+import ch.qos.logback.classic.Logger;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.read.ListAppender;
 import com.amazonaws.services.lambda.runtime.Context;
 import com.slack.api.Slack;
 import com.slack.api.SlackConfig;
@@ -12,6 +15,7 @@ import com.slack.api.bolt.aws_lambda.request.RequestContext;
 import com.slack.api.bolt.aws_lambda.response.ApiGatewayResponse;
 import com.slack.api.bolt.response.Response;
 import org.junit.Test;
+import org.slf4j.LoggerFactory;
 import util.AuthTestMockServer;
 
 import java.io.UnsupportedEncodingException;
@@ -315,6 +319,57 @@ public class SlackApiLambdaHandlerTest {
             assertTrue(called.get());
 
         } finally {
+            slackApiServer.stop();
+        }
+    }
+
+    @Test
+    public void error_logsDoNotIncludeRequestBody() throws Exception {
+        AuthTestMockServer slackApiServer = new AuthTestMockServer();
+        slackApiServer.start();
+        Logger logger = (Logger) LoggerFactory.getLogger(SlackApiLambdaHandler.class);
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        try {
+            SlackConfig slackConfig = new SlackConfig();
+            slackConfig.setMethodsEndpointUrlPrefix(slackApiServer.getMethodsEndpointPrefix());
+            Slack slack = Slack.getInstance(slackConfig);
+            App app = new App(AppConfig.builder().slack(slack)
+                    .singleTeamBotToken(AuthTestMockServer.ValidToken)
+                    .signingSecret(signingSecret)
+                    .build()
+            );
+            SlackApiLambdaHandler handler = new SlackApiLambdaHandler(app) {
+                @Override
+                protected boolean isWarmupRequest(ApiGatewayRequest awsReq) {
+                    return false;
+                }
+
+                @Override
+                protected ApiGatewayResponse toApiGatewayResponse(Response slackResp) {
+                    throw new IllegalStateException("simulated failure");
+                }
+            };
+            ApiGatewayRequest req = new ApiGatewayRequest();
+            initProperties(req);
+            req.setPath("/slack/events");
+            req.setRequestContext(initProperties(new RequestContext()));
+            req.setBody("token=super-secret-token&command=/weather&text=body-secret");
+            Context context = mock(Context.class);
+            ApiGatewayResponse response = handler.handleRequest(req, context);
+            assertEquals(500, response.getStatusCode());
+
+            String logs = appender.list.stream()
+                    .filter(e -> e.getLevel() == ch.qos.logback.classic.Level.ERROR)
+                    .map(ILoggingEvent::getFormattedMessage)
+                    .reduce("", (a, b) -> a + "\n" + b);
+            assertTrue(logs, logs.contains("Failed to respond to a request (request URI: /slack/events"));
+            assertFalse(logs, logs.contains("super-secret-token"));
+            assertFalse(logs, logs.contains("body-secret"));
+        } finally {
+            logger.detachAppender(appender);
+            appender.stop();
             slackApiServer.stop();
         }
     }

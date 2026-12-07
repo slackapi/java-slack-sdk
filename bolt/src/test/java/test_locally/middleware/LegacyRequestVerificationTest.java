@@ -8,6 +8,7 @@ import com.slack.api.bolt.request.builtin.SSLCheckRequest;
 import com.slack.api.bolt.request.builtin.SlashCommandRequest;
 import com.slack.api.bolt.response.Response;
 import org.junit.Test;
+import util.LogCaptor;
 
 import java.net.URLEncoder;
 import java.util.HashMap;
@@ -15,6 +16,8 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 public class LegacyRequestVerificationTest {
 
@@ -84,5 +87,38 @@ public class LegacyRequestVerificationTest {
         Response resp = new Response();
         Response result = middleware.apply(req, resp, chain);
         assertEquals(401L, result.getStatusCode().longValue());
+    }
+
+    @Test
+    public void invalidRequest_logsDoNotIncludeTokenOrBody() throws Exception {
+        String payload = "{\"token\":\"super-secret-token\",\"team\":{},\"user\":{},\"secret_field\":\"body-secret\"}";
+        String requestBody = "payload=" + URLEncoder.encode(payload, "UTF-8");
+        LegacyRequestVerification middleware = new LegacyRequestVerification("expected");
+        BlockActionRequest req = new BlockActionRequest(requestBody, payload, new RequestHeaders(new HashMap<>()));
+        try (LogCaptor captor = new LogCaptor(LegacyRequestVerification.class)) {
+            Response result = middleware.apply(req, new Response(), chain);
+            assertEquals(401L, result.getStatusCode().longValue());
+            String logs = captor.getAllMessages();
+            assertTrue(logs, logs.contains("Invalid verification token detected"));
+            assertFalse(logs, logs.contains("super-secret-token"));
+            assertFalse(logs, logs.contains("expected"));
+            assertFalse(logs, logs.contains("body-secret"));
+            assertFalse(logs, logs.contains("payload="));
+        }
+    }
+
+    @Test
+    public void invalidRequest_command_logsDoNotIncludeTokenOrBody() throws Exception {
+        LegacyRequestVerification middleware = new LegacyRequestVerification("expected");
+        SlashCommandRequest req = new SlashCommandRequest(slashCommandPayload, new RequestHeaders(new HashMap<>()));
+        try (LogCaptor captor = new LogCaptor(LegacyRequestVerification.class)) {
+            Response result = middleware.apply(req, new Response(), chain);
+            assertEquals(401L, result.getStatusCode().longValue());
+            String logs = captor.getAllMessages();
+            assertTrue(logs, logs.contains("Invalid verification token detected"));
+            assertFalse(logs, logs.contains("gIkuvaNzQIHg97ATvDxqgjtO"));
+            assertFalse(logs, logs.contains("response_url"));
+            assertFalse(logs, logs.contains("trigger_id"));
+        }
     }
 }

@@ -12,6 +12,7 @@ import com.slack.api.bolt.request.builtin.*;
 import com.slack.api.bolt.util.SlackRequestParser;
 import com.slack.api.util.json.GsonFactory;
 import org.junit.Test;
+import util.LogCaptor;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
@@ -238,4 +239,38 @@ public class SlackRequestParserTest {
         assertNull(slackRequest);
     }
 
+
+    @Test
+    public void unknownPayloadType_logsDoNotIncludeTokenOrBody() throws UnsupportedEncodingException {
+        String payload = "{\"type\":\"unknown_type\",\"token\":\"super-secret-token\",\"secret_field\":\"body-secret\"}";
+        SlackRequestParser.HttpRequest request = SlackRequestParser.HttpRequest.builder()
+                .requestBody("payload=" + URLEncoder.encode(payload, "UTF-8"))
+                .headers(new RequestHeaders(new HashMap<>()))
+                .build();
+        try (LogCaptor captor = new LogCaptor(SlackRequestParser.class)) {
+            Request<?> slackRequest = parser.parse(request);
+            assertNull(slackRequest);
+            String logs = captor.getAllMessages();
+            assertTrue(logs, logs.contains("No request pattern detected (payload type: unknown_type)"));
+            assertFalse(logs, logs.contains("super-secret-token"));
+            assertFalse(logs, logs.contains("body-secret"));
+        }
+    }
+
+    @Test
+    public void unknownRequest_logsDoNotIncludeTokenOrBody() {
+        SlackRequestParser.HttpRequest request = SlackRequestParser.HttpRequest.builder()
+                .requestUri("/slack/events")
+                .requestBody("token=super-secret-token&secret_field=body-secret")
+                .headers(new RequestHeaders(new HashMap<>()))
+                .build();
+        try (LogCaptor captor = new LogCaptor(SlackRequestParser.class)) {
+            Request<?> slackRequest = parser.parse(request);
+            assertNull(slackRequest);
+            String logs = captor.getAllMessages();
+            assertTrue(logs, logs.contains("No request pattern detected (request URI: /slack/events)"));
+            assertFalse(logs, logs.contains("super-secret-token"));
+            assertFalse(logs, logs.contains("body-secret"));
+        }
+    }
 }
