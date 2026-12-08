@@ -605,4 +605,83 @@ public class AppManifestTest {
         assertThat(gson.toJson(params), containsString(
                 "\"external_auth_providers\":{\"oauth2\":{\"acme\":{\"provider_type\":\"CUSTOM\",\"options\":{\"client_id\":\"1234567890\",\"scope\":[\"profile\"],\"identity_config\":{\"url\":\"https://acme.example.com/userinfo\",\"account_identifier\":\"$.user.id\",\"http_method_type\":\"GET\"},\"use_pkce\":true,\"token_url_config\":{\"use_basic_auth_scheme\":false}}}}}"));
     }
+
+    @Test
+    public void appDirectoryAndCompliance() {
+        String json = "{\n" +
+                "    \"app_directory\": {\n" +
+                "        \"app_directory_categories\": [\"Productivity\", \"Project management\"],\n" +
+                "        \"use_direct_install\": true,\n" +
+                "        \"direct_install_url\": \"https://example.com/slack/install\",\n" +
+                "        \"installation_landing_page\": \"https://example.com/slack\",\n" +
+                "        \"privacy_policy_url\": \"https://example.com/privacy\",\n" +
+                "        \"support_url\": \"https://example.com/support\",\n" +
+                "        \"support_email\": \"support@example.com\",\n" +
+                "        \"supported_languages\": [\"English\", \"Japanese\"],\n" +
+                "        \"pricing\": \"Free\"\n" +
+                "    },\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"listed\"\n" +
+                "    },\n" +
+                "    \"compliance\": {\n" +
+                "        \"fedramp_authorization\": \"Moderate\",\n" +
+                "        \"dod_srg_ilx\": \"IL4\",\n" +
+                "        \"itar_compliant\": \"Yes\"\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest manifest = gson.fromJson(json, AppManifest.class);
+        AppManifest.AppDirectory appDirectory = manifest.getAppDirectory();
+        assertThat(appDirectory.getAppDirectoryCategories().get(1), is("Project management"));
+        assertThat(appDirectory.getUseDirectInstall(), is(true));
+        assertThat(appDirectory.getDirectInstallUrl(), is("https://example.com/slack/install"));
+        assertThat(appDirectory.getInstallationLandingPage(), is("https://example.com/slack"));
+        assertThat(appDirectory.getPrivacyPolicyUrl(), is("https://example.com/privacy"));
+        assertThat(appDirectory.getSupportUrl(), is("https://example.com/support"));
+        assertThat(appDirectory.getSupportEmail(), is("support@example.com"));
+        assertThat(appDirectory.getSupportedLanguages().get(1), is("Japanese"));
+        assertThat(appDirectory.getPricing(), is("Free"));
+        assertThat(manifest.getCompliance().getFedrampAuthorization(), is("Moderate"));
+        assertThat(manifest.getCompliance().getDodSrgIlx(), is("IL4"));
+        assertThat(manifest.getCompliance().getItarCompliant(), is("Yes"));
+
+        AppManifestParams params = AppManifestParams.builder()
+                .appDirectory(AppManifestParams.AppDirectory.builder()
+                        .appDirectoryCategories(Collections.singletonList("Productivity"))
+                        .useDirectInstall(true)
+                        .directInstallUrl("https://example.com/slack/install")
+                        .installationLandingPage("https://example.com/slack")
+                        .privacyPolicyUrl("https://example.com/privacy")
+                        .supportUrl("https://example.com/support")
+                        .supportEmail("support@example.com")
+                        .supportedLanguages(Collections.singletonList("English"))
+                        .pricing("Free")
+                        .build())
+                .compliance(AppManifestParams.Compliance.builder()
+                        .fedrampAuthorization("Moderate")
+                        .dodSrgIlx("IL4")
+                        .itarCompliant("Yes")
+                        .build())
+                .build();
+        String paramsJson = gson.toJson(params);
+        assertThat(paramsJson, containsString(
+                "\"app_directory\":{\"app_directory_categories\":[\"Productivity\"],\"use_direct_install\":true,\"direct_install_url\":\"https://example.com/slack/install\",\"installation_landing_page\":\"https://example.com/slack\",\"privacy_policy_url\":\"https://example.com/privacy\",\"support_url\":\"https://example.com/support\",\"support_email\":\"support@example.com\",\"supported_languages\":[\"English\"],\"pricing\":\"Free\"}"));
+        assertThat(paramsJson, containsString("\"compliance\":{\"fedramp_authorization\":\"Moderate\",\"dod_srg_ilx\":\"IL4\",\"itar_compliant\":\"Yes\"}"));
+    }
+
+    @Test
+    public void positionalConstructors() {
+        AppManifest manifest = new AppManifest(null,
+                AppManifest.DisplayInformation.builder().name("positional").build(), null, null, null,
+                Collections.singletonMap("sample", AppManifest.Function.builder().title("Sample").build()));
+        assertThat(manifest.getDisplayInformation().getName(), is("positional"));
+        assertThat(manifest.getFunctions().get("sample").getTitle(), is("Sample"));
+
+        AppManifestParams params = new AppManifestParams(null,
+                AppManifestParams.DisplayInformation.builder().name("positional").build(), null, null, null,
+                Collections.singletonMap("sample", AppManifestParams.Function.builder().title("Sample").build()));
+        assertThat(params.getDisplayInformation().getName(), is("positional"));
+        assertThat(params.getFunctions().get("sample").getTitle(), is("Sample"));
+    }
 }
