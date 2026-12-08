@@ -3,6 +3,7 @@ package test_locally.api.methods;
 import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
+import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.assistant.search.AssistantSearchContextRequest;
@@ -65,6 +66,20 @@ import static org.junit.Assert.assertTrue;
 public class RequestFormBuilderTest {
 
     private static final Gson GSON = GsonFactory.createSnakeCase();
+
+    @Test
+    public void agentsConversationsSetPropertiesPrStatus() {
+        for (String prStatus : Arrays.asList("open", "")) {
+            FormBody form = RequestFormBuilder.toForm(AgentsConversationsSetPropertiesRequest.builder()
+                    .codeChannel(AgentsConversationsSetPropertiesRequest.CodeChannel.builder()
+                            .prStatus(prStatus)
+                            .build())
+                    .build()).build();
+            assertThat(form.size(), is(1));
+            assertThat(form.name(0), is("code_channel"));
+            assertThat(form.value(0), is("{\"pr_status\":\"" + prStatus + "\"}"));
+        }
+    }
 
     @Test
     public void bookmarksListIncludeFolders() {

@@ -35,6 +35,7 @@ public class AgentsConversationsSetPropertiesRequest implements SlackApiRequest 
     public static class CodeChannel {
         private List<ContextBarItem> contextBarItems;
         private SummaryMessage summaryMessage;
+        private String prStatus;
     }
 
     @Data
