@@ -166,6 +166,9 @@ import com.slack.api.methods.request.team.*;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsDisconnectRequest;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRequest;
 import com.slack.api.methods.request.team.profile.TeamProfileGetRequest;
+import com.slack.api.methods.request.todos.TodosCreateRequest;
+import com.slack.api.methods.request.todos.TodosListRequest;
+import com.slack.api.methods.request.todos.TodosUpdateRequest;
 import com.slack.api.methods.request.tooling.tokens.ToolingTokensRotateRequest;
 import com.slack.api.methods.request.usergroups.*;
 import com.slack.api.methods.request.usergroups.users.UsergroupsUsersListRequest;
@@ -350,6 +353,9 @@ import com.slack.api.methods.response.team.*;
 import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsDisconnectResponse;
 import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsListResponse;
 import com.slack.api.methods.response.team.profile.TeamProfileGetResponse;
+import com.slack.api.methods.response.todos.TodosCreateResponse;
+import com.slack.api.methods.response.todos.TodosListResponse;
+import com.slack.api.methods.response.todos.TodosUpdateResponse;
 import com.slack.api.methods.response.tooling.tokens.ToolingTokensRotateResponse;
 import com.slack.api.methods.response.usergroups.*;
 import com.slack.api.methods.response.usergroups.users.UsergroupsUsersListResponse;
@@ -1860,6 +1866,22 @@ public interface AsyncMethodsClient {
     CompletableFuture<TeamExternalTeamsDisconnectResponse> teamExternalTeamsDisconnect(RequestConfigurator<TeamExternalTeamsDisconnectRequest.TeamExternalTeamsDisconnectRequestBuilder> req);
 
     // ------------------------------
+    // todos
+    // ------------------------------
+
+    CompletableFuture<TodosCreateResponse> todosCreate(TodosCreateRequest req);
+
+    CompletableFuture<TodosCreateResponse> todosCreate(RequestConfigurator<TodosCreateRequest.TodosCreateRequestBuilder> req);
+
+    CompletableFuture<TodosListResponse> todosList(TodosListRequest req);
+
+    CompletableFuture<TodosListResponse> todosList(RequestConfigurator<TodosListRequest.TodosListRequestBuilder> req);
+
+    CompletableFuture<TodosUpdateResponse> todosUpdate(TodosUpdateRequest req);
+
+    CompletableFuture<TodosUpdateResponse> todosUpdate(RequestConfigurator<TodosUpdateRequest.TodosUpdateRequestBuilder> req);
+
+    // ------------------------------
     // tooling.tokens
     // ------------------------------
 
@@ -1999,16 +2021,46 @@ public interface AsyncMethodsClient {
     
     CompletableFuture<WorkflowsFeaturedSetResponse> workflowsFeaturedSet(RequestConfigurator<WorkflowsFeaturedSetRequest.WorkflowsFeaturedSetRequestBuilder> req);
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     CompletableFuture<WorkflowsStepCompletedResponse> workflowsStepCompleted(WorkflowsStepCompletedRequest req);
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     CompletableFuture<WorkflowsStepCompletedResponse> workflowsStepCompleted(RequestConfigurator<WorkflowsStepCompletedRequest.WorkflowsStepCompletedRequestBuilder> req);
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     CompletableFuture<WorkflowsStepFailedResponse> workflowsStepFailed(WorkflowsStepFailedRequest req);
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     CompletableFuture<WorkflowsStepFailedResponse> workflowsStepFailed(RequestConfigurator<WorkflowsStepFailedRequest.WorkflowsStepFailedRequestBuilder> req);
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     CompletableFuture<WorkflowsUpdateStepResponse> workflowsUpdateStep(WorkflowsUpdateStepRequest req);
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     CompletableFuture<WorkflowsUpdateStepResponse> workflowsUpdateStep(RequestConfigurator<WorkflowsUpdateStepRequest.WorkflowsUpdateStepRequestBuilder> req);
 
 }

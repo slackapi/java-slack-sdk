@@ -22,7 +22,13 @@
         "user_events": [
           ""
         ],
-        "request_url": ""
+        "request_url": "",
+        "metadata_subscriptions": [
+          {
+            "app_id": "",
+            "event_type": ""
+          }
+        ]
       },
       "interactivity": {
         "is_enabled": false,
@@ -38,7 +44,11 @@
       "app_level_token_rotation_enabled": false,
       "hermes_app_type": "",
       "function_runtime": "",
-      "is_mcp_enabled": false
+      "is_mcp_enabled": false,
+      "is_hosted": false,
+      "siws_links": {
+        "initiate_uri": ""
+      }
     },
     "features": {
       "agent_view": {
@@ -86,6 +96,30 @@
         "slash_command_url": "",
         "suppress_mention_ephemeral": false
       },
+      "rich_previews": {
+        "allow_same_origin": false,
+        "domain_allowlist": [
+          ""
+        ],
+        "entity_types": [
+          ""
+        ],
+        "is_active": false,
+        "slug": {
+          "hide_display_id": false
+        }
+      },
+      "search": {
+        "search_filters_function_callback_id": "",
+        "search_function_callback_id": "",
+        "slackbot_metadata": {
+          "description": "",
+          "examples": [
+            ""
+          ],
+          "example_query": ""
+        }
+      },
       "shortcuts": [
         {
           "type": "",
@@ -120,13 +154,20 @@
         ],
         "user": [
           ""
+        ],
+        "bot_optional": [
+          ""
+        ],
+        "user_optional": [
+          ""
         ]
       },
       "redirect_urls": [
         ""
       ],
       "token_management_enabled": false,
-      "pkce_enabled": false
+      "pkce_enabled": false,
+      "is_enterprise_managed_auth_supported": false
     },
     "functions": {
       "Fn0000000000": {
@@ -240,6 +281,163 @@
             "maximum": 123
           }
         }
+      }
+    },
+    "datastores": {
+      "datastore": {
+        "primary_key": "",
+        "time_to_live_attribute": "",
+        "attributes": {
+          "attribute": {
+            "type": "",
+            "items": {
+              "key": "",
+              "key_": ""
+            },
+            "properties": {
+              "key": "",
+              "key_": ""
+            }
+          },
+          "attribute_": {
+            "type": "",
+            "items": {
+              "key": "",
+              "key_": ""
+            },
+            "properties": {
+              "key": "",
+              "key_": ""
+            }
+          }
+        }
+      },
+      "datastore_": {
+        "primary_key": "",
+        "time_to_live_attribute": "",
+        "attributes": {
+          "attribute": {
+            "type": "",
+            "items": {
+              "key": "",
+              "key_": ""
+            },
+            "properties": {
+              "key": "",
+              "key_": ""
+            }
+          },
+          "attribute_": {
+            "type": "",
+            "items": {
+              "key": "",
+              "key_": ""
+            },
+            "properties": {
+              "key": "",
+              "key_": ""
+            }
+          }
+        }
+      }
+    },
+    "outgoing_domains": [
+      ""
+    ],
+    "external_auth_providers": {
+      "oauth2": {
+        "provider": {
+          "provider_type": "",
+          "options": {
+            "client_id": "",
+            "provider_name": "",
+            "authorization_url": "",
+            "token_url": "",
+            "scope": [
+              ""
+            ],
+            "authorization_url_extras": {
+              "key": "",
+              "key_": ""
+            },
+            "identity_config": {
+              "url": "",
+              "account_identifier": "",
+              "headers": {
+                "key": "",
+                "key_": ""
+              },
+              "body": {
+                "key": "",
+                "key_": ""
+              },
+              "http_method_type": ""
+            },
+            "use_pkce": false,
+            "token_url_config": {
+              "key": "",
+              "key_": ""
+            }
+          }
+        },
+        "provider_": {
+          "provider_type": "",
+          "options": {
+            "client_id": "",
+            "provider_name": "",
+            "authorization_url": "",
+            "token_url": "",
+            "scope": [
+              ""
+            ],
+            "authorization_url_extras": {
+              "key": "",
+              "key_": ""
+            },
+            "identity_config": {
+              "url": "",
+              "account_identifier": "",
+              "headers": {
+                "key": "",
+                "key_": ""
+              },
+              "body": {
+                "key": "",
+                "key_": ""
+              },
+              "http_method_type": ""
+            },
+            "use_pkce": false,
+            "token_url_config": {
+              "key": "",
+              "key_": ""
+            }
+          }
+        }
+      }
+    },
+    "mcp_servers": {
+      "mcp_server": {
+        "auth_provider_key": "",
+        "auth_type": "",
+        "description": "",
+        "headers": {
+          "X-Header": "",
+          "X-Header_": ""
+        },
+        "icon_emoji": "",
+        "url": ""
+      },
+      "mcp_server_": {
+        "auth_provider_key": "",
+        "auth_type": "",
+        "description": "",
+        "headers": {
+          "X-Header": "",
+          "X-Header_": ""
+        },
+        "icon_emoji": "",
+        "url": ""
       }
     }
   },

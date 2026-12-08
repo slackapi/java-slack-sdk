@@ -179,6 +179,9 @@ import com.slack.api.methods.request.team.*;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsDisconnectRequest;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRequest;
 import com.slack.api.methods.request.team.profile.TeamProfileGetRequest;
+import com.slack.api.methods.request.todos.TodosCreateRequest;
+import com.slack.api.methods.request.todos.TodosListRequest;
+import com.slack.api.methods.request.todos.TodosUpdateRequest;
 import com.slack.api.methods.request.tooling.tokens.ToolingTokensRotateRequest;
 import com.slack.api.methods.request.usergroups.*;
 import com.slack.api.methods.request.usergroups.users.UsergroupsUsersListRequest;
@@ -373,6 +376,9 @@ import com.slack.api.methods.response.team.*;
 import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsDisconnectResponse;
 import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsListResponse;
 import com.slack.api.methods.response.team.profile.TeamProfileGetResponse;
+import com.slack.api.methods.response.todos.TodosCreateResponse;
+import com.slack.api.methods.response.todos.TodosListResponse;
+import com.slack.api.methods.response.todos.TodosUpdateResponse;
 import com.slack.api.methods.response.tooling.tokens.ToolingTokensRotateResponse;
 import com.slack.api.methods.response.usergroups.*;
 import com.slack.api.methods.response.usergroups.users.UsergroupsUsersListResponse;
@@ -3067,6 +3073,25 @@ public interface MethodsClient {
             throws IOException, SlackApiException;
 
     // ------------------------------
+    // todos
+    // ------------------------------
+
+    TodosCreateResponse todosCreate(TodosCreateRequest req) throws IOException, SlackApiException;
+
+    TodosCreateResponse todosCreate(RequestConfigurator<TodosCreateRequest.TodosCreateRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    TodosListResponse todosList(TodosListRequest req) throws IOException, SlackApiException;
+
+    TodosListResponse todosList(RequestConfigurator<TodosListRequest.TodosListRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    TodosUpdateResponse todosUpdate(TodosUpdateRequest req) throws IOException, SlackApiException;
+
+    TodosUpdateResponse todosUpdate(RequestConfigurator<TodosUpdateRequest.TodosUpdateRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    // ------------------------------
     // tooling.tokens
     // ------------------------------
 
@@ -3262,23 +3287,53 @@ public interface MethodsClient {
             RequestConfigurator<WorkflowsFeaturedSetRequest.WorkflowsFeaturedSetRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     WorkflowsStepCompletedResponse workflowsStepCompleted(WorkflowsStepCompletedRequest req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     WorkflowsStepCompletedResponse workflowsStepCompleted(
             RequestConfigurator<WorkflowsStepCompletedRequest.WorkflowsStepCompletedRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     WorkflowsStepFailedResponse workflowsStepFailed(WorkflowsStepFailedRequest req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     WorkflowsStepFailedResponse workflowsStepFailed(
             RequestConfigurator<WorkflowsStepFailedRequest.WorkflowsStepFailedRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     WorkflowsUpdateStepResponse workflowsUpdateStep(WorkflowsUpdateStepRequest req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     WorkflowsUpdateStepResponse workflowsUpdateStep(
             RequestConfigurator<WorkflowsUpdateStepRequest.WorkflowsUpdateStepRequestBuilder> req)
             throws IOException, SlackApiException;

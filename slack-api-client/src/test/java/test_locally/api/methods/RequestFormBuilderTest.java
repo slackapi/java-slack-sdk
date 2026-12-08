@@ -3,12 +3,17 @@ package test_locally.api.methods;
 import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
+import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
+import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.assistant.search.AssistantSearchContextRequest;
 import com.slack.api.methods.request.bookmarks.BookmarksListRequest;
 import com.slack.api.methods.request.calls.CallsAddRequest;
+import com.slack.api.methods.request.chat.ChatAppendStreamRequest;
 import com.slack.api.methods.request.chat.ChatPostMessageRequest;
+import com.slack.api.methods.request.chat.ChatStartStreamRequest;
+import com.slack.api.methods.request.chat.ChatStopStreamRequest;
 import com.slack.api.methods.request.chat.ChatUnfurlRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
@@ -18,6 +23,9 @@ import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSets
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsRemoveRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.team.TeamInfoRequest;
+import com.slack.api.methods.request.todos.TodosCreateRequest;
+import com.slack.api.methods.request.todos.TodosListRequest;
+import com.slack.api.methods.request.todos.TodosUpdateRequest;
 import com.slack.api.methods.request.users.profile.UsersProfileSetRequest;
 import com.slack.api.model.Attachment;
 import com.slack.api.model.CallParticipant;
@@ -27,10 +35,18 @@ import com.slack.api.model.Message;
 import com.slack.api.model.block.DividerBlock;
 import com.slack.api.model.block.LayoutBlock;
 import com.slack.api.model.block.RichTextBlock;
+import com.slack.api.model.block.SectionBlock;
 import com.slack.api.model.block.composition.OptionObject;
 import com.slack.api.model.block.composition.PlainTextObject;
+import com.slack.api.model.block.composition.SlackIconObject;
 import com.slack.api.model.block.element.OverflowMenuElement;
 import com.slack.api.model.block.element.RichTextSectionElement;
+import com.slack.api.model.block.element.UrlSourceElement;
+import com.slack.api.model.chunk.BlocksChunk;
+import com.slack.api.model.chunk.Chunk;
+import com.slack.api.model.chunk.MarkdownTextChunk;
+import com.slack.api.model.chunk.PlanUpdateChunk;
+import com.slack.api.model.chunk.TaskUpdateChunk;
 import com.slack.api.util.json.GsonFactory;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -67,6 +83,39 @@ public class RequestFormBuilderTest {
     private static final Gson GSON = GsonFactory.createSnakeCase();
 
     @Test
+    public void agentsConversationsSetPropertiesPrStatus() {
+        for (String prStatus : Arrays.asList("open", "")) {
+            FormBody form = RequestFormBuilder.toForm(AgentsConversationsSetPropertiesRequest.builder()
+                    .codeChannel(AgentsConversationsSetPropertiesRequest.CodeChannel.builder()
+                            .prStatus(prStatus)
+                            .build())
+                    .build()).build();
+            assertThat(form.size(), is(1));
+            assertThat(form.name(0), is("code_channel"));
+            assertThat(form.value(0), is("{\"pr_status\":\"" + prStatus + "\"}"));
+        }
+    }
+
+    @Test
+    public void agentsConversationsSetViewFileIdAndListId() {
+        FormBody html = RequestFormBuilder.toForm(AgentsConversationsSetViewRequest.builder()
+                .viewKey("reports/coverage.html")
+                .fileId("F1234567890")
+                .build()).build();
+        assertThat(html.size(), is(2));
+        assertThat(html.name(1), is("file_id"));
+        assertThat(html.value(1), is("F1234567890"));
+
+        FormBody list = RequestFormBuilder.toForm(AgentsConversationsSetViewRequest.builder()
+                .type("list")
+                .listId("F1234567890")
+                .build()).build();
+        assertThat(list.size(), is(2));
+        assertThat(list.name(1), is("list_id"));
+        assertThat(list.value(1), is("F1234567890"));
+    }
+
+    @Test
     public void bookmarksListIncludeFolders() {
         FormBody omitted = RequestFormBuilder.toForm(BookmarksListRequest.builder().build()).build();
         assertThat(omitted.size(), is(0));
@@ -81,6 +130,97 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void chatAppendStreamChunks() {
+        FormBody form = RequestFormBuilder.toForm(ChatAppendStreamRequest.builder()
+                .channel("C0123456789")
+                .ts("1721609600.123456")
+                .chunks(Arrays.asList(PlanUpdateChunk.builder()
+                        .title("The new and improved plan")
+                        .build()))
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("chunks"));
+        assertThat(form.value(2), is("[{\"type\":\"plan_update\",\"title\":\"The new and improved plan\"}]"));
+    }
+
+    @Test
+    public void chatStartStreamChunks() {
+        FormBody form = RequestFormBuilder.toForm(ChatStartStreamRequest.builder()
+                .channel("C0123456789")
+                .threadTs("1721609600.123456")
+                .chunks(Arrays.asList(
+                        MarkdownTextChunk.builder()
+                                .text("We love Sandra")
+                                .build(),
+                        TaskUpdateChunk.builder()
+                                .id("unique_task_id")
+                                .title("Remind Sandra how amazing she is")
+                                .hideTitle(false)
+                                .icon(SlackIconObject.builder().name("star").build())
+                                .status("pending")
+                                .details("wow such good details")
+                                .output("amazing output here")
+                                .sources(Arrays.asList(UrlSourceElement.builder()
+                                        .text("Example.com")
+                                        .url("https://example.com")
+                                        .build()))
+                                .build(),
+                        PlanUpdateChunk.builder()
+                                .title("The new and improved plan")
+                                .build(),
+                        BlocksChunk.builder()
+                                .blocks(Arrays.asList(SectionBlock.builder()
+                                        .text(PlainTextObject.builder().text("The plan outline").build())
+                                        .build()))
+                                .build()))
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("chunks"));
+        assertThat(form.value(2), is("["
+                + "{\"type\":\"markdown_text\",\"text\":\"We love Sandra\"},"
+                + "{\"type\":\"task_update\",\"id\":\"unique_task_id\",\"title\":\"Remind Sandra how amazing she is\","
+                + "\"hide_title\":false,\"icon\":{\"type\":\"icon\",\"name\":\"star\"},\"status\":\"pending\","
+                + "\"details\":\"wow such good details\",\"output\":\"amazing output here\","
+                + "\"sources\":[{\"type\":\"url\",\"url\":\"https://example.com\",\"text\":\"Example.com\"}]},"
+                + "{\"type\":\"plan_update\",\"title\":\"The new and improved plan\"},"
+                + "{\"type\":\"blocks\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"plain_text\",\"text\":\"The plan outline\"}}]}"
+                + "]"));
+    }
+
+    @Test
+    public void chatStartStreamTaskDisplayMode() {
+        FormBody omitted = RequestFormBuilder.toForm(ChatStartStreamRequest.builder()
+                .channel("C0123456789")
+                .threadTs("1721609600.123456")
+                .build()).build();
+        assertThat(omitted.size(), is(2));
+
+        FormBody form = RequestFormBuilder.toForm(ChatStartStreamRequest.builder()
+                .channel("C0123456789")
+                .threadTs("1721609600.123456")
+                .taskDisplayMode("plan")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("task_display_mode"));
+        assertThat(form.value(2), is("plan"));
+    }
+
+    @Test
+    public void chatStopStreamChunks() {
+        FormBody form = RequestFormBuilder.toForm(ChatStopStreamRequest.builder()
+                .channel("C0123456789")
+                .ts("1721609600.123456")
+                .chunks(Arrays.asList(TaskUpdateChunk.builder()
+                        .id("unique_task_id")
+                        .status("complete")
+                        .build()))
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("chunks"));
+        assertThat(form.value(2), is("[{\"type\":\"task_update\",\"id\":\"unique_task_id\",\"status\":\"complete\"}]"));
+    }
+
+    @Test
     public void teamInfoSlackbotAvailability() {
         FormBody omitted = RequestFormBuilder.toForm(TeamInfoRequest.builder().build()).build();
         assertThat(omitted.size(), is(0));
@@ -92,6 +232,75 @@ public class RequestFormBuilderTest {
             assertThat(form.name(0), is("include_slackbot_availability"));
             assertThat(form.value(0), is(include ? "1" : "0"));
         }
+    }
+
+    @Test
+    public void todosCreateFreeTextAndMessage() {
+        FormBody freeText = RequestFormBuilder.toForm(TodosCreateRequest.builder()
+                .title("Book travel for the offsite")
+                .dateDue(4294967295L).build()).build();
+        assertThat(freeText.size(), is(2));
+        assertThat(freeText.name(0), is("title"));
+        assertThat(freeText.value(0), is("Book travel for the offsite"));
+        assertThat(freeText.name(1), is("date_due"));
+        assertThat(freeText.value(1), is("4294967295"));
+
+        FormBody message = RequestFormBuilder.toForm(TodosCreateRequest.builder()
+                .channelId("C0123456789")
+                .messageTs("1752969600.000200").build()).build();
+        assertThat(message.size(), is(2));
+        assertThat(message.name(0), is("channel_id"));
+        assertThat(message.value(0), is("C0123456789"));
+        assertThat(message.name(1), is("message_ts"));
+        assertThat(message.value(1), is("1752969600.000200"));
+    }
+
+    @Test
+    public void todosListOptions() {
+        FormBody form = RequestFormBuilder.toForm(TodosListRequest.builder()
+                .status("all")
+                .sortBy("date_created")
+                .sortDirection("desc")
+                .limit(50)
+                .cursor("dXNlcjpVMDYxTkZUVDI=").build()).build();
+        assertThat(form.size(), is(5));
+        assertThat(form.name(0), is("status"));
+        assertThat(form.value(0), is("all"));
+        assertThat(form.name(1), is("sort_by"));
+        assertThat(form.value(1), is("date_created"));
+        assertThat(form.name(2), is("sort_direction"));
+        assertThat(form.value(2), is("desc"));
+        assertThat(form.name(3), is("limit"));
+        assertThat(form.value(3), is("50"));
+        assertThat(form.name(4), is("cursor"));
+        assertThat(form.value(4), is("dXNlcjpVMDYxTkZUVDI="));
+    }
+
+    @Test
+    public void todosUpdateOptions() {
+        FormBody cleared = RequestFormBuilder.toForm(TodosUpdateRequest.builder()
+                .todoId("bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo")
+                .dateDue(0L).build()).build();
+        assertThat(cleared.size(), is(2));
+        assertThat(cleared.name(0), is("todo_id"));
+        assertThat(cleared.value(0), is("bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo"));
+        assertThat(cleared.name(1), is("date_due"));
+        assertThat(cleared.value(1), is("0"));
+
+        FormBody snoozed = RequestFormBuilder.toForm(TodosUpdateRequest.builder()
+                .todoId("bWFudWFsOlRkMDlBQkNERUY")
+                .status("snoozed")
+                .title("Book travel for the offsite")
+                .dateSnoozedUntil(4294967295L).build()).build();
+        assertThat(snoozed.size(), is(4));
+        assertThat(snoozed.name(0), is("todo_id"));
+        assertThat(snoozed.value(0), is("bWFudWFsOlRkMDlBQkNERUY"));
+        assertThat(snoozed.name(1), is("status"));
+        assertThat(snoozed.value(1), is("snoozed"));
+        assertThat(snoozed.name(2), is("title"));
+        assertThat(snoozed.value(2), is("Book travel for the offsite"));
+        assertThat(snoozed.name(3), is("date_snoozed_until"));
+        assertThat(snoozed.value(3), is("4294967295"));
     }
 
     @Test
@@ -723,6 +932,9 @@ public class RequestFormBuilderTest {
         }
         if (type == LayoutBlock.class) {
             return DividerBlock.builder().build();
+        }
+        if (type == Chunk.class) {
+            return MarkdownTextChunk.builder().text("value").build();
         }
         if (type == Attachment.class) {
             return Attachment.builder().fallback("fallback").build();

@@ -179,6 +179,9 @@ import com.slack.api.methods.request.team.*;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsDisconnectRequest;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRequest;
 import com.slack.api.methods.request.team.profile.TeamProfileGetRequest;
+import com.slack.api.methods.request.todos.TodosCreateRequest;
+import com.slack.api.methods.request.todos.TodosListRequest;
+import com.slack.api.methods.request.todos.TodosUpdateRequest;
 import com.slack.api.methods.request.tooling.tokens.ToolingTokensRotateRequest;
 import com.slack.api.methods.request.usergroups.*;
 import com.slack.api.methods.request.usergroups.users.UsergroupsUsersListRequest;
@@ -1237,6 +1240,7 @@ public class RequestFormBuilder {
         setIfNotNull("type", req.getType(), form);
         setIfNotNull("view_key", req.getViewKey(), form);
         setIfNotNull("content", req.getContent(), form);
+        setIfNotNull("file_id", req.getFileId(), form);
         if (req.getBlocksAsString() != null) {
             form.add("blocks", req.getBlocksAsString());
         } else if (req.getBlocks() != null) {
@@ -1246,6 +1250,7 @@ public class RequestFormBuilder {
             log.warn("Although you set both blocksAsString and blocks, only blocksAsString was used.");
         }
         setIfNotNull("canvas_id", req.getCanvasId(), form);
+        setIfNotNull("list_id", req.getListId(), form);
         setIfNotNull("access_level", req.getAccessLevel(), form);
         setIfNotNull("agent_content_hash", req.getAgentContentHash(), form);
         setIfNotNull("pr_url", req.getPrUrl(), form);
@@ -1849,6 +1854,9 @@ public class RequestFormBuilder {
         setIfNotNull("channel", req.getChannel(), form);
         setIfNotNull("ts", req.getTs(), form);
         setIfNotNull("markdown_text", req.getMarkdownText(), form);
+        if (req.getChunks() != null) {
+            form.add("chunks", getJsonWithGsonAnonymInnerClassHandling(req.getChunks()));
+        }
         return form;
     }
 
@@ -2061,8 +2069,12 @@ public class RequestFormBuilder {
         setIfNotNull("channel", req.getChannel(), form);
         setIfNotNull("thread_ts", req.getThreadTs(), form);
         setIfNotNull("markdown_text", req.getMarkdownText(), form);
+        if (req.getChunks() != null) {
+            form.add("chunks", getJsonWithGsonAnonymInnerClassHandling(req.getChunks()));
+        }
         setIfNotNull("recipient_user_id", req.getRecipientUserId(), form);
         setIfNotNull("recipient_team_id", req.getRecipientTeamId(), form);
+        setIfNotNull("task_display_mode", req.getTaskDisplayMode(), form);
         setIfNotNull("icon_emoji", req.getIconEmoji(), form);
         setIfNotNull("icon_url", req.getIconUrl(), form);
         setIfNotNull("username", req.getUsername(), form);
@@ -2074,6 +2086,9 @@ public class RequestFormBuilder {
         setIfNotNull("channel", req.getChannel(), form);
         setIfNotNull("ts", req.getTs(), form);
         setIfNotNull("markdown_text", req.getMarkdownText(), form);
+        if (req.getChunks() != null) {
+            form.add("chunks", getJsonWithGsonAnonymInnerClassHandling(req.getChunks()));
+        }
 
         if (req.getMetadataAsString() != null) {
             form.add("metadata", req.getMetadataAsString());
@@ -3543,6 +3558,35 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(TeamExternalTeamsDisconnectRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("target_team", req.getTargetTeam(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(TodosCreateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("title", req.getTitle(), form);
+        setIfNotNull("date_due", req.getDateDue(), form);
+        setIfNotNull("channel_id", req.getChannelId(), form);
+        setIfNotNull("message_ts", req.getMessageTs(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(TodosListRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("status", req.getStatus(), form);
+        setIfNotNull("sort_by", req.getSortBy(), form);
+        setIfNotNull("sort_direction", req.getSortDirection(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(TodosUpdateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("todo_id", req.getTodoId(), form);
+        setIfNotNull("status", req.getStatus(), form);
+        setIfNotNull("title", req.getTitle(), form);
+        setIfNotNull("date_due", req.getDateDue(), form);
+        setIfNotNull("date_snoozed_until", req.getDateSnoozedUntil(), form);
         return form;
     }
 

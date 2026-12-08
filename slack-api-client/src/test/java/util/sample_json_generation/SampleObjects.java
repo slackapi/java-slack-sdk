@@ -457,6 +457,65 @@ public class SampleObjects {
         Functions.put("Fn0000000000_", f);
     }
 
+    public static Map<String, AppManifest.Datastore> Datastores = new HashMap<>();
+
+    static {
+        Map<String, Object> loose = new HashMap<>();
+        loose.put("key", "");
+        loose.put("key_", "");
+        AppManifest.DatastoreAttribute attribute = initProperties(AppManifest.DatastoreAttribute.builder()
+                .items(loose)
+                .properties(loose)
+                .build());
+        Map<String, AppManifest.DatastoreAttribute> attributes = new HashMap<>();
+        attributes.put("attribute", attribute);
+        attributes.put("attribute_", attribute);
+        AppManifest.Datastore datastore = initProperties(AppManifest.Datastore.builder()
+                .attributes(attributes)
+                .build());
+        Datastores.put("datastore", datastore);
+        Datastores.put("datastore_", datastore);
+    }
+
+    public static AppManifest.ExternalAuthProviders ExternalAuthProviders;
+
+    static {
+        Map<String, Object> loose = new HashMap<>();
+        loose.put("key", "");
+        loose.put("key_", "");
+        AppManifest.OAuth2ProviderOptions options = initProperties(AppManifest.OAuth2ProviderOptions.builder()
+                .scope(Arrays.asList(""))
+                .authorizationUrlExtras(loose)
+                .identityConfig(initProperties(AppManifest.IdentityConfig.builder()
+                        .headers(loose)
+                        .body(loose)
+                        .build()))
+                .tokenUrlConfig(loose)
+                .build());
+        AppManifest.OAuth2Provider provider = initProperties(AppManifest.OAuth2Provider.builder()
+                .options(options)
+                .build());
+        Map<String, AppManifest.OAuth2Provider> oauth2 = new HashMap<>();
+        oauth2.put("provider", provider);
+        oauth2.put("provider_", provider);
+        ExternalAuthProviders = AppManifest.ExternalAuthProviders.builder()
+                .oauth2(oauth2)
+                .build();
+    }
+
+    public static Map<String, AppManifest.McpServer> McpServers = new HashMap<>();
+
+    static {
+        Map<String, String> headers = new HashMap<>();
+        headers.put("X-Header", "");
+        headers.put("X-Header_", "");
+        AppManifest.McpServer server = initProperties(AppManifest.McpServer.builder()
+                .headers(headers)
+                .build());
+        McpServers.put("mcp_server", server);
+        McpServers.put("mcp_server_", server);
+    }
+
     public static AppManifest AppManifestObject = initProperties(AppManifest.builder()
             .metadata(initProperties(AppManifest.Metadata.builder().build()))
             .displayInformation(initProperties(AppManifest.DisplayInformation.builder().build()))
@@ -472,6 +531,16 @@ public class SampleObjects {
                             .build()))
                     .botUser(initProperties(AppManifest.BotUser.builder().build()))
                     .codeChannels(initProperties(AppManifest.CodeChannels.builder().build()))
+                    .richPreviews(initProperties(AppManifest.RichPreviews.builder()
+                            .domainAllowlist(Arrays.asList(""))
+                            .entityTypes(Arrays.asList(""))
+                            .slug(initProperties(AppManifest.RichPreviewsSlug.builder().build()))
+                            .build()))
+                    .search(initProperties(AppManifest.Search.builder()
+                            .slackbotMetadata(initProperties(AppManifest.SearchSlackbotMetadata.builder()
+                                    .examples(Arrays.asList(""))
+                                    .build()))
+                            .build()))
                     .shortcuts(Arrays.asList(initProperties(AppManifest.Shortcut.builder().build())))
                     .slashCommands(Arrays.asList(initProperties(AppManifest.SlashCommand.builder().build())))
                     .unfurlDomains(Arrays.asList(""))
@@ -481,20 +550,28 @@ public class SampleObjects {
                     .build()))
             .settings(initProperties(AppManifest.Settings.builder()
                     .allowedIpAddressRanges(Arrays.asList(""))
+                    .siwsLinks(initProperties(AppManifest.SiwsLinks.builder().build()))
                     .interactivity(initProperties(AppManifest.Interactivity.builder().build()))
                     .eventSubscriptions(initProperties(AppManifest.EventSubscriptions.builder()
                             .botEvents(Arrays.asList(""))
                             .userEvents(Arrays.asList(""))
+                            .metadataSubscriptions(Arrays.asList(initProperties(AppManifest.MetadataSubscription.builder().build())))
                             .build()))
                     .build()))
             .oauthConfig(initProperties(AppManifest.OAuthConfig.builder()
                     .scopes(initProperties(AppManifest.Scopes.builder()
                             .bot(Arrays.asList(""))
                             .user(Arrays.asList(""))
+                            .botOptional(Arrays.asList(""))
+                            .userOptional(Arrays.asList(""))
                             .build()))
                     .redirectUrls(Arrays.asList(""))
                     .build()))
             .functions(Functions)
+            .datastores(Datastores)
+            .outgoingDomains(Arrays.asList(""))
+            .externalAuthProviders(ExternalAuthProviders)
+            .mcpServers(McpServers)
             .build());
 
     public static Room Room = initProperties(com.slack.api.model.Room.builder()

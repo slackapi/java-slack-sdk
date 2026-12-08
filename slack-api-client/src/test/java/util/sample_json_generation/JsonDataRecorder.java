@@ -15,6 +15,7 @@ import com.slack.api.model.*;
 import com.slack.api.model.admin.*;
 import com.slack.api.model.slackbot.Skill;
 import com.slack.api.model.slackbot.SkillSet;
+import com.slack.api.model.todo.Todo;
 import com.slack.api.scim.model.User;
 import com.slack.api.status.v2.model.SlackIssue;
 import com.slack.api.util.json.GsonFactory;
@@ -472,6 +473,8 @@ public class JsonDataRecorder {
                     array.add(gson.toJsonTree(initProperties(new SkillSet())));
                 } else if (path.equals("/api/team.profile.get") && name.equals("possible_values")) {
                     array.add("");
+                } else if (path.equals("/api/todos.list") && name.equals("todos")) {
+                    array.add(gson.toJsonTree(initProperties(new Todo())));
                 } else if (name.equals("replies")) {
                     array.add(gson.toJsonTree(initProperties(new Message.MessageRootReply())));
                 } else if (name.equals("comments")) {
