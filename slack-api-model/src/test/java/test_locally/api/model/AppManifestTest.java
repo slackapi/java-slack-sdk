@@ -8,6 +8,9 @@ import test_locally.unit.GsonFactory;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
@@ -477,5 +480,49 @@ public class AppManifestTest {
                 .build();
         assertThat(gson.toJson(params), containsString(
                 "\"settings\":{\"is_hosted\":true,\"siws_links\":{\"initiate_uri\":\"https://example.com/siws\"}}"));
+    }
+
+    @Test
+    public void datastoresAndOutgoingDomains() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"drafts\"\n" +
+                "    },\n" +
+                "    \"datastores\": {\n" +
+                "        \"drafts\": {\n" +
+                "            \"primary_key\": \"id\",\n" +
+                "            \"time_to_live_attribute\": \"expire_ts\",\n" +
+                "            \"attributes\": {\n" +
+                "                \"id\": {\"type\": \"string\"},\n" +
+                "                \"tags\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}\n" +
+                "            }\n" +
+                "        }\n" +
+                "    },\n" +
+                "    \"outgoing_domains\": [\"api.example.com\"]\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest manifest = gson.fromJson(json, AppManifest.class);
+        AppManifest.Datastore datastore = manifest.getDatastores().get("drafts");
+        assertThat(datastore.getPrimaryKey(), is("id"));
+        assertThat(datastore.getTimeToLiveAttribute(), is("expire_ts"));
+        assertThat(datastore.getAttributes().get("tags").getItems().get("type"), is("string"));
+        assertThat(manifest.getOutgoingDomains().get(0), is("api.example.com"));
+
+        Map<String, Object> items = new HashMap<>();
+        items.put("type", "string");
+        Map<String, AppManifestParams.DatastoreAttribute> attributes = new LinkedHashMap<>();
+        attributes.put("id", AppManifestParams.DatastoreAttribute.builder().type("string").build());
+        attributes.put("tags", AppManifestParams.DatastoreAttribute.builder().type("array").items(items).build());
+        AppManifestParams params = AppManifestParams.builder()
+                .datastores(Collections.singletonMap("drafts", AppManifestParams.Datastore.builder()
+                        .primaryKey("id")
+                        .timeToLiveAttribute("expire_ts")
+                        .attributes(attributes)
+                        .build()))
+                .outgoingDomains(Collections.singletonList("api.example.com"))
+                .build();
+        assertThat(gson.toJson(params), containsString(
+                "\"datastores\":{\"drafts\":{\"primary_key\":\"id\",\"time_to_live_attribute\":\"expire_ts\",\"attributes\":{\"id\":{\"type\":\"string\"},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}}},\"outgoing_domains\":[\"api.example.com\"]"));
     }
 }

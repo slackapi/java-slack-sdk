@@ -293,6 +293,8 @@ public class AppManifestParams {
 
     // Automation platform
     private Map<String, Function> functions;
+    private Map<String, Datastore> datastores;
+    private List<String> outgoingDomains;
     private Map<String, McpServer> mcpServers;
 
     @Data
@@ -337,6 +339,26 @@ public class AppManifestParams {
         private Integer maxLength; // type: string
         private Integer minimum; // type: number
         private Integer maximum; // type: number
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Datastore {
+        private String primaryKey;
+        private String timeToLiveAttribute;
+        private Map<String, DatastoreAttribute> attributes;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class DatastoreAttribute {
+        private String type;
+        private Map<String, Object> items;
+        private Map<String, Object> properties;
     }
 
     @Data

@@ -457,6 +457,26 @@ public class SampleObjects {
         Functions.put("Fn0000000000_", f);
     }
 
+    public static Map<String, AppManifest.Datastore> Datastores = new HashMap<>();
+
+    static {
+        Map<String, Object> loose = new HashMap<>();
+        loose.put("key", "");
+        loose.put("key_", "");
+        AppManifest.DatastoreAttribute attribute = initProperties(AppManifest.DatastoreAttribute.builder()
+                .items(loose)
+                .properties(loose)
+                .build());
+        Map<String, AppManifest.DatastoreAttribute> attributes = new HashMap<>();
+        attributes.put("attribute", attribute);
+        attributes.put("attribute_", attribute);
+        AppManifest.Datastore datastore = initProperties(AppManifest.Datastore.builder()
+                .attributes(attributes)
+                .build());
+        Datastores.put("datastore", datastore);
+        Datastores.put("datastore_", datastore);
+    }
+
     public static Map<String, AppManifest.McpServer> McpServers = new HashMap<>();
 
     static {
@@ -522,6 +542,8 @@ public class SampleObjects {
                     .redirectUrls(Arrays.asList(""))
                     .build()))
             .functions(Functions)
+            .datastores(Datastores)
+            .outgoingDomains(Arrays.asList(""))
             .mcpServers(McpServers)
             .build());
 
