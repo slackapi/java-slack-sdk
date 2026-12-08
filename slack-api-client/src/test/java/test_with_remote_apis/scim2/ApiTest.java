@@ -183,6 +183,7 @@ public class ApiTest {
                 int counter = 0;
                 UsersReadResponse supposedToBeDeleted = null;
                 while (counter < 10) {
+                    counter++;
                     Thread.sleep(1000);
                     supposedToBeDeleted = slack.scim2(orgAdminToken).readUser(req -> req.id(creation.getId()));
                     if (!supposedToBeDeleted.getActive()) {
@@ -258,6 +259,7 @@ public class ApiTest {
                 int counter = 0;
                 UsersReadResponse supposedToBeDeleted = null;
                 while (counter < 10) {
+                    counter++;
                     Thread.sleep(1000);
                     supposedToBeDeleted = slack.scim2(orgAdminToken).readUser(req -> req.id(creation.getId()));
                     if (!supposedToBeDeleted.getActive()) {
