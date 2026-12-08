@@ -25,6 +25,7 @@ import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest
 import com.slack.api.methods.request.team.TeamInfoRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.todos.TodosListRequest;
+import com.slack.api.methods.request.todos.TodosUpdateRequest;
 import com.slack.api.methods.request.users.profile.UsersProfileSetRequest;
 import com.slack.api.model.Attachment;
 import com.slack.api.model.CallParticipant;
@@ -273,6 +274,33 @@ public class RequestFormBuilderTest {
         assertThat(form.value(3), is("50"));
         assertThat(form.name(4), is("cursor"));
         assertThat(form.value(4), is("dXNlcjpVMDYxTkZUVDI="));
+    }
+
+    @Test
+    public void todosUpdateOptions() {
+        FormBody cleared = RequestFormBuilder.toForm(TodosUpdateRequest.builder()
+                .todoId("bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo")
+                .dateDue(0L).build()).build();
+        assertThat(cleared.size(), is(2));
+        assertThat(cleared.name(0), is("todo_id"));
+        assertThat(cleared.value(0), is("bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo"));
+        assertThat(cleared.name(1), is("date_due"));
+        assertThat(cleared.value(1), is("0"));
+
+        FormBody snoozed = RequestFormBuilder.toForm(TodosUpdateRequest.builder()
+                .todoId("bWFudWFsOlRkMDlBQkNERUY")
+                .status("snoozed")
+                .title("Book travel for the offsite")
+                .dateSnoozedUntil(4294967295L).build()).build();
+        assertThat(snoozed.size(), is(4));
+        assertThat(snoozed.name(0), is("todo_id"));
+        assertThat(snoozed.value(0), is("bWFudWFsOlRkMDlBQkNERUY"));
+        assertThat(snoozed.name(1), is("status"));
+        assertThat(snoozed.value(1), is("snoozed"));
+        assertThat(snoozed.name(2), is("title"));
+        assertThat(snoozed.value(2), is("Book travel for the offsite"));
+        assertThat(snoozed.name(3), is("date_snoozed_until"));
+        assertThat(snoozed.value(3), is("4294967295"));
     }
 
     @Test

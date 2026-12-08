@@ -181,6 +181,7 @@ import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRe
 import com.slack.api.methods.request.team.profile.TeamProfileGetRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.todos.TodosListRequest;
+import com.slack.api.methods.request.todos.TodosUpdateRequest;
 import com.slack.api.methods.request.tooling.tokens.ToolingTokensRotateRequest;
 import com.slack.api.methods.request.usergroups.*;
 import com.slack.api.methods.request.usergroups.users.UsergroupsUsersListRequest;
@@ -3576,6 +3577,16 @@ public class RequestFormBuilder {
         setIfNotNull("sort_direction", req.getSortDirection(), form);
         setIfNotNull("limit", req.getLimit(), form);
         setIfNotNull("cursor", req.getCursor(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(TodosUpdateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("todo_id", req.getTodoId(), form);
+        setIfNotNull("status", req.getStatus(), form);
+        setIfNotNull("title", req.getTitle(), form);
+        setIfNotNull("date_due", req.getDateDue(), form);
+        setIfNotNull("date_snoozed_until", req.getDateSnoozedUntil(), form);
         return form;
     }
 

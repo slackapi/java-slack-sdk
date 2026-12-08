@@ -511,6 +511,7 @@ public class MethodsRateLimits {
 
         setRateLimitTier(TODOS_CREATE, Tier2);
         setRateLimitTier(TODOS_LIST, Tier3);
+        setRateLimitTier(TODOS_UPDATE, Tier3);
 
         setRateLimitTier(USERGROUPS_CREATE, Tier2);
         setRateLimitTier(USERGROUPS_DISABLE, Tier2);
