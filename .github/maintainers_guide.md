@@ -104,6 +104,31 @@ To use the JAR files from each subproject in your local development environment,
 
 Refer to the [README](https://github.com/slackapi/java-slack-sdk/blob/main/docs/README.md) for details on editing documentation.
 
+### Updating changesets
+
+This project uses [Changesets](https://github.com/changesets/changesets) to track changes and automate the release pull request.
+
+Each changeset describes a change to the SDK and its [semver](http://semver.org/) impact, and a new changeset should be added when updating the SDK with some change that affects developers:
+
+```bash
+npm ci
+npx changeset add
+```
+
+Alternatively, hand-write a file named `.changeset/<anything>.md`, with this format:
+
+```md
+---
+"java-slack-sdk": minor
+---
+
+The `example` method now does something new
+```
+
+The frontmatter key is always `"java-slack-sdk"`; the value is the semver bump level, like `patch`, `minor`, or `major`. The body becomes the changelog entry, so write it for a reader of the release notes.
+
+Updates to documentation, tests, or CI might not require new entries.
+
 ### Releasing
 
 #### Snapshot Release
@@ -114,29 +139,23 @@ These `-SNAPSHOT` versions are intended to be overwritten. This enables develope
 
 #### Stable Release
 
-* From the upstream repository
 * Preparation
-  * `git switch main && git pull origin main`
   * Make sure there are no build failures at https://github.com/slackapi/java-slack-sdk/actions?query=branch%3Amain
-* Set a new version
-  * Run `scripts/set_version.sh (the version)` (e.g., `scripts/set_version.sh 1.0.0`) — requires `gnu-sed` on macOS (`brew install gnu-sed`)
-  * If the signing key changed, update the fingerprint in [`SECURITY.md`](../SECURITY.md#verifying-releases) so the tagged commit has the new fingerprint. This is rare: the release workflow signs with the key saved as the `GPG_KEY` and `GPG_PASSPHRASE` secrets in the `central` environment, so it only changes when someone rotates those secrets
-  * `git add . -v && git commit -m'version (your version here)'`
-  * `git tag v(your version here)`
-  * `git push && git push --tags`
-* Publish to Maven Central
-  * Start and approve the [release workflow](https://github.com/slackapi/java-slack-sdk/actions/workflows/release.yml) using `workflow_dispatch` on `main`
-  * Follow the workflow logs and [publishing](https://central.sonatype.com/publishing/deployments) step with patience to start debugging if errors appear
-* Create a GitHub Release
-  * Open https://github.com/slackapi/java-slack-sdk/releases/new?tag=v${version}
-  * Click the "Generate release notes" button to list changes grouped by the labels in [`.github/release.yml`](./release.yml)
-  * Edit the resulting notes to ensure they have decent messaging that is understandable by non-contributors, but each change should still have its own line
-  * [Look at previous releases](https://github.com/slackapi/java-slack-sdk/releases) and follow their layouts
+* Review the release pull request
+  * Each push to `main` with changesets opens or updates a draft pull request titled `chore: release java-slack-sdk v(the version)`, which runs `scripts/set_version.sh (the version)` and adds the changesets to `CHANGELOG.md`
+  * If the signing key changed, update the fingerprint in [`SECURITY.md`](../SECURITY.md#verifying-releases) on `main` before merging, so the tagged commit has the new fingerprint. This is rare: the release workflow signs with the key saved as the `GPG_KEY` and `GPG_PASSPHRASE` secrets in the `central` environment, so it only changes when someone rotates those secrets
+  * Check that the `CHANGELOG.md` entry is understandable by non-contributors, with each change on its own line. Fix wording in the `.changeset` files on `main`, since each push to `main` rewrites the release pull request
+  * Mark it ready for review, and merge it once approved
+* Merging the release pull request tags `v(the version)` and creates the GitHub Release with its `CHANGELOG.md` section
   * If the signing key changed, announce the new fingerprint in the release notes
+* Publish to Maven Central
+  * Start and approve the [release workflow](https://github.com/slackapi/java-slack-sdk/actions/workflows/release.yml) using `workflow_dispatch` on the `v(the version)` tag
+  * Follow the workflow logs and [publishing](https://central.sonatype.com/publishing/deployments) step with patience to start debugging if errors appear
 * (Slack Internal) Publishing the GitHub Release runs the notify job in the [release workflow](./workflows/release.yml), which posts the release internally. Check that the announcement appears.
 * (Slack Internal) Tweet? Not necessary for patch updates, might be needed for minor updates, definitely needed for
    major updates. Include a link to the GitHub Release(s).
 * Anticipate the next version as a SNAPSHOT
+  * `git switch main && git pull origin main`
   * `scripts/set_version.sh (next patch version)-SNAPSHOT` (e.g., `scripts/set_version.sh 1.0.1-SNAPSHOT`)
   * `git add . -v && git commit -m 'Start next version'`
   * `git push`

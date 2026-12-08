@@ -8,6 +8,12 @@ updates:
     schedule:
       interval: "monthly"
   - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "npm"
     directory: "/docs"
     schedule:
       interval: "monthly"
