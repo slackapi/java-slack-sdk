@@ -17,7 +17,6 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import util.mock_server.MockWebApiServer;
-import util.mock_server.PortProvider;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -49,8 +48,9 @@ public class SocketModeClient_Proxies_Test {
         config.setMethodsEndpointUrlPrefix(webApiServer.getMethodsEndpointPrefix());
 
         // https://github.com/eclipse/jetty.project/blob/jetty-9.2.30.v20200428/examples/embedded/src/main/java/org/eclipse/jetty/embedded/ProxyServer.java
-        proxyServerPort = PortProvider.getPort(SocketModeClient_Proxies_Test.class.getName());
-        proxyServerConnector.setPort(proxyServerPort);
+        // Bind to the loopback address the clients use; port 0 lets the OS assign a free port on start
+        proxyServerConnector.setHost("127.0.0.1");
+        proxyServerConnector.setPort(0);
         proxyServer.addConnector(proxyServerConnector);
         ConnectHandler proxy = new ConnectHandler() {
             @Override
@@ -79,6 +79,7 @@ public class SocketModeClient_Proxies_Test {
         ServletHolder proxyServlet = new ServletHolder(ProxyServlet.class);
         context.addServlet(proxyServlet, "/*");
         proxyServer.start();
+        proxyServerPort = proxyServerConnector.getLocalPort();
 
         config.setProxyUrl("http://127.0.0.1:" + proxyServerPort);
 
