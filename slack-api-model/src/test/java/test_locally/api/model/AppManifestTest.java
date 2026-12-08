@@ -8,6 +8,9 @@ import test_locally.unit.GsonFactory;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
@@ -477,5 +480,208 @@ public class AppManifestTest {
                 .build();
         assertThat(gson.toJson(params), containsString(
                 "\"settings\":{\"is_hosted\":true,\"siws_links\":{\"initiate_uri\":\"https://example.com/siws\"}}"));
+    }
+
+    @Test
+    public void datastoresAndOutgoingDomains() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"drafts\"\n" +
+                "    },\n" +
+                "    \"datastores\": {\n" +
+                "        \"drafts\": {\n" +
+                "            \"primary_key\": \"id\",\n" +
+                "            \"time_to_live_attribute\": \"expire_ts\",\n" +
+                "            \"attributes\": {\n" +
+                "                \"id\": {\"type\": \"string\"},\n" +
+                "                \"tags\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}\n" +
+                "            }\n" +
+                "        }\n" +
+                "    },\n" +
+                "    \"outgoing_domains\": [\"api.example.com\"]\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest manifest = gson.fromJson(json, AppManifest.class);
+        AppManifest.Datastore datastore = manifest.getDatastores().get("drafts");
+        assertThat(datastore.getPrimaryKey(), is("id"));
+        assertThat(datastore.getTimeToLiveAttribute(), is("expire_ts"));
+        assertThat(datastore.getAttributes().get("tags").getItems().get("type"), is("string"));
+        assertThat(manifest.getOutgoingDomains().get(0), is("api.example.com"));
+
+        Map<String, Object> items = new HashMap<>();
+        items.put("type", "string");
+        Map<String, AppManifestParams.DatastoreAttribute> attributes = new LinkedHashMap<>();
+        attributes.put("id", AppManifestParams.DatastoreAttribute.builder().type("string").build());
+        attributes.put("tags", AppManifestParams.DatastoreAttribute.builder().type("array").items(items).build());
+        AppManifestParams params = AppManifestParams.builder()
+                .datastores(Collections.singletonMap("drafts", AppManifestParams.Datastore.builder()
+                        .primaryKey("id")
+                        .timeToLiveAttribute("expire_ts")
+                        .attributes(attributes)
+                        .build()))
+                .outgoingDomains(Collections.singletonList("api.example.com"))
+                .build();
+        assertThat(gson.toJson(params), containsString(
+                "\"datastores\":{\"drafts\":{\"primary_key\":\"id\",\"time_to_live_attribute\":\"expire_ts\",\"attributes\":{\"id\":{\"type\":\"string\"},\"tags\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}}}},\"outgoing_domains\":[\"api.example.com\"]"));
+    }
+
+    @Test
+    public void externalAuthProviders() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"connections\"\n" +
+                "    },\n" +
+                "    \"external_auth_providers\": {\n" +
+                "        \"oauth2\": {\n" +
+                "            \"acme\": {\n" +
+                "                \"provider_type\": \"CUSTOM\",\n" +
+                "                \"options\": {\n" +
+                "                    \"client_id\": \"1234567890\",\n" +
+                "                    \"provider_name\": \"Acme\",\n" +
+                "                    \"authorization_url\": \"https://acme.example.com/oauth/authorize\",\n" +
+                "                    \"token_url\": \"https://acme.example.com/oauth/token\",\n" +
+                "                    \"scope\": [\"profile\"],\n" +
+                "                    \"authorization_url_extras\": {\"prompt\": \"consent\"},\n" +
+                "                    \"identity_config\": {\n" +
+                "                        \"url\": \"https://acme.example.com/userinfo\",\n" +
+                "                        \"account_identifier\": \"$.user.id\",\n" +
+                "                        \"headers\": {\"Accept\": \"application/json\"},\n" +
+                "                        \"body\": {\"fields\": \"id\"},\n" +
+                "                        \"http_method_type\": \"POST\"\n" +
+                "                    },\n" +
+                "                    \"use_pkce\": true,\n" +
+                "                    \"token_url_config\": {\"use_basic_auth_scheme\": true}\n" +
+                "                }\n" +
+                "            },\n" +
+                "            \"google\": {\n" +
+                "                \"provider_type\": \"SLACK_PROVIDED\",\n" +
+                "                \"options\": {\n" +
+                "                    \"client_id\": \"1234567890.apps.googleusercontent.com\",\n" +
+                "                    \"scope\": [\"https://www.googleapis.com/auth/userinfo.email\"],\n" +
+                "                    \"authorization_url_extras\": [],\n" +
+                "                    \"token_url_config\": []\n" +
+                "                }\n" +
+                "            }\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest manifest = gson.fromJson(json, AppManifest.class);
+        AppManifest.OAuth2Provider acme = manifest.getExternalAuthProviders().getOauth2().get("acme");
+        assertThat(acme.getProviderType(), is("CUSTOM"));
+        assertThat(acme.getOptions().getAuthorizationUrlExtras().get("prompt"), is("consent"));
+        assertThat(acme.getOptions().getIdentityConfig().getAccountIdentifier(), is("$.user.id"));
+        assertThat(acme.getOptions().getIdentityConfig().getBody().get("fields"), is("id"));
+        assertThat(acme.getOptions().getIdentityConfig().getHttpMethodType(), is("POST"));
+        assertThat(acme.getOptions().getUsePkce(), is(true));
+        assertThat(acme.getOptions().getTokenUrlConfig().get("use_basic_auth_scheme"), is(true));
+        AppManifest.OAuth2Provider google = manifest.getExternalAuthProviders().getOauth2().get("google");
+        assertThat(google.getProviderType(), is("SLACK_PROVIDED"));
+        assertThat(google.getOptions().getClientId(), is("1234567890.apps.googleusercontent.com"));
+        assertThat(google.getOptions().getTokenUrlConfig().isEmpty(), is(true));
+
+        AppManifestParams params = AppManifestParams.builder()
+                .externalAuthProviders(AppManifestParams.ExternalAuthProviders.builder()
+                        .oauth2(Collections.singletonMap("acme", AppManifestParams.OAuth2Provider.builder()
+                                .providerType("CUSTOM")
+                                .options(AppManifestParams.OAuth2ProviderOptions.builder()
+                                        .clientId("1234567890")
+                                        .scope(Collections.singletonList("profile"))
+                                        .identityConfig(AppManifestParams.IdentityConfig.builder()
+                                                .url("https://acme.example.com/userinfo")
+                                                .accountIdentifier("$.user.id")
+                                                .httpMethodType("GET")
+                                                .build())
+                                        .usePkce(true)
+                                        .tokenUrlConfig(AppManifestParams.TokenUrlConfig.builder()
+                                                .useBasicAuthScheme(false)
+                                                .build())
+                                        .build())
+                                .build()))
+                        .build())
+                .build();
+        assertThat(gson.toJson(params), containsString(
+                "\"external_auth_providers\":{\"oauth2\":{\"acme\":{\"provider_type\":\"CUSTOM\",\"options\":{\"client_id\":\"1234567890\",\"scope\":[\"profile\"],\"identity_config\":{\"url\":\"https://acme.example.com/userinfo\",\"account_identifier\":\"$.user.id\",\"http_method_type\":\"GET\"},\"use_pkce\":true,\"token_url_config\":{\"use_basic_auth_scheme\":false}}}}}"));
+    }
+
+    @Test
+    public void appDirectoryAndCompliance() {
+        String json = "{\n" +
+                "    \"app_directory\": {\n" +
+                "        \"app_directory_categories\": [\"Productivity\", \"Project management\"],\n" +
+                "        \"use_direct_install\": true,\n" +
+                "        \"direct_install_url\": \"https://example.com/slack/install\",\n" +
+                "        \"installation_landing_page\": \"https://example.com/slack\",\n" +
+                "        \"privacy_policy_url\": \"https://example.com/privacy\",\n" +
+                "        \"support_url\": \"https://example.com/support\",\n" +
+                "        \"support_email\": \"support@example.com\",\n" +
+                "        \"supported_languages\": [\"English\", \"Japanese\"],\n" +
+                "        \"pricing\": \"Free\"\n" +
+                "    },\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"listed\"\n" +
+                "    },\n" +
+                "    \"compliance\": {\n" +
+                "        \"fedramp_authorization\": \"Moderate\",\n" +
+                "        \"dod_srg_ilx\": \"IL4\",\n" +
+                "        \"itar_compliant\": \"Yes\"\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest manifest = gson.fromJson(json, AppManifest.class);
+        AppManifest.AppDirectory appDirectory = manifest.getAppDirectory();
+        assertThat(appDirectory.getAppDirectoryCategories().get(1), is("Project management"));
+        assertThat(appDirectory.getUseDirectInstall(), is(true));
+        assertThat(appDirectory.getDirectInstallUrl(), is("https://example.com/slack/install"));
+        assertThat(appDirectory.getInstallationLandingPage(), is("https://example.com/slack"));
+        assertThat(appDirectory.getPrivacyPolicyUrl(), is("https://example.com/privacy"));
+        assertThat(appDirectory.getSupportUrl(), is("https://example.com/support"));
+        assertThat(appDirectory.getSupportEmail(), is("support@example.com"));
+        assertThat(appDirectory.getSupportedLanguages().get(1), is("Japanese"));
+        assertThat(appDirectory.getPricing(), is("Free"));
+        assertThat(manifest.getCompliance().getFedrampAuthorization(), is("Moderate"));
+        assertThat(manifest.getCompliance().getDodSrgIlx(), is("IL4"));
+        assertThat(manifest.getCompliance().getItarCompliant(), is("Yes"));
+
+        AppManifestParams params = AppManifestParams.builder()
+                .appDirectory(AppManifestParams.AppDirectory.builder()
+                        .appDirectoryCategories(Collections.singletonList("Productivity"))
+                        .useDirectInstall(true)
+                        .directInstallUrl("https://example.com/slack/install")
+                        .installationLandingPage("https://example.com/slack")
+                        .privacyPolicyUrl("https://example.com/privacy")
+                        .supportUrl("https://example.com/support")
+                        .supportEmail("support@example.com")
+                        .supportedLanguages(Collections.singletonList("English"))
+                        .pricing("Free")
+                        .build())
+                .compliance(AppManifestParams.Compliance.builder()
+                        .fedrampAuthorization("Moderate")
+                        .dodSrgIlx("IL4")
+                        .itarCompliant("Yes")
+                        .build())
+                .build();
+        String paramsJson = gson.toJson(params);
+        assertThat(paramsJson, containsString(
+                "\"app_directory\":{\"app_directory_categories\":[\"Productivity\"],\"use_direct_install\":true,\"direct_install_url\":\"https://example.com/slack/install\",\"installation_landing_page\":\"https://example.com/slack\",\"privacy_policy_url\":\"https://example.com/privacy\",\"support_url\":\"https://example.com/support\",\"support_email\":\"support@example.com\",\"supported_languages\":[\"English\"],\"pricing\":\"Free\"}"));
+        assertThat(paramsJson, containsString("\"compliance\":{\"fedramp_authorization\":\"Moderate\",\"dod_srg_ilx\":\"IL4\",\"itar_compliant\":\"Yes\"}"));
+    }
+
+    @Test
+    public void positionalConstructors() {
+        AppManifest manifest = new AppManifest(null,
+                AppManifest.DisplayInformation.builder().name("positional").build(), null, null, null,
+                Collections.singletonMap("sample", AppManifest.Function.builder().title("Sample").build()));
+        assertThat(manifest.getDisplayInformation().getName(), is("positional"));
+        assertThat(manifest.getFunctions().get("sample").getTitle(), is("Sample"));
+
+        AppManifestParams params = new AppManifestParams(null,
+                AppManifestParams.DisplayInformation.builder().name("positional").build(), null, null, null,
+                Collections.singletonMap("sample", AppManifestParams.Function.builder().title("Sample").build()));
+        assertThat(params.getDisplayInformation().getName(), is("positional"));
+        assertThat(params.getFunctions().get("sample").getTitle(), is("Sample"));
     }
 }

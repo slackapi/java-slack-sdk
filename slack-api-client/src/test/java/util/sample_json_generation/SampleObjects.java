@@ -457,6 +457,52 @@ public class SampleObjects {
         Functions.put("Fn0000000000_", f);
     }
 
+    public static Map<String, AppManifest.Datastore> Datastores = new HashMap<>();
+
+    static {
+        Map<String, Object> loose = new HashMap<>();
+        loose.put("key", "");
+        loose.put("key_", "");
+        AppManifest.DatastoreAttribute attribute = initProperties(AppManifest.DatastoreAttribute.builder()
+                .items(loose)
+                .properties(loose)
+                .build());
+        Map<String, AppManifest.DatastoreAttribute> attributes = new HashMap<>();
+        attributes.put("attribute", attribute);
+        attributes.put("attribute_", attribute);
+        AppManifest.Datastore datastore = initProperties(AppManifest.Datastore.builder()
+                .attributes(attributes)
+                .build());
+        Datastores.put("datastore", datastore);
+        Datastores.put("datastore_", datastore);
+    }
+
+    public static AppManifest.ExternalAuthProviders ExternalAuthProviders;
+
+    static {
+        Map<String, Object> loose = new HashMap<>();
+        loose.put("key", "");
+        loose.put("key_", "");
+        AppManifest.OAuth2ProviderOptions options = initProperties(AppManifest.OAuth2ProviderOptions.builder()
+                .scope(Arrays.asList(""))
+                .authorizationUrlExtras(loose)
+                .identityConfig(initProperties(AppManifest.IdentityConfig.builder()
+                        .headers(loose)
+                        .body(loose)
+                        .build()))
+                .tokenUrlConfig(loose)
+                .build());
+        AppManifest.OAuth2Provider provider = initProperties(AppManifest.OAuth2Provider.builder()
+                .options(options)
+                .build());
+        Map<String, AppManifest.OAuth2Provider> oauth2 = new HashMap<>();
+        oauth2.put("provider", provider);
+        oauth2.put("provider_", provider);
+        ExternalAuthProviders = AppManifest.ExternalAuthProviders.builder()
+                .oauth2(oauth2)
+                .build();
+    }
+
     public static Map<String, AppManifest.McpServer> McpServers = new HashMap<>();
 
     static {
@@ -472,6 +518,10 @@ public class SampleObjects {
 
     public static AppManifest AppManifestObject = initProperties(AppManifest.builder()
             .metadata(initProperties(AppManifest.Metadata.builder().build()))
+            .appDirectory(initProperties(AppManifest.AppDirectory.builder()
+                    .appDirectoryCategories(Arrays.asList(""))
+                    .supportedLanguages(Arrays.asList(""))
+                    .build()))
             .displayInformation(initProperties(AppManifest.DisplayInformation.builder().build()))
             .features(initProperties(AppManifest.Features.builder()
                     .agentView(initProperties(AppManifest.AgentView.builder()
@@ -522,6 +572,10 @@ public class SampleObjects {
                     .redirectUrls(Arrays.asList(""))
                     .build()))
             .functions(Functions)
+            .datastores(Datastores)
+            .outgoingDomains(Arrays.asList(""))
+            .externalAuthProviders(ExternalAuthProviders)
+            .compliance(initProperties(AppManifest.Compliance.builder().build()))
             .mcpServers(McpServers)
             .build());
 

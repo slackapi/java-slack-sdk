@@ -14,13 +14,24 @@ public class AppManifest {
 
     @SerializedName("_metadata")
     private Metadata metadata;
+    private AppDirectory appDirectory;
     private DisplayInformation displayInformation;
     private Settings settings;
     private Features features;
     private OAuthConfig oauthConfig;
     // Automation platform: remote functions
     private Map<String, Function> functions;
+    private Map<String, Datastore> datastores;
+    private List<String> outgoingDomains;
+    private ExternalAuthProviders externalAuthProviders;
+    private Compliance compliance;
     private Map<String, McpServer> mcpServers;
+
+    public AppManifest(Metadata metadata, DisplayInformation displayInformation, Settings settings,
+            Features features, OAuthConfig oauthConfig, Map<String, Function> functions) {
+        this(metadata, null, displayInformation, settings, features, oauthConfig, functions,
+                null, null, null, null, null);
+    }
 
     @Data
     @Builder
@@ -29,6 +40,22 @@ public class AppManifest {
     public static class Metadata {
         private Integer majorVersion;
         private Integer minorVersion;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class AppDirectory {
+        private List<String> appDirectoryCategories;
+        private Boolean useDirectInstall;
+        private String directInstallUrl;
+        private String installationLandingPage;
+        private String privacyPolicyUrl;
+        private String supportUrl;
+        private String supportEmail;
+        private List<String> supportedLanguages;
+        private String pricing;
     }
 
     @Data
@@ -323,6 +350,81 @@ public class AppManifest {
         private Integer maxLength; // type: string
         private Integer minimum; // type: number
         private Integer maximum; // type: number
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Datastore {
+        private String primaryKey;
+        private String timeToLiveAttribute;
+        private Map<String, DatastoreAttribute> attributes;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class DatastoreAttribute {
+        private String type;
+        private Map<String, Object> items;
+        private Map<String, Object> properties;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ExternalAuthProviders {
+        private Map<String, OAuth2Provider> oauth2;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class OAuth2Provider {
+        private String providerType;
+        private OAuth2ProviderOptions options;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class OAuth2ProviderOptions {
+        private String clientId;
+        private String providerName;
+        private String authorizationUrl;
+        private String tokenUrl;
+        private List<String> scope;
+        private Map<String, Object> authorizationUrlExtras;
+        private IdentityConfig identityConfig;
+        private Boolean usePkce;
+        private Map<String, Object> tokenUrlConfig;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class IdentityConfig {
+        private String url;
+        private String accountIdentifier;
+        private Map<String, Object> headers;
+        private Map<String, Object> body;
+        private String httpMethodType;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Compliance {
+        private String fedrampAuthorization;
+        private String dodSrgIlx;
+        private String itarCompliant;
     }
 
     @Data

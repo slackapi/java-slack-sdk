@@ -5,6 +5,21 @@
       "major_version": 123,
       "minor_version": 123
     },
+    "app_directory": {
+      "app_directory_categories": [
+        ""
+      ],
+      "use_direct_install": false,
+      "direct_install_url": "",
+      "installation_landing_page": "",
+      "privacy_policy_url": "",
+      "support_url": "",
+      "support_email": "",
+      "supported_languages": [
+        ""
+      ],
+      "pricing": ""
+    },
     "display_information": {
       "name": "",
       "long_description": "",
@@ -282,6 +297,144 @@
           }
         }
       }
+    },
+    "datastores": {
+      "datastore": {
+        "primary_key": "",
+        "time_to_live_attribute": "",
+        "attributes": {
+          "attribute": {
+            "type": "",
+            "items": {
+              "key": "",
+              "key_": ""
+            },
+            "properties": {
+              "key": "",
+              "key_": ""
+            }
+          },
+          "attribute_": {
+            "type": "",
+            "items": {
+              "key": "",
+              "key_": ""
+            },
+            "properties": {
+              "key": "",
+              "key_": ""
+            }
+          }
+        }
+      },
+      "datastore_": {
+        "primary_key": "",
+        "time_to_live_attribute": "",
+        "attributes": {
+          "attribute": {
+            "type": "",
+            "items": {
+              "key": "",
+              "key_": ""
+            },
+            "properties": {
+              "key": "",
+              "key_": ""
+            }
+          },
+          "attribute_": {
+            "type": "",
+            "items": {
+              "key": "",
+              "key_": ""
+            },
+            "properties": {
+              "key": "",
+              "key_": ""
+            }
+          }
+        }
+      }
+    },
+    "outgoing_domains": [
+      ""
+    ],
+    "external_auth_providers": {
+      "oauth2": {
+        "provider": {
+          "provider_type": "",
+          "options": {
+            "client_id": "",
+            "provider_name": "",
+            "authorization_url": "",
+            "token_url": "",
+            "scope": [
+              ""
+            ],
+            "authorization_url_extras": {
+              "key": "",
+              "key_": ""
+            },
+            "identity_config": {
+              "url": "",
+              "account_identifier": "",
+              "headers": {
+                "key": "",
+                "key_": ""
+              },
+              "body": {
+                "key": "",
+                "key_": ""
+              },
+              "http_method_type": ""
+            },
+            "use_pkce": false,
+            "token_url_config": {
+              "key": "",
+              "key_": ""
+            }
+          }
+        },
+        "provider_": {
+          "provider_type": "",
+          "options": {
+            "client_id": "",
+            "provider_name": "",
+            "authorization_url": "",
+            "token_url": "",
+            "scope": [
+              ""
+            ],
+            "authorization_url_extras": {
+              "key": "",
+              "key_": ""
+            },
+            "identity_config": {
+              "url": "",
+              "account_identifier": "",
+              "headers": {
+                "key": "",
+                "key_": ""
+              },
+              "body": {
+                "key": "",
+                "key_": ""
+              },
+              "http_method_type": ""
+            },
+            "use_pkce": false,
+            "token_url_config": {
+              "key": "",
+              "key_": ""
+            }
+          }
+        }
+      }
+    },
+    "compliance": {
+      "fedramp_authorization": "",
+      "dod_srg_ilx": "",
+      "itar_compliant": ""
     },
     "mcp_servers": {
       "mcp_server": {
