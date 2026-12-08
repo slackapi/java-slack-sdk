@@ -146,11 +146,10 @@ These `-SNAPSHOT` versions are intended to be overwritten. This enables develope
   * If the signing key changed, update the fingerprint in [`SECURITY.md`](../SECURITY.md#verifying-releases) on `main` before merging, so the tagged commit has the new fingerprint. This is rare: the release workflow signs with the key saved as the `GPG_KEY` and `GPG_PASSPHRASE` secrets in the `central` environment, so it only changes when someone rotates those secrets
   * Check that the `CHANGELOG.md` entry is understandable by non-contributors, with each change on its own line. Fix wording in the `.changeset` files on `main`, since each push to `main` rewrites the release pull request
   * Mark it ready for review, and merge it once approved
-* Merging the release pull request tags `v(the version)` and creates the GitHub Release with its `CHANGELOG.md` section
+* Merging the release pull request starts the [release workflow](https://github.com/slackapi/java-slack-sdk/actions/workflows/release.yml) on `main`
+  * Approve the `central` deployment to publish to Maven Central. Follow the workflow logs and [publishing](https://central.sonatype.com/publishing/deployments) step with patience to start debugging if errors appear
+  * Once published, the workflow tags `v(the version)` and creates the GitHub Release with its `CHANGELOG.md` section
   * If the signing key changed, announce the new fingerprint in the release notes
-* Publish to Maven Central
-  * Start and approve the [release workflow](https://github.com/slackapi/java-slack-sdk/actions/workflows/release.yml) using `workflow_dispatch` on the `v(the version)` tag
-  * Follow the workflow logs and [publishing](https://central.sonatype.com/publishing/deployments) step with patience to start debugging if errors appear
 * (Slack Internal) Publishing the GitHub Release runs the notify job in the [release workflow](./workflows/release.yml), which posts the release internally. Check that the announcement appears.
 * (Slack Internal) Tweet? Not necessary for patch updates, might be needed for minor updates, definitely needed for
    major updates. Include a link to the GitHub Release(s).
