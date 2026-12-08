@@ -35,7 +35,7 @@ public class GsonAppContextEntityValueFactory
         if (failOnUnknownProperties) {
             throw new JsonParseException("The app context entity value (" + json + ") is unsupported.");
         }
-        return new AppContext.EntityValue();
+        return null;
     }
 
     @Override

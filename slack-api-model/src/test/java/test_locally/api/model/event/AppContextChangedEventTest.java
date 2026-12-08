@@ -93,7 +93,8 @@ public class AppContextChangedEventTest {
         AppContextChangedEvent event = GsonFactory.createSnakeCaseWithoutUnknownPropertyDetection(false)
                 .fromJson(json, AppContextChangedEvent.class);
         assertThat(event.getContext().getEntities().get(0).getType(), is("slack#/types/channel_id"));
-        assertThat(event.getContext().getEntities().get(0).getValue().getStringValue(), is(nullValue()));
+        assertThat(event.getContext().getEntities().get(0).getValue(), is(nullValue()));
+        assertThat(GsonFactory.createSnakeCase().toJson(event.getContext().getEntities().get(0)), is("{\"type\":\"slack#/types/channel_id\"}"));
         assertThrows(JsonParseException.class, () -> GsonFactory.createSnakeCaseWithoutUnknownPropertyDetection(true)
                 .fromJson(json, AppContextChangedEvent.class));
     }
