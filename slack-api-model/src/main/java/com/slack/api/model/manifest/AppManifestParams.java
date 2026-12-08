@@ -55,6 +55,7 @@ public class AppManifestParams {
         private Boolean tokenRotationEnabled;
         // Automation platform
         private String functionRuntime;
+        private Boolean isMcpEnabled;
     }
 
     @Data
@@ -213,6 +214,7 @@ public class AppManifestParams {
 
     // Automation platform
     private Map<String, Function> functions;
+    private Map<String, McpServer> mcpServers;
 
     @Data
     @Builder
@@ -257,5 +259,17 @@ public class AppManifestParams {
         private Integer minimum; // type: number
         private Integer maximum; // type: number
     }
-}
 
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class McpServer {
+        private String authProviderKey;
+        private String authType;
+        private String description;
+        private Map<String, String> headers;
+        private String iconEmoji;
+        private String url;
+    }
+}
