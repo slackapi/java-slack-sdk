@@ -13,6 +13,8 @@ import com.slack.api.methods.response.canvases.CanvasesCreateResponse;
 import com.slack.api.methods.response.chat.ChatPostMessageResponse;
 import com.slack.api.methods.response.conversations.ConversationsCreateResponse;
 import com.slack.api.methods.response.conversations.ConversationsInfoResponse;
+import com.slack.api.methods.response.files.FilesUploadV2Response;
+import com.slack.api.methods.response.slack_lists.SlackListsCreateResponse;
 import com.slack.api.model.canvas.CanvasDocumentContent;
 import config.Constants;
 import config.SlackTestConfig;
@@ -21,7 +23,10 @@ import org.junit.AfterClass;
 import org.junit.Test;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
@@ -52,7 +57,7 @@ public class agents_conversations_Test {
     // channel we create and own for this run. Those operations may return an error against a non-code channel rather
     // than ok=true, so we assert only that each call round-trips a non-null response rather than requiring ok=true.
     @Test
-    public void createExerciseAndArchiveCodeChannel() throws IOException, SlackApiException {
+    public void createExerciseAndArchiveCodeChannel() throws IOException, SlackApiException, InterruptedException {
         assumeNotNull(botToken);
         MethodsClient client = slack.methods(botToken);
 
@@ -78,6 +83,9 @@ public class agents_conversations_Test {
         assertThat(canvas.getError(), is(nullValue()));
         String canvasId = canvas.getCanvasId();
         assertThat(canvasId, is(notNullValue()));
+
+        // The HTML file and list created below, deleted at the end.
+        List<String> createdFileIds = new ArrayList<>();
 
         final String viewKey = "agents-conversations-remote-test-view";
 
@@ -139,6 +147,45 @@ public class agents_conversations_Test {
                     .name("Plan")
                     .canvasId(canvasId)), is(notNullValue()));
 
+            // An HTML file the bot uploads, to attach as a view by file_id.
+            FilesUploadV2Response htmlFile = client.filesUploadV2(r -> r
+                    .filename("coverage.html")
+                    .content("<!doctype html><html><head></head><body></body></html>"));
+            assertThat(htmlFile.getError(), is(nullValue()));
+            String htmlFileId = htmlFile.getFile().getId();
+            createdFileIds.add(htmlFileId);
+
+            // setView: attach the uploaded HTML file as an html view, by file_id instead of content. The call returns
+            // file_not_ready while the upload is still processing, and is safe to repeat.
+            AgentsConversationsSetViewResponse fileView = null;
+            for (int attempt = 0; attempt < 10; attempt++) {
+                fileView = client.agentsConversationsSetView(r -> r
+                        .channelId(codeChannelId)
+                        .viewKey(viewKey + "-file")
+                        .fileId(htmlFileId));
+                if (!"file_not_ready".equals(fileView.getError())) {
+                    break;
+                }
+                Thread.sleep(1_000L);
+            }
+            assertThat(fileView.getError(), is(nullValue()));
+            assertThat(fileView.getFileId(), is(htmlFileId));
+
+            // A Slack List the bot creates, to attach as a list-type view.
+            SlackListsCreateResponse list = client.slackListsCreate(r -> r
+                    .name("agents.conversations remote test list"));
+            assertThat(list.getError(), is(nullValue()));
+            String listId = list.getListId();
+            createdFileIds.add(listId);
+
+            // setView: attach the list as a list-type view.
+            AgentsConversationsSetViewResponse listView = client.agentsConversationsSetView(r -> r
+                    .channelId(codeChannelId)
+                    .type("list")
+                    .listId(listId));
+            assertThat(listView.getError(), is(nullValue()));
+            assertThat(listView.getListId(), is(listId));
+
             // listViews: list the views attached to the code channel.
             assertThat(client.agentsConversationsListViews(r -> r
                     .channelId(codeChannelId)), is(notNullValue()));
@@ -191,8 +238,18 @@ public class agents_conversations_Test {
             assertThat(client.agentsConversationsArchive(r -> r
                     .channelId(codeChannelId)), is(notNullValue()));
         } finally {
-            // Clean up the standalone canvas we created for this run, even if an assertion above failed.
-            assertThat(client.canvasesDelete(r -> r.canvasId(canvasId)).getError(), is(nullValue()));
+            // Clean up the standalone canvas, HTML file and list we created for this run, even if an assertion above
+            // failed. Every delete runs before any is asserted, so one failure doesn't leak the rest.
+            String canvasDeleteError = client.canvasesDelete(r -> r.canvasId(canvasId)).getError();
+            List<String> fileDeleteErrors = new ArrayList<>();
+            for (String fileId : createdFileIds) {
+                String fileDeleteError = client.filesDelete(r -> r.file(fileId)).getError();
+                if (fileDeleteError != null) {
+                    fileDeleteErrors.add(fileId + ": " + fileDeleteError);
+                }
+            }
+            assertThat(canvasDeleteError, is(nullValue()));
+            assertThat(fileDeleteErrors, is(Collections.emptyList()));
         }
     }
 }
