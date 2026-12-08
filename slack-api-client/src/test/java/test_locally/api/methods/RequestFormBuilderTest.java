@@ -23,6 +23,7 @@ import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSets
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsRemoveRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.team.TeamInfoRequest;
+import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.users.profile.UsersProfileSetRequest;
 import com.slack.api.model.Attachment;
 import com.slack.api.model.CallParticipant;
@@ -229,6 +230,27 @@ public class RequestFormBuilderTest {
             assertThat(form.name(0), is("include_slackbot_availability"));
             assertThat(form.value(0), is(include ? "1" : "0"));
         }
+    }
+
+    @Test
+    public void todosCreateFreeTextAndMessage() {
+        FormBody freeText = RequestFormBuilder.toForm(TodosCreateRequest.builder()
+                .title("Book travel for the offsite")
+                .dateDue(4294967295L).build()).build();
+        assertThat(freeText.size(), is(2));
+        assertThat(freeText.name(0), is("title"));
+        assertThat(freeText.value(0), is("Book travel for the offsite"));
+        assertThat(freeText.name(1), is("date_due"));
+        assertThat(freeText.value(1), is("4294967295"));
+
+        FormBody message = RequestFormBuilder.toForm(TodosCreateRequest.builder()
+                .channelId("C0123456789")
+                .messageTs("1752969600.000200").build()).build();
+        assertThat(message.size(), is(2));
+        assertThat(message.name(0), is("channel_id"));
+        assertThat(message.value(0), is("C0123456789"));
+        assertThat(message.name(1), is("message_ts"));
+        assertThat(message.value(1), is("1752969600.000200"));
     }
 
     @Test

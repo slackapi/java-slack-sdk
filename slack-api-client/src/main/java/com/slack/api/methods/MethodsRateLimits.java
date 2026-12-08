@@ -509,6 +509,8 @@ public class MethodsRateLimits {
         setRateLimitTier(TEAM_EXTERNAL_TEAMS_LIST, Tier2);
         setRateLimitTier(TEAM_EXTERNAL_TEAMS_DISCONNECT, Tier1);
 
+        setRateLimitTier(TODOS_CREATE, Tier2);
+
         setRateLimitTier(USERGROUPS_CREATE, Tier2);
         setRateLimitTier(USERGROUPS_DISABLE, Tier2);
         setRateLimitTier(USERGROUPS_ENABLE, Tier2);
