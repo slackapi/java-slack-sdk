@@ -794,6 +794,12 @@ public class Methods {
     public static final String TEAM_PROFILE_GET = "team.profile.get";
 
     // ------------------------------
+    // todos
+    // ------------------------------
+
+    public static final String TODOS_CREATE = "todos.create";
+
+    // ------------------------------
     // usergroups
     // ------------------------------
 
