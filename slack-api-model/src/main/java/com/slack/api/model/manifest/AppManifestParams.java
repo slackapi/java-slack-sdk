@@ -413,10 +413,20 @@ public class AppManifestParams {
         private String authorizationUrl;
         private String tokenUrl;
         private List<String> scope;
+        private Map<String, ScopeGroup> scopeGroups;
         private Map<String, Object> authorizationUrlExtras;
         private IdentityConfig identityConfig;
         private Boolean usePkce;
+        private Boolean useAppAwareRedirectCallback;
         private TokenUrlConfig tokenUrlConfig;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ScopeGroup {
+        private List<String> scope;
     }
 
     @Data

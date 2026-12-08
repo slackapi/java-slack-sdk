@@ -589,12 +589,16 @@ public class AppManifestTest {
                                 .options(AppManifestParams.OAuth2ProviderOptions.builder()
                                         .clientId("1234567890")
                                         .scope(Collections.singletonList("profile"))
+                                        .scopeGroups(Collections.singletonMap("admin", AppManifestParams.ScopeGroup.builder()
+                                                .scope(Collections.singletonList("admin"))
+                                                .build()))
                                         .identityConfig(AppManifestParams.IdentityConfig.builder()
                                                 .url("https://acme.example.com/userinfo")
                                                 .accountIdentifier("$.user.id")
                                                 .httpMethodType("GET")
                                                 .build())
                                         .usePkce(true)
+                                        .useAppAwareRedirectCallback(true)
                                         .tokenUrlConfig(AppManifestParams.TokenUrlConfig.builder()
                                                 .useBasicAuthScheme(false)
                                                 .build())
@@ -603,7 +607,7 @@ public class AppManifestTest {
                         .build())
                 .build();
         assertThat(gson.toJson(params), containsString(
-                "\"external_auth_providers\":{\"oauth2\":{\"acme\":{\"provider_type\":\"CUSTOM\",\"options\":{\"client_id\":\"1234567890\",\"scope\":[\"profile\"],\"identity_config\":{\"url\":\"https://acme.example.com/userinfo\",\"account_identifier\":\"$.user.id\",\"http_method_type\":\"GET\"},\"use_pkce\":true,\"token_url_config\":{\"use_basic_auth_scheme\":false}}}}}"));
+                "\"external_auth_providers\":{\"oauth2\":{\"acme\":{\"provider_type\":\"CUSTOM\",\"options\":{\"client_id\":\"1234567890\",\"scope\":[\"profile\"],\"scope_groups\":{\"admin\":{\"scope\":[\"admin\"]}},\"identity_config\":{\"url\":\"https://acme.example.com/userinfo\",\"account_identifier\":\"$.user.id\",\"http_method_type\":\"GET\"},\"use_pkce\":true,\"use_app_aware_redirect_callback\":true,\"token_url_config\":{\"use_basic_auth_scheme\":false}}}}}"));
     }
 
     @Test
