@@ -17,6 +17,10 @@ public class TeamPreferencesListResponse implements SlackApiTextResponse {
     private transient Map<String, List<String>> httpResponseHeaders;
 
     private Integer msgEditWindowMins;
+    /**
+     * @deprecated No longer returned since August 2025: https://docs.slack.dev/changelog/2025/08/26/field-deprecation
+     */
+    @Deprecated
     private Boolean allowMessageDeletion;
     private Boolean displayRealNames;
     private String disableFileUploads; // "allow_all"
