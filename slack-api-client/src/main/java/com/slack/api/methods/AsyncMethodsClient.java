@@ -1084,13 +1084,13 @@ public interface AsyncMethodsClient {
     // ------------------------------
 
     /**
-     * @deprecated Use agentsSessionsSetStatus instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration
+     * @deprecated Use {@link #agentsSessionsSetStatus(AgentsSessionsSetStatusRequest)} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
      */
     @Deprecated
     CompletableFuture<AssistantThreadsSetStatusResponse> assistantThreadsSetStatus(AssistantThreadsSetStatusRequest req);
 
     /**
-     * @deprecated Use agentsSessionsSetStatus instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration
+     * @deprecated Use {@link #agentsSessionsSetStatus(AgentsSessionsSetStatusRequest)} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
      */
     @Deprecated
     CompletableFuture<AssistantThreadsSetStatusResponse> assistantThreadsSetStatus(RequestConfigurator<AssistantThreadsSetStatusRequest.AssistantThreadsSetStatusRequestBuilder> req);
@@ -1100,13 +1100,13 @@ public interface AsyncMethodsClient {
     CompletableFuture<AssistantThreadsSetSuggestedPromptsResponse> assistantThreadsSetSuggestedPrompts(RequestConfigurator<AssistantThreadsSetSuggestedPromptsRequest.AssistantThreadsSetSuggestedPromptsRequestBuilder> req);
 
     /**
-     * @deprecated Use agentsSessionsRename instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration
+     * @deprecated Use {@link #agentsSessionsRename(AgentsSessionsRenameRequest)} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
      */
     @Deprecated
     CompletableFuture<AssistantThreadsSetTitleResponse> assistantThreadsSetTitle(AssistantThreadsSetTitleRequest req);
 
     /**
-     * @deprecated Use agentsSessionsRename instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration
+     * @deprecated Use {@link #agentsSessionsRename(AgentsSessionsRenameRequest)} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
      */
     @Deprecated
     CompletableFuture<AssistantThreadsSetTitleResponse> assistantThreadsSetTitle(RequestConfigurator<AssistantThreadsSetTitleRequest.AssistantThreadsSetTitleRequestBuilder> req);
@@ -1819,42 +1819,42 @@ public interface AsyncMethodsClient {
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use todosCreate instead.
+     * Use {@link #todosCreate(TodosCreateRequest)} instead.
      */
     @Deprecated
     CompletableFuture<StarsAddResponse> starsAdd(StarsAddRequest req);
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use todosCreate instead.
+     * Use {@link #todosCreate(TodosCreateRequest)} instead.
      */
     @Deprecated
     CompletableFuture<StarsAddResponse> starsAdd(RequestConfigurator<StarsAddRequest.StarsAddRequestBuilder> req);
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use todosList instead.
+     * Use {@link #todosList(TodosListRequest)} instead.
      */
     @Deprecated
     CompletableFuture<StarsListResponse> starsList(StarsListRequest req);
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use todosList instead.
+     * Use {@link #todosList(TodosListRequest)} instead.
      */
     @Deprecated
     CompletableFuture<StarsListResponse> starsList(RequestConfigurator<StarsListRequest.StarsListRequestBuilder> req);
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use todosUpdate to mark a to-do completed instead.
+     * Use {@link #todosUpdate(TodosUpdateRequest)} to mark a to-do completed instead.
      */
     @Deprecated
     CompletableFuture<StarsRemoveResponse> starsRemove(StarsRemoveRequest req);
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use todosUpdate to mark a to-do completed instead.
+     * Use {@link #todosUpdate(TodosUpdateRequest)} to mark a to-do completed instead.
      */
     @Deprecated
     CompletableFuture<StarsRemoveResponse> starsRemove(RequestConfigurator<StarsRemoveRequest.StarsRemoveRequestBuilder> req);

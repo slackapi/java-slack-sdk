@@ -347,13 +347,13 @@ public class Methods {
     // ------------------------------
 
     /**
-     * @deprecated Use AGENTS_SESSIONS_SET_STATUS instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration
+     * @deprecated Use {@link #AGENTS_SESSIONS_SET_STATUS} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
      */
     @Deprecated
     public static final String ASSISTANT_THREADS_SET_STATUS = "assistant.threads.setStatus";
     public static final String ASSISTANT_THREADS_SET_SUGGESTED_PROMPTS = "assistant.threads.setSuggestedPrompts";
     /**
-     * @deprecated Use AGENTS_SESSIONS_RENAME instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration
+     * @deprecated Use {@link #AGENTS_SESSIONS_RENAME} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
      */
     @Deprecated
     public static final String ASSISTANT_THREADS_SET_TITLE = "assistant.threads.setTitle";
@@ -780,19 +780,19 @@ public class Methods {
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use TODOS_CREATE instead.
+     * Use {@link #TODOS_CREATE} instead.
      */
     @Deprecated
     public static final String STARS_ADD = "stars.add";
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use TODOS_LIST instead.
+     * Use {@link #TODOS_LIST} instead.
      */
     @Deprecated
     public static final String STARS_LIST = "stars.list";
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use TODOS_UPDATE to mark a to-do completed instead.
+     * Use {@link #TODOS_UPDATE} to mark a to-do completed instead.
      */
     @Deprecated
     public static final String STARS_REMOVE = "stars.remove";

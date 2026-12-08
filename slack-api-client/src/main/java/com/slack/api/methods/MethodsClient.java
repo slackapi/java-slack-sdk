@@ -1588,14 +1588,14 @@ public interface MethodsClient {
     // ------------------------------
 
     /**
-     * @deprecated Use agentsSessionsSetStatus instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration
+     * @deprecated Use {@link #agentsSessionsSetStatus(AgentsSessionsSetStatusRequest)} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
      */
     @Deprecated
     AssistantThreadsSetStatusResponse assistantThreadsSetStatus(AssistantThreadsSetStatusRequest req)
             throws IOException, SlackApiException;
 
     /**
-     * @deprecated Use agentsSessionsSetStatus instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration
+     * @deprecated Use {@link #agentsSessionsSetStatus(AgentsSessionsSetStatusRequest)} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
      */
     @Deprecated
     AssistantThreadsSetStatusResponse assistantThreadsSetStatus(
@@ -1610,14 +1610,14 @@ public interface MethodsClient {
             throws IOException, SlackApiException;
 
     /**
-     * @deprecated Use agentsSessionsRename instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration
+     * @deprecated Use {@link #agentsSessionsRename(AgentsSessionsRenameRequest)} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
      */
     @Deprecated
     AssistantThreadsSetTitleResponse assistantThreadsSetTitle(AssistantThreadsSetTitleRequest req)
             throws IOException, SlackApiException;
 
     /**
-     * @deprecated Use agentsSessionsRename instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration
+     * @deprecated Use {@link #agentsSessionsRename(AgentsSessionsRenameRequest)} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
      */
     @Deprecated
     AssistantThreadsSetTitleResponse assistantThreadsSetTitle(
@@ -3004,14 +3004,14 @@ public interface MethodsClient {
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use todosCreate instead.
+     * Use {@link #todosCreate(TodosCreateRequest)} instead.
      */
     @Deprecated
     StarsAddResponse starsAdd(StarsAddRequest req) throws IOException, SlackApiException;
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use todosCreate instead.
+     * Use {@link #todosCreate(TodosCreateRequest)} instead.
      */
     @Deprecated
     StarsAddResponse starsAdd(RequestConfigurator<StarsAddRequest.StarsAddRequestBuilder> req)
@@ -3019,14 +3019,14 @@ public interface MethodsClient {
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use todosList instead.
+     * Use {@link #todosList(TodosListRequest)} instead.
      */
     @Deprecated
     StarsListResponse starsList(StarsListRequest req) throws IOException, SlackApiException;
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use todosList instead.
+     * Use {@link #todosList(TodosListRequest)} instead.
      */
     @Deprecated
     StarsListResponse starsList(RequestConfigurator<StarsListRequest.StarsListRequestBuilder> req)
@@ -3034,14 +3034,14 @@ public interface MethodsClient {
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use todosUpdate to mark a to-do completed instead.
+     * Use {@link #todosUpdate(TodosUpdateRequest)} to mark a to-do completed instead.
      */
     @Deprecated
     StarsRemoveResponse starsRemove(StarsRemoveRequest req) throws IOException, SlackApiException;
 
     /**
      * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
-     * Use todosUpdate to mark a to-do completed instead.
+     * Use {@link #todosUpdate(TodosUpdateRequest)} to mark a to-do completed instead.
      */
     @Deprecated
     StarsRemoveResponse starsRemove(RequestConfigurator<StarsRemoveRequest.StarsRemoveRequestBuilder> req)
