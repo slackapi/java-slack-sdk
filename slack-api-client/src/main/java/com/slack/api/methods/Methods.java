@@ -778,8 +778,23 @@ public class Methods {
     // stars
     // ------------------------------
 
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use TODOS_CREATE instead.
+     */
+    @Deprecated
     public static final String STARS_ADD = "stars.add";
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use TODOS_LIST instead.
+     */
+    @Deprecated
     public static final String STARS_LIST = "stars.list";
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use TODOS_UPDATE to mark a to-do completed instead.
+     */
+    @Deprecated
     public static final String STARS_REMOVE = "stars.remove";
     // ------------------------------
     // team
