@@ -466,7 +466,8 @@
       "mcp_slack_update_todo_tool_called",
       "mcp_slack_delete_developer_app_tool_called",
       "mcp_slack_find_salesforce_record_tool_called",
-      "mcp_slack_find_salesforce_channel_tool_called"
+      "mcp_slack_find_salesforce_channel_tool_called",
+      "mcp_slack_list_workspaces_tool_called"
     ],
     "user": [
       "custom_tos_accepted",
@@ -1043,7 +1044,8 @@
       "salesforce_record_updated",
       "salesforce_record_deleted",
       "salesforce_record_transferred",
-      "salesforce_org_slackbot_rules_kept_on_disconnect"
+      "salesforce_org_slackbot_rules_kept_on_disconnect",
+      "salesforce_org_slackbot_rules_reset"
     ]
   }
 }
