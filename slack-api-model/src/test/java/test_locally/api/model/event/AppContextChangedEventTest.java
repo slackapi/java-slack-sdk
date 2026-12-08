@@ -67,6 +67,17 @@ public class AppContextChangedEventTest {
     }
 
     @Test
+    public void deserialize_empty_context() {
+        String json = "{\n" +
+                "    \"type\": \"app_context_changed\",\n" +
+                "    \"context\": {}\n" +
+                "}";
+        AppContextChangedEvent event = GsonFactory.createSnakeCase().fromJson(json, AppContextChangedEvent.class);
+        assertThat(event.getType(), is("app_context_changed"));
+        assertThat(event.getContext().getEntities(), is(nullValue()));
+    }
+
+    @Test
     public void deserialize_unsupported_value() {
         String json = "{\n" +
                 "    \"type\": \"app_context_changed\",\n" +
