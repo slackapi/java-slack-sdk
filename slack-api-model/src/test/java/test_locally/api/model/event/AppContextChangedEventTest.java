@@ -1,6 +1,7 @@
 package test_locally.api.model.event;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonParseException;
 import com.slack.api.model.AppContext;
 import com.slack.api.model.event.AppContextChangedEvent;
 import org.junit.Test;
@@ -9,6 +10,7 @@ import test_locally.unit.GsonFactory;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.Assert.assertThrows;
 
 public class AppContextChangedEventTest {
 
@@ -62,6 +64,27 @@ public class AppContextChangedEventTest {
         assertThat(channel.getValue().getMessageTs(), is(nullValue()));
         assertThat(channel.getTeamId(), is("T0ABCDE6543"));
         assertThat(channel.getEnterpriseId(), is(nullValue()));
+    }
+
+    @Test
+    public void deserialize_unsupported_value() {
+        String json = "{\n" +
+                "    \"type\": \"app_context_changed\",\n" +
+                "    \"context\": {\n" +
+                "        \"entities\": [\n" +
+                "            {\n" +
+                "                \"type\": \"slack#/types/channel_id\",\n" +
+                "                \"value\": [\"C01234ABDCE\"]\n" +
+                "            }\n" +
+                "        ]\n" +
+                "    }\n" +
+                "}";
+        AppContextChangedEvent event = GsonFactory.createSnakeCaseWithoutUnknownPropertyDetection(false)
+                .fromJson(json, AppContextChangedEvent.class);
+        assertThat(event.getContext().getEntities().get(0).getType(), is("slack#/types/channel_id"));
+        assertThat(event.getContext().getEntities().get(0).getValue().getStringValue(), is(nullValue()));
+        assertThrows(JsonParseException.class, () -> GsonFactory.createSnakeCaseWithoutUnknownPropertyDetection(true)
+                .fromJson(json, AppContextChangedEvent.class));
     }
 
     @Test

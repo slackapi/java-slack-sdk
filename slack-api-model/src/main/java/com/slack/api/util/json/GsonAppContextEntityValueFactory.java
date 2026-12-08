@@ -11,6 +11,16 @@ public class GsonAppContextEntityValueFactory
     static class NormalizedEntityValue extends AppContext.EntityValue {
     }
 
+    private final boolean failOnUnknownProperties;
+
+    public GsonAppContextEntityValueFactory() {
+        this(false);
+    }
+
+    public GsonAppContextEntityValueFactory(boolean failOnUnknownProperties) {
+        this.failOnUnknownProperties = failOnUnknownProperties;
+    }
+
     @Override
     public AppContext.EntityValue deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context)
             throws JsonParseException {
@@ -19,7 +29,13 @@ public class GsonAppContextEntityValueFactory
             value.setStringValue(json.getAsString());
             return value;
         }
-        return context.deserialize(json, NormalizedEntityValue.class);
+        if (json.isJsonObject()) {
+            return context.deserialize(json, NormalizedEntityValue.class);
+        }
+        if (failOnUnknownProperties) {
+            throw new JsonParseException("The app context entity value (" + json + ") is unsupported.");
+        }
+        return new AppContext.EntityValue();
     }
 
     @Override

@@ -51,7 +51,7 @@ public class GsonFactory {
                 .registerTypeAdapter(MessageChangedEvent.PreviousMessage.class,
                         new GsonMessageChangedEventPreviousMessageFactory(failOnUnknownProperties))
                 .registerTypeAdapter(ListRecord.Field.class, new GsonListRecordFieldFactory(failOnUnknownProperties))
-                .registerTypeAdapter(AppContext.EntityValue.class, new GsonAppContextEntityValueFactory());
+                .registerTypeAdapter(AppContext.EntityValue.class, new GsonAppContextEntityValueFactory(failOnUnknownProperties));
 
         if (unknownPropertyDetection) {
             return builder.registerTypeAdapterFactory(new UnknownPropertyDetectionAdapterFactory()).create();

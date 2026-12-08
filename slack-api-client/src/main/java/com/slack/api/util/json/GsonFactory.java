@@ -98,6 +98,6 @@ public class GsonFactory {
                 .registerTypeAdapter(LogsResponse.UserIDs.class, new GsonAuditLogsDetailsUserIDsFactory(failOnUnknownProps))
                 .registerTypeAdapter(ListView.Grouping.class, new GsonListViewGroupingFactory(failOnUnknownProps))
                 .registerTypeAdapter(ListRecord.Field.class, new GsonListRecordFieldFactory(failOnUnknownProps))
-                .registerTypeAdapter(AppContext.EntityValue.class, new GsonAppContextEntityValueFactory());
+                .registerTypeAdapter(AppContext.EntityValue.class, new GsonAppContextEntityValueFactory(failOnUnknownProps));
     }
 }
