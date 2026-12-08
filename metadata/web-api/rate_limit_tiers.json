@@ -340,6 +340,7 @@
   "team.preferences.list": "Tier3",
   "team.profile.get": "Tier3",
   "todos.create": "Tier2",
+  "todos.list": "Tier3",
   "tooling.tokens.rotate": "Tier1",
   "usergroups.create": "Tier2",
   "usergroups.disable": "Tier2",
