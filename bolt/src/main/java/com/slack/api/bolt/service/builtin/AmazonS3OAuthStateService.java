@@ -93,8 +93,10 @@ public class AmazonS3OAuthStateService implements OAuthStateService {
 
     @Override
     public boolean isAvailableInDatabase(String state) {
-        S3Client s3 = this.createS3Client();
-        ResponseBytes<GetObjectResponse> s3Object = getObject(s3, getKey(state));
+        ResponseBytes<GetObjectResponse> s3Object;
+        try (S3Client s3 = this.createS3Client()) {
+            s3Object = getObject(s3, getKey(state));
+        }
         if (s3Object == null) {
             return false;
         }

@@ -10,17 +10,25 @@ fi
 # ------------------------------------------
 # TODO: run as a single command
 # On macOS, `brew install gnu-sed` is required to properly run this:
-find . -name pom.xml | xargs gsed -i "s/<version>[0-9]\+\.[0-9]\+\.[^S]\+<\/version>/<version>${new_version}<\/version>/g"
-find . -name pom.xml | xargs gsed -i "s/<version>[0-9]\+\.[0-9]\+\.[^S]\+-SNAPSHOT<\/version>/<version>${new_version}<\/version>/g"
+if command -v gsed > /dev/null; then
+  gnu_sed="gsed"
+elif sed --version > /dev/null 2>&1; then
+  gnu_sed="sed"
+else
+  echo "GNU sed is required (on macOS: brew install gnu-sed)"
+  exit 1
+fi
+find . -name pom.xml | xargs "$gnu_sed" -i "s/<version>[0-9]\+\.[0-9]\+\.[^S]\+<\/version>/<version>${new_version}<\/version>/g"
+find . -name pom.xml | xargs "$gnu_sed" -i "s/<version>[0-9]\+\.[0-9]\+\.[^S]\+-SNAPSHOT<\/version>/<version>${new_version}<\/version>/g"
 
 # ------------------------------------------
 if [[ "$new_version" =~ ^.+-SNAPSHOT$ ]]; then
   echo "skipped samples and docs"
 else
-  gsed -i "s/\"com.slack.api:bolt-jetty:[0-9]\+\.[0-9]\+\.[^S]\+\"/\"com.slack.api:bolt-jetty:${new_version}\"/g" bolt-docker-examples/echo-command-app/build.gradle
-  gsed -i "s/\"com.slack.api:bolt-jetty:[0-9]\+\.[0-9]\+\.[^S]\+-SNAPSHOT\"/\"com.slack.api:bolt-jetty:${new_version}\"/g" bolt-docker-examples/echo-command-app/build.gradle
-  gsed -i "s/sdkLatestVersion\": \"[0-9]\+\.[0-9]\+\.[^S]\"\+/sdkLatestVersion\": \"${new_version}\"/g" docs/config/version-config.json
-  gsed -i "s/sdkLatestVersion\": \"[0-9]\+\.[0-9]\+\.[^S]\"\+-SNAPSHOT/sdkLatestVersion\": \"${new_version}\"/g" docs/config/version-config.json
+  "$gnu_sed" -i "s/\"com.slack.api:bolt-jetty:[0-9]\+\.[0-9]\+\.[^S]\+\"/\"com.slack.api:bolt-jetty:${new_version}\"/g" bolt-docker-examples/echo-command-app/build.gradle
+  "$gnu_sed" -i "s/\"com.slack.api:bolt-jetty:[0-9]\+\.[0-9]\+\.[^S]\+-SNAPSHOT\"/\"com.slack.api:bolt-jetty:${new_version}\"/g" bolt-docker-examples/echo-command-app/build.gradle
+  "$gnu_sed" -i "s/sdkLatestVersion\": \"[0-9]\+\.[0-9]\+\.[^S]\"\+/sdkLatestVersion\": \"${new_version}\"/g" docs/config/version-config.json
+  "$gnu_sed" -i "s/sdkLatestVersion\": \"[0-9]\+\.[0-9]\+\.[^S]\"\+-SNAPSHOT/sdkLatestVersion\": \"${new_version}\"/g" docs/config/version-config.json
 fi
 
 # ------------------------------------------

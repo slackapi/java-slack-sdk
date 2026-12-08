@@ -14,7 +14,8 @@ import org.junit.Test;
 import util.socket_mode.MockWebApiServer;
 import util.socket_mode.MockWebSocketServer;
 
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.Assert.*;
 
@@ -22,6 +23,7 @@ public class SocketModeAppTest {
 
     static final String VALID_BOT_TOKEN = "xoxb-valid-123123123123123123123123123123123123";
     static final String VALID_APP_TOKEN = "xapp-valid-123123123123123123123123123123123123";
+    static final long HANDLER_TIMEOUT_SECONDS = 30L;
 
     MockWebSocketServer wsServer = new MockWebSocketServer();
     MockWebApiServer webApiServer = new MockWebApiServer();
@@ -51,28 +53,29 @@ public class SocketModeAppTest {
                 .slack(slack)
                 .singleTeamBotToken(VALID_BOT_TOKEN)
                 .build());
-        AtomicBoolean commandCalled = new AtomicBoolean(false);
-        AtomicBoolean actionCalled = new AtomicBoolean(false);
-        AtomicBoolean eventCalled = new AtomicBoolean(false);
+        CountDownLatch commandCalled = new CountDownLatch(1);
+        CountDownLatch actionCalled = new CountDownLatch(1);
+        CountDownLatch eventCalled = new CountDownLatch(1);
         app.command("/hi-socket-mode", (req, ctx) -> {
-            commandCalled.set(true);
+            commandCalled.countDown();
             return ctx.ack("Hello!");
         });
         app.blockAction("a", (req, ctx) -> {
-            actionCalled.set(true);
+            actionCalled.countDown();
             return Response.builder().body("Thanks").build();
         });
         app.event(AppMentionEvent.class, (req, ctx) -> {
-            eventCalled.set(ctx.getRetryNum() == 2 && ctx.getRetryReason().equals("timeout"));
+            if (ctx.getRetryNum() == 2 && ctx.getRetryReason().equals("timeout")) {
+                eventCalled.countDown();
+            }
             return ctx.ack();
         });
         SocketModeApp socketModeApp = new SocketModeApp(VALID_APP_TOKEN, app);
         socketModeApp.startAsync();
         try {
-            Thread.sleep(3_000L);
-            assertTrue(commandCalled.get());
-            assertTrue(actionCalled.get());
-            assertTrue(eventCalled.get());
+            assertTrue(commandCalled.await(HANDLER_TIMEOUT_SECONDS, TimeUnit.SECONDS));
+            assertTrue(actionCalled.await(HANDLER_TIMEOUT_SECONDS, TimeUnit.SECONDS));
+            assertTrue(eventCalled.await(HANDLER_TIMEOUT_SECONDS, TimeUnit.SECONDS));
         } finally {
             socketModeApp.stop();
         }
@@ -108,14 +111,14 @@ public class SocketModeAppTest {
                 .slack(slack)
                 .singleTeamBotToken(VALID_BOT_TOKEN)
                 .build());
-        AtomicBoolean commandCalled = new AtomicBoolean(false);
-        AtomicBoolean actionCalled = new AtomicBoolean(false);
+        CountDownLatch commandCalled = new CountDownLatch(1);
+        CountDownLatch actionCalled = new CountDownLatch(1);
         app.command("/hi-socket-mode", (req, ctx) -> {
-            commandCalled.set(true);
+            commandCalled.countDown();
             return ctx.ack("Hello!");
         });
         app.blockAction("a", (req, ctx) -> {
-            actionCalled.set(true);
+            actionCalled.countDown();
             return Response.builder().body("Thanks").build();
         });
         SocketModeApp socketModeApp = new SocketModeApp(
@@ -125,9 +128,8 @@ public class SocketModeAppTest {
         );
         socketModeApp.startAsync();
         try {
-            Thread.sleep(3_000L);
-            assertTrue(commandCalled.get());
-            assertTrue(actionCalled.get());
+            assertTrue(commandCalled.await(HANDLER_TIMEOUT_SECONDS, TimeUnit.SECONDS));
+            assertTrue(actionCalled.await(HANDLER_TIMEOUT_SECONDS, TimeUnit.SECONDS));
         } finally {
             socketModeApp.stop();
         }
