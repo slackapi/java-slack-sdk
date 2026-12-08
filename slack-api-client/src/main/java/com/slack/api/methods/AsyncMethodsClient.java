@@ -167,6 +167,7 @@ import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsDiscon
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRequest;
 import com.slack.api.methods.request.team.profile.TeamProfileGetRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
+import com.slack.api.methods.request.todos.TodosListRequest;
 import com.slack.api.methods.request.tooling.tokens.ToolingTokensRotateRequest;
 import com.slack.api.methods.request.usergroups.*;
 import com.slack.api.methods.request.usergroups.users.UsergroupsUsersListRequest;
@@ -352,6 +353,7 @@ import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsDisco
 import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsListResponse;
 import com.slack.api.methods.response.team.profile.TeamProfileGetResponse;
 import com.slack.api.methods.response.todos.TodosCreateResponse;
+import com.slack.api.methods.response.todos.TodosListResponse;
 import com.slack.api.methods.response.tooling.tokens.ToolingTokensRotateResponse;
 import com.slack.api.methods.response.usergroups.*;
 import com.slack.api.methods.response.usergroups.users.UsergroupsUsersListResponse;
@@ -1868,6 +1870,10 @@ public interface AsyncMethodsClient {
     CompletableFuture<TodosCreateResponse> todosCreate(TodosCreateRequest req);
 
     CompletableFuture<TodosCreateResponse> todosCreate(RequestConfigurator<TodosCreateRequest.TodosCreateRequestBuilder> req);
+
+    CompletableFuture<TodosListResponse> todosList(TodosListRequest req);
+
+    CompletableFuture<TodosListResponse> todosList(RequestConfigurator<TodosListRequest.TodosListRequestBuilder> req);
 
     // ------------------------------
     // tooling.tokens
