@@ -118,6 +118,23 @@ public class AmazonS3InstallationServiceTest {
         service.findInstaller("E123", "T123", "U123");
     }
 
+    @Test
+    public void find_operations_close_s3_client() {
+        S3Client s3 = setupMocks(mock(S3Client.class));
+        AmazonS3InstallationService service = new AmazonS3InstallationService("test-bucket") {
+            @Override
+            protected S3Client createS3Client() {
+                return s3;
+            }
+        };
+
+        service.findBot("E123", "T123");
+        verify(s3, times(1)).close();
+
+        service.findInstaller("E123", "T123", "U123");
+        verify(s3, times(2)).close();
+    }
+
     static class MyService extends AmazonS3InstallationService {
         public MyService(String bucketName) {
             super(bucketName);
