@@ -105,9 +105,21 @@ public class DetailedLoggingListener extends HttpResponseListener {
             HttpUrl url = response.request().url();
             String requestUrl = url.toString();
             // The path of a webhook URL (including response_url) is a secret
-            if (!state.getConfig().isLibraryMaintainerMode()
-                    && (url.host().equals("hooks.slack.com") || url.host().equals("hooks.slack-gov.com"))) {
-                requestUrl = url.scheme() + "://" + url.host() + "/(redacted)";
+            if (!state.getConfig().isLibraryMaintainerMode() && isWebhookHost(url)) {
+                requestUrl = redactWebhookUrl(url);
+            }
+
+            Headers responseHeaders = response.headers();
+            if (!state.getConfig().isLibraryMaintainerMode()) {
+                String location = responseHeaders.get("Location");
+                if (location != null) {
+                    HttpUrl locationUrl = url.resolve(location);
+                    if (isWebhookHost(locationUrl)) {
+                        responseHeaders = responseHeaders.newBuilder()
+                                .set("Location", redactWebhookUrl(locationUrl))
+                                .build();
+                    }
+                }
             }
 
             log.debug("\n[Request URL]\n{} {}\n" +
@@ -127,8 +139,23 @@ public class DetailedLoggingListener extends HttpResponseListener {
                     contentLength,
                     response.code(),
                     response.message(),
-                    response.headers(),
+                    responseHeaders,
                     body);
         }
+    }
+
+    private static boolean isWebhookHost(HttpUrl url) {
+        if (url == null) {
+            return false;
+        }
+        String host = url.host();
+        if (host.endsWith(".")) {
+            host = host.substring(0, host.length() - 1);
+        }
+        return "hooks.slack.com".equals(host) || "hooks.slack-gov.com".equals(host);
+    }
+
+    private static String redactWebhookUrl(HttpUrl url) {
+        return url.scheme() + "://" + url.host() + "/(redacted)";
     }
 }
