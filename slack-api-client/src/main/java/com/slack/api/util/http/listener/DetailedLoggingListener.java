@@ -2,6 +2,7 @@ package com.slack.api.util.http.listener;
 
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.Headers;
+import okhttp3.HttpUrl;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import okio.Buffer;
@@ -101,6 +102,14 @@ public class DetailedLoggingListener extends HttpResponseListener {
             }
             String requestHeaderLines = requestHeaders.stream().collect(joining("\n")) + "\n";
 
+            HttpUrl url = response.request().url();
+            String requestUrl = url.toString();
+            // The path of a webhook URL (including response_url) is a secret
+            if (!state.getConfig().isLibraryMaintainerMode()
+                    && (url.host().equals("hooks.slack.com") || url.host().equals("hooks.slack-gov.com"))) {
+                requestUrl = url.scheme() + "://" + url.host() + "/(redacted)";
+            }
+
             log.debug("\n[Request URL]\n{} {}\n" +
                             "[Specified Request Headers]\n{}" +
                             "[Request Body]\n{}\n\n" +
@@ -111,7 +120,7 @@ public class DetailedLoggingListener extends HttpResponseListener {
                             "[Response Headers]\n{}" +
                             "[Response Body]\n{}\n",
                     response.request().method(),
-                    response.request().url(),
+                    requestUrl,
                     requestHeaderLines,
                     textRequestBody,
                     requestBodyObj != null ? requestBodyObj.contentType() : null,

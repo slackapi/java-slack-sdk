@@ -76,6 +76,47 @@ public class DetailedLoggingListenerTest {
     }
 
     @Test
+    public void redactsWebhookPathInRequestUrl() {
+        Logger logger = (Logger) LoggerFactory.getLogger(DetailedLoggingListener.class);
+        Level originalLevel = logger.getLevel();
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        logger.setLevel(Level.DEBUG);
+        try {
+            DetailedLoggingListener listener = new DetailedLoggingListener();
+            SlackConfig config = new SlackConfig();
+
+            String[] urls = {
+                    "https://hooks.slack.com/services/T123/B123/secret-webhook",
+                    "https://hooks.slack-gov.com/services/T123/B123/secret-webhook",
+                    "https://slack.com/api/auth.test"
+            };
+            for (String url : urls) {
+                Response response = new Response.Builder()
+                        .request(new Request.Builder().url(url).build())
+                        .protocol(Protocol.HTTP_1_1)
+                        .code(200)
+                        .message("OK")
+                        .build();
+                listener.accept(new HttpResponseListener.State(config, response, "ok"));
+            }
+
+            String webhook = appender.list.get(0).getFormattedMessage();
+            assertThat(webhook, containsString("GET https://hooks.slack.com/(redacted)\n"));
+            assertThat(webhook, not(containsString("secret-webhook")));
+            String govWebhook = appender.list.get(1).getFormattedMessage();
+            assertThat(govWebhook, containsString("GET https://hooks.slack-gov.com/(redacted)\n"));
+            assertThat(govWebhook, not(containsString("secret-webhook")));
+            assertThat(appender.list.get(2).getFormattedMessage(),
+                    containsString("GET https://slack.com/api/auth.test\n"));
+        } finally {
+            logger.detachAppender(appender);
+            logger.setLevel(originalLevel);
+        }
+    }
+
+    @Test
     public void redactsTokenAtStartOfRequestBody() {
         Logger logger = (Logger) LoggerFactory.getLogger(DetailedLoggingListener.class);
         Level originalLevel = logger.getLevel();
