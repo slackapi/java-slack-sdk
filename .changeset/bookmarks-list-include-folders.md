@@ -2,4 +2,4 @@
 "java-slack-sdk": minor
 ---
 
-`bookmarksList` adds the `includeFolders` option to list bookmark folders.
+[`bookmarks.list`](https://docs.slack.dev/reference/methods/bookmarks.list) adds the `includeFolders` option to list bookmark folders.

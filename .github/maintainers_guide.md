@@ -122,10 +122,10 @@ Alternatively, hand-write a file named `.changeset/<anything>.md`, with this for
 "java-slack-sdk": minor
 ---
 
-The `example` method now does something new
+The [`example.method`](https://docs.slack.dev/reference/methods/example.method) method now does something new
 ```
 
-The frontmatter key is always `"java-slack-sdk"`; the value is the semver bump level, like `patch`, `minor`, or `major`. The body becomes the changelog entry, so write it for a reader of the release notes.
+The frontmatter key is always `"java-slack-sdk"`; the value is the semver bump level, like `patch`, `minor`, or `major`. The body becomes the changelog entry, so write it for a reader of the release notes, and link each Web API method to its [reference page](https://docs.slack.dev/reference/methods).
 
 Updates to documentation, tests, or CI might not require new entries.
 
