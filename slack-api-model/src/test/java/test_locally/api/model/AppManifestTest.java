@@ -297,4 +297,53 @@ public class AppManifestTest {
         assertThat(serialized, containsString(
                 "\"mcp_servers\":{\"dashboards\":{\"auth_provider_key\":\"dashboards_oauth\",\"auth_type\":\"no_auth\",\"description\":\"Query dashboards and metrics\",\"headers\":{\"X-Team\":\"example\"},\"icon_emoji\":\":bar_chart:\",\"url\":\"https://example.com/mcp\"}}"));
     }
+
+    @Test
+    public void oauthConfig() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"agent\"\n" +
+                "    },\n" +
+                "    \"oauth_config\": {\n" +
+                "        \"scopes\": {\n" +
+                "            \"bot\": [\"chat:write\", \"channels:history\"],\n" +
+                "            \"bot_optional\": [\"channels:history\"],\n" +
+                "            \"user\": [\"search:read\"],\n" +
+                "            \"user_optional\": [\"search:read\"]\n" +
+                "        },\n" +
+                "        \"pkce_enabled\": true,\n" +
+                "        \"is_enterprise_managed_auth_supported\": false\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest.OAuthConfig oauthConfig = gson.fromJson(json, AppManifest.class).getOauthConfig();
+        assertThat(oauthConfig.getScopes().getBotOptional(), is(Arrays.asList("channels:history")));
+        assertThat(oauthConfig.getScopes().getUserOptional(), is(Arrays.asList("search:read")));
+        assertThat(oauthConfig.getPkceEnabled(), is(true));
+        assertThat(oauthConfig.getIsEnterpriseManagedAuthSupported(), is(false));
+    }
+
+    @Test
+    public void oauthConfigParams() {
+        AppManifestParams params = AppManifestParams.builder()
+                .oauthConfig(AppManifestParams.OAuthConfig.builder()
+                        .scopes(AppManifestParams.Scopes.builder()
+                                .bot(Arrays.asList("chat:write", "channels:history"))
+                                .botOptional(Arrays.asList("channels:history"))
+                                .userOptional(Arrays.asList("search:read"))
+                                .build())
+                        .pkceEnabled(true)
+                        .isEnterpriseManagedAuthSupported(false)
+                        .build())
+                .settings(AppManifestParams.Settings.builder()
+                        .appLevelTokenRotationEnabled(true)
+                        .build())
+                .build();
+
+        String serialized = GsonFactory.createSnakeCase(true, true).toJson(params);
+        assertThat(serialized, containsString(
+                "\"oauth_config\":{\"scopes\":{\"bot\":[\"chat:write\",\"channels:history\"],\"bot_optional\":[\"channels:history\"],\"user_optional\":[\"search:read\"]},\"pkce_enabled\":true,\"is_enterprise_managed_auth_supported\":false}"));
+        assertThat(serialized, containsString("\"settings\":{\"app_level_token_rotation_enabled\":true}"));
+    }
 }

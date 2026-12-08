@@ -53,6 +53,7 @@ public class AppManifestParams {
         private Boolean orgDeployEnabled;
         private Boolean socketModeEnabled;
         private Boolean tokenRotationEnabled;
+        private Boolean appLevelTokenRotationEnabled;
         // Automation platform
         private String functionRuntime;
         private Boolean isMcpEnabled;
@@ -202,6 +203,8 @@ public class AppManifestParams {
         private Scopes scopes;
         private List<String> redirectUrls;
         private Boolean tokenManagementEnabled; // run-on-slack
+        private Boolean pkceEnabled;
+        private Boolean isEnterpriseManagedAuthSupported;
     }
     @Data
     @Builder
@@ -210,6 +213,8 @@ public class AppManifestParams {
     public static class Scopes {
         private List<String> bot;
         private List<String> user;
+        private List<String> botOptional;
+        private List<String> userOptional;
     }
 
     // Automation platform

@@ -504,6 +504,8 @@ public class SampleObjects {
                     .scopes(initProperties(AppManifest.Scopes.builder()
                             .bot(Arrays.asList(""))
                             .user(Arrays.asList(""))
+                            .botOptional(Arrays.asList(""))
+                            .userOptional(Arrays.asList(""))
                             .build()))
                     .redirectUrls(Arrays.asList(""))
                     .build()))

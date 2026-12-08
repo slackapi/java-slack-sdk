@@ -120,13 +120,20 @@
         ],
         "user": [
           ""
+        ],
+        "bot_optional": [
+          ""
+        ],
+        "user_optional": [
+          ""
         ]
       },
       "redirect_urls": [
         ""
       ],
       "token_management_enabled": false,
-      "pkce_enabled": false
+      "pkce_enabled": false,
+      "is_enterprise_managed_auth_supported": false
     },
     "functions": {
       "Fn0000000000": {
