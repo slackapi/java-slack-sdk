@@ -161,7 +161,8 @@ public class FileInstallationService implements InstallationService {
     private static void deleteAllFilesMatchingPrefix(String keyPrefix, String dir) {
         try {
             Files.walk(Paths.get(dir)).filter(Files::isRegularFile).forEach(path -> {
-                if (path.getFileName().startsWith(keyPrefix)) {
+                String filename = path.getFileName().toString();
+                if (filename.equals(keyPrefix) || filename.startsWith(keyPrefix + "-")) {
                     try {
                         Files.delete(path);
                     } catch (IOException e) {
