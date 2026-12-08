@@ -1,5 +1,6 @@
 package com.slack.api.model.event;
 
+import com.slack.api.model.AppContext;
 import com.slack.api.model.view.View;
 import lombok.Data;
 
@@ -32,4 +33,5 @@ public class AppHomeOpenedEvent implements Event {
     private String tab; // home, messages
     private String eventTs;
     private View view;
+    private AppContext context;
 }

@@ -5,6 +5,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.slack.api.SlackConfig;
 import com.slack.api.audit.response.LogsResponse;
+import com.slack.api.model.AppContext;
 import com.slack.api.model.Attachment;
 import com.slack.api.model.File;
 import com.slack.api.model.admin.AppActivity;
@@ -96,6 +97,7 @@ public class GsonFactory {
                 .registerTypeAdapter(LogsResponse.DetailsAction.class, new GsonAuditLogsDetailsActionFactory(failOnUnknownProps))
                 .registerTypeAdapter(LogsResponse.UserIDs.class, new GsonAuditLogsDetailsUserIDsFactory(failOnUnknownProps))
                 .registerTypeAdapter(ListView.Grouping.class, new GsonListViewGroupingFactory(failOnUnknownProps))
-                .registerTypeAdapter(ListRecord.Field.class, new GsonListRecordFieldFactory(failOnUnknownProps));
+                .registerTypeAdapter(ListRecord.Field.class, new GsonListRecordFieldFactory(failOnUnknownProps))
+                .registerTypeAdapter(AppContext.EntityValue.class, new GsonAppContextEntityValueFactory(failOnUnknownProps));
     }
 }
