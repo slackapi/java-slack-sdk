@@ -68,6 +68,16 @@ public class oauth_Test {
     }
 
     @Test
+    public void accessV2_withCodeVerifier() throws IOException, SlackApiException {
+        OAuthV2AccessResponse response = slack.methods().oauthV2Access(r -> r
+                .clientId("2141029472.691202649728")
+                .code("")
+                .codeVerifier("secret12345"));
+        assertThat(response.getError(), is("invalid_code"));
+        assertThat(response.isOk(), is(false));
+    }
+
+    @Test
     public void accessV2Exchange() throws IOException, SlackApiException {
         OAuthV2ExchangeResponse response = slack.methods().oauthV2Exchange(r -> r
                 .token("xoxb-111")

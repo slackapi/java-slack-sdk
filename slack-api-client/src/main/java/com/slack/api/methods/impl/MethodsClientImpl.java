@@ -3359,6 +3359,9 @@ public class MethodsClientImpl implements MethodsClient {
         if (req.getCode() != null) {
             form.add("code", req.getCode());
         }
+        if (req.getCodeVerifier() != null) {
+            form.add("code_verifier", req.getCodeVerifier());
+        }
         if (req.getRedirectUri() != null) {
             form.add("redirect_uri", req.getRedirectUri());
         }
@@ -3367,6 +3370,13 @@ public class MethodsClientImpl implements MethodsClient {
         }
         if (req.getRefreshToken() != null) {
             form.add("refresh_token", req.getRefreshToken());
+        }
+        boolean isPublicClient = req.getClientSecret() == null;
+        if (isPublicClient) {
+            if (req.getClientId() != null) {
+                form.add("client_id", req.getClientId());
+            }
+            return postFormAndParseResponse(form, Methods.OAUTH_V2_ACCESS, OAuthV2AccessResponse.class);
         }
         String authorizationHeader = Credentials.basic(req.getClientId(), req.getClientSecret());
         return postFormWithAuthorizationHeaderAndParseResponse(form, endpointUrlPrefix + Methods.OAUTH_V2_ACCESS, authorizationHeader, OAuthV2AccessResponse.class);
