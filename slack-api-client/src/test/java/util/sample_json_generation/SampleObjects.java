@@ -508,6 +508,7 @@ public class SampleObjects {
                     .eventSubscriptions(initProperties(AppManifest.EventSubscriptions.builder()
                             .botEvents(Arrays.asList(""))
                             .userEvents(Arrays.asList(""))
+                            .metadataSubscriptions(Arrays.asList(initProperties(AppManifest.MetadataSubscription.builder().build())))
                             .build()))
                     .build()))
             .oauthConfig(initProperties(AppManifest.OAuthConfig.builder()

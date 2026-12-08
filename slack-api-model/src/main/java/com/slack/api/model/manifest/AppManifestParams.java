@@ -77,6 +77,16 @@ public class AppManifestParams {
         private List<String> botEvents;
         private List<String> userEvents;
         private String requestUrl;
+        private List<MetadataSubscription> metadataSubscriptions;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class MetadataSubscription {
+        private String appId;
+        private String eventType;
     }
 
     @Data
