@@ -518,6 +518,10 @@ public class SampleObjects {
 
     public static AppManifest AppManifestObject = initProperties(AppManifest.builder()
             .metadata(initProperties(AppManifest.Metadata.builder().build()))
+            .appDirectory(initProperties(AppManifest.AppDirectory.builder()
+                    .appDirectoryCategories(Arrays.asList(""))
+                    .supportedLanguages(Arrays.asList(""))
+                    .build()))
             .displayInformation(initProperties(AppManifest.DisplayInformation.builder().build()))
             .features(initProperties(AppManifest.Features.builder()
                     .agentView(initProperties(AppManifest.AgentView.builder()
@@ -571,6 +575,7 @@ public class SampleObjects {
             .datastores(Datastores)
             .outgoingDomains(Arrays.asList(""))
             .externalAuthProviders(ExternalAuthProviders)
+            .compliance(initProperties(AppManifest.Compliance.builder().build()))
             .mcpServers(McpServers)
             .build());
 
