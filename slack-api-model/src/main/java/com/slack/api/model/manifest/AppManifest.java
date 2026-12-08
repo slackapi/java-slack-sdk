@@ -20,6 +20,7 @@ public class AppManifest {
     private OAuthConfig oauthConfig;
     // Automation platform: remote functions
     private Map<String, Function> functions;
+    private Map<String, McpServer> mcpServers;
 
     @Data
     @Builder
@@ -246,5 +247,18 @@ public class AppManifest {
         private Integer maxLength; // type: string
         private Integer minimum; // type: number
         private Integer maximum; // type: number
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class McpServer {
+        private String authProviderKey;
+        private String authType;
+        private String description;
+        private Map<String, String> headers;
+        private String iconEmoji;
+        private String url;
     }
 }
