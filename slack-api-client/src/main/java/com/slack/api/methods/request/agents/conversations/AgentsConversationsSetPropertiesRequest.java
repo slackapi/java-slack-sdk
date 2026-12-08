@@ -35,6 +35,11 @@ public class AgentsConversationsSetPropertiesRequest implements SlackApiRequest 
     public static class CodeChannel {
         private List<ContextBarItem> contextBarItems;
         private SummaryMessage summaryMessage;
+
+        /**
+         * The PR status of the channel as a whole, a rollup of all of its pull requests: open, draft, merged, closed,
+         * or blocked, or an empty string to clear it. Your app sets it, and Slack never changes it.
+         */
         private String prStatus;
     }
 
