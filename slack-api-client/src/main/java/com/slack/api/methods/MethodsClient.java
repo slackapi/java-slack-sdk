@@ -3280,23 +3280,53 @@ public interface MethodsClient {
             RequestConfigurator<WorkflowsFeaturedSetRequest.WorkflowsFeaturedSetRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     WorkflowsStepCompletedResponse workflowsStepCompleted(WorkflowsStepCompletedRequest req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     WorkflowsStepCompletedResponse workflowsStepCompleted(
             RequestConfigurator<WorkflowsStepCompletedRequest.WorkflowsStepCompletedRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     WorkflowsStepFailedResponse workflowsStepFailed(WorkflowsStepFailedRequest req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     WorkflowsStepFailedResponse workflowsStepFailed(
             RequestConfigurator<WorkflowsStepFailedRequest.WorkflowsStepFailedRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     WorkflowsUpdateStepResponse workflowsUpdateStep(WorkflowsUpdateStepRequest req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     WorkflowsUpdateStepResponse workflowsUpdateStep(
             RequestConfigurator<WorkflowsUpdateStepRequest.WorkflowsUpdateStepRequestBuilder> req)
             throws IOException, SlackApiException;

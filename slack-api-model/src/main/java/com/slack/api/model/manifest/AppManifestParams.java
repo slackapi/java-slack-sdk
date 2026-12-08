@@ -88,6 +88,8 @@ public class AppManifestParams {
         private AssistantView assistantView;
         private BotUser botUser;
         private CodeChannels codeChannels;
+        private RichPreviews richPreviews;
+        private Search search;
         private List<Shortcut> shortcuts;
         private List<SlashCommand> slashCommands;
         private List<String> unfurlDomains;
@@ -160,6 +162,46 @@ public class AppManifestParams {
         private Boolean enabled;
         private String slashCommandUrl;
         private Boolean suppressMentionEphemeral;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class RichPreviews {
+        private Boolean allowSameOrigin;
+        private List<String> domainAllowlist;
+        private List<String> entityTypes;
+        private Boolean isActive;
+        private RichPreviewsSlug slug;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class RichPreviewsSlug {
+        private Boolean hideDisplayId;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Search {
+        private String searchFiltersFunctionCallbackId;
+        private String searchFunctionCallbackId;
+        private SearchSlackbotMetadata slackbotMetadata;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class SearchSlackbotMetadata {
+        private String description;
+        private List<String> examples;
+        private String exampleQuery;
     }
 
     @Data

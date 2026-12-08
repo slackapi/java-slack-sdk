@@ -1,8 +1,11 @@
 package com.slack.api.methods.request.chat;
 
 import com.slack.api.methods.SlackApiRequest;
+import com.slack.api.model.chunk.Chunk;
 import lombok.Builder;
 import lombok.Data;
+
+import java.util.List;
 
 /**
  * https://docs.slack.dev/reference/methods/chat.startStream
@@ -32,6 +35,11 @@ public class ChatStartStreamRequest implements SlackApiRequest {
     private String markdownText;
 
     /**
+     * Array of streaming chunks. Can include markdown text chunk objects, task update chunk objects, plan update chunks, or blocks chunks.
+     */
+    private List<Chunk> chunks;
+
+    /**
      * The encoded ID of the user to receive the streaming text. Required when streaming to channels.
      */
     private String recipientUserId;
@@ -40,6 +48,11 @@ public class ChatStartStreamRequest implements SlackApiRequest {
      * The encoded ID of the team the user receiving the streaming text belongs to. Required when streaming to channels.
      */
     private String recipientTeamId;
+
+    /**
+     * Specifies how tasks are displayed in the message. `timeline` task updates render as individual task cards interleaved with streamed text. `plan` task updates render together in a plan block. Defaults to `timeline`.
+     */
+    private String taskDisplayMode;
 
     /**
      * Emoji to use as the icon for this message. Overrides icon_url.
