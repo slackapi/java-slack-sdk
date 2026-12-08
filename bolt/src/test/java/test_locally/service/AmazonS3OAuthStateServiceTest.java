@@ -86,4 +86,17 @@ public class AmazonS3OAuthStateServiceTest {
         service.deleteStateFromDatastore("foo");
     }
 
+    @Test
+    public void isAvailableInDatabase_closes_s3_client() {
+        S3Client s3 = setupMocks(mock(S3Client.class));
+        AmazonS3OAuthStateService service = new AmazonS3OAuthStateService("test-bucket") {
+            @Override
+            protected S3Client createS3Client() {
+                return s3;
+            }
+        };
+        service.isAvailableInDatabase("foo");
+        verify(s3, times(1)).close();
+    }
+
 }
