@@ -20,6 +20,9 @@ public class AppManifest {
     private OAuthConfig oauthConfig;
     // Automation platform: remote functions
     private Map<String, Function> functions;
+    private Map<String, Datastore> datastores;
+    private List<String> outgoingDomains;
+    private ExternalAuthProviders externalAuthProviders;
     private Map<String, McpServer> mcpServers;
 
     @Data
@@ -47,8 +50,20 @@ public class AppManifest {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class Settings {
+        /**
+         * @deprecated The app manifest reference has no settings.description. Use DisplayInformation#getDescription() instead.
+         */
+        @Deprecated
         private String description;
+        /**
+         * @deprecated The app manifest reference has no settings.long_description. Use DisplayInformation#getLongDescription() instead.
+         */
+        @Deprecated
         private String longDescription;
+        /**
+         * @deprecated The app manifest reference has no settings.background_color. Use DisplayInformation#getBackgroundColor() instead.
+         */
+        @Deprecated
         private String backgroundColor;
         private EventSubscriptions eventSubscriptions;
         private Interactivity interactivity;
@@ -60,7 +75,16 @@ public class AppManifest {
         private String hermesAppType;
         private String functionRuntime;
         private Boolean isMcpEnabled;
-        // TODO: incoming_webhooks
+        private Boolean isHosted;
+        private SiwsLinks siwsLinks;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class SiwsLinks {
+        private String initiateUri;
     }
 
     @Data
@@ -302,6 +326,71 @@ public class AppManifest {
         private Integer maxLength; // type: string
         private Integer minimum; // type: number
         private Integer maximum; // type: number
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Datastore {
+        private String primaryKey;
+        private String timeToLiveAttribute;
+        private Map<String, DatastoreAttribute> attributes;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class DatastoreAttribute {
+        private String type;
+        private Map<String, Object> items;
+        private Map<String, Object> properties;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ExternalAuthProviders {
+        private Map<String, OAuth2Provider> oauth2;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class OAuth2Provider {
+        private String providerType;
+        private OAuth2ProviderOptions options;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class OAuth2ProviderOptions {
+        private String clientId;
+        private String providerName;
+        private String authorizationUrl;
+        private String tokenUrl;
+        private List<String> scope;
+        private Map<String, Object> authorizationUrlExtras;
+        private IdentityConfig identityConfig;
+        private Boolean usePkce;
+        private Map<String, Object> tokenUrlConfig;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class IdentityConfig {
+        private String url;
+        private String accountIdentifier;
+        private Map<String, Object> headers;
+        private Map<String, Object> body;
+        private String httpMethodType;
     }
 
     @Data
