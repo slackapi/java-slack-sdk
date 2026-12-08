@@ -149,7 +149,7 @@ These `-SNAPSHOT` versions are intended to be overwritten. This enables develope
 * Merging the release pull request starts the [release workflow](https://github.com/slackapi/java-slack-sdk/actions/workflows/release.yml) on `main`
   * Approve the `central` deployment to publish to Maven Central. Follow the workflow logs and [publishing](https://central.sonatype.com/publishing/deployments) step with patience to start debugging if errors appear
   * Once published, the workflow tags `v(the version)` and creates the GitHub Release with its `CHANGELOG.md` section
-  * If the workflow tags `v(the version)` but fails to create the GitHub Release, [create it by hand](https://github.com/slackapi/java-slack-sdk/releases/new) from that tag with the version's `CHANGELOG.md` section, since rerunning the workflow won't
+  * If the workflow tags `v(the version)` but fails to create the GitHub Release, [create it by hand](https://github.com/slackapi/java-slack-sdk/releases/new) from that tag with the version's `CHANGELOG.md` section, since rerunning the workflow won't. Then rerun the failed Tag job, which skips the existing tag and pushes the `chore: start next version (next patch version)-SNAPSHOT` commit to `main`
   * If the signing key changed, announce the new fingerprint in the release notes
 * (Slack Internal) Publishing the GitHub Release runs the notify job in the [release workflow](./workflows/release.yml), which posts the release internally. Check that the announcement appears.
 * (Slack Internal) Tweet? Not necessary for patch updates, might be needed for minor updates, definitely needed for
