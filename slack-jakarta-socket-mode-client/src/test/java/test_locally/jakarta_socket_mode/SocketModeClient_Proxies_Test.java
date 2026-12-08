@@ -16,8 +16,8 @@ import org.eclipse.jetty.servlet.ServletHolder;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import util.mock_server.LoopbackConnector;
 import util.mock_server.MockWebApiServer;
-import util.mock_server.PortProvider;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
@@ -38,7 +38,7 @@ public class SocketModeClient_Proxies_Test {
     SlackConfig config = new SlackConfig();
 
     static Server proxyServer = new Server();
-    static ServerConnector proxyServerConnector = new ServerConnector(proxyServer);
+    static ServerConnector proxyServerConnector = LoopbackConnector.ephemeral(proxyServer);
     static Integer proxyServerPort;
 
     AtomicInteger proxyCallCount = new AtomicInteger(0);
@@ -49,8 +49,6 @@ public class SocketModeClient_Proxies_Test {
         config.setMethodsEndpointUrlPrefix(webApiServer.getMethodsEndpointPrefix());
 
         // https://github.com/eclipse/jetty.project/blob/jetty-9.2.30.v20200428/examples/embedded/src/main/java/org/eclipse/jetty/embedded/ProxyServer.java
-        proxyServerPort = PortProvider.getPort(SocketModeClient_Proxies_Test.class.getName());
-        proxyServerConnector.setPort(proxyServerPort);
         proxyServer.addConnector(proxyServerConnector);
         ConnectHandler proxy = new ConnectHandler() {
             @Override
@@ -79,6 +77,7 @@ public class SocketModeClient_Proxies_Test {
         ServletHolder proxyServlet = new ServletHolder(ProxyServlet.class);
         context.addServlet(proxyServlet, "/*");
         proxyServer.start();
+        proxyServerPort = proxyServerConnector.getLocalPort();
 
         config.setProxyUrl("http://127.0.0.1:" + proxyServerPort);
 
@@ -95,13 +94,14 @@ public class SocketModeClient_Proxies_Test {
 
         proxyServer.removeConnector(proxyServerConnector);
         proxyServer.stop();
+        proxyServer.join();
     }
 
     @Test
     public void proxyAuth() throws Exception {
         SlackConfig config = new SlackConfig();
         config.setMethodsEndpointUrlPrefix(webApiServer.getMethodsEndpointPrefix());
-        config.setProxyUrl("http://my-username:my-password@localhost:" + proxyServerPort + "/");
+        config.setProxyUrl("http://my-username:my-password@127.0.0.1:" + proxyServerPort + "/");
         Slack slack = Slack.getInstance(config);
         SocketModeClient client = JakartaSocketModeClientFactory.create(slack, VALID_APP_TOKEN);
         client.close();
