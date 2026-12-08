@@ -180,6 +180,7 @@ import com.slack.api.methods.request.team.*;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsDisconnectRequest;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRequest;
 import com.slack.api.methods.request.team.profile.TeamProfileGetRequest;
+import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.tooling.tokens.ToolingTokensRotateRequest;
 import com.slack.api.methods.request.usergroups.*;
 import com.slack.api.methods.request.usergroups.users.UsergroupsUsersListRequest;
@@ -377,6 +378,7 @@ import com.slack.api.methods.response.team.*;
 import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsDisconnectResponse;
 import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsListResponse;
 import com.slack.api.methods.response.team.profile.TeamProfileGetResponse;
+import com.slack.api.methods.response.todos.TodosCreateResponse;
 import com.slack.api.methods.response.tooling.tokens.ToolingTokensRotateResponse;
 import com.slack.api.methods.response.usergroups.*;
 import com.slack.api.methods.response.usergroups.users.UsergroupsUsersListResponse;
@@ -4046,6 +4048,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public TeamExternalTeamsDisconnectResponse teamExternalTeamsDisconnect(RequestConfigurator<TeamExternalTeamsDisconnectRequest.TeamExternalTeamsDisconnectRequestBuilder> req) throws IOException, SlackApiException {
         return teamExternalTeamsDisconnect(req.configure(TeamExternalTeamsDisconnectRequest.builder()).build());
+    }
+
+    @Override
+    public TodosCreateResponse todosCreate(TodosCreateRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.TODOS_CREATE, getToken(req), TodosCreateResponse.class);
+    }
+
+    @Override
+    public TodosCreateResponse todosCreate(RequestConfigurator<TodosCreateRequest.TodosCreateRequestBuilder> req) throws IOException, SlackApiException {
+        return todosCreate(req.configure(TodosCreateRequest.builder()).build());
     }
 
     @Override

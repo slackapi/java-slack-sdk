@@ -179,6 +179,7 @@ import com.slack.api.methods.request.team.*;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsDisconnectRequest;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRequest;
 import com.slack.api.methods.request.team.profile.TeamProfileGetRequest;
+import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.tooling.tokens.ToolingTokensRotateRequest;
 import com.slack.api.methods.request.usergroups.*;
 import com.slack.api.methods.request.usergroups.users.UsergroupsUsersListRequest;
@@ -3553,6 +3554,15 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(TeamExternalTeamsDisconnectRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("target_team", req.getTargetTeam(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(TodosCreateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("title", req.getTitle(), form);
+        setIfNotNull("date_due", req.getDateDue(), form);
+        setIfNotNull("channel_id", req.getChannelId(), form);
+        setIfNotNull("message_ts", req.getMessageTs(), form);
         return form;
     }
 
