@@ -79,10 +79,13 @@ jobs:
         if: steps.changesets.outputs.has-changesets == 'false'
         run: |
           VERSION=$(jq -r .version package.json)
-          if gh release view "v${VERSION}" &>/dev/null; then
+          if release=$(gh release view "v${VERSION}" 2>&1); then
             echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
+          elif [ "$release" = "release not found" ]; then
             echo "exists=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "$release"
+            exit 1
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
