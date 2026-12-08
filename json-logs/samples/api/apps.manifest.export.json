@@ -241,6 +241,30 @@
           }
         }
       }
+    },
+    "mcp_servers": {
+      "mcp_server": {
+        "auth_provider_key": "",
+        "auth_type": "",
+        "description": "",
+        "headers": {
+          "X-Header": "",
+          "X-Header_": ""
+        },
+        "icon_emoji": "",
+        "url": ""
+      },
+      "mcp_server_": {
+        "auth_provider_key": "",
+        "auth_type": "",
+        "description": "",
+        "headers": {
+          "X-Header": "",
+          "X-Header_": ""
+        },
+        "icon_emoji": "",
+        "url": ""
+      }
     }
   },
   "error": "",
