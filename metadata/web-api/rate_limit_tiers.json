@@ -115,7 +115,7 @@
   "agents.conversations.setProperties": "Tier3",
   "agents.conversations.setView": "Tier3",
   "agents.sessions.rename": "Tier3",
-  "agents.sessions.setStatus": "Tier3",
+  "agents.sessions.setStatus": "SpecialTier_assistant_threads_setStatus",
   "api.test": "Tier4",
   "apps.connections.open": "Tier1",
   "apps.event.authorizations.list": "Tier4",
