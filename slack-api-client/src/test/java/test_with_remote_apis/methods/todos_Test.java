@@ -3,6 +3,7 @@ package test_with_remote_apis.methods;
 import com.slack.api.Slack;
 import com.slack.api.methods.response.todos.TodosCreateResponse;
 import com.slack.api.methods.response.todos.TodosListResponse;
+import com.slack.api.methods.response.todos.TodosUpdateResponse;
 import config.Constants;
 import config.SlackTestConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -44,6 +45,11 @@ public class todos_Test {
         assertThat(creation.getTodo().getSourceType(), is("manual"));
         assertThat(creation.getTodo().getStatus(), is("pending"));
         assertThat(creation.getTodo().getDateDue(), is(dateDue));
+
+        TodosUpdateResponse completion = slack.methods(userToken).todosUpdate(r -> r
+                .todoId(creation.getTodo().getId())
+                .status("completed"));
+        assertThat(completion.getError(), is(nullValue()));
     }
 
     @Test
@@ -59,5 +65,26 @@ public class todos_Test {
                 .limit(50));
         assertThat(todos.getError(), is(nullValue()));
         assertThat(todos.getTodos().stream().anyMatch(t -> t.getId().equals(todoId)), is(true));
+
+        TodosUpdateResponse completion = slack.methods(userToken).todosUpdate(r -> r
+                .todoId(todoId)
+                .status("completed"));
+        assertThat(completion.getError(), is(nullValue()));
+    }
+
+    @Test
+    public void update() throws Exception {
+        TodosCreateResponse creation = slack.methods(userToken).todosCreate(r -> r
+                .title("java-slack-sdk test to-do " + System.currentTimeMillis()));
+        assertThat(creation.getError(), is(nullValue()));
+        String todoId = creation.getTodo().getId();
+
+        TodosUpdateResponse completion = slack.methods(userToken).todosUpdate(r -> r
+                .todoId(todoId)
+                .status("completed"));
+        assertThat(completion.getError(), is(nullValue()));
+        assertThat(completion.getTodo().getId(), is(todoId));
+        assertThat(completion.getTodo().getStatus(), is("completed"));
+        assertThat(completion.getTodo().getDateCompleted(), is(notNullValue()));
     }
 }

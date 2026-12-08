@@ -799,6 +799,7 @@ public class Methods {
 
     public static final String TODOS_CREATE = "todos.create";
     public static final String TODOS_LIST = "todos.list";
+    public static final String TODOS_UPDATE = "todos.update";
 
     // ------------------------------
     // usergroups
