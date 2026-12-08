@@ -346,8 +346,16 @@ public class Methods {
     // assistant.threads
     // ------------------------------
 
+    /**
+     * @deprecated Use AGENTS_SESSIONS_SET_STATUS instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration
+     */
+    @Deprecated
     public static final String ASSISTANT_THREADS_SET_STATUS = "assistant.threads.setStatus";
     public static final String ASSISTANT_THREADS_SET_SUGGESTED_PROMPTS = "assistant.threads.setSuggestedPrompts";
+    /**
+     * @deprecated Use AGENTS_SESSIONS_RENAME instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration
+     */
+    @Deprecated
     public static final String ASSISTANT_THREADS_SET_TITLE = "assistant.threads.setTitle";
 
     // ------------------------------
