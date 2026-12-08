@@ -271,7 +271,9 @@ public class AmazonS3InstallationService implements InstallationService {
     }
 
     private void deleteAllObjectsMatchingPrefix(S3Client s3, String prefix) {
-        for (S3Object obj : s3.listObjectsV2(ListObjectsV2Request.builder().bucket(bucketName).prefix(prefix).build()).contents()) {
+        ListObjectsV2Request request = ListObjectsV2Request.builder().bucket(bucketName).prefix(prefix).build();
+        // ListObjectsV2 returns up to 1,000 keys per response, so every page has to be read
+        for (S3Object obj : s3.listObjectsV2Paginator(request).contents()) {
             if (log.isDebugEnabled()) {
                 log.debug("Going to delete an object (bucket: {}, key: {})", bucketName, obj.key());
             }
