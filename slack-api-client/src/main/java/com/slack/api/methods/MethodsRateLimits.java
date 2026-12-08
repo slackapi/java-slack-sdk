@@ -243,7 +243,7 @@ public class MethodsRateLimits {
         setRateLimitTier(AGENTS_CONVERSATIONS_SET_VIEW, Tier3);
 
         setRateLimitTier(AGENTS_SESSIONS_RENAME, Tier3);
-        setRateLimitTier(AGENTS_SESSIONS_SET_STATUS, Tier3);
+        setRateLimitTier(AGENTS_SESSIONS_SET_STATUS, SpecialTier_assistant_threads_setStatus);
 
         setRateLimitTier(API_TEST, Tier4);
         setRateLimitTier(APPS_CONNECTIONS_OPEN, Tier1);
