@@ -624,9 +624,9 @@ public class AppManifestTest {
                 "        \"name\": \"listed\"\n" +
                 "    },\n" +
                 "    \"compliance\": {\n" +
-                "        \"fedramp_authorization\": \"moderate\",\n" +
-                "        \"dod_srg_ilx\": \"il4\",\n" +
-                "        \"itar_compliant\": \"itar\"\n" +
+                "        \"fedramp_authorization\": \"Moderate\",\n" +
+                "        \"dod_srg_ilx\": \"IL4\",\n" +
+                "        \"itar_compliant\": \"Yes\"\n" +
                 "    }\n" +
                 "}";
 
@@ -642,9 +642,9 @@ public class AppManifestTest {
         assertThat(appDirectory.getSupportEmail(), is("support@example.com"));
         assertThat(appDirectory.getSupportedLanguages().get(1), is("Japanese"));
         assertThat(appDirectory.getPricing(), is("Free"));
-        assertThat(manifest.getCompliance().getFedrampAuthorization(), is("moderate"));
-        assertThat(manifest.getCompliance().getDodSrgIlx(), is("il4"));
-        assertThat(manifest.getCompliance().getItarCompliant(), is("itar"));
+        assertThat(manifest.getCompliance().getFedrampAuthorization(), is("Moderate"));
+        assertThat(manifest.getCompliance().getDodSrgIlx(), is("IL4"));
+        assertThat(manifest.getCompliance().getItarCompliant(), is("Yes"));
 
         AppManifestParams params = AppManifestParams.builder()
                 .appDirectory(AppManifestParams.AppDirectory.builder()
@@ -659,15 +659,15 @@ public class AppManifestTest {
                         .pricing("Free")
                         .build())
                 .compliance(AppManifestParams.Compliance.builder()
-                        .fedrampAuthorization("moderate")
-                        .dodSrgIlx("il4")
-                        .itarCompliant("itar")
+                        .fedrampAuthorization("Moderate")
+                        .dodSrgIlx("IL4")
+                        .itarCompliant("Yes")
                         .build())
                 .build();
         String paramsJson = gson.toJson(params);
         assertThat(paramsJson, containsString(
                 "\"app_directory\":{\"app_directory_categories\":[\"Productivity\"],\"use_direct_install\":true,\"direct_install_url\":\"https://example.com/slack/install\",\"installation_landing_page\":\"https://example.com/slack\",\"privacy_policy_url\":\"https://example.com/privacy\",\"support_url\":\"https://example.com/support\",\"support_email\":\"support@example.com\",\"supported_languages\":[\"English\"],\"pricing\":\"Free\"}"));
-        assertThat(paramsJson, containsString("\"compliance\":{\"fedramp_authorization\":\"moderate\",\"dod_srg_ilx\":\"il4\",\"itar_compliant\":\"itar\"}"));
+        assertThat(paramsJson, containsString("\"compliance\":{\"fedramp_authorization\":\"Moderate\",\"dod_srg_ilx\":\"IL4\",\"itar_compliant\":\"Yes\"}"));
     }
 
     @Test
