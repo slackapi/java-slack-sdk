@@ -3262,23 +3262,29 @@ public interface MethodsClient {
             RequestConfigurator<WorkflowsFeaturedSetRequest.WorkflowsFeaturedSetRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     WorkflowsStepCompletedResponse workflowsStepCompleted(WorkflowsStepCompletedRequest req)
             throws IOException, SlackApiException;
 
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     WorkflowsStepCompletedResponse workflowsStepCompleted(
             RequestConfigurator<WorkflowsStepCompletedRequest.WorkflowsStepCompletedRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     WorkflowsStepFailedResponse workflowsStepFailed(WorkflowsStepFailedRequest req)
             throws IOException, SlackApiException;
 
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     WorkflowsStepFailedResponse workflowsStepFailed(
             RequestConfigurator<WorkflowsStepFailedRequest.WorkflowsStepFailedRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     WorkflowsUpdateStepResponse workflowsUpdateStep(WorkflowsUpdateStepRequest req)
             throws IOException, SlackApiException;
 
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     WorkflowsUpdateStepResponse workflowsUpdateStep(
             RequestConfigurator<WorkflowsUpdateStepRequest.WorkflowsUpdateStepRequestBuilder> req)
             throws IOException, SlackApiException;

@@ -852,7 +852,10 @@ public class Methods {
     public static final String WORKFLOWS_FEATURED_LIST = "workflows.featured.list";
     public static final String WORKFLOWS_FEATURED_REMOVE = "workflows.featured.remove";
     public static final String WORKFLOWS_FEATURED_SET = "workflows.featured.set";
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     public static final String WORKFLOWS_STEP_COMPLETED = "workflows.stepCompleted";
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     public static final String WORKFLOWS_STEP_FAILED = "workflows.stepFailed";
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     public static final String WORKFLOWS_UPDATE_STEP = "workflows.updateStep";
 }

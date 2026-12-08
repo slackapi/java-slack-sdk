@@ -1999,16 +1999,22 @@ public interface AsyncMethodsClient {
     
     CompletableFuture<WorkflowsFeaturedSetResponse> workflowsFeaturedSet(RequestConfigurator<WorkflowsFeaturedSetRequest.WorkflowsFeaturedSetRequestBuilder> req);
 
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     CompletableFuture<WorkflowsStepCompletedResponse> workflowsStepCompleted(WorkflowsStepCompletedRequest req);
 
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     CompletableFuture<WorkflowsStepCompletedResponse> workflowsStepCompleted(RequestConfigurator<WorkflowsStepCompletedRequest.WorkflowsStepCompletedRequestBuilder> req);
 
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     CompletableFuture<WorkflowsStepFailedResponse> workflowsStepFailed(WorkflowsStepFailedRequest req);
 
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     CompletableFuture<WorkflowsStepFailedResponse> workflowsStepFailed(RequestConfigurator<WorkflowsStepFailedRequest.WorkflowsStepFailedRequestBuilder> req);
 
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     CompletableFuture<WorkflowsUpdateStepResponse> workflowsUpdateStep(WorkflowsUpdateStepRequest req);
 
+    @Deprecated // https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
     CompletableFuture<WorkflowsUpdateStepResponse> workflowsUpdateStep(RequestConfigurator<WorkflowsUpdateStepRequest.WorkflowsUpdateStepRequestBuilder> req);
 
 }
