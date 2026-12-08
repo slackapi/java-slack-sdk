@@ -19,9 +19,11 @@ public class AppContext {
 
     @Data
     public static class Entity {
-        /**
-         * slack#/types/channel_id, slack#/types/canvas_id, slack#/types/list_id or slack#/types/message_context
-         */
+        public static final String TYPE_CHANNEL_ID = "slack#/types/channel_id";
+        public static final String TYPE_CANVAS_ID = "slack#/types/canvas_id";
+        public static final String TYPE_LIST_ID = "slack#/types/list_id";
+        public static final String TYPE_MESSAGE_CONTEXT = "slack#/types/message_context";
+
         private String type;
         private EntityValue value;
         private String teamId;
