@@ -477,6 +477,32 @@ public class SampleObjects {
         Datastores.put("datastore_", datastore);
     }
 
+    public static AppManifest.ExternalAuthProviders ExternalAuthProviders;
+
+    static {
+        Map<String, Object> loose = new HashMap<>();
+        loose.put("key", "");
+        loose.put("key_", "");
+        AppManifest.OAuth2ProviderOptions options = initProperties(AppManifest.OAuth2ProviderOptions.builder()
+                .scope(Arrays.asList(""))
+                .authorizationUrlExtras(loose)
+                .identityConfig(initProperties(AppManifest.IdentityConfig.builder()
+                        .headers(loose)
+                        .body(loose)
+                        .build()))
+                .tokenUrlConfig(loose)
+                .build());
+        AppManifest.OAuth2Provider provider = initProperties(AppManifest.OAuth2Provider.builder()
+                .options(options)
+                .build());
+        Map<String, AppManifest.OAuth2Provider> oauth2 = new HashMap<>();
+        oauth2.put("provider", provider);
+        oauth2.put("provider_", provider);
+        ExternalAuthProviders = AppManifest.ExternalAuthProviders.builder()
+                .oauth2(oauth2)
+                .build();
+    }
+
     public static Map<String, AppManifest.McpServer> McpServers = new HashMap<>();
 
     static {
@@ -544,6 +570,7 @@ public class SampleObjects {
             .functions(Functions)
             .datastores(Datastores)
             .outgoingDomains(Arrays.asList(""))
+            .externalAuthProviders(ExternalAuthProviders)
             .mcpServers(McpServers)
             .build());
 
