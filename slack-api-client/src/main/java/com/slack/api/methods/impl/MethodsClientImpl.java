@@ -3359,18 +3359,13 @@ public class MethodsClientImpl implements MethodsClient {
 
     @Override
     public OAuthV2AccessResponse oauthV2Access(OAuthV2AccessRequest req) throws IOException, SlackApiException {
-        FormBody.Builder form = new FormBody.Builder();
-        if (req.getCode() != null) {
-            form.add("code", req.getCode());
-        }
-        if (req.getRedirectUri() != null) {
-            form.add("redirect_uri", req.getRedirectUri());
-        }
-        if (req.getGrantType() != null) {
-            form.add("grant_type", req.getGrantType());
-        }
-        if (req.getRefreshToken() != null) {
-            form.add("refresh_token", req.getRefreshToken());
+        FormBody.Builder form = toForm(req);
+        boolean isPublicClient = req.getClientSecret() == null;
+        if (isPublicClient) {
+            if (req.getClientId() != null) {
+                form.add("client_id", req.getClientId());
+            }
+            return postFormAndParseResponse(form, Methods.OAUTH_V2_ACCESS, OAuthV2AccessResponse.class);
         }
         String authorizationHeader = Credentials.basic(req.getClientId(), req.getClientSecret());
         return postFormWithAuthorizationHeaderAndParseResponse(form, endpointUrlPrefix + Methods.OAUTH_V2_ACCESS, authorizationHeader, OAuthV2AccessResponse.class);
