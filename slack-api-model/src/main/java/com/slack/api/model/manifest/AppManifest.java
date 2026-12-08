@@ -250,6 +250,7 @@ public class AppManifest {
         private List<String> redirectUrls;
         private Boolean tokenManagementEnabled; // run-on-slack
         private Boolean pkceEnabled;
+        private Boolean isEnterpriseManagedAuthSupported;
     }
     @Data
     @Builder
@@ -258,6 +259,8 @@ public class AppManifest {
     public static class Scopes {
         private List<String> bot;
         private List<String> user;
+        private List<String> botOptional;
+        private List<String> userOptional;
     }
 
     @Data
