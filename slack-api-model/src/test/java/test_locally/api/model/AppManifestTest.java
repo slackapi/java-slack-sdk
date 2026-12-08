@@ -283,6 +283,7 @@ public class AppManifestTest {
                         .isMcpEnabled(true)
                         .build())
                 .mcpServers(Collections.singletonMap("dashboards", AppManifestParams.McpServer.builder()
+                        .authProviderKey("dashboards_oauth")
                         .authType("no_auth")
                         .description("Query dashboards and metrics")
                         .headers(Collections.singletonMap("X-Team", "example"))
@@ -294,6 +295,6 @@ public class AppManifestTest {
         String serialized = GsonFactory.createSnakeCase(true, true).toJson(params);
         assertThat(serialized, containsString("\"settings\":{\"is_mcp_enabled\":true}"));
         assertThat(serialized, containsString(
-                "\"mcp_servers\":{\"dashboards\":{\"auth_type\":\"no_auth\",\"description\":\"Query dashboards and metrics\",\"headers\":{\"X-Team\":\"example\"},\"icon_emoji\":\":bar_chart:\",\"url\":\"https://example.com/mcp\"}}"));
+                "\"mcp_servers\":{\"dashboards\":{\"auth_provider_key\":\"dashboards_oauth\",\"auth_type\":\"no_auth\",\"description\":\"Query dashboards and metrics\",\"headers\":{\"X-Team\":\"example\"},\"icon_emoji\":\":bar_chart:\",\"url\":\"https://example.com/mcp\"}}"));
     }
 }
