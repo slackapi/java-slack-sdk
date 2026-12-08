@@ -22,7 +22,7 @@ public class MethodsRateLimitsTest {
     }
 
     @Test
-    public void setStatus_methods_share_the_per_channel_tier() {
+    public void setStatus_methods_share_the_same_tier() {
         assertThat(MethodsRateLimits.lookupRateLimitTier(Methods.ASSISTANT_THREADS_SET_STATUS),
                 is(MethodsRateLimitTier.SpecialTier_assistant_threads_setStatus));
         assertThat(MethodsRateLimits.lookupRateLimitTier(Methods.AGENTS_SESSIONS_SET_STATUS),

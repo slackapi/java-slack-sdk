@@ -48,7 +48,7 @@ public enum MethodsRateLimitTier {
     SpecialTier_assistant_search_context,
 
     /**
-     * assistant.threads.setStatus and agents.sessions.setStatus have the similar tier with chat.postMessage API.
+     * assistant.threads.setStatus has the similar tier with chat.postMessage API.
      */
     SpecialTier_assistant_threads_setStatus,
 
