@@ -259,15 +259,14 @@ public class AmazonS3InstallationService implements InstallationService {
 
     @Override
     public void deleteAll(String enterpriseId, String teamId) {
-        S3Client s3 = this.createS3Client();
-        deleteAllObjectsMatchingPrefix(s3, "installer/"
-                + Optional.ofNullable(enterpriseId).orElse("none")
-                + "-"
-                + Optional.ofNullable(teamId).orElse("none"));
-        deleteAllObjectsMatchingPrefix(s3, "bot/"
-                + Optional.ofNullable(enterpriseId).orElse("none")
-                + "-"
-                + Optional.ofNullable(teamId).orElse("none"));
+        try (S3Client s3 = this.createS3Client()) {
+            // The trailing "-" keeps T123 from also matching T1234's keys
+            deleteAllObjectsMatchingPrefix(s3, getInstallerKey(enterpriseId, teamId, ""));
+            String botKey = getBotKey(enterpriseId, teamId);
+            deleteAllObjectsMatchingPrefix(s3, botKey + "-");
+            // Without historical data, the bot key has no suffix
+            s3.deleteObject(DeleteObjectRequest.builder().bucket(bucketName).key(botKey).build());
+        }
     }
 
     private void deleteAllObjectsMatchingPrefix(S3Client s3, String prefix) {
