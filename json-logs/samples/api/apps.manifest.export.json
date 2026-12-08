@@ -41,14 +41,50 @@
       "is_mcp_enabled": false
     },
     "features": {
+      "agent_view": {
+        "agent_description": "",
+        "suggested_prompts": [
+          {
+            "title": "",
+            "message": ""
+          }
+        ],
+        "actions": [
+          {
+            "name": "",
+            "description": ""
+          }
+        ]
+      },
       "app_home": {
+        "agent_tasks_enabled": false,
         "home_tab_enabled": false,
         "messages_tab_enabled": false,
         "messages_tab_read_only_enabled": false
       },
+      "assistant_view": {
+        "assistant_description": "",
+        "suggested_prompts": [
+          {
+            "title": "",
+            "message": ""
+          }
+        ],
+        "actions": [
+          {
+            "name": "",
+            "description": ""
+          }
+        ]
+      },
       "bot_user": {
         "display_name": "",
         "always_online": false
+      },
+      "code_channels": {
+        "enabled": false,
+        "slash_command_url": "",
+        "suppress_mention_ephemeral": false
       },
       "shortcuts": [
         {
@@ -204,6 +240,30 @@
             "maximum": 123
           }
         }
+      }
+    },
+    "mcp_servers": {
+      "mcp_server": {
+        "auth_provider_key": "",
+        "auth_type": "",
+        "description": "",
+        "headers": {
+          "X-Header": "",
+          "X-Header_": ""
+        },
+        "icon_emoji": "",
+        "url": ""
+      },
+      "mcp_server_": {
+        "auth_provider_key": "",
+        "auth_type": "",
+        "description": "",
+        "headers": {
+          "X-Header": "",
+          "X-Header_": ""
+        },
+        "icon_emoji": "",
+        "url": ""
       }
     }
   },

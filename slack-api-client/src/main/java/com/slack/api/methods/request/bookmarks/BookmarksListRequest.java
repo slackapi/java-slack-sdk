@@ -20,4 +20,9 @@ public class BookmarksListRequest implements SlackApiRequest {
      * Channel to list bookmarks in.
      */
     private String channelId;
+
+    /**
+     * Set to `true` to include folders in the results.
+     */
+    private Boolean includeFolders;
 }

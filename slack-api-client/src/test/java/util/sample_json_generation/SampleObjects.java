@@ -457,12 +457,34 @@ public class SampleObjects {
         Functions.put("Fn0000000000_", f);
     }
 
+    public static Map<String, AppManifest.McpServer> McpServers = new HashMap<>();
+
+    static {
+        Map<String, String> headers = new HashMap<>();
+        headers.put("X-Header", "");
+        headers.put("X-Header_", "");
+        AppManifest.McpServer server = initProperties(AppManifest.McpServer.builder()
+                .headers(headers)
+                .build());
+        McpServers.put("mcp_server", server);
+        McpServers.put("mcp_server_", server);
+    }
+
     public static AppManifest AppManifestObject = initProperties(AppManifest.builder()
             .metadata(initProperties(AppManifest.Metadata.builder().build()))
             .displayInformation(initProperties(AppManifest.DisplayInformation.builder().build()))
             .features(initProperties(AppManifest.Features.builder()
+                    .agentView(initProperties(AppManifest.AgentView.builder()
+                            .suggestedPrompts(Arrays.asList(initProperties(AppManifest.SuggestedPrompt.builder().build())))
+                            .actions(Arrays.asList(initProperties(AppManifest.Action.builder().build())))
+                            .build()))
                     .appHome(initProperties(AppManifest.AppHome.builder().build()))
+                    .assistantView(initProperties(AppManifest.AssistantView.builder()
+                            .suggestedPrompts(Arrays.asList(initProperties(AppManifest.SuggestedPrompt.builder().build())))
+                            .actions(Arrays.asList(initProperties(AppManifest.Action.builder().build())))
+                            .build()))
                     .botUser(initProperties(AppManifest.BotUser.builder().build()))
+                    .codeChannels(initProperties(AppManifest.CodeChannels.builder().build()))
                     .shortcuts(Arrays.asList(initProperties(AppManifest.Shortcut.builder().build())))
                     .slashCommands(Arrays.asList(initProperties(AppManifest.SlashCommand.builder().build())))
                     .unfurlDomains(Arrays.asList(""))
@@ -486,6 +508,7 @@ public class SampleObjects {
                     .redirectUrls(Arrays.asList(""))
                     .build()))
             .functions(Functions)
+            .mcpServers(McpServers)
             .build());
 
     public static Room Room = initProperties(com.slack.api.model.Room.builder()

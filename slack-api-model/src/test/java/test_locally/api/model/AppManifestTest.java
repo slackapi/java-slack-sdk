@@ -7,6 +7,7 @@ import org.junit.Test;
 import test_locally.unit.GsonFactory;
 
 import java.util.Arrays;
+import java.util.Collections;
 
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
@@ -151,5 +152,149 @@ public class AppManifestTest {
         String serialized = GsonFactory.createSnakeCase(true, true).toJson(params);
         assertThat(serialized, containsString(
                 "\"user_connections\":{\"is_enabled\":false,\"auth_hosts\":[\"example.com\"]}"));
+    }
+
+    @Test
+    public void agentFeatures() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"agent\"\n" +
+                "    },\n" +
+                "    \"features\": {\n" +
+                "        \"agent_view\": {\n" +
+                "            \"agent_description\": \"Helps you get things done\",\n" +
+                "            \"suggested_prompts\": [\n" +
+                "                {\"title\": \"Summarize\", \"message\": \"Summarize this channel\"}\n" +
+                "            ],\n" +
+                "            \"actions\": [\n" +
+                "                {\"name\": \"summarize\", \"description\": \"Summarize the current view\"}\n" +
+                "            ]\n" +
+                "        },\n" +
+                "        \"app_home\": {\n" +
+                "            \"agent_tasks_enabled\": false\n" +
+                "        },\n" +
+                "        \"assistant_view\": {\n" +
+                "            \"assistant_description\": \"Answers questions\",\n" +
+                "            \"suggested_prompts\": [\n" +
+                "                {\"title\": \"Ask\", \"message\": \"What changed today?\"}\n" +
+                "            ],\n" +
+                "            \"actions\": [\n" +
+                "                {\"name\": \"ask\", \"description\": \"Ask a question\"}\n" +
+                "            ]\n" +
+                "        },\n" +
+                "        \"code_channels\": {\n" +
+                "            \"enabled\": true,\n" +
+                "            \"slash_command_url\": \"https://example.com/slack/code-channel-commands\",\n" +
+                "            \"suppress_mention_ephemeral\": false\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest.Features features = gson.fromJson(json, AppManifest.class).getFeatures();
+        assertThat(features.getAgentView().getAgentDescription(), is("Helps you get things done"));
+        assertThat(features.getAgentView().getSuggestedPrompts().get(0).getMessage(), is("Summarize this channel"));
+        assertThat(features.getAgentView().getActions().get(0).getName(), is("summarize"));
+        assertThat(features.getAppHome().getAgentTasksEnabled(), is(false));
+        assertThat(features.getAssistantView().getAssistantDescription(), is("Answers questions"));
+        assertThat(features.getAssistantView().getSuggestedPrompts().get(0).getTitle(), is("Ask"));
+        assertThat(features.getAssistantView().getActions().get(0).getDescription(), is("Ask a question"));
+        assertThat(features.getCodeChannels().getEnabled(), is(true));
+        assertThat(features.getCodeChannels().getSlashCommandUrl(), is("https://example.com/slack/code-channel-commands"));
+        assertThat(features.getCodeChannels().getSuppressMentionEphemeral(), is(false));
+    }
+
+    @Test
+    public void agentFeaturesParams() {
+        AppManifestParams params = AppManifestParams.builder()
+                .features(AppManifestParams.Features.builder()
+                        .agentView(AppManifestParams.AgentView.builder()
+                                .agentDescription("Helps you get things done")
+                                .actions(Arrays.asList(AppManifestParams.Action.builder()
+                                        .name("summarize")
+                                        .description("Summarize the current view")
+                                        .build()))
+                                .build())
+                        .appHome(AppManifestParams.AppHome.builder()
+                                .agentTasksEnabled(false)
+                                .build())
+                        .assistantView(AppManifestParams.AssistantView.builder()
+                                .assistantDescription("Answers questions")
+                                .suggestedPrompts(Arrays.asList(AppManifestParams.SuggestedPrompt.builder()
+                                        .title("Ask")
+                                        .message("What changed today?")
+                                        .build()))
+                                .build())
+                        .codeChannels(AppManifestParams.CodeChannels.builder()
+                                .enabled(true)
+                                .slashCommandUrl("https://example.com/slack/code-channel-commands")
+                                .suppressMentionEphemeral(false)
+                                .build())
+                        .build())
+                .build();
+
+        String serialized = GsonFactory.createSnakeCase(true, true).toJson(params);
+        assertThat(serialized, containsString(
+                "\"agent_view\":{\"agent_description\":\"Helps you get things done\",\"actions\":[{\"name\":\"summarize\",\"description\":\"Summarize the current view\"}]}"));
+        assertThat(serialized, containsString("\"app_home\":{\"agent_tasks_enabled\":false}"));
+        assertThat(serialized, containsString(
+                "\"assistant_view\":{\"assistant_description\":\"Answers questions\",\"suggested_prompts\":[{\"title\":\"Ask\",\"message\":\"What changed today?\"}]}"));
+        assertThat(serialized, containsString(
+                "\"code_channels\":{\"enabled\":true,\"slash_command_url\":\"https://example.com/slack/code-channel-commands\",\"suppress_mention_ephemeral\":false}"));
+    }
+
+    @Test
+    public void mcpServers() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"agent\"\n" +
+                "    },\n" +
+                "    \"settings\": {\n" +
+                "        \"is_mcp_enabled\": true\n" +
+                "    },\n" +
+                "    \"mcp_servers\": {\n" +
+                "        \"dashboards\": {\n" +
+                "            \"auth_provider_key\": \"dashboards_oauth\",\n" +
+                "            \"auth_type\": \"manual_auth\",\n" +
+                "            \"description\": \"Query dashboards and metrics\",\n" +
+                "            \"headers\": {\"X-Team\": \"example\"},\n" +
+                "            \"icon_emoji\": \":bar_chart:\",\n" +
+                "            \"url\": \"https://example.com/mcp\"\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest appManifest = gson.fromJson(json, AppManifest.class);
+        assertThat(appManifest.getSettings().getIsMcpEnabled(), is(true));
+        AppManifest.McpServer server = appManifest.getMcpServers().get("dashboards");
+        assertThat(server.getAuthProviderKey(), is("dashboards_oauth"));
+        assertThat(server.getAuthType(), is("manual_auth"));
+        assertThat(server.getDescription(), is("Query dashboards and metrics"));
+        assertThat(server.getHeaders().get("X-Team"), is("example"));
+        assertThat(server.getIconEmoji(), is(":bar_chart:"));
+        assertThat(server.getUrl(), is("https://example.com/mcp"));
+    }
+
+    @Test
+    public void mcpServersParams() {
+        AppManifestParams params = AppManifestParams.builder()
+                .settings(AppManifestParams.Settings.builder()
+                        .isMcpEnabled(true)
+                        .build())
+                .mcpServers(Collections.singletonMap("dashboards", AppManifestParams.McpServer.builder()
+                        .authProviderKey("dashboards_oauth")
+                        .authType("no_auth")
+                        .description("Query dashboards and metrics")
+                        .headers(Collections.singletonMap("X-Team", "example"))
+                        .iconEmoji(":bar_chart:")
+                        .url("https://example.com/mcp")
+                        .build()))
+                .build();
+
+        String serialized = GsonFactory.createSnakeCase(true, true).toJson(params);
+        assertThat(serialized, containsString("\"settings\":{\"is_mcp_enabled\":true}"));
+        assertThat(serialized, containsString(
+                "\"mcp_servers\":{\"dashboards\":{\"auth_provider_key\":\"dashboards_oauth\",\"auth_type\":\"no_auth\",\"description\":\"Query dashboards and metrics\",\"headers\":{\"X-Team\":\"example\"},\"icon_emoji\":\":bar_chart:\",\"url\":\"https://example.com/mcp\"}}"));
     }
 }

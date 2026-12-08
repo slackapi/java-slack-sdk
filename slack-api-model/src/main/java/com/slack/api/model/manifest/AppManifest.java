@@ -20,6 +20,7 @@ public class AppManifest {
     private OAuthConfig oauthConfig;
     // Automation platform: remote functions
     private Map<String, Function> functions;
+    private Map<String, McpServer> mcpServers;
 
     @Data
     @Builder
@@ -87,8 +88,11 @@ public class AppManifest {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class Features {
+        private AgentView agentView;
         private AppHome appHome;
+        private AssistantView assistantView;
         private BotUser botUser;
+        private CodeChannels codeChannels;
         private List<Shortcut> shortcuts;
         private List<SlashCommand> slashCommands;
         private List<String> unfurlDomains;
@@ -99,7 +103,18 @@ public class AppManifest {
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    public static class AgentView {
+        private String agentDescription;
+        private List<SuggestedPrompt> suggestedPrompts;
+        private List<Action> actions;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class AppHome {
+        private Boolean agentTasksEnabled;
         private Boolean homeTabEnabled;
         private Boolean messagesTabEnabled;
         private Boolean messagesTabReadOnlyEnabled;
@@ -109,9 +124,47 @@ public class AppManifest {
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    public static class AssistantView {
+        private String assistantDescription;
+        private List<SuggestedPrompt> suggestedPrompts;
+        private List<Action> actions;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class SuggestedPrompt {
+        private String title;
+        private String message;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Action {
+        private String name;
+        private String description;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class BotUser {
         private String displayName;
         private Boolean alwaysOnline;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CodeChannels {
+        private Boolean enabled;
+        private String slashCommandUrl;
+        private Boolean suppressMentionEphemeral;
     }
 
     @Data
@@ -194,5 +247,18 @@ public class AppManifest {
         private Integer maxLength; // type: string
         private Integer minimum; // type: number
         private Integer maximum; // type: number
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class McpServer {
+        private String authProviderKey;
+        private String authType;
+        private String description;
+        private Map<String, String> headers;
+        private String iconEmoji;
+        private String url;
     }
 }
