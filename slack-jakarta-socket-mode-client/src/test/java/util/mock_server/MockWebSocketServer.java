@@ -17,10 +17,7 @@ public class MockWebSocketServer {
 
     public MockWebSocketServer() {
         server = new Server();
-        connector = new ServerConnector(server);
-        // Bind to the loopback address the clients use; port 0 lets the OS assign a free port on start
-        connector.setHost("127.0.0.1");
-        connector.setPort(0);
+        connector = LoopbackConnector.ephemeral(server);
         server.addConnector(connector);
 
         ServletContextHandler context = new ServletContextHandler(ServletContextHandler.SESSIONS);

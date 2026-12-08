@@ -10,15 +10,8 @@ public class MockWebApiServer {
     private final ServerConnector connector;
 
     public MockWebApiServer() {
-        this(0);
-    }
-
-    public MockWebApiServer(int port) {
         this.server = new Server();
-        this.connector = new ServerConnector(server);
-        // Bind to the loopback address the clients use; port 0 lets the OS assign a free port on start
-        this.connector.setHost("127.0.0.1");
-        this.connector.setPort(port);
+        this.connector = LoopbackConnector.ephemeral(server);
         this.server.addConnector(connector);
         ServletHandler handler = new ServletHandler();
         server.setHandler(handler);
