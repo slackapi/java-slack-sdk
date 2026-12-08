@@ -50,6 +50,11 @@ public class ChatStartStreamRequest implements SlackApiRequest {
     private String recipientTeamId;
 
     /**
+     * Specifies how tasks are displayed in the message. `timeline` task updates render as individual task cards interleaved with streamed text. `plan` task updates render together in a plan block.
+     */
+    private String taskDisplayMode;
+
+    /**
      * Emoji to use as the icon for this message. Overrides icon_url.
      */
     private String iconEmoji;
