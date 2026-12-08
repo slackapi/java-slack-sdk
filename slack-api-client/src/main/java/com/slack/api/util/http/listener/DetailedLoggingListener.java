@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 import static java.util.stream.Collectors.joining;
 
@@ -19,20 +20,21 @@ import static java.util.stream.Collectors.joining;
 @Slf4j
 public class DetailedLoggingListener extends HttpResponseListener {
 
+    // The same secret-bearing response fields as ResponsePrettyPrintingListener
+    private static final Pattern SECRET_RESPONSE_FIELD = Pattern.compile(
+            "\"(token|access_token|refresh_token|id_token|bot_access_token"
+                    + "|client_secret|signing_secret|verification_token)\":\"[^\"]+?\"");
+
+    private static final Pattern INCOMING_WEBHOOK_URL = Pattern.compile(
+            "(\"incoming_webhook\":\\{[^{}]*?\"url\":\")[^\"]+?\"");
+
     @Override
     public void accept(State state) {
         if (log.isDebugEnabled()) {
             Response response = state.getResponse();
             String body = state.getParsedResponseBody();
             if (!state.getConfig().isLibraryMaintainerMode()) {
-                if (body.contains("\"access_token\":")) {
-                    body = body.replaceAll(
-                            "\"access_token\":\"[^\"]+?\"", "\"access_token\":\"(redacted)\"");
-                }
-                if (body.contains("\"refresh_token\":")) {
-                    body = body.replaceAll(
-                            "\"refresh_token\":\"[^\"]+?\"", "\"refresh_token\":\"(redacted)\"");
-                }
+                body = redactResponseBody(response, body);
             }
 
             Buffer requestBody = new Buffer();
@@ -121,5 +123,15 @@ public class DetailedLoggingListener extends HttpResponseListener {
                     response.headers(),
                     body);
         }
+    }
+
+    private static String redactResponseBody(Response response, String body) {
+        String redacted = SECRET_RESPONSE_FIELD.matcher(body).replaceAll("\"$1\":\"(redacted)\"");
+        redacted = INCOMING_WEBHOOK_URL.matcher(redacted).replaceAll("$1(redacted)\"");
+        // The Socket Mode WebSocket URL carries a connection ticket
+        if (response.request().url().encodedPath().endsWith("apps.connections.open")) {
+            redacted = redacted.replaceAll("\"url\":\"[^\"]+?\"", "\"url\":\"(redacted)\"");
+        }
+        return redacted;
     }
 }
