@@ -27,7 +27,7 @@ public class BookmarksAddRequest implements SlackApiRequest {
     private String title;
 
     /**
-     * Type of the bookmark i.e. link.
+     * Type of the bookmark: `link`, or `local_folder` to create a folder.
      */
     private String type;
 
@@ -47,7 +47,7 @@ public class BookmarksAddRequest implements SlackApiRequest {
     private String link;
 
     /**
-     * Id of this bookmark's parent
+     * ID of the folder to add this link to. Must be a `local_folder` bookmark.
      */
     private String parentId;
 
