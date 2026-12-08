@@ -22,6 +22,7 @@ public class AppManifest {
     private Map<String, Function> functions;
     private Map<String, Datastore> datastores;
     private List<String> outgoingDomains;
+    private ExternalAuthProviders externalAuthProviders;
     private Map<String, McpServer> mcpServers;
 
     @Data
@@ -345,6 +346,51 @@ public class AppManifest {
         private String type;
         private Map<String, Object> items;
         private Map<String, Object> properties;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ExternalAuthProviders {
+        private Map<String, OAuth2Provider> oauth2;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class OAuth2Provider {
+        private String providerType;
+        private OAuth2ProviderOptions options;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class OAuth2ProviderOptions {
+        private String clientId;
+        private String providerName;
+        private String authorizationUrl;
+        private String tokenUrl;
+        private List<String> scope;
+        private Map<String, Object> authorizationUrlExtras;
+        private IdentityConfig identityConfig;
+        private Boolean usePkce;
+        private Map<String, Object> tokenUrlConfig;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class IdentityConfig {
+        private String url;
+        private String accountIdentifier;
+        private Map<String, Object> headers;
+        private Map<String, Object> body;
+        private String httpMethodType;
     }
 
     @Data

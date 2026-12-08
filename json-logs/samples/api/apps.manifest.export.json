@@ -344,6 +344,78 @@
     "outgoing_domains": [
       ""
     ],
+    "external_auth_providers": {
+      "oauth2": {
+        "provider": {
+          "provider_type": "",
+          "options": {
+            "client_id": "",
+            "provider_name": "",
+            "authorization_url": "",
+            "token_url": "",
+            "scope": [
+              ""
+            ],
+            "authorization_url_extras": {
+              "key": "",
+              "key_": ""
+            },
+            "identity_config": {
+              "url": "",
+              "account_identifier": "",
+              "headers": {
+                "key": "",
+                "key_": ""
+              },
+              "body": {
+                "key": "",
+                "key_": ""
+              },
+              "http_method_type": ""
+            },
+            "use_pkce": false,
+            "token_url_config": {
+              "key": "",
+              "key_": ""
+            }
+          }
+        },
+        "provider_": {
+          "provider_type": "",
+          "options": {
+            "client_id": "",
+            "provider_name": "",
+            "authorization_url": "",
+            "token_url": "",
+            "scope": [
+              ""
+            ],
+            "authorization_url_extras": {
+              "key": "",
+              "key_": ""
+            },
+            "identity_config": {
+              "url": "",
+              "account_identifier": "",
+              "headers": {
+                "key": "",
+                "key_": ""
+              },
+              "body": {
+                "key": "",
+                "key_": ""
+              },
+              "http_method_type": ""
+            },
+            "use_pkce": false,
+            "token_url_config": {
+              "key": "",
+              "key_": ""
+            }
+          }
+        }
+      }
+    },
     "mcp_servers": {
       "mcp_server": {
         "auth_provider_key": "",
