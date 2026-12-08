@@ -22,7 +22,13 @@
         "user_events": [
           ""
         ],
-        "request_url": ""
+        "request_url": "",
+        "metadata_subscriptions": [
+          {
+            "app_id": "",
+            "event_type": ""
+          }
+        ]
       },
       "interactivity": {
         "is_enabled": false,

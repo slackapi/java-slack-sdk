@@ -416,4 +416,39 @@ public class AppManifestTest {
                 "\"oauth_config\":{\"scopes\":{\"bot\":[\"chat:write\",\"channels:history\"],\"bot_optional\":[\"channels:history\"],\"user_optional\":[\"search:read\"]},\"pkce_enabled\":true,\"is_enterprise_managed_auth_supported\":false}"));
         assertThat(serialized, containsString("\"settings\":{\"app_level_token_rotation_enabled\":true}"));
     }
+
+    @Test
+    public void metadataSubscriptions() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"listener\"\n" +
+                "    },\n" +
+                "    \"settings\": {\n" +
+                "        \"event_subscriptions\": {\n" +
+                "            \"bot_events\": [\"message_metadata_posted\"],\n" +
+                "            \"metadata_subscriptions\": [\n" +
+                "                {\"app_id\": \"A0123456789\", \"event_type\": \"task_created\"}\n" +
+                "            ]\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest.EventSubscriptions subscriptions = gson.fromJson(json, AppManifest.class).getSettings().getEventSubscriptions();
+        assertThat(subscriptions.getMetadataSubscriptions().get(0).getAppId(), is("A0123456789"));
+        assertThat(subscriptions.getMetadataSubscriptions().get(0).getEventType(), is("task_created"));
+
+        AppManifestParams params = AppManifestParams.builder()
+                .settings(AppManifestParams.Settings.builder()
+                        .eventSubscriptions(AppManifestParams.EventSubscriptions.builder()
+                                .metadataSubscriptions(Arrays.asList(AppManifestParams.MetadataSubscription.builder()
+                                        .appId("A0123456789")
+                                        .eventType("task_created")
+                                        .build()))
+                                .build())
+                        .build())
+                .build();
+        assertThat(gson.toJson(params), containsString(
+                "\"metadata_subscriptions\":[{\"app_id\":\"A0123456789\",\"event_type\":\"task_created\"}]"));
+    }
 }
