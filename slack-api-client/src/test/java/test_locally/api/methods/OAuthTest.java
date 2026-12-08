@@ -151,6 +151,30 @@ public class OAuthTest {
     }
 
     @Test
+    public void accessV2_withClientSecret() throws Exception {
+        List<Request> requests = new ArrayList<>();
+        Slack slack = Slack.getInstance(config, new SlackHttpClient(new OkHttpClient.Builder()
+                .addInterceptor(chain -> {
+                    requests.add(chain.request());
+                    return chain.proceed(chain.request());
+                })
+                .build()));
+        assertThat(slack.methods().oauthV2Access(r -> r
+                .clientId("2141029472.691202649728")
+                .clientSecret("e1b9e11dfcd19c1982d5de12921e17e8c")
+                .code("4724469134.4644010092847.232b4e6d82c333b475fc30f5f5a341d294feb1a94392c2fd791f7ab7731a443d1a")
+                .redirectUri("http://example.com")).isOk(), is(true));
+        assertThat(requests.get(0).header("Authorization"), is(Credentials.basic("2141029472.691202649728", "e1b9e11dfcd19c1982d5de12921e17e8c")));
+        FormBody form = (FormBody) requests.get(0).body();
+        List<String> names = new ArrayList<>();
+        for (int i = 0; i < form.size(); i++) {
+            names.add(form.name(i));
+        }
+        assertThat(names, not(hasItem("client_id")));
+        assertThat(names, not(hasItem("client_secret")));
+    }
+
+    @Test
     public void accessV2_withCodeVerifier() throws Exception {
         List<Request> requests = new ArrayList<>();
         Slack slack = Slack.getInstance(config, new SlackHttpClient(new OkHttpClient.Builder()
