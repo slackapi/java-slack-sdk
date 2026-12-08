@@ -5,6 +5,7 @@ import com.slack.api.Slack;
 import com.slack.api.SlackConfig;
 import com.slack.api.methods.response.todos.TodosCreateResponse;
 import com.slack.api.methods.response.todos.TodosListResponse;
+import com.slack.api.methods.response.todos.TodosUpdateResponse;
 import com.slack.api.util.json.GsonFactory;
 import config.SlackTestConfig;
 import org.junit.After;
@@ -144,6 +145,49 @@ public class TodosTest {
         assertThat(response.getTodos().get(1).getChannelId(), is(nullValue()));
         assertThat(response.getTodos().get(1).getPermalink(), is(nullValue()));
         assertThat(response.getResponseMetadata().getNextCursor(), is(""));
+    }
+
+    @Test
+    public void todosUpdate() throws Exception {
+        assertThat(slack.methods(ValidToken).todosUpdate(r -> r
+                .todoId("bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo")
+                .status("completed")).isOk(), is(true));
+    }
+
+    @Test
+    public void todosUpdate_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).todosUpdate(r -> r
+                .todoId("bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo")
+                .status("snoozed")
+                .dateSnoozedUntil(1753142400L)).get().isOk(), is(true));
+    }
+
+    @Test
+    public void todosUpdateResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"todo\": {\n" +
+                "    \"id\": \"bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo\",\n" +
+                "    \"title\": \"Review the gizmo launch doc\",\n" +
+                "    \"status\": \"completed\",\n" +
+                "    \"date_created\": 1752900000,\n" +
+                "    \"date_due\": 1753056000,\n" +
+                "    \"date_completed\": 1753060000,\n" +
+                "    \"source_type\": \"message\",\n" +
+                "    \"channel_id\": \"C0123456789\",\n" +
+                "    \"message_ts\": \"1752899999.000100\",\n" +
+                "    \"permalink\": \"https://example.slack.com/archives/C0123456789/p1752899999000100\"\n" +
+                "  }\n" +
+                "}\n";
+        TodosUpdateResponse response = gson.fromJson(json, TodosUpdateResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getTodo().getId(), is("bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo"));
+        assertThat(response.getTodo().getStatus(), is("completed"));
+        assertThat(response.getTodo().getDateCompleted(), is(1753060000L));
+        assertThat(response.getTodo().getDateSnoozedUntil(), is(nullValue()));
     }
 
 }

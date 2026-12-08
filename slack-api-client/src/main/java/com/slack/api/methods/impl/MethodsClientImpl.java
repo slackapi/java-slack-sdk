@@ -182,6 +182,7 @@ import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRe
 import com.slack.api.methods.request.team.profile.TeamProfileGetRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.todos.TodosListRequest;
+import com.slack.api.methods.request.todos.TodosUpdateRequest;
 import com.slack.api.methods.request.tooling.tokens.ToolingTokensRotateRequest;
 import com.slack.api.methods.request.usergroups.*;
 import com.slack.api.methods.request.usergroups.users.UsergroupsUsersListRequest;
@@ -381,6 +382,7 @@ import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsListR
 import com.slack.api.methods.response.team.profile.TeamProfileGetResponse;
 import com.slack.api.methods.response.todos.TodosCreateResponse;
 import com.slack.api.methods.response.todos.TodosListResponse;
+import com.slack.api.methods.response.todos.TodosUpdateResponse;
 import com.slack.api.methods.response.tooling.tokens.ToolingTokensRotateResponse;
 import com.slack.api.methods.response.usergroups.*;
 import com.slack.api.methods.response.usergroups.users.UsergroupsUsersListResponse;
@@ -4070,6 +4072,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public TodosListResponse todosList(RequestConfigurator<TodosListRequest.TodosListRequestBuilder> req) throws IOException, SlackApiException {
         return todosList(req.configure(TodosListRequest.builder()).build());
+    }
+
+    @Override
+    public TodosUpdateResponse todosUpdate(TodosUpdateRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.TODOS_UPDATE, getToken(req), TodosUpdateResponse.class);
+    }
+
+    @Override
+    public TodosUpdateResponse todosUpdate(RequestConfigurator<TodosUpdateRequest.TodosUpdateRequestBuilder> req) throws IOException, SlackApiException {
+        return todosUpdate(req.configure(TodosUpdateRequest.builder()).build());
     }
 
     @Override
