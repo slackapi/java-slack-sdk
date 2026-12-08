@@ -283,6 +283,67 @@
         }
       }
     },
+    "datastores": {
+      "datastore": {
+        "primary_key": "",
+        "time_to_live_attribute": "",
+        "attributes": {
+          "attribute": {
+            "type": "",
+            "items": {
+              "key": "",
+              "key_": ""
+            },
+            "properties": {
+              "key": "",
+              "key_": ""
+            }
+          },
+          "attribute_": {
+            "type": "",
+            "items": {
+              "key": "",
+              "key_": ""
+            },
+            "properties": {
+              "key": "",
+              "key_": ""
+            }
+          }
+        }
+      },
+      "datastore_": {
+        "primary_key": "",
+        "time_to_live_attribute": "",
+        "attributes": {
+          "attribute": {
+            "type": "",
+            "items": {
+              "key": "",
+              "key_": ""
+            },
+            "properties": {
+              "key": "",
+              "key_": ""
+            }
+          },
+          "attribute_": {
+            "type": "",
+            "items": {
+              "key": "",
+              "key_": ""
+            },
+            "properties": {
+              "key": "",
+              "key_": ""
+            }
+          }
+        }
+      }
+    },
+    "outgoing_domains": [
+      ""
+    ],
     "mcp_servers": {
       "mcp_server": {
         "auth_provider_key": "",
