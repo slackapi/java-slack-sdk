@@ -14,6 +14,7 @@ public class AppManifestParams {
 
     @SerializedName("_metadata")
     private Metadata metadata;
+    private AppDirectory appDirectory;
     private DisplayInformation displayInformation;
     private Settings settings;
     private Features features;
@@ -26,6 +27,22 @@ public class AppManifestParams {
     public static class Metadata {
         private Integer majorVersion;
         private Integer minorVersion;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class AppDirectory {
+        private List<String> appDirectoryCategories;
+        private Boolean useDirectInstall;
+        private String directInstallUrl;
+        private String installationLandingPage;
+        private String privacyPolicyUrl;
+        private String supportUrl;
+        private String supportEmail;
+        private List<String> supportedLanguages;
+        private String pricing;
     }
 
     @Data
@@ -296,7 +313,14 @@ public class AppManifestParams {
     private Map<String, Datastore> datastores;
     private List<String> outgoingDomains;
     private ExternalAuthProviders externalAuthProviders;
+    private Compliance compliance;
     private Map<String, McpServer> mcpServers;
+
+    public AppManifestParams(Metadata metadata, DisplayInformation displayInformation, Settings settings,
+            Features features, OAuthConfig oauthConfig, Map<String, Function> functions) {
+        this(metadata, null, displayInformation, settings, features, oauthConfig, functions,
+                null, null, null, null, null);
+    }
 
     @Data
     @Builder
@@ -413,6 +437,16 @@ public class AppManifestParams {
     @AllArgsConstructor
     public static class TokenUrlConfig {
         private Boolean useBasicAuthScheme;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Compliance {
+        private String fedrampAuthorization;
+        private String dodSrgIlx;
+        private String itarCompliant;
     }
 
     @Data

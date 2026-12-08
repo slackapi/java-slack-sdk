@@ -5,6 +5,21 @@
       "major_version": 123,
       "minor_version": 123
     },
+    "app_directory": {
+      "app_directory_categories": [
+        ""
+      ],
+      "use_direct_install": false,
+      "direct_install_url": "",
+      "installation_landing_page": "",
+      "privacy_policy_url": "",
+      "support_url": "",
+      "support_email": "",
+      "supported_languages": [
+        ""
+      ],
+      "pricing": ""
+    },
     "display_information": {
       "name": "",
       "long_description": "",
@@ -415,6 +430,11 @@
           }
         }
       }
+    },
+    "compliance": {
+      "fedramp_authorization": "",
+      "dod_srg_ilx": "",
+      "itar_compliant": ""
     },
     "mcp_servers": {
       "mcp_server": {
