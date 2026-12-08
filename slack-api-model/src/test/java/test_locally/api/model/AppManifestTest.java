@@ -635,6 +635,10 @@ public class AppManifestTest {
         AppManifest.AppDirectory appDirectory = manifest.getAppDirectory();
         assertThat(appDirectory.getAppDirectoryCategories().get(1), is("Project management"));
         assertThat(appDirectory.getUseDirectInstall(), is(true));
+        assertThat(appDirectory.getDirectInstallUrl(), is("https://example.com/slack/install"));
+        assertThat(appDirectory.getInstallationLandingPage(), is("https://example.com/slack"));
+        assertThat(appDirectory.getPrivacyPolicyUrl(), is("https://example.com/privacy"));
+        assertThat(appDirectory.getSupportUrl(), is("https://example.com/support"));
         assertThat(appDirectory.getSupportEmail(), is("support@example.com"));
         assertThat(appDirectory.getSupportedLanguages().get(1), is("Japanese"));
         assertThat(appDirectory.getPricing(), is("Free"));
@@ -645,6 +649,8 @@ public class AppManifestTest {
         AppManifestParams params = AppManifestParams.builder()
                 .appDirectory(AppManifestParams.AppDirectory.builder()
                         .appDirectoryCategories(Collections.singletonList("Productivity"))
+                        .useDirectInstall(true)
+                        .directInstallUrl("https://example.com/slack/install")
                         .installationLandingPage("https://example.com/slack")
                         .privacyPolicyUrl("https://example.com/privacy")
                         .supportUrl("https://example.com/support")
@@ -653,12 +659,29 @@ public class AppManifestTest {
                         .pricing("Free")
                         .build())
                 .compliance(AppManifestParams.Compliance.builder()
+                        .fedrampAuthorization("moderate")
                         .dodSrgIlx("il4")
+                        .itarCompliant("itar")
                         .build())
                 .build();
         String paramsJson = gson.toJson(params);
         assertThat(paramsJson, containsString(
-                "\"app_directory\":{\"app_directory_categories\":[\"Productivity\"],\"installation_landing_page\":\"https://example.com/slack\",\"privacy_policy_url\":\"https://example.com/privacy\",\"support_url\":\"https://example.com/support\",\"support_email\":\"support@example.com\",\"supported_languages\":[\"English\"],\"pricing\":\"Free\"}"));
-        assertThat(paramsJson, containsString("\"compliance\":{\"dod_srg_ilx\":\"il4\"}"));
+                "\"app_directory\":{\"app_directory_categories\":[\"Productivity\"],\"use_direct_install\":true,\"direct_install_url\":\"https://example.com/slack/install\",\"installation_landing_page\":\"https://example.com/slack\",\"privacy_policy_url\":\"https://example.com/privacy\",\"support_url\":\"https://example.com/support\",\"support_email\":\"support@example.com\",\"supported_languages\":[\"English\"],\"pricing\":\"Free\"}"));
+        assertThat(paramsJson, containsString("\"compliance\":{\"fedramp_authorization\":\"moderate\",\"dod_srg_ilx\":\"il4\",\"itar_compliant\":\"itar\"}"));
+    }
+
+    @Test
+    public void positionalConstructors() {
+        AppManifest manifest = new AppManifest(null,
+                AppManifest.DisplayInformation.builder().name("positional").build(), null, null, null,
+                Collections.singletonMap("sample", AppManifest.Function.builder().title("Sample").build()));
+        assertThat(manifest.getDisplayInformation().getName(), is("positional"));
+        assertThat(manifest.getFunctions().get("sample").getTitle(), is("Sample"));
+
+        AppManifestParams params = new AppManifestParams(null,
+                AppManifestParams.DisplayInformation.builder().name("positional").build(), null, null, null,
+                Collections.singletonMap("sample", AppManifestParams.Function.builder().title("Sample").build()));
+        assertThat(params.getDisplayInformation().getName(), is("positional"));
+        assertThat(params.getFunctions().get("sample").getTitle(), is("Sample"));
     }
 }

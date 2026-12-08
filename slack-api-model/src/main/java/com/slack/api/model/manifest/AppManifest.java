@@ -27,6 +27,12 @@ public class AppManifest {
     private Compliance compliance;
     private Map<String, McpServer> mcpServers;
 
+    public AppManifest(Metadata metadata, DisplayInformation displayInformation, Settings settings,
+            Features features, OAuthConfig oauthConfig, Map<String, Function> functions) {
+        this(metadata, null, displayInformation, settings, features, oauthConfig, functions,
+                null, null, null, null, null);
+    }
+
     @Data
     @Builder
     @NoArgsConstructor
