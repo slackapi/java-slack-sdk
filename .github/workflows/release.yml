@@ -180,12 +180,33 @@ jobs:
           owner: ${{ github.repository_owner }}
           repositories: ${{ github.event.repository.name }}
           permission-contents: write
+          permission-pull-requests: write
 
       - name: Tag the version and create the GitHub release
         uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           create-github-releases: true
           github-token: ${{ steps.credentials.outputs.token }}
+
+      - name: Start the next version
+        run: |
+          branch="chore/start-next-version"
+          bot="${APP_SLUG}[bot]"
+          bot_id=$(gh api "/users/${bot}" --jq .id)
+          git switch --create "${branch}"
+          next=$(./scripts/start_next_version.sh)
+          title="chore: start next version ${next}"
+          git add --update
+          git -c user.name="${bot}" -c user.email="${bot_id}+${bot}@users.noreply.github.com" commit --message "${title}"
+          gh auth setup-git
+          git push --force origin "${branch}"
+          if [ -z "$(gh pr list --head "${branch}" --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "${branch}" --title "${title}" --body "This pull request sets the development version to \`${next}\` after the release."
+          fi
+          gh pr merge "${branch}" --auto --squash
+        env:
+          APP_SLUG: ${{ steps.credentials.outputs.app-slug }}
+          GH_TOKEN: ${{ steps.credentials.outputs.token }}
 
   notify:
     name: Notify

@@ -154,10 +154,7 @@ These `-SNAPSHOT` versions are intended to be overwritten. This enables develope
 * (Slack Internal) Tweet? Not necessary for patch updates, might be needed for minor updates, definitely needed for
    major updates. Include a link to the GitHub Release(s).
 * Anticipate the next version as a SNAPSHOT
-  * `git switch main && git pull origin main`
-  * `scripts/set_version.sh (next patch version)-SNAPSHOT` (e.g., `scripts/set_version.sh 1.0.1-SNAPSHOT`)
-  * `git add . -v && git commit -m 'Start next version'`
-  * `git push`
+  * After the GitHub Release, the workflow runs `scripts/start_next_version.sh` and opens a `chore: start next version (next patch version)-SNAPSHOT` pull request that merges itself once CI passes
   * Close the [current GitHub milestone](https://github.com/slackapi/java-slack-sdk/milestones) and open a new one for the next version
 
 ## Workflow
