@@ -1754,6 +1754,7 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    @Deprecated
     public CompletableFuture<AssistantThreadsSetStatusResponse> assistantThreadsSetStatus(AssistantThreadsSetStatusRequest req) {
         Map<String, String> params = new HashMap<>();
         params.put("token", token(req));
@@ -1762,6 +1763,7 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    @Deprecated
     public CompletableFuture<AssistantThreadsSetStatusResponse> assistantThreadsSetStatus(RequestConfigurator<AssistantThreadsSetStatusRequest.AssistantThreadsSetStatusRequestBuilder> req) {
         return assistantThreadsSetStatus(req.configure(AssistantThreadsSetStatusRequest.builder()).build());
     }
@@ -1777,11 +1779,13 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    @Deprecated
     public CompletableFuture<AssistantThreadsSetTitleResponse> assistantThreadsSetTitle(AssistantThreadsSetTitleRequest req) {
         return executor.execute(ASSISTANT_THREADS_SET_TITLE, toMap(req), () -> methods.assistantThreadsSetTitle(req));
     }
 
     @Override
+    @Deprecated
     public CompletableFuture<AssistantThreadsSetTitleResponse> assistantThreadsSetTitle(RequestConfigurator<AssistantThreadsSetTitleRequest.AssistantThreadsSetTitleRequestBuilder> req) {
         return assistantThreadsSetTitle(req.configure(AssistantThreadsSetTitleRequest.builder()).build());
     }
