@@ -2070,6 +2070,7 @@ public class RequestFormBuilder {
         }
         setIfNotNull("recipient_user_id", req.getRecipientUserId(), form);
         setIfNotNull("recipient_team_id", req.getRecipientTeamId(), form);
+        setIfNotNull("task_display_mode", req.getTaskDisplayMode(), form);
         setIfNotNull("icon_emoji", req.getIconEmoji(), form);
         setIfNotNull("icon_url", req.getIconUrl(), form);
         setIfNotNull("username", req.getUsername(), form);
