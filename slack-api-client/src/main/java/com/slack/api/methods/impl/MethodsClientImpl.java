@@ -181,6 +181,7 @@ import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsDiscon
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRequest;
 import com.slack.api.methods.request.team.profile.TeamProfileGetRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
+import com.slack.api.methods.request.todos.TodosListRequest;
 import com.slack.api.methods.request.tooling.tokens.ToolingTokensRotateRequest;
 import com.slack.api.methods.request.usergroups.*;
 import com.slack.api.methods.request.usergroups.users.UsergroupsUsersListRequest;
@@ -379,6 +380,7 @@ import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsDisco
 import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsListResponse;
 import com.slack.api.methods.response.team.profile.TeamProfileGetResponse;
 import com.slack.api.methods.response.todos.TodosCreateResponse;
+import com.slack.api.methods.response.todos.TodosListResponse;
 import com.slack.api.methods.response.tooling.tokens.ToolingTokensRotateResponse;
 import com.slack.api.methods.response.usergroups.*;
 import com.slack.api.methods.response.usergroups.users.UsergroupsUsersListResponse;
@@ -4058,6 +4060,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public TodosCreateResponse todosCreate(RequestConfigurator<TodosCreateRequest.TodosCreateRequestBuilder> req) throws IOException, SlackApiException {
         return todosCreate(req.configure(TodosCreateRequest.builder()).build());
+    }
+
+    @Override
+    public TodosListResponse todosList(TodosListRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.TODOS_LIST, getToken(req), TodosListResponse.class);
+    }
+
+    @Override
+    public TodosListResponse todosList(RequestConfigurator<TodosListRequest.TodosListRequestBuilder> req) throws IOException, SlackApiException {
+        return todosList(req.configure(TodosListRequest.builder()).build());
     }
 
     @Override

@@ -2,6 +2,7 @@ package test_with_remote_apis.methods;
 
 import com.slack.api.Slack;
 import com.slack.api.methods.response.todos.TodosCreateResponse;
+import com.slack.api.methods.response.todos.TodosListResponse;
 import config.Constants;
 import config.SlackTestConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -43,5 +44,20 @@ public class todos_Test {
         assertThat(creation.getTodo().getSourceType(), is("manual"));
         assertThat(creation.getTodo().getStatus(), is("pending"));
         assertThat(creation.getTodo().getDateDue(), is(dateDue));
+    }
+
+    @Test
+    public void list() throws Exception {
+        TodosCreateResponse creation = slack.methods(userToken).todosCreate(r -> r
+                .title("java-slack-sdk test to-do " + System.currentTimeMillis()));
+        assertThat(creation.getError(), is(nullValue()));
+        String todoId = creation.getTodo().getId();
+
+        TodosListResponse todos = slack.methods(userToken).todosList(r -> r
+                .sortBy("date_created")
+                .sortDirection("desc")
+                .limit(50));
+        assertThat(todos.getError(), is(nullValue()));
+        assertThat(todos.getTodos().stream().anyMatch(t -> t.getId().equals(todoId)), is(true));
     }
 }
