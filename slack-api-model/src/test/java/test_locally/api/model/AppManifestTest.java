@@ -451,4 +451,31 @@ public class AppManifestTest {
         assertThat(gson.toJson(params), containsString(
                 "\"metadata_subscriptions\":[{\"app_id\":\"A0123456789\",\"event_type\":\"task_created\"}]"));
     }
+
+    @Test
+    public void hostedSettings() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"hosted\"\n" +
+                "    },\n" +
+                "    \"settings\": {\n" +
+                "        \"is_hosted\": true,\n" +
+                "        \"siws_links\": {\"initiate_uri\": \"https://example.com/siws\"}\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest.Settings settings = gson.fromJson(json, AppManifest.class).getSettings();
+        assertThat(settings.getIsHosted(), is(true));
+        assertThat(settings.getSiwsLinks().getInitiateUri(), is("https://example.com/siws"));
+
+        AppManifestParams params = AppManifestParams.builder()
+                .settings(AppManifestParams.Settings.builder()
+                        .isHosted(true)
+                        .siwsLinks(AppManifestParams.SiwsLinks.builder().initiateUri("https://example.com/siws").build())
+                        .build())
+                .build();
+        assertThat(gson.toJson(params), containsString(
+                "\"settings\":{\"is_hosted\":true,\"siws_links\":{\"initiate_uri\":\"https://example.com/siws\"}}"));
+    }
 }

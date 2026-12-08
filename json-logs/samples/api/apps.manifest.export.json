@@ -44,7 +44,11 @@
       "app_level_token_rotation_enabled": false,
       "hermes_app_type": "",
       "function_runtime": "",
-      "is_mcp_enabled": false
+      "is_mcp_enabled": false,
+      "is_hosted": false,
+      "siws_links": {
+        "initiate_uri": ""
+      }
     },
     "features": {
       "agent_view": {

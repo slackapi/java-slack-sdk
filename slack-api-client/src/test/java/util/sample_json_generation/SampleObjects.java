@@ -504,6 +504,7 @@ public class SampleObjects {
                     .build()))
             .settings(initProperties(AppManifest.Settings.builder()
                     .allowedIpAddressRanges(Arrays.asList(""))
+                    .siwsLinks(initProperties(AppManifest.SiwsLinks.builder().build()))
                     .interactivity(initProperties(AppManifest.Interactivity.builder().build()))
                     .eventSubscriptions(initProperties(AppManifest.EventSubscriptions.builder()
                             .botEvents(Arrays.asList(""))

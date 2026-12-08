@@ -47,8 +47,20 @@ public class AppManifest {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class Settings {
+        /**
+         * @deprecated The app manifest reference has no settings.description. Use DisplayInformation#getDescription() instead.
+         */
+        @Deprecated
         private String description;
+        /**
+         * @deprecated The app manifest reference has no settings.long_description. Use DisplayInformation#getLongDescription() instead.
+         */
+        @Deprecated
         private String longDescription;
+        /**
+         * @deprecated The app manifest reference has no settings.background_color. Use DisplayInformation#getBackgroundColor() instead.
+         */
+        @Deprecated
         private String backgroundColor;
         private EventSubscriptions eventSubscriptions;
         private Interactivity interactivity;
@@ -60,7 +72,16 @@ public class AppManifest {
         private String hermesAppType;
         private String functionRuntime;
         private Boolean isMcpEnabled;
-        // TODO: incoming_webhooks
+        private Boolean isHosted;
+        private SiwsLinks siwsLinks;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class SiwsLinks {
+        private String initiateUri;
     }
 
     @Data
