@@ -3,12 +3,16 @@ package test_locally.api.methods;
 import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
+import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.assistant.search.AssistantSearchContextRequest;
 import com.slack.api.methods.request.bookmarks.BookmarksListRequest;
 import com.slack.api.methods.request.calls.CallsAddRequest;
+import com.slack.api.methods.request.chat.ChatAppendStreamRequest;
 import com.slack.api.methods.request.chat.ChatPostMessageRequest;
+import com.slack.api.methods.request.chat.ChatStartStreamRequest;
+import com.slack.api.methods.request.chat.ChatStopStreamRequest;
 import com.slack.api.methods.request.chat.ChatUnfurlRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
@@ -30,10 +34,18 @@ import com.slack.api.model.Message;
 import com.slack.api.model.block.DividerBlock;
 import com.slack.api.model.block.LayoutBlock;
 import com.slack.api.model.block.RichTextBlock;
+import com.slack.api.model.block.SectionBlock;
 import com.slack.api.model.block.composition.OptionObject;
 import com.slack.api.model.block.composition.PlainTextObject;
+import com.slack.api.model.block.composition.SlackIconObject;
 import com.slack.api.model.block.element.OverflowMenuElement;
 import com.slack.api.model.block.element.RichTextSectionElement;
+import com.slack.api.model.block.element.UrlSourceElement;
+import com.slack.api.model.chunk.BlocksChunk;
+import com.slack.api.model.chunk.Chunk;
+import com.slack.api.model.chunk.MarkdownTextChunk;
+import com.slack.api.model.chunk.PlanUpdateChunk;
+import com.slack.api.model.chunk.TaskUpdateChunk;
 import com.slack.api.util.json.GsonFactory;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -70,6 +82,20 @@ public class RequestFormBuilderTest {
     private static final Gson GSON = GsonFactory.createSnakeCase();
 
     @Test
+    public void agentsConversationsSetPropertiesPrStatus() {
+        for (String prStatus : Arrays.asList("open", "")) {
+            FormBody form = RequestFormBuilder.toForm(AgentsConversationsSetPropertiesRequest.builder()
+                    .codeChannel(AgentsConversationsSetPropertiesRequest.CodeChannel.builder()
+                            .prStatus(prStatus)
+                            .build())
+                    .build()).build();
+            assertThat(form.size(), is(1));
+            assertThat(form.name(0), is("code_channel"));
+            assertThat(form.value(0), is("{\"pr_status\":\"" + prStatus + "\"}"));
+        }
+    }
+
+    @Test
     public void bookmarksListIncludeFolders() {
         FormBody omitted = RequestFormBuilder.toForm(BookmarksListRequest.builder().build()).build();
         assertThat(omitted.size(), is(0));
@@ -81,6 +107,97 @@ public class RequestFormBuilderTest {
             assertThat(form.name(0), is("include_folders"));
             assertThat(form.value(0), is(include ? "1" : "0"));
         }
+    }
+
+    @Test
+    public void chatAppendStreamChunks() {
+        FormBody form = RequestFormBuilder.toForm(ChatAppendStreamRequest.builder()
+                .channel("C0123456789")
+                .ts("1721609600.123456")
+                .chunks(Arrays.asList(PlanUpdateChunk.builder()
+                        .title("The new and improved plan")
+                        .build()))
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("chunks"));
+        assertThat(form.value(2), is("[{\"type\":\"plan_update\",\"title\":\"The new and improved plan\"}]"));
+    }
+
+    @Test
+    public void chatStartStreamChunks() {
+        FormBody form = RequestFormBuilder.toForm(ChatStartStreamRequest.builder()
+                .channel("C0123456789")
+                .threadTs("1721609600.123456")
+                .chunks(Arrays.asList(
+                        MarkdownTextChunk.builder()
+                                .text("We love Sandra")
+                                .build(),
+                        TaskUpdateChunk.builder()
+                                .id("unique_task_id")
+                                .title("Remind Sandra how amazing she is")
+                                .hideTitle(false)
+                                .icon(SlackIconObject.builder().name("star").build())
+                                .status("pending")
+                                .details("wow such good details")
+                                .output("amazing output here")
+                                .sources(Arrays.asList(UrlSourceElement.builder()
+                                        .text("Example.com")
+                                        .url("https://example.com")
+                                        .build()))
+                                .build(),
+                        PlanUpdateChunk.builder()
+                                .title("The new and improved plan")
+                                .build(),
+                        BlocksChunk.builder()
+                                .blocks(Arrays.asList(SectionBlock.builder()
+                                        .text(PlainTextObject.builder().text("The plan outline").build())
+                                        .build()))
+                                .build()))
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("chunks"));
+        assertThat(form.value(2), is("["
+                + "{\"type\":\"markdown_text\",\"text\":\"We love Sandra\"},"
+                + "{\"type\":\"task_update\",\"id\":\"unique_task_id\",\"title\":\"Remind Sandra how amazing she is\","
+                + "\"hide_title\":false,\"icon\":{\"type\":\"icon\",\"name\":\"star\"},\"status\":\"pending\","
+                + "\"details\":\"wow such good details\",\"output\":\"amazing output here\","
+                + "\"sources\":[{\"type\":\"url\",\"url\":\"https://example.com\",\"text\":\"Example.com\"}]},"
+                + "{\"type\":\"plan_update\",\"title\":\"The new and improved plan\"},"
+                + "{\"type\":\"blocks\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"plain_text\",\"text\":\"The plan outline\"}}]}"
+                + "]"));
+    }
+
+    @Test
+    public void chatStartStreamTaskDisplayMode() {
+        FormBody omitted = RequestFormBuilder.toForm(ChatStartStreamRequest.builder()
+                .channel("C0123456789")
+                .threadTs("1721609600.123456")
+                .build()).build();
+        assertThat(omitted.size(), is(2));
+
+        FormBody form = RequestFormBuilder.toForm(ChatStartStreamRequest.builder()
+                .channel("C0123456789")
+                .threadTs("1721609600.123456")
+                .taskDisplayMode("plan")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("task_display_mode"));
+        assertThat(form.value(2), is("plan"));
+    }
+
+    @Test
+    public void chatStopStreamChunks() {
+        FormBody form = RequestFormBuilder.toForm(ChatStopStreamRequest.builder()
+                .channel("C0123456789")
+                .ts("1721609600.123456")
+                .chunks(Arrays.asList(TaskUpdateChunk.builder()
+                        .id("unique_task_id")
+                        .status("complete")
+                        .build()))
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("chunks"));
+        assertThat(form.value(2), is("[{\"type\":\"task_update\",\"id\":\"unique_task_id\",\"status\":\"complete\"}]"));
     }
 
     @Test
@@ -795,6 +912,9 @@ public class RequestFormBuilderTest {
         }
         if (type == LayoutBlock.class) {
             return DividerBlock.builder().build();
+        }
+        if (type == Chunk.class) {
+            return MarkdownTextChunk.builder().text("value").build();
         }
         if (type == Attachment.class) {
             return Attachment.builder().fallback("fallback").build();

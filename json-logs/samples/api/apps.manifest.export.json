@@ -86,6 +86,30 @@
         "slash_command_url": "",
         "suppress_mention_ephemeral": false
       },
+      "rich_previews": {
+        "allow_same_origin": false,
+        "domain_allowlist": [
+          ""
+        ],
+        "entity_types": [
+          ""
+        ],
+        "is_active": false,
+        "slug": {
+          "hide_display_id": false
+        }
+      },
+      "search": {
+        "search_filters_function_callback_id": "",
+        "search_function_callback_id": "",
+        "slackbot_metadata": {
+          "description": "",
+          "examples": [
+            ""
+          ],
+          "example_query": ""
+        }
+      },
       "shortcuts": [
         {
           "type": "",

@@ -1852,6 +1852,9 @@ public class RequestFormBuilder {
         setIfNotNull("channel", req.getChannel(), form);
         setIfNotNull("ts", req.getTs(), form);
         setIfNotNull("markdown_text", req.getMarkdownText(), form);
+        if (req.getChunks() != null) {
+            form.add("chunks", getJsonWithGsonAnonymInnerClassHandling(req.getChunks()));
+        }
         return form;
     }
 
@@ -2064,8 +2067,12 @@ public class RequestFormBuilder {
         setIfNotNull("channel", req.getChannel(), form);
         setIfNotNull("thread_ts", req.getThreadTs(), form);
         setIfNotNull("markdown_text", req.getMarkdownText(), form);
+        if (req.getChunks() != null) {
+            form.add("chunks", getJsonWithGsonAnonymInnerClassHandling(req.getChunks()));
+        }
         setIfNotNull("recipient_user_id", req.getRecipientUserId(), form);
         setIfNotNull("recipient_team_id", req.getRecipientTeamId(), form);
+        setIfNotNull("task_display_mode", req.getTaskDisplayMode(), form);
         setIfNotNull("icon_emoji", req.getIconEmoji(), form);
         setIfNotNull("icon_url", req.getIconUrl(), form);
         setIfNotNull("username", req.getUsername(), form);
@@ -2077,6 +2084,9 @@ public class RequestFormBuilder {
         setIfNotNull("channel", req.getChannel(), form);
         setIfNotNull("ts", req.getTs(), form);
         setIfNotNull("markdown_text", req.getMarkdownText(), form);
+        if (req.getChunks() != null) {
+            form.add("chunks", getJsonWithGsonAnonymInnerClassHandling(req.getChunks()));
+        }
 
         if (req.getMetadataAsString() != null) {
             form.add("metadata", req.getMetadataAsString());
