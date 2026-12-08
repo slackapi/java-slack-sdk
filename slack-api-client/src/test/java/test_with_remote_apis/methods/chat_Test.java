@@ -21,9 +21,17 @@ import com.slack.api.model.EntityMetadata.EntityPayload.IncidentFields;
 import com.slack.api.model.EntityMetadata.EntityPayload;
 import com.slack.api.model.block.DividerBlock;
 import com.slack.api.model.block.LayoutBlock;
+import com.slack.api.model.block.RichTextBlock;
 import com.slack.api.model.block.SectionBlock;
+import com.slack.api.model.block.TaskCardBlock;
 import com.slack.api.model.block.composition.PlainTextObject;
+import com.slack.api.model.block.composition.SlackIconObject;
 import com.slack.api.model.block.composition.WorkflowObject;
+import com.slack.api.model.block.element.UrlSourceElement;
+import com.slack.api.model.chunk.BlocksChunk;
+import com.slack.api.model.chunk.MarkdownTextChunk;
+import com.slack.api.model.chunk.PlanUpdateChunk;
+import com.slack.api.model.chunk.TaskUpdateChunk;
 import com.slack.api.util.json.GsonFactory;
 import config.Constants;
 import config.SlackTestConfig;
@@ -1159,6 +1167,71 @@ public class chat_Test {
         assertThat(stops.isOk(), is(true));
         assertThat(stops.getError(), is(nullValue()));
         assertThat(stops.getMessage(), is(notNullValue()));
+    }
+
+    @Test
+    public void streamMessagesWithChunks() throws IOException, SlackApiException {
+        AuthTestResponse auth = slack.methods(botToken).authTest(req -> req);
+        assertThat(auth.getError(), is(nullValue()));
+        loadRandomChannelId();
+        String userId = findUser();
+        ChatPostMessageResponse topMessage = slack.methods(botToken).chatPostMessage(req -> req
+                .channel(randomChannelId)
+                .text("Get ready to stream a plan in thread!"));
+        assertThat(topMessage.getError(), is(nullValue()));
+        ChatStartStreamResponse streamer = slack.methods(botToken).chatStartStream(r -> r
+                .channel(randomChannelId)
+                .threadTs(topMessage.getTs())
+                .recipientUserId(userId)
+                .recipientTeamId(auth.getTeamId())
+                .chunks(Arrays.asList(
+                        MarkdownTextChunk.builder()
+                                .text("We love Sandra")
+                                .build())));
+        assertThat(streamer.getError(), is(nullValue()));
+        ChatAppendStreamResponse appends = slack.methods(botToken).chatAppendStream(r -> r
+                .channel(randomChannelId)
+                .ts(streamer.getTs())
+                .chunks(Arrays.asList(
+                        PlanUpdateChunk.builder()
+                                .title("The new and improved plan")
+                                .build(),
+                        TaskUpdateChunk.builder()
+                                .id("unique_task_id")
+                                .title("Remind Sandra how amazing she is")
+                                .icon(SlackIconObject.builder().name("star").build())
+                                .status("in_progress")
+                                .details("wow such good details")
+                                .sources(Arrays.asList(UrlSourceElement.builder()
+                                        .text("Example.com")
+                                        .url("https://example.com")
+                                        .build()))
+                                .build())));
+        assertThat(appends.getError(), is(nullValue()));
+        ChatStopStreamResponse stops = slack.methods(botToken).chatStopStream(r -> r
+                .channel(randomChannelId)
+                .ts(streamer.getTs())
+                .chunks(Arrays.asList(
+                        TaskUpdateChunk.builder()
+                                .id("unique_task_id")
+                                .title("Remind Sandra how amazing she is")
+                                .status("complete")
+                                .output("amazing output here")
+                                .build(),
+                        BlocksChunk.builder()
+                                .blocks(asBlocks(section(s -> s.text(plainText("The plan outline")))))
+                                .build())));
+        assertThat(stops.getError(), is(nullValue()));
+        List<LayoutBlock> blocks = stops.getMessage().getBlocks();
+        assertThat(blocks.size(), is(3));
+        assertThat(blocks.get(0).getType(), is(RichTextBlock.TYPE));
+        TaskCardBlock task = (TaskCardBlock) blocks.get(1);
+        assertThat(task.getTaskId(), is("unique_task_id"));
+        assertThat(task.getTitle(), is("Remind Sandra how amazing she is"));
+        assertThat(task.getStatus(), is("complete"));
+        assertThat(task.getIcon().getName(), is("star"));
+        assertThat(task.getSources().get(0).getUrl(), is("https://example.com"));
+        assertThat(((SectionBlock) blocks.get(2)).getText().getText(), is("The plan outline"));
     }
 
     // https://github.com/slackapi/java-slack-sdk/issues/415
