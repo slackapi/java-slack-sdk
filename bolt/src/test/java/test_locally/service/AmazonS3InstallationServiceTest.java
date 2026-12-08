@@ -15,6 +15,7 @@ import software.amazon.awssdk.services.s3.model.*;
 import java.nio.charset.StandardCharsets;
 
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.*;
 
 import java.util.Set;
@@ -150,7 +151,6 @@ public class AmazonS3InstallationServiceTest {
             keys.add(((PutObjectRequest) invocation.getArgument(0)).key());
             return PutObjectResponse.builder().build();
         });
-        when(s3.listObjectsV2Paginator((ListObjectsV2Request) notNull())).thenCallRealMethod();
         when(s3.listObjectsV2((ListObjectsV2Request) notNull())).thenAnswer(invocation -> {
             String prefix = ((ListObjectsV2Request) invocation.getArgument(0)).prefix();
             return ListObjectsV2Response.builder().contents(keys.stream()
@@ -213,9 +213,28 @@ public class AmazonS3InstallationServiceTest {
     }
 
     @Test
+    public void deleteAll_org_wide_installation_keeps_workspace_keys() throws Exception {
+        Set<String> keys = new TreeSet<>();
+        AmazonS3InstallationService service = inMemoryService(keys);
+        service.saveInstallerAndBot(installer(null, "U333"));
+        service.saveInstallerAndBot(installer("T123", "U111"));
+        service.saveInstallerAndBot(installer("T1234", "U222"));
+        assertTrue(keys.contains("installer/E123-none-U333"));
+        assertTrue(keys.contains("bot/E123-none"));
+
+        service.deleteAll("E123", null);
+
+        Set<String> expected = new TreeSet<>();
+        expected.add("bot/E123-T123");
+        expected.add("bot/E123-T1234");
+        expected.add("installer/E123-T123-U111");
+        expected.add("installer/E123-T1234-U222");
+        assertEquals(expected, keys);
+    }
+
+    @Test
     public void deleteAll_closes_s3_client() {
         S3Client s3 = mock(S3Client.class);
-        when(s3.listObjectsV2Paginator((ListObjectsV2Request) notNull())).thenCallRealMethod();
         when(s3.listObjectsV2((ListObjectsV2Request) notNull())).thenReturn(ListObjectsV2Response.builder().build());
         AmazonS3InstallationService service = new AmazonS3InstallationService("test-bucket") {
             @Override
