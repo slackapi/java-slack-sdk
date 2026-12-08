@@ -21,6 +21,7 @@ public class AgentsConversationsSetViewResponse implements SlackApiTextResponse 
     private Integer contentVersion;
     private String type;
     private String canvasId;
+    private String listId;
 
     private transient Map<String, List<String>> httpResponseHeaders;
 }
