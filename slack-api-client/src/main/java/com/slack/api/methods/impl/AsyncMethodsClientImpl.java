@@ -1585,7 +1585,10 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
 
     @Override
     public CompletableFuture<AgentsSessionsSetStatusResponse> agentsSessionsSetStatus(AgentsSessionsSetStatusRequest req) {
-        return executor.execute(AGENTS_SESSIONS_SET_STATUS, toMap(req), () -> methods.agentsSessionsSetStatus(req));
+        Map<String, String> params = new HashMap<>();
+        params.put("token", token(req));
+        params.put("channel_id", req.getChannelId()); // for rate limiting
+        return executor.execute(AGENTS_SESSIONS_SET_STATUS, params, () -> methods.agentsSessionsSetStatus(req));
     }
 
     @Override

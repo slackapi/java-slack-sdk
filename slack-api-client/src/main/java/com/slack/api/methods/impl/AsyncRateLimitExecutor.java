@@ -115,6 +115,9 @@ public class AsyncRateLimitExecutor {
         if (methodName.equals(Methods.ASSISTANT_THREADS_SET_STATUS)) {
             methodNameWithSuffix = Methods.ASSISTANT_THREADS_SET_STATUS + "_" + params.get("channel_id");
         }
+        if (methodName.equals(Methods.AGENTS_SESSIONS_SET_STATUS)) {
+            methodNameWithSuffix = Methods.AGENTS_SESSIONS_SET_STATUS + "_" + params.get("channel_id");
+        }
         return methodNameWithSuffix;
     }
 
