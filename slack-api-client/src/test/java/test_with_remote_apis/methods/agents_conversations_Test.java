@@ -99,7 +99,7 @@ public class agents_conversations_Test {
             assertThat(info.getError(), is(nullValue()));
             assertThat(info.getChannel().getProperties().getRecordChannel().getRecordType(), is("agent_channel"));
 
-            // setProperties: set the code channel's context bar items.
+            // setProperties: set the code channel's context bar items and PR status.
             assertThat(client.agentsConversationsSetProperties(r -> r
                     .channelId(codeChannelId)
                     .codeChannel(AgentsConversationsSetPropertiesRequest.CodeChannel.builder()
@@ -110,11 +110,15 @@ public class agents_conversations_Test {
                                             .icon("folder")
                                             .url("https://github.com/borant/billing")
                                             .build()))
+                            .prStatus("open")
                             .build())), is(notNullValue()));
 
-            // conversations.info: record the code_channel property again now that it has context bar items.
-            assertThat(client.conversationsInfo(r -> r
-                    .channel(codeChannelId)).getError(), is(nullValue()));
+            // conversations.info: record the code_channel property again now that it has context bar items and a PR
+            // status.
+            ConversationsInfoResponse infoWithProperties = client.conversationsInfo(r -> r
+                    .channel(codeChannelId));
+            assertThat(infoWithProperties.getError(), is(nullValue()));
+            assertThat(infoWithProperties.getChannel().getProperties().getCodeChannel().getPrStatus(), is("open"));
 
             // setView: attach an HTML view (keyed by view_key) that we later list and remove.
             AgentsConversationsSetViewResponse setView = client.agentsConversationsSetView(r -> r
