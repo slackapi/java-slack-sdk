@@ -297,4 +297,74 @@ public class AppManifestTest {
         assertThat(serialized, containsString(
                 "\"mcp_servers\":{\"dashboards\":{\"auth_provider_key\":\"dashboards_oauth\",\"auth_type\":\"no_auth\",\"description\":\"Query dashboards and metrics\",\"headers\":{\"X-Team\":\"example\"},\"icon_emoji\":\":bar_chart:\",\"url\":\"https://example.com/mcp\"}}"));
     }
+
+    @Test
+    public void richPreviewsAndSearch() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"search\"\n" +
+                "    },\n" +
+                "    \"features\": {\n" +
+                "        \"rich_previews\": {\n" +
+                "            \"allow_same_origin\": false,\n" +
+                "            \"domain_allowlist\": [\"example.com\"],\n" +
+                "            \"entity_types\": [\"slack#/entities/task\"],\n" +
+                "            \"is_active\": true,\n" +
+                "            \"slug\": {\"hide_display_id\": true}\n" +
+                "        },\n" +
+                "        \"search\": {\n" +
+                "            \"search_filters_function_callback_id\": \"search_filters\",\n" +
+                "            \"search_function_callback_id\": \"search\",\n" +
+                "            \"slackbot_metadata\": {\n" +
+                "                \"description\": \"Searches the example knowledge base\",\n" +
+                "                \"examples\": [\"Find the onboarding guide\"],\n" +
+                "                \"example_query\": \"onboarding guide\"\n" +
+                "            }\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest.Features features = gson.fromJson(json, AppManifest.class).getFeatures();
+        assertThat(features.getRichPreviews().getAllowSameOrigin(), is(false));
+        assertThat(features.getRichPreviews().getDomainAllowlist(), is(Arrays.asList("example.com")));
+        assertThat(features.getRichPreviews().getEntityTypes(), is(Arrays.asList("slack#/entities/task")));
+        assertThat(features.getRichPreviews().getIsActive(), is(true));
+        assertThat(features.getRichPreviews().getSlug().getHideDisplayId(), is(true));
+        assertThat(features.getSearch().getSearchFiltersFunctionCallbackId(), is("search_filters"));
+        assertThat(features.getSearch().getSearchFunctionCallbackId(), is("search"));
+        assertThat(features.getSearch().getSlackbotMetadata().getDescription(), is("Searches the example knowledge base"));
+        assertThat(features.getSearch().getSlackbotMetadata().getExamples(), is(Arrays.asList("Find the onboarding guide")));
+        assertThat(features.getSearch().getSlackbotMetadata().getExampleQuery(), is("onboarding guide"));
+    }
+
+    @Test
+    public void richPreviewsAndSearchParams() {
+        AppManifestParams params = AppManifestParams.builder()
+                .features(AppManifestParams.Features.builder()
+                        .richPreviews(AppManifestParams.RichPreviews.builder()
+                                .allowSameOrigin(false)
+                                .domainAllowlist(Arrays.asList("example.com"))
+                                .entityTypes(Arrays.asList("slack#/entities/task"))
+                                .isActive(true)
+                                .slug(AppManifestParams.RichPreviewsSlug.builder().hideDisplayId(true).build())
+                                .build())
+                        .search(AppManifestParams.Search.builder()
+                                .searchFiltersFunctionCallbackId("search_filters")
+                                .searchFunctionCallbackId("search")
+                                .slackbotMetadata(AppManifestParams.SearchSlackbotMetadata.builder()
+                                        .description("Searches the example knowledge base")
+                                        .examples(Arrays.asList("Find the onboarding guide"))
+                                        .exampleQuery("onboarding guide")
+                                        .build())
+                                .build())
+                        .build())
+                .build();
+
+        String serialized = GsonFactory.createSnakeCase(true, true).toJson(params);
+        assertThat(serialized, containsString(
+                "\"rich_previews\":{\"allow_same_origin\":false,\"domain_allowlist\":[\"example.com\"],\"entity_types\":[\"slack#/entities/task\"],\"is_active\":true,\"slug\":{\"hide_display_id\":true}}"));
+        assertThat(serialized, containsString(
+                "\"search\":{\"search_filters_function_callback_id\":\"search_filters\",\"search_function_callback_id\":\"search\",\"slackbot_metadata\":{\"description\":\"Searches the example knowledge base\",\"examples\":[\"Find the onboarding guide\"],\"example_query\":\"onboarding guide\"}}"));
+    }
 }
