@@ -1,5 +1,6 @@
 package com.slack.api.model.event;
 
+import com.slack.api.model.AppContext;
 import com.slack.api.model.Attachment;
 import com.slack.api.model.BotProfile;
 import com.slack.api.model.File;
@@ -49,6 +50,8 @@ public class MessageEvent implements Event {
     private String channelType; // app_home, channel, group, im, mpim
 
     private Edited edited;
+
+    private AppContext appContext;
 
     @Data
     public static class Edited {
