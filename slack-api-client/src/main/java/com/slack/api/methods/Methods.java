@@ -858,7 +858,22 @@ public class Methods {
     public static final String WORKFLOWS_FEATURED_LIST = "workflows.featured.list";
     public static final String WORKFLOWS_FEATURED_REMOVE = "workflows.featured.remove";
     public static final String WORKFLOWS_FEATURED_SET = "workflows.featured.set";
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     public static final String WORKFLOWS_STEP_COMPLETED = "workflows.stepCompleted";
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     public static final String WORKFLOWS_STEP_FAILED = "workflows.stepFailed";
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     public static final String WORKFLOWS_UPDATE_STEP = "workflows.updateStep";
 }
