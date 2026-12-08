@@ -414,6 +414,13 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
         return params;
     }
 
+    private Map<String, String> rateLimitParams(String token, String channelId) {
+        Map<String, String> params = new HashMap<>();
+        params.put("token", token);
+        params.put("channel_id", channelId);
+        return params;
+    }
+
     // ----------------------------------------------------------------------------------
     // public methods
     // ----------------------------------------------------------------------------------
@@ -1585,7 +1592,7 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
 
     @Override
     public CompletableFuture<AgentsSessionsSetStatusResponse> agentsSessionsSetStatus(AgentsSessionsSetStatusRequest req) {
-        return executor.execute(AGENTS_SESSIONS_SET_STATUS, toMap(req), () -> methods.agentsSessionsSetStatus(req));
+        return executor.execute(AGENTS_SESSIONS_SET_STATUS, rateLimitParams(token(req), req.getChannelId()), () -> methods.agentsSessionsSetStatus(req));
     }
 
     @Override
@@ -1755,10 +1762,7 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
 
     @Override
     public CompletableFuture<AssistantThreadsSetStatusResponse> assistantThreadsSetStatus(AssistantThreadsSetStatusRequest req) {
-        Map<String, String> params = new HashMap<>();
-        params.put("token", token(req));
-        params.put("channel_id", req.getChannelId()); // for rate limiting
-        return executor.execute(ASSISTANT_THREADS_SET_STATUS, params, () -> methods.assistantThreadsSetStatus(req));
+        return executor.execute(ASSISTANT_THREADS_SET_STATUS, rateLimitParams(token(req), req.getChannelId()), () -> methods.assistantThreadsSetStatus(req));
     }
 
     @Override
