@@ -193,6 +193,7 @@ public class AmazonS3InstallationServiceTest {
 
     static AmazonS3InstallationService inMemoryService(Set<String> keys) {
         S3Client s3 = mock(S3Client.class);
+        when(s3.listObjectsV2Paginator((ListObjectsV2Request) notNull())).thenCallRealMethod();
         when(s3.putObject((PutObjectRequest) notNull(), (RequestBody) notNull())).thenAnswer(invocation -> {
             keys.add(((PutObjectRequest) invocation.getArgument(0)).key());
             return PutObjectResponse.builder().build();
@@ -281,6 +282,7 @@ public class AmazonS3InstallationServiceTest {
     @Test
     public void deleteAll_closes_s3_client() {
         S3Client s3 = mock(S3Client.class);
+        when(s3.listObjectsV2Paginator((ListObjectsV2Request) notNull())).thenCallRealMethod();
         when(s3.listObjectsV2((ListObjectsV2Request) notNull())).thenReturn(ListObjectsV2Response.builder().build());
         AmazonS3InstallationService service = new AmazonS3InstallationService("test-bucket") {
             @Override
