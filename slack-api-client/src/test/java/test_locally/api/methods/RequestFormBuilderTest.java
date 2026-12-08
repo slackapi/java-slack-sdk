@@ -3,6 +3,7 @@ package test_locally.api.methods;
 import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
+import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.assistant.search.AssistantSearchContextRequest;
@@ -65,6 +66,25 @@ import static org.junit.Assert.assertTrue;
 public class RequestFormBuilderTest {
 
     private static final Gson GSON = GsonFactory.createSnakeCase();
+
+    @Test
+    public void agentsConversationsSetViewFileIdAndListId() {
+        FormBody html = RequestFormBuilder.toForm(AgentsConversationsSetViewRequest.builder()
+                .viewKey("reports/coverage.html")
+                .fileId("F1234567890")
+                .build()).build();
+        assertThat(html.size(), is(2));
+        assertThat(html.name(1), is("file_id"));
+        assertThat(html.value(1), is("F1234567890"));
+
+        FormBody list = RequestFormBuilder.toForm(AgentsConversationsSetViewRequest.builder()
+                .type("list")
+                .listId("F1234567890")
+                .build()).build();
+        assertThat(list.size(), is(2));
+        assertThat(list.name(1), is("list_id"));
+        assertThat(list.value(1), is("F1234567890"));
+    }
 
     @Test
     public void bookmarksListIncludeFolders() {

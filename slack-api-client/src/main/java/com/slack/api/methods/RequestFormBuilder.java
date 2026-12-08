@@ -1237,6 +1237,7 @@ public class RequestFormBuilder {
         setIfNotNull("type", req.getType(), form);
         setIfNotNull("view_key", req.getViewKey(), form);
         setIfNotNull("content", req.getContent(), form);
+        setIfNotNull("file_id", req.getFileId(), form);
         if (req.getBlocksAsString() != null) {
             form.add("blocks", req.getBlocksAsString());
         } else if (req.getBlocks() != null) {
@@ -1246,6 +1247,7 @@ public class RequestFormBuilder {
             log.warn("Although you set both blocksAsString and blocks, only blocksAsString was used.");
         }
         setIfNotNull("canvas_id", req.getCanvasId(), form);
+        setIfNotNull("list_id", req.getListId(), form);
         setIfNotNull("access_level", req.getAccessLevel(), form);
         setIfNotNull("agent_content_hash", req.getAgentContentHash(), form);
         setIfNotNull("pr_url", req.getPrUrl(), form);
