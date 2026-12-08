@@ -139,6 +139,7 @@ public class ConversationProperties {
     @AllArgsConstructor
     public static class CodeChannel {
         private List<ContextBarItem> contextBarItems;
+        private String prStatus;
     }
 
     @Data
