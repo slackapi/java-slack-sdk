@@ -23,6 +23,7 @@ import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSets
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.team.TeamInfoRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
+import com.slack.api.methods.request.todos.TodosListRequest;
 import com.slack.api.methods.request.users.profile.UsersProfileSetRequest;
 import com.slack.api.model.Attachment;
 import com.slack.api.model.CallParticipant;
@@ -231,6 +232,27 @@ public class RequestFormBuilderTest {
         assertThat(message.value(0), is("C0123456789"));
         assertThat(message.name(1), is("message_ts"));
         assertThat(message.value(1), is("1752969600.000200"));
+    }
+
+    @Test
+    public void todosListOptions() {
+        FormBody form = RequestFormBuilder.toForm(TodosListRequest.builder()
+                .status("all")
+                .sortBy("date_created")
+                .sortDirection("desc")
+                .limit(50)
+                .cursor("dXNlcjpVMDYxTkZUVDI=").build()).build();
+        assertThat(form.size(), is(5));
+        assertThat(form.name(0), is("status"));
+        assertThat(form.value(0), is("all"));
+        assertThat(form.name(1), is("sort_by"));
+        assertThat(form.value(1), is("date_created"));
+        assertThat(form.name(2), is("sort_direction"));
+        assertThat(form.value(2), is("desc"));
+        assertThat(form.name(3), is("limit"));
+        assertThat(form.value(3), is("50"));
+        assertThat(form.name(4), is("cursor"));
+        assertThat(form.value(4), is("dXNlcjpVMDYxTkZUVDI="));
     }
 
     @Test
