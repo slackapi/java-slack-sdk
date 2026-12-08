@@ -35,7 +35,7 @@ public class ChatAppendStreamRequest implements SlackApiRequest {
     private String markdownText;
 
     /**
-     * Array of streaming chunks that can contain either markdown text or task updates
+     * Array of streaming chunks. Can include markdown text chunk objects, task update chunk objects, plan update chunks, or blocks chunks.
      */
     private List<Chunk> chunks;
 }
