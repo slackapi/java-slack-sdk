@@ -170,6 +170,24 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void chatStartStreamTaskDisplayMode() {
+        FormBody omitted = RequestFormBuilder.toForm(ChatStartStreamRequest.builder()
+                .channel("C0123456789")
+                .threadTs("1721609600.123456")
+                .build()).build();
+        assertThat(omitted.size(), is(2));
+
+        FormBody form = RequestFormBuilder.toForm(ChatStartStreamRequest.builder()
+                .channel("C0123456789")
+                .threadTs("1721609600.123456")
+                .taskDisplayMode("plan")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("task_display_mode"));
+        assertThat(form.value(2), is("plan"));
+    }
+
+    @Test
     public void chatStopStreamChunks() {
         FormBody form = RequestFormBuilder.toForm(ChatStopStreamRequest.builder()
                 .channel("C0123456789")
