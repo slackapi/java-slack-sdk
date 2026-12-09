@@ -3,6 +3,7 @@ package com.slack.api.model.manifest;
 import com.google.gson.annotations.SerializedName;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -88,6 +89,12 @@ public class AppManifestParams {
         private Boolean isMcpEnabled;
         private Boolean isHosted;
         private SiwsLinks siwsLinks;
+        /**
+         * An object with a single boolean property, {@code incoming_webhooks_enabled}. Manifest validation accepts
+         * this field, but it has no effect: it doesn't turn on incoming webhooks, and it isn't included when the
+         * manifest is exported. Turn on incoming webhooks in your app settings instead.
+         */
+        private IncomingWebhooks incomingWebhooks;
     }
 
     @Data
@@ -96,6 +103,14 @@ public class AppManifestParams {
     @AllArgsConstructor
     public static class SiwsLinks {
         private String initiateUri;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class IncomingWebhooks {
+        private Boolean incomingWebhooksEnabled;
     }
 
     @Data
@@ -310,8 +325,11 @@ public class AppManifestParams {
 
     // Automation platform
     private Map<String, Function> functions;
+    private Map<String, Workflow> workflows;
     private Map<String, Datastore> datastores;
     private List<String> outgoingDomains;
+    private Map<String, Type> types;
+    private Map<String, Event> events;
     private ExternalAuthProviders externalAuthProviders;
     private Compliance compliance;
     private Map<String, McpServer> mcpServers;
@@ -319,7 +337,7 @@ public class AppManifestParams {
     public AppManifestParams(Metadata metadata, DisplayInformation displayInformation, Settings settings,
             Features features, OAuthConfig oauthConfig, Map<String, Function> functions) {
         this(metadata, null, displayInformation, settings, features, oauthConfig, functions,
-                null, null, null, null, null);
+                null, null, null, null, null, null, null, null);
     }
 
     @Data
@@ -358,12 +376,88 @@ public class AppManifestParams {
         private String description; // optional
         private String title; // optional
         private String hint; // optional
+        private String name;
+        @SerializedName("is_required")
+        private Boolean required;
         @SerializedName("minLength")
         private Integer minLength; // type: string
         @SerializedName("maxLength")
         private Integer maxLength; // type: string
         private Integer minimum; // type: number
         private Integer maximum; // type: number
+    }
+
+    /**
+     * A workflow with the fields the app manifest reference documents. Step inputs and trigger inputs stay loose maps.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Workflow {
+        private String title;
+        private String description;
+        private WorkflowInputParameters inputParameters;
+        private List<WorkflowStep> steps;
+        private List<SuggestedTrigger> suggestedTriggers;
+    }
+
+    /**
+     * Workflow input parameters with the fields of {@link InputParameters}, keyed to {@link WorkflowParameterProperty}.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class WorkflowInputParameters {
+        private Map<String, WorkflowParameterProperty> properties;
+        private List<String> required;
+    }
+
+    /**
+     * A workflow input parameter with the fields of {@link ParameterProperty}, and {@code minimum} and
+     * {@code maximum} bounds that keep decimals.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class WorkflowParameterProperty {
+        private String type;
+        private String description;
+        private String title;
+        private String hint;
+        private String name;
+        @SerializedName("is_required")
+        private Boolean required;
+        @SerializedName("minLength")
+        private Integer minLength;
+        @SerializedName("maxLength")
+        private Integer maxLength;
+        private BigDecimal minimum;
+        private BigDecimal maximum;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class WorkflowStep {
+        private String id;
+        private String functionId;
+        private Map<String, Object> inputs;
+        private String type;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class SuggestedTrigger {
+        private String type;
+        private Map<String, Object> inputs;
+        private String name;
+        private String description;
     }
 
     @Data
@@ -384,6 +478,79 @@ public class AppManifestParams {
         private String type;
         private Map<String, Object> items;
         private Map<String, Object> properties;
+    }
+
+    /**
+     * A custom type with the fields the app manifest reference documents. Other fields, like an object type's
+     * {@code properties} or an array type's {@code items}, aren't kept.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Type {
+        private String type;
+        private String title;
+        private String description;
+        @SerializedName("is_required")
+        private Boolean required;
+        @SerializedName("is_hidden")
+        private Boolean hidden;
+        private String hint;
+    }
+
+    /**
+     * A message metadata event with the fields the app manifest reference documents. The {@code properties} and
+     * {@code render_condition} conditions stay loose maps.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Event {
+        private String type;
+        private String title;
+        private String description;
+        @SerializedName("default")
+        private Object defaultValue;
+        private List<Object> examples;
+        private Boolean nullable;
+        @SerializedName("is_required")
+        private Boolean required;
+        @SerializedName("is_hidden")
+        private Boolean hidden;
+        private String hint;
+        @SerializedName("required")
+        private List<String> requiredProperties;
+        @SerializedName("additionalProperties")
+        private Boolean additionalProperties;
+        private Map<String, Object> properties;
+        private List<Choice> choices;
+        private RenderCondition renderCondition;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Choice {
+        private Object value;
+        private String title;
+        private String description;
+        @SerializedName("is_hidden")
+        private Boolean hidden;
+        private String hint;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class RenderCondition {
+        private String operator;
+        @SerializedName("is_required")
+        private Boolean required;
+        private List<Map<String, Object>> conditions;
     }
 
     @Data

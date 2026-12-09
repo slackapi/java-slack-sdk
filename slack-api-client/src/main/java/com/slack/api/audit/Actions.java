@@ -479,6 +479,8 @@ public class Actions {
         public static final String code_channels_github_installation_denied = "code_channels_github_installation_denied";
         public static final String pref_slackbot_ai_observability_api_enabled_changed = "pref.slackbot_ai_observability_api_enabled_changed";
         public static final String pref_salesforce_connect_requests_off = "pref.salesforce_connect_requests_off";
+        public static final String mcp_slack_follow_thread_tool_called = "mcp_slack_follow_thread_tool_called";
+        public static final String pref_slackbot_ai_all_conversations_instructions_changed = "pref.slackbot_ai_all_conversations_instructions_changed";
     }
 
     public static class User {
@@ -585,6 +587,8 @@ public class Actions {
         public static final String slack_ai_skill_set_skills_removed = "slack_ai_skill_set_skills_removed";
         public static final String slack_ai_skill_set_added_to_library = "slack_ai_skill_set_added_to_library";
         public static final String slack_ai_skill_set_removed_from_library = "slack_ai_skill_set_removed_from_library";
+        public static final String user_passkeys_removed_sso_required = "user_passkeys_removed_sso_required";
+        public static final String user_passkeys_removed_grid_migration = "user_passkeys_removed_grid_migration";
     }
 
     public static class File {
