@@ -460,8 +460,11 @@ public class SampleObjects {
     public static Map<String, AppManifest.Workflow> Workflows = new HashMap<>();
 
     static {
-        AppManifest.ParameterProperty p = initProperties(AppManifest.ParameterProperty.builder().build());
-        Map<String, AppManifest.ParameterProperty> properties = new HashMap<>();
+        AppManifest.WorkflowParameterProperty p = initProperties(AppManifest.WorkflowParameterProperty.builder()
+                .minimum(123)
+                .maximum(12.3)
+                .build());
+        Map<String, AppManifest.WorkflowParameterProperty> properties = new HashMap<>();
         properties.put("parameter", p);
         properties.put("parameter_", p);
         Map<String, Object> inputs = new HashMap<>();

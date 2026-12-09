@@ -313,7 +313,7 @@
             "minLength": 123,
             "maxLength": 123,
             "minimum": 123,
-            "maximum": 123
+            "maximum": 12.3
           },
           "parameter": {
             "type": "",
@@ -325,7 +325,7 @@
             "minLength": 123,
             "maxLength": 123,
             "minimum": 123,
-            "maximum": 123
+            "maximum": 12.3
           }
         },
         "steps": [
@@ -368,7 +368,7 @@
             "minLength": 123,
             "maxLength": 123,
             "minimum": 123,
-            "maximum": 123
+            "maximum": 12.3
           },
           "parameter": {
             "type": "",
@@ -380,7 +380,7 @@
             "minLength": 123,
             "maxLength": 123,
             "minimum": 123,
-            "maximum": 123
+            "maximum": 12.3
           }
         },
         "steps": [
