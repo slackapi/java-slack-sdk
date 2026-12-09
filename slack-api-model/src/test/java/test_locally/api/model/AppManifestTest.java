@@ -747,6 +747,95 @@ public class AppManifestTest {
     }
 
     @Test
+    public void events() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"tickets\"\n" +
+                "    },\n" +
+                "    \"events\": {\n" +
+                "        \"ticket_created\": {\n" +
+                "            \"title\": \"Ticket created\",\n" +
+                "            \"type\": \"object\",\n" +
+                "            \"properties\": {\n" +
+                "                \"ticket_id\": { \"type\": \"string\" },\n" +
+                "                \"priority\": { \"type\": \"string\" },\n" +
+                "                \"assignee\": { \"type\": \"slack#/types/user_id\" }\n" +
+                "            },\n" +
+                "            \"required\": [\"ticket_id\"],\n" +
+                "            \"additionalProperties\": false,\n" +
+                "            \"choices\": [\n" +
+                "                { \"value\": \"high\", \"title\": \"High\", \"is_hidden\": false }\n" +
+                "            ],\n" +
+                "            \"render_condition\": {\n" +
+                "                \"operator\": \"AND\",\n" +
+                "                \"is_required\": true,\n" +
+                "                \"conditions\": [{ \"property\": \"priority\" }]\n" +
+                "            }\n" +
+                "        },\n" +
+                "        \"incident_opened\": {\n" +
+                "            \"type\": \"#/types/incident\",\n" +
+                "            \"description\": \"An incident was opened\",\n" +
+                "            \"default\": \"sev3\",\n" +
+                "            \"examples\": [\"sev1\", \"sev2\"],\n" +
+                "            \"nullable\": false,\n" +
+                "            \"is_required\": true,\n" +
+                "            \"is_hidden\": false,\n" +
+                "            \"hint\": \"Pick a severity\"\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest manifest = gson.fromJson(json, AppManifest.class);
+        AppManifest.Event ticketCreated = manifest.getEvents().get("ticket_created");
+        assertThat(ticketCreated.getTitle(), is("Ticket created"));
+        assertThat(ticketCreated.getType(), is("object"));
+        assertThat(ticketCreated.getProperties().size(), is(3));
+        assertThat(ticketCreated.getRequiredProperties(), is(Collections.singletonList("ticket_id")));
+        assertThat(ticketCreated.getAdditionalProperties(), is(false));
+        AppManifest.Choice choice = ticketCreated.getChoices().get(0);
+        assertThat(choice.getValue(), is((Object) "high"));
+        assertThat(choice.getTitle(), is("High"));
+        assertThat(choice.getHidden(), is(false));
+        AppManifest.RenderCondition renderCondition = ticketCreated.getRenderCondition();
+        assertThat(renderCondition.getOperator(), is("AND"));
+        assertThat(renderCondition.getRequired(), is(true));
+        assertThat(renderCondition.getConditions().get(0).get("property"), is((Object) "priority"));
+        AppManifest.Event incidentOpened = manifest.getEvents().get("incident_opened");
+        assertThat(incidentOpened.getType(), is("#/types/incident"));
+        assertThat(incidentOpened.getDescription(), is("An incident was opened"));
+        assertThat(incidentOpened.getDefaultValue(), is((Object) "sev3"));
+        assertThat(incidentOpened.getExamples(), is(Arrays.<Object>asList("sev1", "sev2")));
+        assertThat(incidentOpened.getNullable(), is(false));
+        assertThat(incidentOpened.getRequired(), is(true));
+        assertThat(incidentOpened.getHidden(), is(false));
+        assertThat(incidentOpened.getHint(), is("Pick a severity"));
+
+        AppManifestParams params = AppManifestParams.builder()
+                .events(Collections.singletonMap("ticket_created", AppManifestParams.Event.builder()
+                        .type("object")
+                        .defaultValue(Collections.singletonMap("priority", "low"))
+                        .requiredProperties(Collections.singletonList("ticket_id"))
+                        .additionalProperties(false)
+                        .choices(Collections.singletonList(AppManifestParams.Choice.builder()
+                                .value("high")
+                                .title("High")
+                                .build()))
+                        .renderCondition(AppManifestParams.RenderCondition.builder()
+                                .operator("AND")
+                                .required(true)
+                                .conditions(Collections.singletonList(Collections.singletonMap("property", "priority")))
+                                .build())
+                        .build()))
+                .build();
+        String paramsJson = gson.toJson(params);
+        assertThat(paramsJson, containsString("\"events\":{\"ticket_created\":{\"type\":\"object\","
+                + "\"default\":{\"priority\":\"low\"},\"required\":[\"ticket_id\"],\"additionalProperties\":false,"
+                + "\"choices\":[{\"value\":\"high\",\"title\":\"High\"}],"
+                + "\"render_condition\":{\"operator\":\"AND\",\"is_required\":true,\"conditions\":[{\"property\":\"priority\"}]}}}"));
+    }
+
+    @Test
     public void positionalConstructors() {
         AppManifest manifest = new AppManifest(null,
                 AppManifest.DisplayInformation.builder().name("positional").build(), null, null, null,

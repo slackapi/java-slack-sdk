@@ -313,6 +313,7 @@ public class AppManifestParams {
     private Map<String, Datastore> datastores;
     private List<String> outgoingDomains;
     private Map<String, Type> types;
+    private Map<String, Event> events;
     private ExternalAuthProviders externalAuthProviders;
     private Compliance compliance;
     private Map<String, McpServer> mcpServers;
@@ -320,7 +321,7 @@ public class AppManifestParams {
     public AppManifestParams(Metadata metadata, DisplayInformation displayInformation, Settings settings,
             Features features, OAuthConfig oauthConfig, Map<String, Function> functions) {
         this(metadata, null, displayInformation, settings, features, oauthConfig, functions,
-                null, null, null, null, null, null);
+                null, null, null, null, null, null, null);
     }
 
     @Data
@@ -407,6 +408,60 @@ public class AppManifestParams {
         @SerializedName("is_hidden")
         private Boolean hidden;
         private String hint;
+    }
+
+    /**
+     * A message metadata event with the fields the app manifest reference documents. The {@code properties} and
+     * {@code render_condition} conditions stay loose maps.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Event {
+        private String type;
+        private String title;
+        private String description;
+        @SerializedName("default")
+        private Object defaultValue;
+        private List<Object> examples;
+        private Boolean nullable;
+        @SerializedName("is_required")
+        private Boolean required;
+        @SerializedName("is_hidden")
+        private Boolean hidden;
+        private String hint;
+        @SerializedName("required")
+        private List<String> requiredProperties;
+        @SerializedName("additionalProperties")
+        private Boolean additionalProperties;
+        private Map<String, Object> properties;
+        private List<Choice> choices;
+        private RenderCondition renderCondition;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Choice {
+        private Object value;
+        private String title;
+        private String description;
+        @SerializedName("is_hidden")
+        private Boolean hidden;
+        private String hint;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class RenderCondition {
+        private String operator;
+        @SerializedName("is_required")
+        private Boolean required;
+        private List<Map<String, Object>> conditions;
     }
 
     @Data

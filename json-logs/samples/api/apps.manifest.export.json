@@ -377,6 +377,88 @@
         "hint": ""
       }
     },
+    "events": {
+      "event": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "default": "",
+        "examples": [
+          ""
+        ],
+        "nullable": false,
+        "is_required": false,
+        "is_hidden": false,
+        "hint": "",
+        "required": [
+          ""
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key_": "",
+          "key": ""
+        },
+        "choices": [
+          {
+            "value": "",
+            "title": "",
+            "description": "",
+            "is_hidden": false,
+            "hint": ""
+          }
+        ],
+        "render_condition": {
+          "operator": "",
+          "is_required": false,
+          "conditions": [
+            {
+              "key_": "",
+              "key": ""
+            }
+          ]
+        }
+      },
+      "event_": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "default": "",
+        "examples": [
+          ""
+        ],
+        "nullable": false,
+        "is_required": false,
+        "is_hidden": false,
+        "hint": "",
+        "required": [
+          ""
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key_": "",
+          "key": ""
+        },
+        "choices": [
+          {
+            "value": "",
+            "title": "",
+            "description": "",
+            "is_hidden": false,
+            "hint": ""
+          }
+        ],
+        "render_condition": {
+          "operator": "",
+          "is_required": false,
+          "conditions": [
+            {
+              "key_": "",
+              "key": ""
+            }
+          ]
+        }
+      }
+    },
     "external_auth_providers": {
       "oauth2": {
         "provider_": {

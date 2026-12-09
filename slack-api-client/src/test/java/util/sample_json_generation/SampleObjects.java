@@ -485,6 +485,26 @@ public class SampleObjects {
         Types.put("type_", type);
     }
 
+    public static Map<String, AppManifest.Event> Events = new HashMap<>();
+
+    static {
+        Map<String, Object> loose = new HashMap<>();
+        loose.put("key", "");
+        loose.put("key_", "");
+        AppManifest.Event event = initProperties(AppManifest.Event.builder()
+                .defaultValue("")
+                .examples(Arrays.asList(""))
+                .requiredProperties(Arrays.asList(""))
+                .properties(loose)
+                .choices(Arrays.asList(initProperties(AppManifest.Choice.builder().value("").build())))
+                .renderCondition(initProperties(AppManifest.RenderCondition.builder()
+                        .conditions(Arrays.asList(loose))
+                        .build()))
+                .build());
+        Events.put("event", event);
+        Events.put("event_", event);
+    }
+
     public static AppManifest.ExternalAuthProviders ExternalAuthProviders;
 
     static {
@@ -583,6 +603,7 @@ public class SampleObjects {
             .datastores(Datastores)
             .outgoingDomains(Arrays.asList(""))
             .types(Types)
+            .events(Events)
             .externalAuthProviders(ExternalAuthProviders)
             .compliance(initProperties(AppManifest.Compliance.builder().build()))
             .mcpServers(McpServers)
