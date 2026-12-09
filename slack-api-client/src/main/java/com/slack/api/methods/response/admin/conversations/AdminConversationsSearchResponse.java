@@ -58,6 +58,7 @@ public class AdminConversationsSearchResponse implements SlackApiTextResponse {
         private Canvas canvas;
         private Lists lists;
         private ConversationProperties properties;
+        private Boolean isDiscoverable;
     }
 
     @Data
