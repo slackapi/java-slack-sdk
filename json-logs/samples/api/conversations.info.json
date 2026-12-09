@@ -94,7 +94,8 @@
             "url": "https://www.example.com/",
             "bot_user_id": "U00000000"
           }
-        ]
+        ],
+        "pr_status": ""
       },
       "agent_session": {
         "status": "",
