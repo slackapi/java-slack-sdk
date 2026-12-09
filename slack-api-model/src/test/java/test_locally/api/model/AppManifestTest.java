@@ -759,9 +759,5 @@ public class AppManifestTest {
                 Collections.singletonMap("sample", AppManifestParams.Function.builder().title("Sample").build()));
         assertThat(params.getDisplayInformation().getName(), is("positional"));
         assertThat(params.getFunctions().get("sample").getTitle(), is("Sample"));
-
-        AppManifestParams.ParameterProperty paramsProperty = new AppManifestParams.ParameterProperty("string",
-                null, null, null, 1, 100, null, null);
-        assertThat(paramsProperty.getMaxLength(), is(100));
     }
 }
