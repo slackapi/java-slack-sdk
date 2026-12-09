@@ -312,6 +312,7 @@ public class AppManifestParams {
     private Map<String, Function> functions;
     private Map<String, Datastore> datastores;
     private List<String> outgoingDomains;
+    private Map<String, Type> types;
     private ExternalAuthProviders externalAuthProviders;
     private Compliance compliance;
     private Map<String, McpServer> mcpServers;
@@ -319,7 +320,7 @@ public class AppManifestParams {
     public AppManifestParams(Metadata metadata, DisplayInformation displayInformation, Settings settings,
             Features features, OAuthConfig oauthConfig, Map<String, Function> functions) {
         this(metadata, null, displayInformation, settings, features, oauthConfig, functions,
-                null, null, null, null, null);
+                null, null, null, null, null, null);
     }
 
     @Data
@@ -358,6 +359,9 @@ public class AppManifestParams {
         private String description; // optional
         private String title; // optional
         private String hint; // optional
+        private String name;
+        @SerializedName("is_required")
+        private Boolean required;
         @SerializedName("minLength")
         private Integer minLength; // type: string
         @SerializedName("maxLength")
@@ -384,6 +388,25 @@ public class AppManifestParams {
         private String type;
         private Map<String, Object> items;
         private Map<String, Object> properties;
+    }
+
+    /**
+     * A custom type with the fields the app manifest reference documents. Other fields, like an object type's
+     * {@code properties} or an array type's {@code items}, aren't kept.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Type {
+        private String type;
+        private String title;
+        private String description;
+        @SerializedName("is_required")
+        private Boolean required;
+        @SerializedName("is_hidden")
+        private Boolean hidden;
+        private String hint;
     }
 
     @Data

@@ -477,6 +477,14 @@ public class SampleObjects {
         Datastores.put("datastore_", datastore);
     }
 
+    public static Map<String, AppManifest.Type> Types = new HashMap<>();
+
+    static {
+        AppManifest.Type type = initProperties(AppManifest.Type.builder().build());
+        Types.put("type", type);
+        Types.put("type_", type);
+    }
+
     public static AppManifest.ExternalAuthProviders ExternalAuthProviders;
 
     static {
@@ -574,6 +582,7 @@ public class SampleObjects {
             .functions(Functions)
             .datastores(Datastores)
             .outgoingDomains(Arrays.asList(""))
+            .types(Types)
             .externalAuthProviders(ExternalAuthProviders)
             .compliance(initProperties(AppManifest.Compliance.builder().build()))
             .mcpServers(McpServers)

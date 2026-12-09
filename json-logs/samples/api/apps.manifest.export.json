@@ -359,6 +359,24 @@
     "outgoing_domains": [
       ""
     ],
+    "types": {
+      "type": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "is_required": false,
+        "is_hidden": false,
+        "hint": ""
+      },
+      "type_": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "is_required": false,
+        "is_hidden": false,
+        "hint": ""
+      }
+    },
     "external_auth_providers": {
       "oauth2": {
         "provider_": {
