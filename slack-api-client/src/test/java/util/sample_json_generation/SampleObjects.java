@@ -457,6 +457,25 @@ public class SampleObjects {
         Functions.put("Fn0000000000_", f);
     }
 
+    public static Map<String, AppManifest.Workflow> Workflows = new HashMap<>();
+
+    static {
+        AppManifest.ParameterProperty p = initProperties(AppManifest.ParameterProperty.builder().build());
+        Map<String, AppManifest.ParameterProperty> properties = new HashMap<>();
+        properties.put("parameter", p);
+        properties.put("parameter_", p);
+        Map<String, Object> inputs = new HashMap<>();
+        inputs.put("key", "");
+        inputs.put("key_", Collections.singletonMap("value", ""));
+        AppManifest.Workflow workflow = initProperties(AppManifest.Workflow.builder()
+                .inputParameters(properties)
+                .steps(Arrays.asList(initProperties(AppManifest.WorkflowStep.builder().inputs(inputs).build())))
+                .suggestedTriggers(Arrays.asList(initProperties(AppManifest.SuggestedTrigger.builder().inputs(inputs).build())))
+                .build());
+        Workflows.put("workflow", workflow);
+        Workflows.put("workflow_", workflow);
+    }
+
     public static Map<String, AppManifest.Datastore> Datastores = new HashMap<>();
 
     static {
@@ -615,6 +634,7 @@ public class SampleObjects {
                     .redirectUrls(Arrays.asList(""))
                     .build()))
             .functions(Functions)
+            .workflows(Workflows)
             .datastores(Datastores)
             .outgoingDomains(Arrays.asList(""))
             .types(Types)

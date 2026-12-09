@@ -21,6 +21,7 @@ public class AppManifest {
     private OAuthConfig oauthConfig;
     // Automation platform: remote functions
     private Map<String, Function> functions;
+    private Map<String, Workflow> workflows;
     private Map<String, Datastore> datastores;
     private List<String> outgoingDomains;
     private Map<String, Type> types;
@@ -32,7 +33,7 @@ public class AppManifest {
     public AppManifest(Metadata metadata, DisplayInformation displayInformation, Settings settings,
             Features features, OAuthConfig oauthConfig, Map<String, Function> functions) {
         this(metadata, null, displayInformation, settings, features, oauthConfig, functions,
-                null, null, null, null, null, null, null);
+                null, null, null, null, null, null, null, null);
     }
 
     @Data
@@ -352,6 +353,42 @@ public class AppManifest {
         private Integer maxLength; // type: string
         private Integer minimum; // type: number
         private Integer maximum; // type: number
+    }
+
+    /**
+     * A workflow with the fields the app manifest reference documents. Step inputs and trigger inputs stay loose maps.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Workflow {
+        private String title;
+        private String description;
+        private Map<String, ParameterProperty> inputParameters;
+        private List<WorkflowStep> steps;
+        private List<SuggestedTrigger> suggestedTriggers;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class WorkflowStep {
+        private String id;
+        private String functionId;
+        private Map<String, Object> inputs;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class SuggestedTrigger {
+        private String type;
+        private Map<String, Object> inputs;
+        private String name;
+        private String description;
     }
 
     @Data
