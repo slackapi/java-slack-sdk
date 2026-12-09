@@ -856,6 +856,95 @@ public class AppManifestTest {
     }
 
     @Test
+    public void workflows() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"announcements\"\n" +
+                "    },\n" +
+                "    \"workflows\": {\n" +
+                "        \"post_announcement\": {\n" +
+                "            \"title\": \"Post an announcement\",\n" +
+                "            \"description\": \"Sends an announcement to a channel\",\n" +
+                "            \"input_parameters\": {\n" +
+                "                \"channel_id\": {\n" +
+                "                    \"type\": \"slack#/types/channel_id\",\n" +
+                "                    \"name\": \"channel_id\"\n" +
+                "                }\n" +
+                "            },\n" +
+                "            \"steps\": [\n" +
+                "                {\n" +
+                "                    \"id\": \"0\",\n" +
+                "                    \"function_id\": \"slack#/functions/send_message\",\n" +
+                "                    \"inputs\": {\n" +
+                "                        \"channel_id\": \"{{inputs.channel_id}}\",\n" +
+                "                        \"message\": \"Hello!\"\n" +
+                "                    }\n" +
+                "                }\n" +
+                "            ],\n" +
+                "            \"suggested_triggers\": [\n" +
+                "                {\n" +
+                "                    \"type\": \"shortcut\",\n" +
+                "                    \"name\": \"Announce\",\n" +
+                "                    \"description\": \"Starts the announcement workflow\",\n" +
+                "                    \"inputs\": {\n" +
+                "                        \"channel_id\": { \"value\": \"{{data.channel_id}}\" }\n" +
+                "                    }\n" +
+                "                }\n" +
+                "            ]\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest manifest = gson.fromJson(json, AppManifest.class);
+        AppManifest.Workflow workflow = manifest.getWorkflows().get("post_announcement");
+        assertThat(workflow.getTitle(), is("Post an announcement"));
+        assertThat(workflow.getDescription(), is("Sends an announcement to a channel"));
+        assertThat(workflow.getInputParameters().get("channel_id").getType(), is("slack#/types/channel_id"));
+        AppManifest.WorkflowStep step = workflow.getSteps().get(0);
+        assertThat(step.getId(), is("0"));
+        assertThat(step.getFunctionId(), is("slack#/functions/send_message"));
+        assertThat(step.getInputs().get("message"), is((Object) "Hello!"));
+        AppManifest.SuggestedTrigger trigger = workflow.getSuggestedTriggers().get(0);
+        assertThat(trigger.getType(), is("shortcut"));
+        assertThat(trigger.getName(), is("Announce"));
+        assertThat(trigger.getDescription(), is("Starts the announcement workflow"));
+        assertThat(trigger.getInputs().containsKey("channel_id"), is(true));
+
+        AppManifestParams params = AppManifestParams.builder()
+                .workflows(Collections.singletonMap("post_announcement", AppManifestParams.Workflow.builder()
+                        .title("Post an announcement")
+                        .description("Sends an announcement to a channel")
+                        .inputParameters(AppManifestParams.InputParameters.builder()
+                                .properties(Collections.singletonMap("channel_id", AppManifestParams.ParameterProperty.builder()
+                                        .type("slack#/types/channel_id")
+                                        .build()))
+                                .required(Collections.singletonList("channel_id"))
+                                .build())
+                        .steps(Collections.singletonList(AppManifestParams.WorkflowStep.builder()
+                                .id("0")
+                                .functionId("slack#/functions/send_message")
+                                .inputs(Collections.singletonMap("message", "Hello!"))
+                                .type("function")
+                                .build()))
+                        .suggestedTriggers(Collections.singletonList(AppManifestParams.SuggestedTrigger.builder()
+                                .type("shortcut")
+                                .inputs(Collections.singletonMap("channel_id", Collections.singletonMap("value", "{{data.channel_id}}")))
+                                .name("Announce")
+                                .description("Starts the announcement workflow")
+                                .build()))
+                        .build()))
+                .build();
+        String paramsJson = gson.toJson(params);
+        assertThat(paramsJson, containsString("\"workflows\":{\"post_announcement\":{\"title\":\"Post an announcement\","
+                + "\"description\":\"Sends an announcement to a channel\","
+                + "\"input_parameters\":{\"properties\":{\"channel_id\":{\"type\":\"slack#/types/channel_id\"}},\"required\":[\"channel_id\"]},"
+                + "\"steps\":[{\"id\":\"0\",\"function_id\":\"slack#/functions/send_message\",\"inputs\":{\"message\":\"Hello!\"},\"type\":\"function\"}],"
+                + "\"suggested_triggers\":[{\"type\":\"shortcut\",\"inputs\":{\"channel_id\":{\"value\":\"{{data.channel_id}}\"}},"
+                + "\"name\":\"Announce\",\"description\":\"Starts the announcement workflow\"}]}}"));
+    }
+
+    @Test
     public void positionalConstructors() {
         AppManifest manifest = new AppManifest(null,
                 AppManifest.DisplayInformation.builder().name("positional").build(), null, null, null,

@@ -298,6 +298,118 @@
         }
       }
     },
+    "workflows": {
+      "workflow": {
+        "title": "",
+        "description": "",
+        "input_parameters": {
+          "parameter_": {
+            "type": "",
+            "name": "",
+            "is_required": false,
+            "description": "",
+            "title": "",
+            "hint": "",
+            "minLength": 123,
+            "maxLength": 123,
+            "minimum": 123,
+            "maximum": 123
+          },
+          "parameter": {
+            "type": "",
+            "name": "",
+            "is_required": false,
+            "description": "",
+            "title": "",
+            "hint": "",
+            "minLength": 123,
+            "maxLength": 123,
+            "minimum": 123,
+            "maximum": 123
+          }
+        },
+        "steps": [
+          {
+            "id": "",
+            "function_id": "",
+            "inputs": {
+              "key_": {
+                "value": ""
+              },
+              "key": ""
+            }
+          }
+        ],
+        "suggested_triggers": [
+          {
+            "type": "",
+            "inputs": {
+              "key_": {
+                "value": ""
+              },
+              "key": ""
+            },
+            "name": "",
+            "description": ""
+          }
+        ]
+      },
+      "workflow_": {
+        "title": "",
+        "description": "",
+        "input_parameters": {
+          "parameter_": {
+            "type": "",
+            "name": "",
+            "is_required": false,
+            "description": "",
+            "title": "",
+            "hint": "",
+            "minLength": 123,
+            "maxLength": 123,
+            "minimum": 123,
+            "maximum": 123
+          },
+          "parameter": {
+            "type": "",
+            "name": "",
+            "is_required": false,
+            "description": "",
+            "title": "",
+            "hint": "",
+            "minLength": 123,
+            "maxLength": 123,
+            "minimum": 123,
+            "maximum": 123
+          }
+        },
+        "steps": [
+          {
+            "id": "",
+            "function_id": "",
+            "inputs": {
+              "key_": {
+                "value": ""
+              },
+              "key": ""
+            }
+          }
+        ],
+        "suggested_triggers": [
+          {
+            "type": "",
+            "inputs": {
+              "key_": {
+                "value": ""
+              },
+              "key": ""
+            },
+            "name": "",
+            "description": ""
+          }
+        ]
+      }
+    },
     "datastores": {
       "datastore": {
         "primary_key": "",
