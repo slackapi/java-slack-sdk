@@ -416,6 +416,11 @@ public class AppManifestParams {
         private Integer maxLength; // type: string
         private Integer minimum; // type: number
         private Integer maximum; // type: number
+
+        public ParameterProperty(String type, String description, String title, String hint, Integer minLength,
+                Integer maxLength, Integer minimum, Integer maximum) {
+            this(type, description, title, hint, null, null, minLength, maxLength, minimum, maximum);
+        }
     }
 
     /**

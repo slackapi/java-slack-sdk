@@ -11,11 +11,14 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
+import static org.hamcrest.CoreMatchers.nullValue;
+import static org.hamcrest.CoreMatchers.sameInstance;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -115,36 +118,196 @@ public class AppManifestTest {
     }
 
     @Test
-    public void releasedNestedConstructors() {
-        AppManifest.Scopes scopes = new AppManifest.Scopes(Arrays.asList("chat:write"), null);
-        AppManifest.EventSubscriptions events = new AppManifest.EventSubscriptions(
-                Arrays.asList("app_mention"), null, null);
-        AppManifest.Settings settings = new AppManifest.Settings(null, null, null, events, null, null,
-                true, null, null, null, null, "remote", null);
-        AppManifest.Features features = new AppManifest.Features(
-                new AppManifest.AppHome(true, null, null), null, null, null, null, null);
-        AppManifest.OAuthConfig oauthConfig = new AppManifest.OAuthConfig(scopes, null, null, true);
-        assertThat(settings.getEventSubscriptions().getBotEvents().get(0), is("app_mention"));
+    public void releasedSettingsConstructor() {
+        AppManifest.EventSubscriptions eventSubscriptions = new AppManifest.EventSubscriptions();
+        AppManifest.Interactivity interactivity = new AppManifest.Interactivity();
+        List<String> allowedIpAddressRanges = Arrays.asList("192.0.2.0/24");
+        AppManifest.Settings settings = new AppManifest.Settings("description", "long description", "#000000",
+                eventSubscriptions, interactivity, allowedIpAddressRanges, true, false, true, false, "hermes",
+                "remote", true);
+        assertThat(settings.getDescription(), is("description"));
+        assertThat(settings.getLongDescription(), is("long description"));
+        assertThat(settings.getBackgroundColor(), is("#000000"));
+        assertThat(settings.getEventSubscriptions(), sameInstance(eventSubscriptions));
+        assertThat(settings.getInteractivity(), sameInstance(interactivity));
+        assertThat(settings.getAllowedIpAddressRanges(), sameInstance(allowedIpAddressRanges));
         assertThat(settings.getOrgDeployEnabled(), is(true));
+        assertThat(settings.getSocketModeEnabled(), is(false));
+        assertThat(settings.getTokenRotationEnabled(), is(true));
+        assertThat(settings.getAppLevelTokenRotationEnabled(), is(false));
+        assertThat(settings.getHermesAppType(), is("hermes"));
         assertThat(settings.getFunctionRuntime(), is("remote"));
-        assertThat(features.getAppHome().getHomeTabEnabled(), is(true));
-        assertThat(oauthConfig.getScopes().getBot().get(0), is("chat:write"));
-        assertThat(oauthConfig.getPkceEnabled(), is(true));
+        assertThat(settings.getIsMcpEnabled(), is(true));
+        assertThat(settings.getIsHosted(), is(nullValue()));
+        assertThat(settings.getSiwsLinks(), is(nullValue()));
+    }
 
-        AppManifestParams.Scopes paramsScopes = new AppManifestParams.Scopes(Arrays.asList("chat:write"), null);
-        AppManifestParams.EventSubscriptions paramsEvents = new AppManifestParams.EventSubscriptions(
-                Arrays.asList("app_mention"), null, null);
-        AppManifestParams.Settings paramsSettings = new AppManifestParams.Settings(null, null, null, paramsEvents,
-                null, null, true, null, null, "remote");
-        AppManifestParams.Features paramsFeatures = new AppManifestParams.Features(
-                new AppManifestParams.AppHome(true, null, null), null, null, null, null, null);
-        AppManifestParams.OAuthConfig paramsOAuthConfig = new AppManifestParams.OAuthConfig(paramsScopes, null, true);
-        assertThat(paramsSettings.getEventSubscriptions().getBotEvents().get(0), is("app_mention"));
-        assertThat(paramsSettings.getOrgDeployEnabled(), is(true));
-        assertThat(paramsSettings.getFunctionRuntime(), is("remote"));
-        assertThat(paramsFeatures.getAppHome().getHomeTabEnabled(), is(true));
-        assertThat(paramsOAuthConfig.getScopes().getBot().get(0), is("chat:write"));
-        assertThat(paramsOAuthConfig.getTokenManagementEnabled(), is(true));
+    @Test
+    public void releasedEventSubscriptionsConstructor() {
+        AppManifest.EventSubscriptions eventSubscriptions = new AppManifest.EventSubscriptions(
+                Arrays.asList("app_mention"), Arrays.asList("reaction_added"), "https://example.com/slack/events");
+        assertThat(eventSubscriptions.getBotEvents(), is(Arrays.asList("app_mention")));
+        assertThat(eventSubscriptions.getUserEvents(), is(Arrays.asList("reaction_added")));
+        assertThat(eventSubscriptions.getRequestUrl(), is("https://example.com/slack/events"));
+        assertThat(eventSubscriptions.getMetadataSubscriptions(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedFeaturesConstructor() {
+        AppManifest.AppHome appHome = new AppManifest.AppHome();
+        AppManifest.BotUser botUser = new AppManifest.BotUser();
+        List<AppManifest.Shortcut> shortcuts = Collections.singletonList(new AppManifest.Shortcut());
+        List<AppManifest.SlashCommand> slashCommands = Collections.singletonList(new AppManifest.SlashCommand());
+        List<String> unfurlDomains = Arrays.asList("example.com");
+        AppManifest.UserConnections userConnections = new AppManifest.UserConnections();
+        AppManifest.Features features = new AppManifest.Features(appHome, botUser, shortcuts, slashCommands,
+                unfurlDomains, userConnections);
+        assertThat(features.getAppHome(), sameInstance(appHome));
+        assertThat(features.getBotUser(), sameInstance(botUser));
+        assertThat(features.getShortcuts(), sameInstance(shortcuts));
+        assertThat(features.getSlashCommands(), sameInstance(slashCommands));
+        assertThat(features.getUnfurlDomains(), sameInstance(unfurlDomains));
+        assertThat(features.getUserConnections(), sameInstance(userConnections));
+        assertThat(features.getAgentView(), is(nullValue()));
+        assertThat(features.getAssistantView(), is(nullValue()));
+        assertThat(features.getCodeChannels(), is(nullValue()));
+        assertThat(features.getRichPreviews(), is(nullValue()));
+        assertThat(features.getSearch(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedAppHomeConstructor() {
+        AppManifest.AppHome appHome = new AppManifest.AppHome(true, false, true);
+        assertThat(appHome.getHomeTabEnabled(), is(true));
+        assertThat(appHome.getMessagesTabEnabled(), is(false));
+        assertThat(appHome.getMessagesTabReadOnlyEnabled(), is(true));
+        assertThat(appHome.getAgentTasksEnabled(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedOAuthConfigConstructor() {
+        AppManifest.Scopes scopes = new AppManifest.Scopes();
+        List<String> redirectUrls = Arrays.asList("https://example.com/slack/oauth_redirect");
+        AppManifest.OAuthConfig oauthConfig = new AppManifest.OAuthConfig(scopes, redirectUrls, true, false);
+        assertThat(oauthConfig.getScopes(), sameInstance(scopes));
+        assertThat(oauthConfig.getRedirectUrls(), sameInstance(redirectUrls));
+        assertThat(oauthConfig.getTokenManagementEnabled(), is(true));
+        assertThat(oauthConfig.getPkceEnabled(), is(false));
+        assertThat(oauthConfig.getIsEnterpriseManagedAuthSupported(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedScopesConstructor() {
+        AppManifest.Scopes scopes = new AppManifest.Scopes(Arrays.asList("chat:write"), Arrays.asList("search:read"));
+        assertThat(scopes.getBot(), is(Arrays.asList("chat:write")));
+        assertThat(scopes.getUser(), is(Arrays.asList("search:read")));
+        assertThat(scopes.getBotOptional(), is(nullValue()));
+        assertThat(scopes.getUserOptional(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedSettingsParamsConstructor() {
+        AppManifestParams.EventSubscriptions eventSubscriptions = new AppManifestParams.EventSubscriptions();
+        AppManifestParams.Interactivity interactivity = new AppManifestParams.Interactivity();
+        List<String> allowedIpAddressRanges = Arrays.asList("192.0.2.0/24");
+        AppManifestParams.Settings settings = new AppManifestParams.Settings("description", "long description",
+                "#000000", eventSubscriptions, interactivity, allowedIpAddressRanges, true, false, true, "remote");
+        assertThat(settings.getDescription(), is("description"));
+        assertThat(settings.getLongDescription(), is("long description"));
+        assertThat(settings.getBackgroundColor(), is("#000000"));
+        assertThat(settings.getEventSubscriptions(), sameInstance(eventSubscriptions));
+        assertThat(settings.getInteractivity(), sameInstance(interactivity));
+        assertThat(settings.getAllowedIpAddressRanges(), sameInstance(allowedIpAddressRanges));
+        assertThat(settings.getOrgDeployEnabled(), is(true));
+        assertThat(settings.getSocketModeEnabled(), is(false));
+        assertThat(settings.getTokenRotationEnabled(), is(true));
+        assertThat(settings.getFunctionRuntime(), is("remote"));
+        assertThat(settings.getAppLevelTokenRotationEnabled(), is(nullValue()));
+        assertThat(settings.getIsMcpEnabled(), is(nullValue()));
+        assertThat(settings.getIsHosted(), is(nullValue()));
+        assertThat(settings.getSiwsLinks(), is(nullValue()));
+        assertThat(settings.getIncomingWebhooks(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedEventSubscriptionsParamsConstructor() {
+        AppManifestParams.EventSubscriptions eventSubscriptions = new AppManifestParams.EventSubscriptions(
+                Arrays.asList("app_mention"), Arrays.asList("reaction_added"), "https://example.com/slack/events");
+        assertThat(eventSubscriptions.getBotEvents(), is(Arrays.asList("app_mention")));
+        assertThat(eventSubscriptions.getUserEvents(), is(Arrays.asList("reaction_added")));
+        assertThat(eventSubscriptions.getRequestUrl(), is("https://example.com/slack/events"));
+        assertThat(eventSubscriptions.getMetadataSubscriptions(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedFeaturesParamsConstructor() {
+        AppManifestParams.AppHome appHome = new AppManifestParams.AppHome();
+        AppManifestParams.BotUser botUser = new AppManifestParams.BotUser();
+        List<AppManifestParams.Shortcut> shortcuts = Collections.singletonList(new AppManifestParams.Shortcut());
+        List<AppManifestParams.SlashCommand> slashCommands =
+                Collections.singletonList(new AppManifestParams.SlashCommand());
+        List<String> unfurlDomains = Arrays.asList("example.com");
+        AppManifestParams.UserConnections userConnections = new AppManifestParams.UserConnections();
+        AppManifestParams.Features features = new AppManifestParams.Features(appHome, botUser, shortcuts,
+                slashCommands, unfurlDomains, userConnections);
+        assertThat(features.getAppHome(), sameInstance(appHome));
+        assertThat(features.getBotUser(), sameInstance(botUser));
+        assertThat(features.getShortcuts(), sameInstance(shortcuts));
+        assertThat(features.getSlashCommands(), sameInstance(slashCommands));
+        assertThat(features.getUnfurlDomains(), sameInstance(unfurlDomains));
+        assertThat(features.getUserConnections(), sameInstance(userConnections));
+        assertThat(features.getAgentView(), is(nullValue()));
+        assertThat(features.getAssistantView(), is(nullValue()));
+        assertThat(features.getCodeChannels(), is(nullValue()));
+        assertThat(features.getRichPreviews(), is(nullValue()));
+        assertThat(features.getSearch(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedAppHomeParamsConstructor() {
+        AppManifestParams.AppHome appHome = new AppManifestParams.AppHome(true, false, true);
+        assertThat(appHome.getHomeTabEnabled(), is(true));
+        assertThat(appHome.getMessagesTabEnabled(), is(false));
+        assertThat(appHome.getMessagesTabReadOnlyEnabled(), is(true));
+        assertThat(appHome.getAgentTasksEnabled(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedOAuthConfigParamsConstructor() {
+        AppManifestParams.Scopes scopes = new AppManifestParams.Scopes();
+        List<String> redirectUrls = Arrays.asList("https://example.com/slack/oauth_redirect");
+        AppManifestParams.OAuthConfig oauthConfig = new AppManifestParams.OAuthConfig(scopes, redirectUrls, true);
+        assertThat(oauthConfig.getScopes(), sameInstance(scopes));
+        assertThat(oauthConfig.getRedirectUrls(), sameInstance(redirectUrls));
+        assertThat(oauthConfig.getTokenManagementEnabled(), is(true));
+        assertThat(oauthConfig.getPkceEnabled(), is(nullValue()));
+        assertThat(oauthConfig.getIsEnterpriseManagedAuthSupported(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedScopesParamsConstructor() {
+        AppManifestParams.Scopes scopes = new AppManifestParams.Scopes(Arrays.asList("chat:write"),
+                Arrays.asList("search:read"));
+        assertThat(scopes.getBot(), is(Arrays.asList("chat:write")));
+        assertThat(scopes.getUser(), is(Arrays.asList("search:read")));
+        assertThat(scopes.getBotOptional(), is(nullValue()));
+        assertThat(scopes.getUserOptional(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedParameterPropertyParamsConstructor() {
+        AppManifestParams.ParameterProperty property = new AppManifestParams.ParameterProperty("string",
+                "description", "title", "hint", 1, 2, 3, 4);
+        assertThat(property.getType(), is("string"));
+        assertThat(property.getDescription(), is("description"));
+        assertThat(property.getTitle(), is("title"));
+        assertThat(property.getHint(), is("hint"));
+        assertThat(property.getMinLength(), is(1));
+        assertThat(property.getMaxLength(), is(2));
+        assertThat(property.getMinimum(), is(3));
+        assertThat(property.getMaximum(), is(4));
+        assertThat(property.getName(), is(nullValue()));
+        assertThat(property.getRequired(), is(nullValue()));
     }
 
     @Test
