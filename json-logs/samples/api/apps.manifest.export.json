@@ -306,23 +306,29 @@
           "attribute": {
             "type": "",
             "items": {
-              "key_": "",
-              "key": ""
+              "type": ""
             },
             "properties": {
-              "key_": "",
-              "key": ""
+              "key_": {
+                "type": ""
+              },
+              "key": {
+                "type": ""
+              }
             }
           },
           "attribute_": {
             "type": "",
             "items": {
-              "key_": "",
-              "key": ""
+              "type": ""
             },
             "properties": {
-              "key_": "",
-              "key": ""
+              "key_": {
+                "type": ""
+              },
+              "key": {
+                "type": ""
+              }
             }
           }
         }
@@ -334,23 +340,29 @@
           "attribute": {
             "type": "",
             "items": {
-              "key_": "",
-              "key": ""
+              "type": ""
             },
             "properties": {
-              "key_": "",
-              "key": ""
+              "key_": {
+                "type": ""
+              },
+              "key": {
+                "type": ""
+              }
             }
           },
           "attribute_": {
             "type": "",
             "items": {
-              "key_": "",
-              "key": ""
+              "type": ""
             },
             "properties": {
-              "key_": "",
-              "key": ""
+              "key_": {
+                "type": ""
+              },
+              "key": {
+                "type": ""
+              }
             }
           }
         }
@@ -408,8 +420,7 @@
             },
             "use_pkce": false,
             "token_url_config": {
-              "key_": "",
-              "key": ""
+              "use_basic_auth_scheme": false
             }
           }
         },
@@ -442,8 +453,7 @@
             },
             "use_pkce": false,
             "token_url_config": {
-              "key_": "",
-              "key": ""
+              "use_basic_auth_scheme": false
             }
           }
         }
