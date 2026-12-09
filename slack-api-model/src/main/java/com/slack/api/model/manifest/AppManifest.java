@@ -3,6 +3,7 @@ package com.slack.api.model.manifest;
 import com.google.gson.annotations.SerializedName;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -365,9 +366,33 @@ public class AppManifest {
     public static class Workflow {
         private String title;
         private String description;
-        private Map<String, ParameterProperty> inputParameters;
+        private Map<String, WorkflowParameterProperty> inputParameters;
         private List<WorkflowStep> steps;
         private List<SuggestedTrigger> suggestedTriggers;
+    }
+
+    /**
+     * A workflow input parameter with the fields of {@link ParameterProperty}, and {@code minimum} and
+     * {@code maximum} bounds that keep decimals.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class WorkflowParameterProperty {
+        private String type;
+        private String name;
+        @SerializedName("is_required")
+        private boolean required;
+        private String description;
+        private String title;
+        private String hint;
+        @SerializedName("minLength")
+        private Integer minLength;
+        @SerializedName("maxLength")
+        private Integer maxLength;
+        private BigDecimal minimum;
+        private BigDecimal maximum;
     }
 
     @Data

@@ -13,6 +13,7 @@ import com.slack.api.util.json.GsonFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.math.BigDecimal;
 import java.util.*;
 
 import static com.slack.api.model.block.Blocks.*;
@@ -460,8 +461,10 @@ public class SampleObjects {
     public static Map<String, AppManifest.Workflow> Workflows = new HashMap<>();
 
     static {
-        AppManifest.ParameterProperty p = initProperties(AppManifest.ParameterProperty.builder().build());
-        Map<String, AppManifest.ParameterProperty> properties = new HashMap<>();
+        AppManifest.WorkflowParameterProperty p = initProperties(AppManifest.WorkflowParameterProperty.builder().build());
+        p.setMinimum(new BigDecimal("123"));
+        p.setMaximum(new BigDecimal("12.3"));
+        Map<String, AppManifest.WorkflowParameterProperty> properties = new HashMap<>();
         properties.put("parameter", p);
         properties.put("parameter_", p);
         Map<String, Object> inputs = new HashMap<>();

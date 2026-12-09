@@ -6,6 +6,7 @@ import com.slack.api.model.manifest.AppManifestParams;
 import org.junit.Test;
 import test_locally.unit.GsonFactory;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -869,6 +870,11 @@ public class AppManifestTest {
                 "                \"channel_id\": {\n" +
                 "                    \"type\": \"slack#/types/channel_id\",\n" +
                 "                    \"name\": \"channel_id\"\n" +
+                "                },\n" +
+                "                \"distance\": {\n" +
+                "                    \"type\": \"number\",\n" +
+                "                    \"minimum\": 0,\n" +
+                "                    \"maximum\": 26.2\n" +
                 "                }\n" +
                 "            },\n" +
                 "            \"steps\": [\n" +
@@ -901,6 +907,8 @@ public class AppManifestTest {
         assertThat(workflow.getTitle(), is("Post an announcement"));
         assertThat(workflow.getDescription(), is("Sends an announcement to a channel"));
         assertThat(workflow.getInputParameters().get("channel_id").getType(), is("slack#/types/channel_id"));
+        assertThat(workflow.getInputParameters().get("distance").getMinimum().toString(), is("0"));
+        assertThat(workflow.getInputParameters().get("distance").getMaximum().toString(), is("26.2"));
         AppManifest.WorkflowStep step = workflow.getSteps().get(0);
         assertThat(step.getId(), is("0"));
         assertThat(step.getFunctionId(), is("slack#/functions/send_message"));
@@ -915,8 +923,8 @@ public class AppManifestTest {
                 .workflows(Collections.singletonMap("post_announcement", AppManifestParams.Workflow.builder()
                         .title("Post an announcement")
                         .description("Sends an announcement to a channel")
-                        .inputParameters(AppManifestParams.InputParameters.builder()
-                                .properties(Collections.singletonMap("channel_id", AppManifestParams.ParameterProperty.builder()
+                        .inputParameters(AppManifestParams.WorkflowInputParameters.builder()
+                                .properties(Collections.singletonMap("channel_id", AppManifestParams.WorkflowParameterProperty.builder()
                                         .type("slack#/types/channel_id")
                                         .build()))
                                 .required(Collections.singletonList("channel_id"))
@@ -942,6 +950,12 @@ public class AppManifestTest {
                 + "\"steps\":[{\"id\":\"0\",\"function_id\":\"slack#/functions/send_message\",\"inputs\":{\"message\":\"Hello!\"},\"type\":\"function\"}],"
                 + "\"suggested_triggers\":[{\"type\":\"shortcut\",\"inputs\":{\"channel_id\":{\"value\":\"{{data.channel_id}}\"}},"
                 + "\"name\":\"Announce\",\"description\":\"Starts the announcement workflow\"}]}}"));
+        String parameterJson = gson.toJson(AppManifestParams.WorkflowParameterProperty.builder()
+                .type("number")
+                .minimum(BigDecimal.ZERO)
+                .maximum(new BigDecimal("26.2"))
+                .build());
+        assertThat(parameterJson, is("{\"type\":\"number\",\"minimum\":0,\"maximum\":26.2}"));
     }
 
     @Test
