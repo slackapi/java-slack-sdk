@@ -483,6 +483,20 @@ public class AppManifestTest {
     }
 
     @Test
+    public void incomingWebhooksSettings() {
+        AppManifestParams params = AppManifestParams.builder()
+                .settings(AppManifestParams.Settings.builder()
+                        .incomingWebhooks(AppManifestParams.IncomingWebhooks.builder()
+                                .incomingWebhooksEnabled(true)
+                                .build())
+                        .build())
+                .build();
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        assertThat(gson.toJson(params), containsString(
+                "\"settings\":{\"incoming_webhooks\":{\"incoming_webhooks_enabled\":true}}"));
+    }
+
+    @Test
     public void datastoresAndOutgoingDomains() {
         String json = "{\n" +
                 "    \"display_information\": {\n" +
