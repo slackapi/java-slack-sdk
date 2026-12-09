@@ -815,11 +815,16 @@ public class AppManifestTest {
                 .events(Collections.singletonMap("ticket_created", AppManifestParams.Event.builder()
                         .type("object")
                         .defaultValue(Collections.singletonMap("priority", "low"))
+                        .required(true)
+                        .hidden(false)
                         .requiredProperties(Collections.singletonList("ticket_id"))
                         .additionalProperties(false)
                         .choices(Collections.singletonList(AppManifestParams.Choice.builder()
                                 .value("high")
                                 .title("High")
+                                .description("Most urgent")
+                                .hidden(false)
+                                .hint("Pages on-call")
                                 .build()))
                         .renderCondition(AppManifestParams.RenderCondition.builder()
                                 .operator("AND")
@@ -830,8 +835,9 @@ public class AppManifestTest {
                 .build();
         String paramsJson = gson.toJson(params);
         assertThat(paramsJson, containsString("\"events\":{\"ticket_created\":{\"type\":\"object\","
-                + "\"default\":{\"priority\":\"low\"},\"required\":[\"ticket_id\"],\"additionalProperties\":false,"
-                + "\"choices\":[{\"value\":\"high\",\"title\":\"High\"}],"
+                + "\"default\":{\"priority\":\"low\"},\"is_required\":true,\"is_hidden\":false,"
+                + "\"required\":[\"ticket_id\"],\"additionalProperties\":false,"
+                + "\"choices\":[{\"value\":\"high\",\"title\":\"High\",\"description\":\"Most urgent\",\"is_hidden\":false,\"hint\":\"Pages on-call\"}],"
                 + "\"render_condition\":{\"operator\":\"AND\",\"is_required\":true,\"conditions\":[{\"property\":\"priority\"}]}}}"));
     }
 

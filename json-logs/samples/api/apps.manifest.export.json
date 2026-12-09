@@ -426,9 +426,15 @@
         "type": "",
         "title": "",
         "description": "",
-        "default": "",
+        "default": {
+          "key_": "",
+          "key": ""
+        },
         "examples": [
-          ""
+          {
+            "key_": "",
+            "key": ""
+          }
         ],
         "nullable": false,
         "is_required": false,
@@ -448,7 +454,10 @@
         },
         "choices": [
           {
-            "value": "",
+            "value": {
+              "key_": "",
+              "key": ""
+            },
             "title": "",
             "description": "",
             "is_hidden": false,

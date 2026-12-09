@@ -494,7 +494,17 @@ public class SampleObjects {
         Map<String, Object> properties = new HashMap<>();
         properties.put("key", Collections.singletonMap("type", ""));
         properties.put("key_", Collections.singletonMap("type", ""));
-        AppManifest.Event event = initProperties(AppManifest.Event.builder()
+        Events.put("event", initProperties(AppManifest.Event.builder()
+                .defaultValue(loose)
+                .examples(Arrays.asList(loose))
+                .requiredProperties(Arrays.asList(""))
+                .properties(properties)
+                .choices(Arrays.asList(initProperties(AppManifest.Choice.builder().value(loose).build())))
+                .renderCondition(initProperties(AppManifest.RenderCondition.builder()
+                        .conditions(Arrays.asList(loose))
+                        .build()))
+                .build()));
+        Events.put("event_", initProperties(AppManifest.Event.builder()
                 .defaultValue("")
                 .examples(Arrays.asList(""))
                 .requiredProperties(Arrays.asList(""))
@@ -503,9 +513,7 @@ public class SampleObjects {
                 .renderCondition(initProperties(AppManifest.RenderCondition.builder()
                         .conditions(Arrays.asList(loose))
                         .build()))
-                .build());
-        Events.put("event", event);
-        Events.put("event_", event);
+                .build()));
     }
 
     public static AppManifest.ExternalAuthProviders ExternalAuthProviders;
