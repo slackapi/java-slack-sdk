@@ -702,10 +702,6 @@ public class AppManifestTest {
                 "            \"is_required\": true,\n" +
                 "            \"is_hidden\": false,\n" +
                 "            \"hint\": \"Select a manager\"\n" +
-                "        },\n" +
-                "        \"request\": {\n" +
-                "            \"type\": \"object\",\n" +
-                "            \"properties\": {\"reason\": {\"type\": \"string\"}}\n" +
                 "        }\n" +
                 "    }\n" +
                 "}";
@@ -723,20 +719,13 @@ public class AppManifestTest {
         assertThat(approver.getRequired(), is(true));
         assertThat(approver.getHidden(), is(false));
         assertThat(approver.getHint(), is("Select a manager"));
-        assertThat(manifest.getTypes().get("request").getProperties().get("reason"), is(notNullValue()));
 
-        Map<String, Object> reason = new HashMap<>();
-        reason.put("type", "string");
         Map<String, AppManifestParams.Type> types = new LinkedHashMap<>();
         types.put("approver", AppManifestParams.Type.builder()
                 .type("slack#/types/user_id")
                 .title("Approver")
                 .required(true)
                 .hidden(false)
-                .build());
-        types.put("request", AppManifestParams.Type.builder()
-                .type("object")
-                .properties(Collections.singletonMap("reason", reason))
                 .build());
         AppManifestParams params = AppManifestParams.builder()
                 .functions(Collections.singletonMap("review_request", AppManifestParams.Function.builder()
@@ -754,7 +743,7 @@ public class AppManifestTest {
         assertThat(paramsJson, containsString(
                 "\"properties\":{\"approver\":{\"type\":\"#/types/approver\",\"name\":\"approver\",\"is_required\":true}}"));
         assertThat(paramsJson, containsString(
-                "\"types\":{\"approver\":{\"type\":\"slack#/types/user_id\",\"title\":\"Approver\",\"is_required\":true,\"is_hidden\":false},\"request\":{\"type\":\"object\",\"properties\":{\"reason\":{\"type\":\"string\"}}}}"));
+                "\"types\":{\"approver\":{\"type\":\"slack#/types/user_id\",\"title\":\"Approver\",\"is_required\":true,\"is_hidden\":false}}"));
     }
 
     @Test

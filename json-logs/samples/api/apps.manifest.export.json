@@ -366,15 +366,7 @@
         "description": "",
         "is_required": false,
         "is_hidden": false,
-        "hint": "",
-        "items": {
-          "key": "",
-          "key_": ""
-        },
-        "properties": {
-          "key": "",
-          "key_": ""
-        }
+        "hint": ""
       },
       "type_": {
         "type": "",
@@ -382,15 +374,7 @@
         "description": "",
         "is_required": false,
         "is_hidden": false,
-        "hint": "",
-        "items": {
-          "key": "",
-          "key_": ""
-        },
-        "properties": {
-          "key": "",
-          "key_": ""
-        }
+        "hint": ""
       }
     },
     "external_auth_providers": {

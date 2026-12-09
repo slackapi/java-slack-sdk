@@ -408,8 +408,6 @@ public class AppManifestParams {
         @SerializedName("is_hidden")
         private Boolean hidden;
         private String hint;
-        private Map<String, Object> items;
-        private Map<String, Object> properties;
     }
 
     @Data

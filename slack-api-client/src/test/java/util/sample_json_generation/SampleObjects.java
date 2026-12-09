@@ -480,13 +480,7 @@ public class SampleObjects {
     public static Map<String, AppManifest.Type> Types = new HashMap<>();
 
     static {
-        Map<String, Object> loose = new HashMap<>();
-        loose.put("key", "");
-        loose.put("key_", "");
-        AppManifest.Type type = initProperties(AppManifest.Type.builder()
-                .items(loose)
-                .properties(loose)
-                .build());
+        AppManifest.Type type = initProperties(AppManifest.Type.builder().build());
         Types.put("type", type);
         Types.put("type_", type);
     }
