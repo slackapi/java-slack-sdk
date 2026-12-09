@@ -114,6 +114,39 @@ public class AppManifestTest {
     }
 
     @Test
+    public void releasedNestedConstructors() {
+        AppManifest.Scopes scopes = new AppManifest.Scopes(Arrays.asList("chat:write"), null);
+        AppManifest.EventSubscriptions events = new AppManifest.EventSubscriptions(
+                Arrays.asList("app_mention"), null, null);
+        AppManifest.Settings settings = new AppManifest.Settings(null, null, null, events, null, null,
+                true, null, null, null, null, "remote", null);
+        AppManifest.Features features = new AppManifest.Features(
+                new AppManifest.AppHome(true, null, null), null, null, null, null, null);
+        AppManifest.OAuthConfig oauthConfig = new AppManifest.OAuthConfig(scopes, null, null, true);
+        assertThat(settings.getEventSubscriptions().getBotEvents().get(0), is("app_mention"));
+        assertThat(settings.getOrgDeployEnabled(), is(true));
+        assertThat(settings.getFunctionRuntime(), is("remote"));
+        assertThat(features.getAppHome().getHomeTabEnabled(), is(true));
+        assertThat(oauthConfig.getScopes().getBot().get(0), is("chat:write"));
+        assertThat(oauthConfig.getPkceEnabled(), is(true));
+
+        AppManifestParams.Scopes paramsScopes = new AppManifestParams.Scopes(Arrays.asList("chat:write"), null);
+        AppManifestParams.EventSubscriptions paramsEvents = new AppManifestParams.EventSubscriptions(
+                Arrays.asList("app_mention"), null, null);
+        AppManifestParams.Settings paramsSettings = new AppManifestParams.Settings(null, null, null, paramsEvents,
+                null, null, true, null, null, "remote");
+        AppManifestParams.Features paramsFeatures = new AppManifestParams.Features(
+                new AppManifestParams.AppHome(true, null, null), null, null, null, null, null);
+        AppManifestParams.OAuthConfig paramsOAuthConfig = new AppManifestParams.OAuthConfig(paramsScopes, null, true);
+        assertThat(paramsSettings.getEventSubscriptions().getBotEvents().get(0), is("app_mention"));
+        assertThat(paramsSettings.getOrgDeployEnabled(), is(true));
+        assertThat(paramsSettings.getFunctionRuntime(), is("remote"));
+        assertThat(paramsFeatures.getAppHome().getHomeTabEnabled(), is(true));
+        assertThat(paramsOAuthConfig.getScopes().getBot().get(0), is("chat:write"));
+        assertThat(paramsOAuthConfig.getTokenManagementEnabled(), is(true));
+    }
+
+    @Test
     public void userConnections() {
         String json = "{\n" +
                 "    \"display_information\": {\n" +

@@ -88,6 +88,15 @@ public class AppManifestParams {
         private Boolean isMcpEnabled;
         private Boolean isHosted;
         private SiwsLinks siwsLinks;
+
+        public Settings(String description, String longDescription, String backgroundColor,
+                EventSubscriptions eventSubscriptions, Interactivity interactivity, List<String> allowedIpAddressRanges,
+                Boolean orgDeployEnabled, Boolean socketModeEnabled, Boolean tokenRotationEnabled,
+                String functionRuntime) {
+            this(description, longDescription, backgroundColor, eventSubscriptions, interactivity,
+                    allowedIpAddressRanges, orgDeployEnabled, socketModeEnabled, tokenRotationEnabled, null,
+                    functionRuntime, null, null, null);
+        }
     }
 
     @Data
@@ -117,6 +126,10 @@ public class AppManifestParams {
         private List<String> userEvents;
         private String requestUrl;
         private List<MetadataSubscription> metadataSubscriptions;
+
+        public EventSubscriptions(List<String> botEvents, List<String> userEvents, String requestUrl) {
+            this(botEvents, userEvents, requestUrl, null);
+        }
     }
 
     @Data
@@ -144,6 +157,12 @@ public class AppManifestParams {
         private List<SlashCommand> slashCommands;
         private List<String> unfurlDomains;
         private UserConnections userConnections;
+
+        public Features(AppHome appHome, BotUser botUser, List<Shortcut> shortcuts, List<SlashCommand> slashCommands,
+                List<String> unfurlDomains, UserConnections userConnections) {
+            this(null, appHome, null, botUser, null, null, null, shortcuts, slashCommands, unfurlDomains,
+                    userConnections);
+        }
     }
 
     @Data
@@ -165,6 +184,10 @@ public class AppManifestParams {
         private Boolean homeTabEnabled;
         private Boolean messagesTabEnabled;
         private Boolean messagesTabReadOnlyEnabled;
+
+        public AppHome(Boolean homeTabEnabled, Boolean messagesTabEnabled, Boolean messagesTabReadOnlyEnabled) {
+            this(null, homeTabEnabled, messagesTabEnabled, messagesTabReadOnlyEnabled);
+        }
     }
 
     @Data
@@ -296,6 +319,10 @@ public class AppManifestParams {
         private Boolean tokenManagementEnabled; // run-on-slack
         private Boolean pkceEnabled;
         private Boolean isEnterpriseManagedAuthSupported;
+
+        public OAuthConfig(Scopes scopes, List<String> redirectUrls, Boolean tokenManagementEnabled) {
+            this(scopes, redirectUrls, tokenManagementEnabled, null, null);
+        }
     }
     @Data
     @Builder
@@ -306,6 +333,10 @@ public class AppManifestParams {
         private List<String> user;
         private List<String> botOptional;
         private List<String> userOptional;
+
+        public Scopes(List<String> bot, List<String> user) {
+            this(bot, user, null, null);
+        }
     }
 
     // Automation platform
