@@ -3,6 +3,7 @@ package com.slack.api.model.manifest;
 import com.google.gson.annotations.SerializedName;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -390,8 +391,8 @@ public class AppManifest {
         private Integer minLength;
         @SerializedName("maxLength")
         private Integer maxLength;
-        private Number minimum;
-        private Number maximum;
+        private BigDecimal minimum;
+        private BigDecimal maximum;
     }
 
     @Data

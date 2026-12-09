@@ -6,6 +6,7 @@ import com.slack.api.model.manifest.AppManifestParams;
 import org.junit.Test;
 import test_locally.unit.GsonFactory;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -906,8 +907,8 @@ public class AppManifestTest {
         assertThat(workflow.getTitle(), is("Post an announcement"));
         assertThat(workflow.getDescription(), is("Sends an announcement to a channel"));
         assertThat(workflow.getInputParameters().get("channel_id").getType(), is("slack#/types/channel_id"));
-        assertThat(workflow.getInputParameters().get("distance").getMinimum().intValue(), is(0));
-        assertThat(workflow.getInputParameters().get("distance").getMaximum().doubleValue(), is(26.2));
+        assertThat(workflow.getInputParameters().get("distance").getMinimum().toString(), is("0"));
+        assertThat(workflow.getInputParameters().get("distance").getMaximum().toString(), is("26.2"));
         AppManifest.WorkflowStep step = workflow.getSteps().get(0);
         assertThat(step.getId(), is("0"));
         assertThat(step.getFunctionId(), is("slack#/functions/send_message"));
@@ -951,8 +952,8 @@ public class AppManifestTest {
                 + "\"name\":\"Announce\",\"description\":\"Starts the announcement workflow\"}]}}"));
         String parameterJson = gson.toJson(AppManifestParams.WorkflowParameterProperty.builder()
                 .type("number")
-                .minimum(0)
-                .maximum(26.2)
+                .minimum(BigDecimal.ZERO)
+                .maximum(new BigDecimal("26.2"))
                 .build());
         assertThat(parameterJson, is("{\"type\":\"number\",\"minimum\":0,\"maximum\":26.2}"));
     }
