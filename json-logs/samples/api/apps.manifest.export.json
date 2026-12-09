@@ -389,6 +389,105 @@
         "hint": ""
       }
     },
+    "events": {
+      "event_": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "default": "",
+        "examples": [
+          ""
+        ],
+        "nullable": false,
+        "is_required": false,
+        "is_hidden": false,
+        "hint": "",
+        "required": [
+          ""
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key_": {
+            "type": ""
+          },
+          "key": {
+            "type": ""
+          }
+        },
+        "choices": [
+          {
+            "value": "",
+            "title": "",
+            "description": "",
+            "is_hidden": false,
+            "hint": ""
+          }
+        ],
+        "render_condition": {
+          "operator": "",
+          "is_required": false,
+          "conditions": [
+            {
+              "key_": "",
+              "key": ""
+            }
+          ]
+        }
+      },
+      "event": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "default": {
+          "key_": "",
+          "key": ""
+        },
+        "examples": [
+          {
+            "key_": "",
+            "key": ""
+          }
+        ],
+        "nullable": false,
+        "is_required": false,
+        "is_hidden": false,
+        "hint": "",
+        "required": [
+          ""
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key_": {
+            "type": ""
+          },
+          "key": {
+            "type": ""
+          }
+        },
+        "choices": [
+          {
+            "value": {
+              "key_": "",
+              "key": ""
+            },
+            "title": "",
+            "description": "",
+            "is_hidden": false,
+            "hint": ""
+          }
+        ],
+        "render_condition": {
+          "operator": "",
+          "is_required": false,
+          "conditions": [
+            {
+              "key_": "",
+              "key": ""
+            }
+          ]
+        }
+      }
+    },
     "external_auth_providers": {
       "oauth2": {
         "provider_": {
