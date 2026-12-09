@@ -88,6 +88,12 @@ public class AppManifestParams {
         private Boolean isMcpEnabled;
         private Boolean isHosted;
         private SiwsLinks siwsLinks;
+        /**
+         * An object with a single boolean property, {@code incoming_webhooks_enabled}. Manifest validation accepts
+         * this field, but it has no effect: it doesn't turn on incoming webhooks, and it isn't included when the
+         * manifest is exported. Turn on incoming webhooks in your app settings instead.
+         */
+        private IncomingWebhooks incomingWebhooks;
     }
 
     @Data
@@ -96,6 +102,14 @@ public class AppManifestParams {
     @AllArgsConstructor
     public static class SiwsLinks {
         private String initiateUri;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class IncomingWebhooks {
+        private Boolean incomingWebhooksEnabled;
     }
 
     @Data
