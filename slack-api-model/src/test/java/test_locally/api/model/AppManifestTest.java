@@ -675,6 +675,91 @@ public class AppManifestTest {
     }
 
     @Test
+    public void typesAndParameters() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"time-off\"\n" +
+                "    },\n" +
+                "    \"functions\": {\n" +
+                "        \"review_request\": {\n" +
+                "            \"title\": \"Review request\",\n" +
+                "            \"description\": \"Asks the approver to review a request\",\n" +
+                "            \"input_parameters\": {\n" +
+                "                \"approver\": {\n" +
+                "                    \"type\": \"#/types/approver\",\n" +
+                "                    \"name\": \"approver\",\n" +
+                "                    \"is_required\": true,\n" +
+                "                    \"is_hidden\": true\n" +
+                "                }\n" +
+                "            },\n" +
+                "            \"output_parameters\": {}\n" +
+                "        }\n" +
+                "    },\n" +
+                "    \"types\": {\n" +
+                "        \"approver\": {\n" +
+                "            \"type\": \"slack#/types/user_id\",\n" +
+                "            \"title\": \"Approver\",\n" +
+                "            \"description\": \"Person who approves the request\",\n" +
+                "            \"is_required\": true,\n" +
+                "            \"is_hidden\": false,\n" +
+                "            \"hint\": \"Select a manager\"\n" +
+                "        },\n" +
+                "        \"request\": {\n" +
+                "            \"type\": \"object\",\n" +
+                "            \"properties\": {\"reason\": {\"type\": \"string\"}}\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest manifest = gson.fromJson(json, AppManifest.class);
+        AppManifest.ParameterProperty parameter = manifest.getFunctions().get("review_request")
+                .getInputParameters().get("approver");
+        assertThat(parameter.getType(), is("#/types/approver"));
+        assertThat(parameter.getHidden(), is(true));
+        AppManifest.Type approver = manifest.getTypes().get("approver");
+        assertThat(approver.getType(), is("slack#/types/user_id"));
+        assertThat(approver.getTitle(), is("Approver"));
+        assertThat(approver.getDescription(), is("Person who approves the request"));
+        assertThat(approver.getRequired(), is(true));
+        assertThat(approver.getHidden(), is(false));
+        assertThat(approver.getHint(), is("Select a manager"));
+        assertThat(manifest.getTypes().get("request").getProperties().get("reason"), is(notNullValue()));
+
+        Map<String, Object> reason = new HashMap<>();
+        reason.put("type", "string");
+        Map<String, AppManifestParams.Type> types = new LinkedHashMap<>();
+        types.put("approver", AppManifestParams.Type.builder()
+                .type("slack#/types/user_id")
+                .title("Approver")
+                .required(true)
+                .hidden(false)
+                .build());
+        types.put("request", AppManifestParams.Type.builder()
+                .type("object")
+                .properties(Collections.singletonMap("reason", reason))
+                .build());
+        AppManifestParams params = AppManifestParams.builder()
+                .functions(Collections.singletonMap("review_request", AppManifestParams.Function.builder()
+                        .inputParameters(AppManifestParams.InputParameters.builder()
+                                .properties(Collections.singletonMap("approver", AppManifestParams.ParameterProperty.builder()
+                                        .type("#/types/approver")
+                                        .name("approver")
+                                        .required(true)
+                                        .hidden(true)
+                                        .build()))
+                                .build())
+                        .build()))
+                .types(types)
+                .build();
+        String paramsJson = gson.toJson(params);
+        assertThat(paramsJson, containsString(
+                "\"properties\":{\"approver\":{\"type\":\"#/types/approver\",\"name\":\"approver\",\"is_required\":true,\"is_hidden\":true}}"));
+        assertThat(paramsJson, containsString(
+                "\"types\":{\"approver\":{\"type\":\"slack#/types/user_id\",\"title\":\"Approver\",\"is_required\":true,\"is_hidden\":false},\"request\":{\"type\":\"object\",\"properties\":{\"reason\":{\"type\":\"string\"}}}}"));
+    }
+
+    @Test
     public void positionalConstructors() {
         AppManifest manifest = new AppManifest(null,
                 AppManifest.DisplayInformation.builder().name("positional").build(), null, null, null,
@@ -687,5 +772,14 @@ public class AppManifestTest {
                 Collections.singletonMap("sample", AppManifestParams.Function.builder().title("Sample").build()));
         assertThat(params.getDisplayInformation().getName(), is("positional"));
         assertThat(params.getFunctions().get("sample").getTitle(), is("Sample"));
+
+        AppManifest.ParameterProperty property = new AppManifest.ParameterProperty("string", "reason", true,
+                null, null, null, 1, 100, null, null);
+        assertThat(property.isRequired(), is(true));
+        assertThat(property.getMaxLength(), is(100));
+
+        AppManifestParams.ParameterProperty paramsProperty = new AppManifestParams.ParameterProperty("string",
+                null, null, null, 1, 100, null, null);
+        assertThat(paramsProperty.getMaxLength(), is(100));
     }
 }

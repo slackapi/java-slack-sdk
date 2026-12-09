@@ -312,6 +312,7 @@ public class AppManifestParams {
     private Map<String, Function> functions;
     private Map<String, Datastore> datastores;
     private List<String> outgoingDomains;
+    private Map<String, Type> types;
     private ExternalAuthProviders externalAuthProviders;
     private Compliance compliance;
     private Map<String, McpServer> mcpServers;
@@ -319,7 +320,7 @@ public class AppManifestParams {
     public AppManifestParams(Metadata metadata, DisplayInformation displayInformation, Settings settings,
             Features features, OAuthConfig oauthConfig, Map<String, Function> functions) {
         this(metadata, null, displayInformation, settings, features, oauthConfig, functions,
-                null, null, null, null, null);
+                null, null, null, null, null, null);
     }
 
     @Data
@@ -358,12 +359,22 @@ public class AppManifestParams {
         private String description; // optional
         private String title; // optional
         private String hint; // optional
+        private String name;
+        @SerializedName("is_required")
+        private Boolean required;
+        @SerializedName("is_hidden")
+        private Boolean hidden;
         @SerializedName("minLength")
         private Integer minLength; // type: string
         @SerializedName("maxLength")
         private Integer maxLength; // type: string
         private Integer minimum; // type: number
         private Integer maximum; // type: number
+
+        public ParameterProperty(String type, String description, String title, String hint,
+                Integer minLength, Integer maxLength, Integer minimum, Integer maximum) {
+            this(type, description, title, hint, null, null, null, minLength, maxLength, minimum, maximum);
+        }
     }
 
     @Data
@@ -382,6 +393,23 @@ public class AppManifestParams {
     @AllArgsConstructor
     public static class DatastoreAttribute {
         private String type;
+        private Map<String, Object> items;
+        private Map<String, Object> properties;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Type {
+        private String type;
+        private String title;
+        private String description;
+        @SerializedName("is_required")
+        private Boolean required;
+        @SerializedName("is_hidden")
+        private Boolean hidden;
+        private String hint;
         private Map<String, Object> items;
         private Map<String, Object> properties;
     }

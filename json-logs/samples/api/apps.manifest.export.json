@@ -196,6 +196,7 @@
             "description": "",
             "title": "",
             "hint": "",
+            "is_hidden": false,
             "minLength": 123,
             "maxLength": 123,
             "minimum": 123,
@@ -208,6 +209,7 @@
             "description": "",
             "title": "",
             "hint": "",
+            "is_hidden": false,
             "minLength": 123,
             "maxLength": 123,
             "minimum": 123,
@@ -222,6 +224,7 @@
             "description": "",
             "title": "",
             "hint": "",
+            "is_hidden": false,
             "minLength": 123,
             "maxLength": 123,
             "minimum": 123,
@@ -234,6 +237,7 @@
             "description": "",
             "title": "",
             "hint": "",
+            "is_hidden": false,
             "minLength": 123,
             "maxLength": 123,
             "minimum": 123,
@@ -252,6 +256,7 @@
             "description": "",
             "title": "",
             "hint": "",
+            "is_hidden": false,
             "minLength": 123,
             "maxLength": 123,
             "minimum": 123,
@@ -264,6 +269,7 @@
             "description": "",
             "title": "",
             "hint": "",
+            "is_hidden": false,
             "minLength": 123,
             "maxLength": 123,
             "minimum": 123,
@@ -278,6 +284,7 @@
             "description": "",
             "title": "",
             "hint": "",
+            "is_hidden": false,
             "minLength": 123,
             "maxLength": 123,
             "minimum": 123,
@@ -290,6 +297,7 @@
             "description": "",
             "title": "",
             "hint": "",
+            "is_hidden": false,
             "minLength": 123,
             "maxLength": 123,
             "minimum": 123,
@@ -359,6 +367,40 @@
     "outgoing_domains": [
       ""
     ],
+    "types": {
+      "type": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "is_required": false,
+        "is_hidden": false,
+        "hint": "",
+        "items": {
+          "key": "",
+          "key_": ""
+        },
+        "properties": {
+          "key": "",
+          "key_": ""
+        }
+      },
+      "type_": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "is_required": false,
+        "is_hidden": false,
+        "hint": "",
+        "items": {
+          "key": "",
+          "key_": ""
+        },
+        "properties": {
+          "key": "",
+          "key_": ""
+        }
+      }
+    },
     "external_auth_providers": {
       "oauth2": {
         "provider": {
