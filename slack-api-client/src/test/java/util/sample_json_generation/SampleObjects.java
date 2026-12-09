@@ -491,11 +491,14 @@ public class SampleObjects {
         Map<String, Object> loose = new HashMap<>();
         loose.put("key", "");
         loose.put("key_", "");
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("key", Collections.singletonMap("type", ""));
+        properties.put("key_", Collections.singletonMap("type", ""));
         AppManifest.Event event = initProperties(AppManifest.Event.builder()
                 .defaultValue("")
                 .examples(Arrays.asList(""))
                 .requiredProperties(Arrays.asList(""))
-                .properties(loose)
+                .properties(properties)
                 .choices(Arrays.asList(initProperties(AppManifest.Choice.builder().value("").build())))
                 .renderCondition(initProperties(AppManifest.RenderCondition.builder()
                         .conditions(Arrays.asList(loose))

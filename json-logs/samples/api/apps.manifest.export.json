@@ -395,8 +395,12 @@
         ],
         "additionalProperties": false,
         "properties": {
-          "key_": "",
-          "key": ""
+          "key_": {
+            "type": ""
+          },
+          "key": {
+            "type": ""
+          }
         },
         "choices": [
           {
@@ -435,8 +439,12 @@
         ],
         "additionalProperties": false,
         "properties": {
-          "key_": "",
-          "key": ""
+          "key_": {
+            "type": ""
+          },
+          "key": {
+            "type": ""
+          }
         },
         "choices": [
           {
