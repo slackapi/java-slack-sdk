@@ -378,7 +378,7 @@
       }
     },
     "events": {
-      "event": {
+      "event_": {
         "type": "",
         "title": "",
         "description": "",
@@ -422,7 +422,7 @@
           ]
         }
       },
-      "event_": {
+      "event": {
         "type": "",
         "title": "",
         "description": "",
