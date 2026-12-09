@@ -460,12 +460,14 @@ public class SampleObjects {
     public static Map<String, AppManifest.Datastore> Datastores = new HashMap<>();
 
     static {
-        Map<String, Object> loose = new HashMap<>();
-        loose.put("key", "");
-        loose.put("key_", "");
+        Map<String, Object> typed = new HashMap<>();
+        typed.put("type", "");
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("key", typed);
+        properties.put("key_", typed);
         AppManifest.DatastoreAttribute attribute = initProperties(AppManifest.DatastoreAttribute.builder()
-                .items(loose)
-                .properties(loose)
+                .items(typed)
+                .properties(properties)
                 .build());
         Map<String, AppManifest.DatastoreAttribute> attributes = new HashMap<>();
         attributes.put("attribute", attribute);
@@ -522,6 +524,8 @@ public class SampleObjects {
         Map<String, Object> loose = new HashMap<>();
         loose.put("key", "");
         loose.put("key_", "");
+        Map<String, Object> tokenUrlConfig = new HashMap<>();
+        tokenUrlConfig.put("use_basic_auth_scheme", false);
         AppManifest.OAuth2ProviderOptions options = initProperties(AppManifest.OAuth2ProviderOptions.builder()
                 .scope(Arrays.asList(""))
                 .authorizationUrlExtras(loose)
@@ -529,7 +533,7 @@ public class SampleObjects {
                         .headers(loose)
                         .body(loose)
                         .build()))
-                .tokenUrlConfig(loose)
+                .tokenUrlConfig(tokenUrlConfig)
                 .build());
         AppManifest.OAuth2Provider provider = initProperties(AppManifest.OAuth2Provider.builder()
                 .options(options)
