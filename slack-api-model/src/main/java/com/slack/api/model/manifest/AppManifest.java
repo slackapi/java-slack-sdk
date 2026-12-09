@@ -345,19 +345,12 @@ public class AppManifest {
         private String description; // optional
         private String title; // optional
         private String hint; // optional
-        @SerializedName("is_hidden")
-        private Boolean hidden;
         @SerializedName("minLength")
         private Integer minLength; // type: string
         @SerializedName("maxLength")
         private Integer maxLength; // type: string
         private Integer minimum; // type: number
         private Integer maximum; // type: number
-
-        public ParameterProperty(String type, String name, boolean required, String description, String title,
-                String hint, Integer minLength, Integer maxLength, Integer minimum, Integer maximum) {
-            this(type, name, required, description, title, hint, null, minLength, maxLength, minimum, maximum);
-        }
     }
 
     @Data

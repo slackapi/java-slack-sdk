@@ -362,8 +362,6 @@ public class AppManifestParams {
         private String name;
         @SerializedName("is_required")
         private Boolean required;
-        @SerializedName("is_hidden")
-        private Boolean hidden;
         @SerializedName("minLength")
         private Integer minLength; // type: string
         @SerializedName("maxLength")
@@ -373,7 +371,7 @@ public class AppManifestParams {
 
         public ParameterProperty(String type, String description, String title, String hint,
                 Integer minLength, Integer maxLength, Integer minimum, Integer maximum) {
-            this(type, description, title, hint, null, null, null, minLength, maxLength, minimum, maximum);
+            this(type, description, title, hint, null, null, minLength, maxLength, minimum, maximum);
         }
     }
 

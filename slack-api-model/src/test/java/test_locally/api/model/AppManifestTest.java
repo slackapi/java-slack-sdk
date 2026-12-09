@@ -688,8 +688,7 @@ public class AppManifestTest {
                 "                \"approver\": {\n" +
                 "                    \"type\": \"#/types/approver\",\n" +
                 "                    \"name\": \"approver\",\n" +
-                "                    \"is_required\": true,\n" +
-                "                    \"is_hidden\": true\n" +
+                "                    \"is_required\": true\n" +
                 "                }\n" +
                 "            },\n" +
                 "            \"output_parameters\": {}\n" +
@@ -716,7 +715,7 @@ public class AppManifestTest {
         AppManifest.ParameterProperty parameter = manifest.getFunctions().get("review_request")
                 .getInputParameters().get("approver");
         assertThat(parameter.getType(), is("#/types/approver"));
-        assertThat(parameter.getHidden(), is(true));
+        assertThat(parameter.isRequired(), is(true));
         AppManifest.Type approver = manifest.getTypes().get("approver");
         assertThat(approver.getType(), is("slack#/types/user_id"));
         assertThat(approver.getTitle(), is("Approver"));
@@ -746,7 +745,6 @@ public class AppManifestTest {
                                         .type("#/types/approver")
                                         .name("approver")
                                         .required(true)
-                                        .hidden(true)
                                         .build()))
                                 .build())
                         .build()))
@@ -754,7 +752,7 @@ public class AppManifestTest {
                 .build();
         String paramsJson = gson.toJson(params);
         assertThat(paramsJson, containsString(
-                "\"properties\":{\"approver\":{\"type\":\"#/types/approver\",\"name\":\"approver\",\"is_required\":true,\"is_hidden\":true}}"));
+                "\"properties\":{\"approver\":{\"type\":\"#/types/approver\",\"name\":\"approver\",\"is_required\":true}}"));
         assertThat(paramsJson, containsString(
                 "\"types\":{\"approver\":{\"type\":\"slack#/types/user_id\",\"title\":\"Approver\",\"is_required\":true,\"is_hidden\":false},\"request\":{\"type\":\"object\",\"properties\":{\"reason\":{\"type\":\"string\"}}}}"));
     }
@@ -772,11 +770,6 @@ public class AppManifestTest {
                 Collections.singletonMap("sample", AppManifestParams.Function.builder().title("Sample").build()));
         assertThat(params.getDisplayInformation().getName(), is("positional"));
         assertThat(params.getFunctions().get("sample").getTitle(), is("Sample"));
-
-        AppManifest.ParameterProperty property = new AppManifest.ParameterProperty("string", "reason", true,
-                null, null, null, 1, 100, null, null);
-        assertThat(property.isRequired(), is(true));
-        assertThat(property.getMaxLength(), is(100));
 
         AppManifestParams.ParameterProperty paramsProperty = new AppManifestParams.ParameterProperty("string",
                 null, null, null, 1, 100, null, null);
