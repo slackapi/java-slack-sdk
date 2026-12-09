@@ -373,6 +373,10 @@ public class AppManifest {
         private Map<String, Object> properties;
     }
 
+    /**
+     * A custom type with the fields the app manifest reference documents. Other fields, like an object type's
+     * {@code properties} or an array type's {@code items}, aren't kept.
+     */
     @Data
     @Builder
     @NoArgsConstructor
