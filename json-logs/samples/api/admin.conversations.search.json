@@ -159,7 +159,8 @@
         },
         "is_dormant": false,
         "has_slack_connect_invite_created": false
-      }
+      },
+      "is_discoverable": false
     }
   ],
   "next_cursor": "",

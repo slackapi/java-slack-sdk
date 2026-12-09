@@ -467,7 +467,9 @@
       "mcp_slack_delete_developer_app_tool_called",
       "mcp_slack_find_salesforce_record_tool_called",
       "mcp_slack_find_salesforce_channel_tool_called",
-      "mcp_slack_list_workspaces_tool_called"
+      "mcp_slack_list_workspaces_tool_called",
+      "mcp_slack_follow_thread_tool_called",
+      "pref.slackbot_ai_all_conversations_instructions_changed"
     ],
     "user": [
       "custom_tos_accepted",
@@ -569,7 +571,9 @@
       "slack_ai_skill_set_skills_added",
       "slack_ai_skill_set_skills_removed",
       "slack_ai_skill_set_added_to_library",
-      "slack_ai_skill_set_removed_from_library"
+      "slack_ai_skill_set_removed_from_library",
+      "user_passkeys_removed_sso_required",
+      "user_passkeys_removed_grid_migration"
     ],
     "file": [
       "file_downloaded",
