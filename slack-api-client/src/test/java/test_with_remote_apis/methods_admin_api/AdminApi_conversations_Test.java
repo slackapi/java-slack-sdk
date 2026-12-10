@@ -493,7 +493,6 @@ public class AdminApi_conversations_Test {
             ).get();
             assertThat(creation.getError(), is(nullValue()));
             try {
-                // The record and org IDs are the examples from the docs, so no record is found
                 AdminConversationsLinkObjectsResponse linking = orgAdminClient.adminConversationsLinkObjects(r -> r
                         .channel(creation.getChannelId())
                         .recordId("0019000000DmehKAAR")
