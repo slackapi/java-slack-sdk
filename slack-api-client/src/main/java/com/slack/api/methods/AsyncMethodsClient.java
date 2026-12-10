@@ -59,6 +59,7 @@ import com.slack.api.methods.request.agents.sessions.AgentsSessionsSetStatusRequ
 import com.slack.api.methods.request.api.ApiTestRequest;
 import com.slack.api.methods.request.apps.AppsUninstallRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
+import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
 import com.slack.api.methods.request.apps.connections.AppsConnectionsOpenRequest;
 import com.slack.api.methods.request.apps.event.authorizations.AppsEventAuthorizationsListRequest;
 import com.slack.api.methods.request.apps.icon.AppsIconSetRequest;
@@ -249,6 +250,7 @@ import com.slack.api.methods.response.agents.sessions.AgentsSessionsSetStatusRes
 import com.slack.api.methods.response.api.ApiTestResponse;
 import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalDeleteResponse;
+import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
 import com.slack.api.methods.response.apps.connections.AppsConnectionsOpenResponse;
 import com.slack.api.methods.response.apps.event.authorizations.AppsEventAuthorizationsListResponse;
 import com.slack.api.methods.response.apps.icon.AppsIconSetResponse;
@@ -1019,6 +1021,10 @@ public interface AsyncMethodsClient {
     CompletableFuture<AppsAuthExternalDeleteResponse> appsAuthExternalDelete(AppsAuthExternalDeleteRequest req);
 
     CompletableFuture<AppsAuthExternalDeleteResponse> appsAuthExternalDelete(RequestConfigurator<AppsAuthExternalDeleteRequest.AppsAuthExternalDeleteRequestBuilder> req);
+
+    CompletableFuture<AppsAuthExternalGetResponse> appsAuthExternalGet(AppsAuthExternalGetRequest req);
+
+    CompletableFuture<AppsAuthExternalGetResponse> appsAuthExternalGet(RequestConfigurator<AppsAuthExternalGetRequest.AppsAuthExternalGetRequestBuilder> req);
 
     // ------------------------------
     // apps.connections

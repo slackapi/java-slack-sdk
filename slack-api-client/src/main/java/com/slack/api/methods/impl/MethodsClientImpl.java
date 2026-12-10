@@ -60,6 +60,7 @@ import com.slack.api.methods.request.agents.sessions.AgentsSessionsSetStatusRequ
 import com.slack.api.methods.request.api.ApiTestRequest;
 import com.slack.api.methods.request.apps.AppsUninstallRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
+import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
 import com.slack.api.methods.request.apps.connections.AppsConnectionsOpenRequest;
 import com.slack.api.methods.request.apps.event.authorizations.AppsEventAuthorizationsListRequest;
 import com.slack.api.methods.request.apps.icon.AppsIconSetRequest;
@@ -263,6 +264,7 @@ import com.slack.api.methods.response.agents.sessions.AgentsSessionsSetStatusRes
 import com.slack.api.methods.response.api.ApiTestResponse;
 import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalDeleteResponse;
+import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
 import com.slack.api.methods.response.apps.connections.AppsConnectionsOpenResponse;
 import com.slack.api.methods.response.apps.event.authorizations.AppsEventAuthorizationsListResponse;
 import com.slack.api.methods.response.apps.icon.AppsIconSetResponse;
@@ -1698,6 +1700,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public AppsAuthExternalDeleteResponse appsAuthExternalDelete(RequestConfigurator<AppsAuthExternalDeleteRequest.AppsAuthExternalDeleteRequestBuilder> req) throws IOException, SlackApiException {
         return appsAuthExternalDelete(req.configure(AppsAuthExternalDeleteRequest.builder()).build());
+    }
+
+    @Override
+    public AppsAuthExternalGetResponse appsAuthExternalGet(AppsAuthExternalGetRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.APPS_AUTH_EXTERNAL_GET, getToken(req), AppsAuthExternalGetResponse.class);
+    }
+
+    @Override
+    public AppsAuthExternalGetResponse appsAuthExternalGet(RequestConfigurator<AppsAuthExternalGetRequest.AppsAuthExternalGetRequestBuilder> req) throws IOException, SlackApiException {
+        return appsAuthExternalGet(req.configure(AppsAuthExternalGetRequest.builder()).build());
     }
 
     @Override
