@@ -1189,6 +1189,14 @@ public class BlockKitTest {
     }
 
     @Test
+    public void optionObjectKeepsPlainTextDescriptionSignatures() throws NoSuchMethodException {
+        assertEquals(PlainTextObject.class, OptionObject.class.getMethod("getDescription").getReturnType());
+        OptionObject.class.getMethod("setDescription", PlainTextObject.class);
+        OptionObject.OptionObjectBuilder.class.getMethod("description", PlainTextObject.class);
+        OptionObject.class.getConstructor(com.slack.api.model.block.composition.TextObject.class, String.class, PlainTextObject.class, String.class);
+    }
+
+    @Test
     public void checkboxesOptionPlainTextDescription() {
         SectionBlock section = section(s -> s
                 .text(plainText("Check out these charming checkboxes"))
