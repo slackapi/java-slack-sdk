@@ -33,6 +33,7 @@ public class ResponsePrettyPrintingListener extends HttpResponseListener {
             "access_token",
             "refresh_token",
             "id_token",
+            "new_token",
             "bot_access_token",
             "client_secret",
             "signing_secret",

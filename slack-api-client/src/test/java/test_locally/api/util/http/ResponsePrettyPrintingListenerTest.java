@@ -74,6 +74,13 @@ public class ResponsePrettyPrintingListenerTest {
     }
 
     @Test
+    public void redactOAuthV2BeginShortTokenRotationNewToken() {
+        String output = runListener("{\"ok\":true,\"new_token\":\"xoxp-1-2-3-secret-new\"}");
+        assertFalse(output, output.contains("secret"));
+        assertTrue(output, output.contains("\"new_token\": \"[REDACTED]\""));
+    }
+
+    @Test
     public void redactAppsManifestCreateCredentials() {
         String responseBody = "{\"ok\":true,\"app_id\":\"A123\",\"credentials\":{\"client_id\":\"111.222\"," +
                 "\"client_secret\":\"secret-client\",\"verification_token\":\"secret-verification\"," +
