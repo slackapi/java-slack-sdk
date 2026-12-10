@@ -157,6 +157,7 @@ import com.slack.api.methods.request.slack_lists.SlackListsItemsInfoRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsListRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsUpdateRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsUpdateRequest;
+import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsCreateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsDeleteRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsInfoRequest;
@@ -357,6 +358,7 @@ import com.slack.api.methods.response.slack_lists.SlackListsItemsInfoResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsItemsListResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsItemsUpdateResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsUpdateResponse;
+import com.slack.api.methods.response.slackbot.feedback.SlackbotFeedbackListResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsCreateResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsDeleteResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsInfoResponse;
@@ -3753,6 +3755,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public SlackListsUpdateResponse slackListsUpdate(RequestConfigurator<SlackListsUpdateRequest.SlackListsUpdateRequestBuilder> req) throws IOException, SlackApiException {
         return slackListsUpdate(req.configure(SlackListsUpdateRequest.builder()).build());
+    }
+
+    @Override
+    public SlackbotFeedbackListResponse slackbotFeedbackList(SlackbotFeedbackListRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.SLACKBOT_FEEDBACK_LIST, getToken(req), SlackbotFeedbackListResponse.class);
+    }
+
+    @Override
+    public SlackbotFeedbackListResponse slackbotFeedbackList(RequestConfigurator<SlackbotFeedbackListRequest.SlackbotFeedbackListRequestBuilder> req) throws IOException, SlackApiException {
+        return slackbotFeedbackList(req.configure(SlackbotFeedbackListRequest.builder()).build());
     }
 
     @Override

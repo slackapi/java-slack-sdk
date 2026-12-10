@@ -311,6 +311,7 @@
   "slackLists.items.list": "Tier2",
   "slackLists.items.update": "Tier3",
   "slackLists.update": "Tier2",
+  "slackbot.feedback.list": "Tier2",
   "slackbot.skillSets.create": "Tier2",
   "slackbot.skillSets.delete": "Tier2",
   "slackbot.skillSets.info": "Tier3",

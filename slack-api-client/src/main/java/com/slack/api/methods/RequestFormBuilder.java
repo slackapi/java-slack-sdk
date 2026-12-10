@@ -157,6 +157,7 @@ import com.slack.api.methods.request.slack_lists.SlackListsItemsInfoRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsListRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsUpdateRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsUpdateRequest;
+import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsCreateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsDeleteRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsInfoRequest;
@@ -3365,6 +3366,15 @@ public class RequestFormBuilder {
             form.add("description_blocks", json);
         }
         setIfNotNull("todo_mode", req.getTodoMode(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(SlackbotFeedbackListRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("since", req.getSince(), form);
+        setIfNotNull("until", req.getUntil(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
         return form;
     }
 

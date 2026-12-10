@@ -159,6 +159,7 @@ import com.slack.api.methods.request.slack_lists.SlackListsItemsInfoRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsListRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsUpdateRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsUpdateRequest;
+import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsCreateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsDeleteRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsInfoRequest;
@@ -353,6 +354,7 @@ import com.slack.api.methods.response.slack_lists.SlackListsItemsInfoResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsItemsListResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsItemsUpdateResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsUpdateResponse;
+import com.slack.api.methods.response.slackbot.feedback.SlackbotFeedbackListResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsCreateResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsDeleteResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsInfoResponse;
@@ -2908,6 +2910,15 @@ public interface MethodsClient {
     SlackListsUpdateResponse slackListsUpdate(SlackListsUpdateRequest req) throws IOException, SlackApiException;
 
     SlackListsUpdateResponse slackListsUpdate(RequestConfigurator<SlackListsUpdateRequest.SlackListsUpdateRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    // ------------------------------
+    // slackbot.feedback
+    // ------------------------------
+
+    SlackbotFeedbackListResponse slackbotFeedbackList(SlackbotFeedbackListRequest req) throws IOException, SlackApiException;
+
+    SlackbotFeedbackListResponse slackbotFeedbackList(RequestConfigurator<SlackbotFeedbackListRequest.SlackbotFeedbackListRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------

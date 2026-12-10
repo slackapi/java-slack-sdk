@@ -147,6 +147,7 @@ import com.slack.api.methods.request.slack_lists.SlackListsItemsInfoRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsListRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsUpdateRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsUpdateRequest;
+import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsCreateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsDeleteRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsInfoRequest;
@@ -334,6 +335,7 @@ import com.slack.api.methods.response.slack_lists.SlackListsItemsInfoResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsItemsListResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsItemsUpdateResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsUpdateResponse;
+import com.slack.api.methods.response.slackbot.feedback.SlackbotFeedbackListResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsCreateResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsDeleteResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsInfoResponse;
@@ -3075,6 +3077,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<SlackListsUpdateResponse> slackListsUpdate(RequestConfigurator<SlackListsUpdateRequest.SlackListsUpdateRequestBuilder> req) {
         return slackListsUpdate(req.configure(SlackListsUpdateRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<SlackbotFeedbackListResponse> slackbotFeedbackList(SlackbotFeedbackListRequest req) {
+        return executor.execute(SLACKBOT_FEEDBACK_LIST, toMap(req), () -> methods.slackbotFeedbackList(req));
+    }
+
+    @Override
+    public CompletableFuture<SlackbotFeedbackListResponse> slackbotFeedbackList(RequestConfigurator<SlackbotFeedbackListRequest.SlackbotFeedbackListRequestBuilder> req) {
+        return slackbotFeedbackList(req.configure(SlackbotFeedbackListRequest.builder()).build());
     }
 
     @Override

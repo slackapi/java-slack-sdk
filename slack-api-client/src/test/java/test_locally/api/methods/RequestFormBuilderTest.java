@@ -18,6 +18,7 @@ import com.slack.api.methods.request.chat.ChatUnfurlRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
+import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsAddRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsRemoveRequest;
@@ -380,6 +381,24 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(1));
         assertThat(form.name(0), is("skill_ids"));
         assertThat(form.value(0), is("F0123ABCD,F0456EFGH"));
+    }
+
+    @Test
+    public void slackbotFeedbackListWindow() {
+        FormBody form = RequestFormBuilder.toForm(SlackbotFeedbackListRequest.builder()
+                .since(1790000000L)
+                .until(1791221500L)
+                .limit(100)
+                .cursor("dGVhbTpDMDYxRkE1UEI=").build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("since"));
+        assertThat(form.value(0), is("1790000000"));
+        assertThat(form.name(1), is("until"));
+        assertThat(form.value(1), is("1791221500"));
+        assertThat(form.name(2), is("limit"));
+        assertThat(form.value(2), is("100"));
+        assertThat(form.name(3), is("cursor"));
+        assertThat(form.value(3), is("dGVhbTpDMDYxRkE1UEI="));
     }
 
     @Test
