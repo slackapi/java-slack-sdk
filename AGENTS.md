@@ -211,9 +211,13 @@ public class ChannelCreatedEvent implements Event {
 
 When Slack adds a new API method, follow this pattern. The examples below are based on a real PR that added `conversations.requestSharedInvite.approve` and `conversations.requestSharedInvite.deny`. Substitute the real method name, request fields, and response fields as needed.
 
+This is the usual path. Copy the most recent method commit (`git log --oneline --grep 'feat: add .* method'`) rather than older code. When a method doesn't fit the pattern (see [Special cases](#special-cases)), follow its closest sibling and say why in the pull request. Everywhere methods are listed (`Methods.java`, `MethodsClient`, `AsyncMethodsClient`, `MethodsClientImpl`, `AsyncMethodsClientImpl`, `RequestFormBuilder`, `MethodsRateLimits`, `rate_limit_tiers.json` and `MethodsTest`), add the new method in sorted order within its namespace, and don't re-sort existing lines.
+
+Bolt's `ctx.client()` is this `MethodsClient`, so a new method needs no change in `bolt`.
+
 ### 1. Look up the API method documentation
 
-Check the Slack API reference at `https://docs.slack.dev/reference/methods/{method.name}` to understand the method's request parameters, response fields, and rate limit tier. This is the source of truth for field names and types.
+Check the Slack API reference at `https://docs.slack.dev/reference/methods/{method.name}` to understand the method's request parameters, response fields, and rate limit tier. This is the source of truth for field names and types. Leave out arguments the page doesn't list. Type the response fields the API returns: when the docs example shows a field a live response doesn't have, or the other way around, follow the live response and note the difference in the pull request.
 
 ### 2. Add the method constant to `Methods.java`
 
@@ -225,6 +229,8 @@ Add a `public static final String` constant. The constant name is the API method
 public static final String CONVERSATIONS_REQUEST_SHARED_INVITE_APPROVE = "conversations.requestSharedInvite.approve";
 public static final String CONVERSATIONS_REQUEST_SHARED_INVITE_DENY = "conversations.requestSharedInvite.deny";
 ```
+
+A namespace that doesn't have a section yet gets one, with the same `// ------------------------------` header comment as its neighbors.
 
 ### 3. Create the Request class
 
@@ -285,6 +291,8 @@ public class ConversationsRequestSharedInviteApproveRequest implements SlackApiR
 
 For simpler methods without nested objects, the same pattern applies but without the inner `@Data` classes (e.g., `ConversationsRequestSharedInviteDenyRequest` has only `token`, `inviteId`, and `message` fields).
 
+Each field's Javadoc is the argument's description from the docs page, including any allowed values. An array argument is a `List<String>` (or a list of a nested class for an array of objects).
+
 ### 4. Create the Response class
 
 File: `slack-api-client/src/main/java/com/slack/api/methods/response/conversations/request_shared_invite/ConversationsRequestSharedInviteApproveResponse.java`
@@ -313,6 +321,15 @@ public class ConversationsRequestSharedInviteApproveResponse implements SlackApi
     private String inviteId;
 }
 ```
+
+Typing the method-specific fields:
+
+- Booleans keep their `is_` prefix in the field name (`private Boolean isArchived;`), and Gson maps them to snake_case. Use `Boolean` for a field that can be missing and `boolean` for one that's always present. `@SerializedName` is only for names that don't follow snake_case.
+- Counts and Unix timestamps in seconds are `Integer`.
+- A nested object is a `@Data public static class` inside the response, unless `slack-api-model` already has the type.
+- A map keyed by IDs or names is a `Map<String, ...>`, not a class with one field per key.
+- `responseMetadata` is a `ResponseMetadata` (`next_cursor`, `messages`, `warnings`) for a paginated method, and an `ErrorResponseMetadata` (`messages`, `warnings`) otherwise.
+- When an error still returns data on `ok: false` (a list of IDs that failed, for example), keep those fields on the same class.
 
 ### 5. Add to `MethodsClient` interface
 
@@ -415,11 +432,14 @@ public static FormBody.Builder toForm(ConversationsRequestSharedInviteDenyReques
 }
 ```
 
+- A list argument is joined with commas: `if (req.getUserIds() != null) { setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form); }`.
+- An object or an array of objects goes through `GSON.toJson()`. Passing an object straight to `setIfNotNull` sends its `toString()`, which the API rejects.
+
 ### 10. Add rate limit tier in `MethodsRateLimits`
 
 File: `slack-api-client/src/main/java/com/slack/api/methods/MethodsRateLimits.java`
 
-Look up the rate limit tier from the API docs (or check `metadata/web-api/rate_limit_tiers.json` for existing patterns) and add a `setRateLimitTier` call in the appropriate alphabetical position:
+Look up the rate limit tier from the API docs (the "Rate limits" field on the method's page, or check `metadata/web-api/rate_limit_tiers.json` for existing patterns) and add a `setRateLimitTier` call in the appropriate alphabetical position:
 
 ```java
 setRateLimitTier(CONVERSATIONS_REQUEST_SHARED_INVITE_APPROVE, Tier2);
@@ -437,11 +457,13 @@ Add the method name and its tier in alphabetical order within the JSON object. T
 "conversations.requestSharedInvite.deny": "Tier2",
 ```
 
-### 12. Check mock server JSON fixture
+### 12. Add the method's first JSON sample
 
 File (new): `json-logs/samples/api/{method.name}.json`
 
-The `MockSlackApiServer` used in tests serves mock responses from JSON files in this directory. Every API method **must** have a corresponding JSON fixture file, or tests will fail with `NoSuchFileException` / HTTP 500. The file name is the full API method name with dots (e.g., `conversations.requestSharedInvite.approve.json`).
+The `MockSlackApiServer` used in tests serves mock responses from JSON files in this directory. Every API method **must** have a corresponding JSON fixture file, or tests will fail with `NoSuchFileException` / HTTP 500. The file name is the full API method name with dots (e.g., `conversations.requestSharedInvite.approve.json`). The Node SDK also generates its response types from these samples, so the sample's shape is the shape Node users get.
+
+The samples are generated: the remote tests in `test_with_remote_apis` record each real response with `JsonDataRecorder` and merge its masked shape into the method's sample. A new method's first sample is the one you write by hand. Never hand-edit an existing sample: to change one, change the remote test's request (or `SampleObjects.java`, which some samples come from) and commit what the recorder writes. Don't add a field to a sample that a live response hasn't returned; the recorder adds it when a remote test sees it.
 
 The mock server reads these files and replaces `"ok": false,` with `"ok": true,` automatically, so the fixture should always have `"ok": false`. See existing files in this directory for examples:
 
@@ -454,6 +476,15 @@ The mock server reads these files and replaces `"ok": false,` with `"ok": true,`
   "warning": ""
 }
 ```
+
+Write the method's fields with the placeholder values the recorder uses, so the first recorded response merges cleanly:
+
+- `""` for strings, `12345` for numbers and `false` for booleans
+- IDs as their prefix letter and eight zeros (`U00000000`, `T00000000`, `C00000000`, `E00000000`), timestamps as `0000000000.000000`, and URLs as `https://www.example.com/`
+- one element in each array
+- a map as a key and its twin with a trailing underscore (`"0000000000"` and `"0000000000_"`), so the Node generator reads it as a map
+- `response_metadata` with `messages` (and `next_cursor` for a paginated method)
+- no trailing newline
 
 ### 13. Add tests and update `MethodsTest`
 
@@ -477,11 +508,24 @@ public void conversationsRequestSharedInviteApprove_async() throws Exception {
 }
 ```
 
+`admin.*` methods go in `test_locally/api/methods_admin_api/AdminApiTest.java` and `AdminApiAsyncTest.java` instead. `FieldValidationTest` in the same folder checks that every getter on an admin sample returns non-null, so an admin method whose family it lists gets a case there.
+
+Add a test only for a new shape:
+
+- a response parse test (`<method>Response()`) that parses realistic JSON with `GsonFactory.createSnakeCase` and asserts on the method's fields, when the response has fields beyond the standard ones;
+- a `test_locally/api/methods/RequestFormBuilderTest.java` case when `toForm` does more than `setIfNotNull` on scalars (a joined list, a JSON object), asserting the form names and values the API receives.
+
+#### Add a remote test
+
+File: `slack-api-client/src/test/java/test_with_remote_apis/methods/{family}_Test.java` (for example `todos_Test.java`), or `test_with_remote_apis/methods_admin_api/AdminApi_{family}_Test.java` for `admin.*` methods.
+
+Remote tests call the real API with tokens from environment variables named in `config/Constants.java` (`SLACK_SDK_TEST_BOT_TOKEN`, `SLACK_SDK_TEST_GRID_ORG_ADMIN_USER_TOKEN` and others), and skip their body when the token isn't set. They also record the responses that keep `json-logs/samples` current. Follow an existing one: `SlackTestConfig.initializeRawJSONDataFiles("<method prefix>")` in `@BeforeClass`, `SlackTestConfig.awaitCompletion(testConfig)` in `@AfterClass`, and an `if (token != null)` guard in each test. Methods that ship together can share a family file; otherwise one file per method keeps separate pull requests from editing the same file.
+
 #### Update endpoint coverage in `MethodsTest`
 
 File: `slack-api-client/src/test/java/test_locally/api/MethodsTest.java`
 
-This test validates that every known Slack API method has a corresponding constant in `Methods.java` and rate limit entry in `metadata/web-api/rate_limit_tiers.json`. Update the `methods` string and the endpoint count comment to include the new method names. If the method names are not already in the list, add them in the correct alphabetical position.
+This test validates that every known Slack API method has a corresponding constant in `Methods.java` and rate limit entry in `metadata/web-api/rate_limit_tiers.json`. Update the `methods` string and the endpoint count and date in the comment to include the new method names. If the method names are not already in the list, add them in the correct alphabetical position.
 
 ### 14. Add imports to all modified files
 
@@ -497,6 +541,8 @@ Place each new import adjacent to the existing imports from the same `apps.*` (o
 
 ### 15. Verify
 
+Build with a JDK the CI matrix tests (8, 14 or 17, with Zulu builds in CI). JDK 17 builds every module, and newer JDKs aren't tested. On macOS, `export JAVA_HOME=$(/usr/libexec/java_home -v 17)` selects an installed JDK 17.
+
 Before considering the work complete, run the tests. The `slack-api-client` module depends on `slack-api-model`, so you must install all modules locally first if they haven't been built yet:
 
 ```bash
@@ -508,6 +554,44 @@ Before considering the work complete, run the tests. The `slack-api-client` modu
 ```
 
 Note: `install_local.sh` may fail on unrelated example modules (e.g., `bolt-quarkus-examples`). This is fine as long as `slack-api-client` and its dependencies (`slack-api-model`) install successfully.
+
+Before opening the pull request, run every local `slack-api-client` test, which builds `slack-api-model` along the way:
+
+```bash
+./mvnw -q -pl slack-api-client -am clean test '-Dtest=test_locally.**.*Test' \
+  -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false --no-transfer-progress
+```
+
+The first run downloads dependencies and takes a while. The totals are in `slack-api-client/target/surefire-reports/*.txt`.
+
+### 16. Check it live
+
+When you have a token with the method's scopes (an Enterprise org admin's user token for `admin.*` methods), run the method's remote test with that token in its environment variable:
+
+```bash
+./mvnw -B test -pl slack-api-client -am -Dmaven.javadoc.skip=true \
+  -Dtest='test_with_remote_apis.methods.todos_Test#create' \
+  -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false
+```
+
+Tests in different classes join with a comma (`A#m,B#n`); `+` only joins methods in one class. Check the effect, not just `ok`. `SlackTestConfig` turns on `failOnUnknownProperties`, so a response field the class doesn't have fails the run. The run also merges the live shape into the method's sample in `json-logs/samples`, and that recorder output can be committed with the method.
+
+Without a remote test, a single-file program does the same check: build a classpath with `./mvnw -q -pl slack-api-client -am compile dependency:build-classpath -Dmdep.outputFile=<file>`, then run `java -cp "slack-api-client/target/classes:$(cat <file>)" Check.java` (JDK 11 or later) with a `SlackConfig` that sets `setFailOnUnknownProperties(true)`. The client logs full requests and responses, so print only your result lines.
+
+Exercise the sync and async clients, each argument, pagination through `next_cursor`, and a documented error. For a method that changes data, create throwaway resources first and remove them after. A method that needs state a test workspace can't make (a `trigger_id`, a manager app) can still show its request shape: a documented error past argument validation, like `invalid_trigger_id`, means the payload was accepted. Say in the pull request what was called and what came back, without workspace names, IDs or people.
+
+### Special cases
+
+- **File uploads.** A method that takes file contents builds a multipart body with `RequestFormBuilder.toMultipartBody(req)` and sends it with `postMultipartAndParseResponse`, like `appsIconSet`. `files.upload` is retired and `filesUploadV2` is a helper over several methods, so neither is a pattern for a new upload method.
+- **`admin.*` and Enterprise-only methods.** Their tests live in the `methods_admin_api` folders described above, and their remote tests use `SLACK_SDK_TEST_GRID_ORG_ADMIN_USER_TOKEN`.
+- **Arguments the SDK fills in.** `oauth.v2.access` and its siblings send `client_id` and `client_secret` as an HTTP Basic `Authorization` header through `postFormWithAuthorizationHeaderAndParseResponse`, so their Javadoc leaves out the docs sentence about it.
+- **Tokens other than a bot token.** Every request has a `token` field. A method that takes a configuration token or an app-level token uses the same field, and its remote test reads that token instead.
+- **Deprecated and retired methods.** Keep the method, and mark both overloads in `MethodsClient` and `AsyncMethodsClient` with `@Deprecated` and a `@deprecated` Javadoc tag that names the replacement, like `assistantThreadsSetStatus`. Removing a method is a breaking change that waits for a major version.
+- **A method added before its docs page.** Add it to `MethodsTest` as usual, and name it in the count comment's note about methods listed ahead of their docs.slack.dev page.
+
+### Pull requests for new methods
+
+Open one pull request per method, titled `feat: add <method> method`, using `.github/pull_request_template.md` with **slack-api-client** ticked under Category. The Node SDK's response type for the method is generated from this pull request's sample, so link the Node pull request when there is one. When several methods are added together, stack their pull requests in sorted method order, each based on the one before, since they edit the same lines (the `MethodsTest` list and count, and adjacent inserts).
 
 ### Summary checklist
 
@@ -524,8 +608,9 @@ When adding a new Slack API method, make sure you have:
 - [ ] Added `toForm()` in `slack-api-client/src/main/java/com/slack/api/methods/RequestFormBuilder.java`
 - [ ] Added rate limit tier in `slack-api-client/src/main/java/com/slack/api/methods/MethodsRateLimits.java`
 - [ ] Added rate limit entry in `metadata/web-api/rate_limit_tiers.json`
-- [ ] Created mock server JSON fixture in `json-logs/samples/api/{method.name}.json`
-- [ ] Added sync and async tests in `slack-api-client/src/test/java/test_locally/api/methods/{Category}Test.java`
+- [ ] Created the method's first JSON sample in `json-logs/samples/api/{method.name}.json` (and left existing samples to the recorder)
+- [ ] Added sync and async tests in `slack-api-client/src/test/java/test_locally/api/methods/{Category}Test.java` (or `methods_admin_api` for `admin.*`)
+- [ ] Added a remote test in `slack-api-client/src/test/java/test_with_remote_apis/`
 - [ ] Updated the endpoint list and count in `slack-api-client/src/test/java/test_locally/api/MethodsTest.java`
 - [ ] Added import statements for the new Request/Response classes in all modified files
 - [ ] Added a changeset in `.changeset/` (e.g., `"java-slack-sdk": minor` and "Adds the [`{method.name}`](https://docs.slack.dev/reference/methods/{method.name}) method.")
