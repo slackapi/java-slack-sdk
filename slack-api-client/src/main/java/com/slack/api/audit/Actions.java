@@ -776,6 +776,8 @@ public class Actions {
         public static final String a2a_agent_credential_replaced = "a2a_agent_credential_replaced";
         public static final String a2a_agent_enabled = "a2a_agent_enabled";
         public static final String a2a_agent_disabled = "a2a_agent_disabled";
+        public static final String child_app_credentials_rotated = "child_app_credentials_rotated";
+        public static final String child_app_previous_credentials_revoked = "child_app_previous_credentials_revoked";
     }
 
     public static class Message {

@@ -748,7 +748,9 @@
       "a2a_agent_binding_updated",
       "a2a_agent_credential_replaced",
       "a2a_agent_disabled",
-      "a2a_agent_enabled"
+      "a2a_agent_enabled",
+      "child_app_credentials_rotated",
+      "child_app_previous_credentials_revoked"
     ],
     "workflow_builder": [
       "workflow_created",
