@@ -663,6 +663,13 @@ public interface MethodsClient {
             RequestConfigurator<AdminConversationsCreateRequest.AdminConversationsCreateRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    AdminConversationsCreateForObjectsResponse adminConversationsCreateForObjects(AdminConversationsCreateForObjectsRequest req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsCreateForObjectsResponse adminConversationsCreateForObjects(
+            RequestConfigurator<AdminConversationsCreateForObjectsRequest.AdminConversationsCreateForObjectsRequestBuilder> req)
+            throws IOException, SlackApiException;
+
     AdminConversationsDeleteResponse adminConversationsDelete(AdminConversationsDeleteRequest req)
             throws IOException, SlackApiException;
 
@@ -696,6 +703,13 @@ public interface MethodsClient {
 
     AdminConversationsInviteResponse adminConversationsInvite(
             RequestConfigurator<AdminConversationsInviteRequest.AdminConversationsInviteRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsLinkObjectsResponse adminConversationsLinkObjects(AdminConversationsLinkObjectsRequest req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsLinkObjectsResponse adminConversationsLinkObjects(
+            RequestConfigurator<AdminConversationsLinkObjectsRequest.AdminConversationsLinkObjectsRequestBuilder> req)
             throws IOException, SlackApiException;
 
     AdminConversationsRenameResponse adminConversationsRename(AdminConversationsRenameRequest req)
