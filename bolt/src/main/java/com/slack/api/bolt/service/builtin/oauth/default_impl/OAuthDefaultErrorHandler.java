@@ -22,7 +22,7 @@ public class OAuthDefaultErrorHandler implements OAuthErrorHandler {
 
     @Override
     public Response handle(OAuthCallbackRequest request, Response response) {
-        log.error("Received error code in OAuth callback: {}", request.getPayload());
+        log.error("Received error code in OAuth callback (error: {})", request.getPayload().getError());
 
         String url = request.getContext().getOauthCancellationUrl();
         if (url != null && !url.isEmpty()) {

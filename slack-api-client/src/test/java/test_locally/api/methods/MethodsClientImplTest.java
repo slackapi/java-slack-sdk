@@ -33,6 +33,11 @@ import static util.MockSlackApi.ValidToken;
 
 public class MethodsClientImplTest {
 
+    /**
+     * Nothing listens on port 1, and PortProvider never assigns a port below 1024.
+     */
+    private static final String UNREACHABLE_PORT_API_PATH = ":1/api/";
+
     private volatile String responseBody;
     private Server slackApiServer;
     private String methodsEndpointPrefix;
@@ -81,7 +86,7 @@ public class MethodsClientImplTest {
     @Test(expected = IOException.class)
     public void postFormAndParseResponse_IOException() throws IOException, SlackApiException {
         SlackConfig config = new SlackConfig();
-        config.setMethodsEndpointUrlPrefix(methodsEndpointPrefix.replaceFirst(":\\d+/api/$", ":7777/api/")); // invalid
+        config.setMethodsEndpointUrlPrefix(methodsEndpointPrefix.replaceFirst(":\\d+/api/$", UNREACHABLE_PORT_API_PATH));
         MethodsClient client = Slack.getInstance(config).methods();
         client.postFormAndParseResponse(
                 form -> form.add("foo", "bar"),
@@ -108,7 +113,7 @@ public class MethodsClientImplTest {
     @Test(expected = IOException.class)
     public void postFormWithAuthorizationHeaderAndParseResponse_IOException() throws IOException, SlackApiException {
         SlackConfig config = new SlackConfig();
-        config.setMethodsEndpointUrlPrefix(methodsEndpointPrefix.replaceFirst(":\\d+/api/$", ":7777/api/")); // invalid
+        config.setMethodsEndpointUrlPrefix(methodsEndpointPrefix.replaceFirst(":\\d+/api/$", UNREACHABLE_PORT_API_PATH));
         MethodsClient client = Slack.getInstance(config).methods();
         client.postFormWithAuthorizationHeaderAndParseResponse(
                 form -> form.add("foo", "bar"),
@@ -149,7 +154,7 @@ public class MethodsClientImplTest {
     @Test(expected = IOException.class)
     public void postFormWithTokenAndParseResponse_IOException() throws IOException, SlackApiException {
         SlackConfig config = new SlackConfig();
-        config.setMethodsEndpointUrlPrefix(methodsEndpointPrefix.replaceFirst(":\\d+/api/$", ":7777/api/")); // invalid
+        config.setMethodsEndpointUrlPrefix(methodsEndpointPrefix.replaceFirst(":\\d+/api/$", UNREACHABLE_PORT_API_PATH));
         MethodsClient client = Slack.getInstance(config).methods();
         client.postFormWithTokenAndParseResponse(
                 form -> form.add("foo", "bar"),

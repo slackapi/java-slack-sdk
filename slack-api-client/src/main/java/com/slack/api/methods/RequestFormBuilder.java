@@ -61,6 +61,8 @@ import com.slack.api.methods.request.api.ApiTestRequest;
 import com.slack.api.methods.request.apps.AppsUninstallRequest;
 import com.slack.api.methods.request.apps.connections.AppsConnectionsOpenRequest;
 import com.slack.api.methods.request.apps.event.authorizations.AppsEventAuthorizationsListRequest;
+import com.slack.api.methods.request.apps.icon.AppsIconSetRequest;
+import com.slack.api.methods.request.apps.managed.permissions.AppsManagedPermissionsSetRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionUpdateRequest;
@@ -71,6 +73,8 @@ import com.slack.api.methods.request.apps.permissions.resources.AppsPermissionsR
 import com.slack.api.methods.request.apps.permissions.scopes.AppsPermissionsScopesListRequest;
 import com.slack.api.methods.request.apps.permissions.users.AppsPermissionsUsersListRequest;
 import com.slack.api.methods.request.apps.permissions.users.AppsPermissionsUsersRequestRequest;
+import com.slack.api.methods.request.assistant.search.AssistantSearchContextRequest;
+import com.slack.api.methods.request.assistant.search.AssistantSearchInfoRequest;
 import com.slack.api.methods.request.assistant.threads.AssistantThreadsSetStatusRequest;
 import com.slack.api.methods.request.assistant.threads.AssistantThreadsSetSuggestedPromptsRequest;
 import com.slack.api.methods.request.assistant.threads.AssistantThreadsSetTitleRequest;
@@ -108,6 +112,8 @@ import com.slack.api.methods.request.conversations.request_shared_invite.Convers
 import com.slack.api.methods.request.dialog.DialogOpenRequest;
 import com.slack.api.methods.request.dnd.*;
 import com.slack.api.methods.request.emoji.EmojiListRequest;
+import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
+import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
 import com.slack.api.methods.request.files.*;
 import com.slack.api.methods.request.files.comments.FilesCommentsAddRequest;
@@ -122,7 +128,9 @@ import com.slack.api.methods.request.migration.MigrationExchangeRequest;
 import com.slack.api.methods.request.mpim.*;
 import com.slack.api.methods.request.oauth.OAuthAccessRequest;
 import com.slack.api.methods.request.oauth.OAuthTokenRequest;
+import com.slack.api.methods.request.oauth.OAuthV2AccessRequest;
 import com.slack.api.methods.request.oauth.OAuthV2ExchangeRequest;
+import com.slack.api.methods.request.oauth.OAuthV2UserAccessRequest;
 import com.slack.api.methods.request.openid.connect.OpenIDConnectUserInfoRequest;
 import com.slack.api.methods.request.pins.PinsAddRequest;
 import com.slack.api.methods.request.pins.PinsListRequest;
@@ -149,6 +157,15 @@ import com.slack.api.methods.request.slack_lists.SlackListsItemsInfoRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsListRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsUpdateRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsUpdateRequest;
+import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsCreateRequest;
+import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsDeleteRequest;
+import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsInfoRequest;
+import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsAddRequest;
+import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsRemoveRequest;
+import com.slack.api.methods.request.slackbot.skill_sets.library.SlackbotSkillSetsLibraryAddRequest;
+import com.slack.api.methods.request.slackbot.skill_sets.library.SlackbotSkillSetsLibraryRemoveRequest;
+import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsListRequest;
+import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsCreateRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsDeleteRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsInfoRequest;
@@ -163,6 +180,9 @@ import com.slack.api.methods.request.team.*;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsDisconnectRequest;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRequest;
 import com.slack.api.methods.request.team.profile.TeamProfileGetRequest;
+import com.slack.api.methods.request.todos.TodosCreateRequest;
+import com.slack.api.methods.request.todos.TodosListRequest;
+import com.slack.api.methods.request.todos.TodosUpdateRequest;
 import com.slack.api.methods.request.tooling.tokens.ToolingTokensRotateRequest;
 import com.slack.api.methods.request.usergroups.*;
 import com.slack.api.methods.request.usergroups.users.UsergroupsUsersListRequest;
@@ -1229,6 +1249,7 @@ public class RequestFormBuilder {
         setIfNotNull("type", req.getType(), form);
         setIfNotNull("view_key", req.getViewKey(), form);
         setIfNotNull("content", req.getContent(), form);
+        setIfNotNull("file_id", req.getFileId(), form);
         if (req.getBlocksAsString() != null) {
             form.add("blocks", req.getBlocksAsString());
         } else if (req.getBlocks() != null) {
@@ -1238,6 +1259,7 @@ public class RequestFormBuilder {
             log.warn("Although you set both blocksAsString and blocks, only blocksAsString was used.");
         }
         setIfNotNull("canvas_id", req.getCanvasId(), form);
+        setIfNotNull("list_id", req.getListId(), form);
         setIfNotNull("access_level", req.getAccessLevel(), form);
         setIfNotNull("agent_content_hash", req.getAgentContentHash(), form);
         setIfNotNull("pr_url", req.getPrUrl(), form);
@@ -1329,6 +1351,27 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static MultipartBody.Builder toMultipartBody(AppsIconSetRequest req) {
+        MultipartBody.Builder form = new MultipartBody.Builder();
+        setIfNotNull("app_id", req.getAppId(), form);
+        if (req.getFileData() != null) {
+            RequestBody file = RequestBody.create(req.getFileData(), MultipartBody.FORM);
+            form.addFormDataPart("file", "file", file);
+        } else if (req.getFile() != null) {
+            RequestBody file = RequestBody.create(req.getFile(), MultipartBody.FORM);
+            form.addFormDataPart("file", "file", file);
+        }
+        setIfNotNull("url", req.getUrl(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AppsManagedPermissionsSetRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("app_id", req.getAppId(), form);
+        setIfNotNull("permissions", req.getPermissions(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(AppsManifestCreateRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         if (req.getManifestAsString() != null) {
@@ -1413,6 +1456,42 @@ public class RequestFormBuilder {
             setIfNotNull("scopes", req.getScopes().stream().collect(joining(",")), form);
         }
         setIfNotNull("user", req.getUser(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AssistantSearchContextRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("query", req.getQuery(), form);
+        setIfNotNull("action_token", req.getActionToken(), form);
+        if (req.getChannelTypes() != null) {
+            setIfNotNull("channel_types", req.getChannelTypes().stream().collect(joining(",")), form);
+        }
+        if (req.getContentTypes() != null) {
+            setIfNotNull("content_types", req.getContentTypes().stream().collect(joining(",")), form);
+        }
+        setIfNotNull("include_bots", req.getIncludeBots(), form);
+        setIfNotNull("include_deleted_users", req.getIncludeDeletedUsers(), form);
+        setIfNotNull("before", req.getBefore(), form);
+        setIfNotNull("after", req.getAfter(), form);
+        setIfNotNull("include_context_messages", req.getIncludeContextMessages(), form);
+        setIfNotNull("context_channel_id", req.getContextChannelId(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        setIfNotNull("sort", req.getSort(), form);
+        setIfNotNull("sort_dir", req.getSortDir(), form);
+        setIfNotNull("include_message_blocks", req.getIncludeMessageBlocks(), form);
+        setIfNotNull("highlight", req.getHighlight(), form);
+        if (req.getTermClauses() != null) {
+            setIfNotNull("term_clauses", GSON.toJson(req.getTermClauses()), form);
+        }
+        setIfNotNull("modifiers", req.getModifiers(), form);
+        setIfNotNull("include_archived_channels", req.getIncludeArchivedChannels(), form);
+        setIfNotNull("disable_semantic_search", req.getDisableSemanticSearch(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AssistantSearchInfoRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
         return form;
     }
 
@@ -1520,6 +1599,7 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(BookmarksListRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel_id", req.getChannelId(), form);
+        setIfNotNull("include_folders", req.getIncludeFolders(), form);
         return form;
     }
 
@@ -1783,6 +1863,9 @@ public class RequestFormBuilder {
         setIfNotNull("channel", req.getChannel(), form);
         setIfNotNull("ts", req.getTs(), form);
         setIfNotNull("markdown_text", req.getMarkdownText(), form);
+        if (req.getChunks() != null) {
+            form.add("chunks", getJsonWithGsonAnonymInnerClassHandling(req.getChunks()));
+        }
         return form;
     }
 
@@ -1986,7 +2069,6 @@ public class RequestFormBuilder {
         setIfNotNull("as_user", req.isAsUser(), form);
         setIfNotNull("icon_url", req.getIconUrl(), form);
         setIfNotNull("icon_emoji", req.getIconEmoji(), form);
-        setIfNotNull("thread_ts", req.getThreadTs(), form);
         setIfNotNull("reply_broadcast", req.isReplyBroadcast(), form);
         return form;
     }
@@ -1996,8 +2078,12 @@ public class RequestFormBuilder {
         setIfNotNull("channel", req.getChannel(), form);
         setIfNotNull("thread_ts", req.getThreadTs(), form);
         setIfNotNull("markdown_text", req.getMarkdownText(), form);
+        if (req.getChunks() != null) {
+            form.add("chunks", getJsonWithGsonAnonymInnerClassHandling(req.getChunks()));
+        }
         setIfNotNull("recipient_user_id", req.getRecipientUserId(), form);
         setIfNotNull("recipient_team_id", req.getRecipientTeamId(), form);
+        setIfNotNull("task_display_mode", req.getTaskDisplayMode(), form);
         setIfNotNull("icon_emoji", req.getIconEmoji(), form);
         setIfNotNull("icon_url", req.getIconUrl(), form);
         setIfNotNull("username", req.getUsername(), form);
@@ -2009,6 +2095,9 @@ public class RequestFormBuilder {
         setIfNotNull("channel", req.getChannel(), form);
         setIfNotNull("ts", req.getTs(), form);
         setIfNotNull("markdown_text", req.getMarkdownText(), form);
+        if (req.getChunks() != null) {
+            form.add("chunks", getJsonWithGsonAnonymInnerClassHandling(req.getChunks()));
+        }
 
         if (req.getMetadataAsString() != null) {
             form.add("metadata", req.getMetadataAsString());
@@ -2421,6 +2510,33 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(EntityAcknowledgeCommentActionRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("trigger_id", req.getTriggerId(), form);
+        if (req.getComment() != null) {
+            setIfNotNull("comment", GSON.toJson(req.getComment()), form);
+        }
+        setIfNotNull("error", req.getError(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(EntityPresentCommentsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        if (req.getComments() != null) {
+            setIfNotNull("comments", getJsonWithGsonAnonymInnerClassHandling(req.getComments()), form);
+        }
+        setIfNotNull("trigger_id", req.getTriggerId(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        setIfNotNull("can_post_comment", req.getCanPostComment(), form);
+        setIfNotNull("delete_action_id", req.getDeleteActionId(), form);
+        setIfNotNull("user_auth_required", req.getUserAuthRequired(), form);
+        setIfNotNull("user_auth_url", req.getUserAuthUrl(), form);
+        if (req.getError() != null) {
+            setIfNotNull("error", GSON.toJson(req.getError()), form);
+        }
+        return form;
+    }
+
     public static FormBody.Builder toForm(EntityPresentDetailsRequest req) {
         FormBody.Builder form = new FormBody.Builder();
 
@@ -2439,7 +2555,9 @@ public class RequestFormBuilder {
 
         setIfNotNull("user_auth_url", req.getUserAuthUrl(), form);
 
-        setIfNotNull("error", req.getError(), form);
+        if (req.getError() != null) {
+            setIfNotNull("error", GSON.toJson(req.getError()), form);
+        }
 
         return form;
     }
@@ -2910,11 +3028,32 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(OAuthV2AccessRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("code", req.getCode(), form);
+        setIfNotNull("code_verifier", req.getCodeVerifier(), form);
+        setIfNotNull("redirect_uri", req.getRedirectUri(), form);
+        setIfNotNull("grant_type", req.getGrantType(), form);
+        setIfNotNull("refresh_token", req.getRefreshToken(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(OAuthV2ExchangeRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("client_id", req.getClientId(), form);
         setIfNotNull("client_secret", req.getClientSecret(), form);
         setIfNotNull("token", req.getToken(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(OAuthV2UserAccessRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("code", req.getCode(), form);
+        setIfNotNull("code_verifier", req.getCodeVerifier(), form);
+        setIfNotNull("redirect_uri", req.getRedirectUri(), form);
+        setIfNotNull("grant_type", req.getGrantType(), form);
+        setIfNotNull("refresh_token", req.getRefreshToken(), form);
+        setIfNotNull("assertion", req.getAssertion(), form);
         return form;
     }
 
@@ -3237,6 +3376,71 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(SlackbotSkillSetsCreateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("display_name", req.getDisplayName(), form);
+        setIfNotNull("description", req.getDescription(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(SlackbotSkillSetsDeleteRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("skill_set_id", req.getSkillSetId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(SlackbotSkillSetsInfoRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("skill_set_id", req.getSkillSetId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(SlackbotSkillSetsItemsAddRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("skill_set_id", req.getSkillSetId(), form);
+        if (req.getSkillIds() != null) {
+            setIfNotNull("skill_ids", req.getSkillIds().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(SlackbotSkillSetsItemsRemoveRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("skill_set_id", req.getSkillSetId(), form);
+        if (req.getSkillIds() != null) {
+            setIfNotNull("skill_ids", req.getSkillIds().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(SlackbotSkillSetsLibraryAddRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("skill_set_id", req.getSkillSetId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(SlackbotSkillSetsLibraryRemoveRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("skill_set_id", req.getSkillSetId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(SlackbotSkillSetsListRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("filter", req.getFilter(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(SlackbotSkillSetsUpdateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("skill_set_id", req.getSkillSetId(), form);
+        setIfNotNull("display_name", req.getDisplayName(), form);
+        setIfNotNull("description", req.getDescription(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(SlackbotSkillsCreateRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("display_name", req.getDisplayName(), form);
@@ -3373,6 +3577,35 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(TeamExternalTeamsDisconnectRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("target_team", req.getTargetTeam(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(TodosCreateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("title", req.getTitle(), form);
+        setIfNotNull("date_due", req.getDateDue(), form);
+        setIfNotNull("channel_id", req.getChannelId(), form);
+        setIfNotNull("message_ts", req.getMessageTs(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(TodosListRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("status", req.getStatus(), form);
+        setIfNotNull("sort_by", req.getSortBy(), form);
+        setIfNotNull("sort_direction", req.getSortDirection(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(TodosUpdateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("todo_id", req.getTodoId(), form);
+        setIfNotNull("status", req.getStatus(), form);
+        setIfNotNull("title", req.getTitle(), form);
+        setIfNotNull("date_due", req.getDateDue(), form);
+        setIfNotNull("date_snoozed_until", req.getDateSnoozedUntil(), form);
         return form;
     }
 

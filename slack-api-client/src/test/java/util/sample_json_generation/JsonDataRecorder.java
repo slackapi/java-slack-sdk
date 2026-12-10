@@ -8,11 +8,14 @@ import com.slack.api.methods.response.admin.conversations.AdminConversationsSear
 import com.slack.api.methods.response.admin.users.AdminUsersSessionGetSettingsResponse;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsGetCanvasResponse;
 import com.slack.api.methods.response.chat.scheduled_messages.ChatScheduledMessagesListResponse;
+import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsInfoResponse;
 import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsListResponse;
 import com.slack.api.methods.response.team.profile.TeamProfileGetResponse;
 import com.slack.api.model.*;
 import com.slack.api.model.admin.*;
 import com.slack.api.model.slackbot.Skill;
+import com.slack.api.model.slackbot.SkillSet;
+import com.slack.api.model.todo.Todo;
 import com.slack.api.scim.model.User;
 import com.slack.api.status.v2.model.SlackIssue;
 import com.slack.api.util.json.GsonFactory;
@@ -57,6 +60,8 @@ public class JsonDataRecorder {
             } else if (path.equals("/audit/v1/logs")) {
                 // As generating logs.json is not so easy,
                 // test_with_remote_apis.audit.ApiTest generates the file
+            } else if (path.equals("/api/assistant.search.context") || path.equals("/api/assistant.search.info")) {
+                // test_locally.sample_json_generation.MethodsResponseDumpTest generates these files
             } else {
                 writeMergedJsonData(path, body);
             }
@@ -459,10 +464,17 @@ public class JsonDataRecorder {
                     array.add(gson.toJsonTree(initProperties(new AppRequest())));
                 } else if (path.equals("/api/chat.scheduledMessages.list") && name.equals("scheduled_messages")) {
                     array.add(gson.toJsonTree(initProperties(new ChatScheduledMessagesListResponse.ScheduledMessage())));
-                } else if (path.startsWith("/api/slackbot.skills.") && name.equals("mcp_servers")) {
+                } else if ((path.equals("/api/admin.slackbot.skills.list") || path.startsWith("/api/slackbot.skills.")
+                        || path.equals("/api/slackbot.skillSets.info")) && name.equals("mcp_servers")) {
                     array.add(gson.toJsonTree(initProperties(new Skill.McpServer())));
+                } else if (path.equals("/api/slackbot.skillSets.info") && name.equals("items")) {
+                    array.add(gson.toJsonTree(initProperties(new SlackbotSkillSetsInfoResponse.Item())));
+                } else if (path.equals("/api/slackbot.skillSets.list") && name.equals("skill_sets")) {
+                    array.add(gson.toJsonTree(initProperties(new SkillSet())));
                 } else if (path.equals("/api/team.profile.get") && name.equals("possible_values")) {
                     array.add("");
+                } else if (path.equals("/api/todos.list") && name.equals("todos")) {
+                    array.add(gson.toJsonTree(initProperties(new Todo())));
                 } else if (name.equals("replies")) {
                     array.add(gson.toJsonTree(initProperties(new Message.MessageRootReply())));
                 } else if (name.equals("comments")) {
@@ -573,6 +585,39 @@ public class JsonDataRecorder {
 
                 } catch (Exception e) {
                     log.error(e.getMessage(), e);
+                }
+            }
+            if (name != null && name.equals("label") && path.equals("/api/admin.apps.activities.list")) {
+                // The keys are the input's values, so they need masking too
+                JsonObject label = element.getAsJsonObject();
+                List<String> oldKeys = new ArrayList<>(label.keySet());
+                for (String key : oldKeys) {
+                    label.remove(key);
+                }
+                label.add("0000000000", new JsonPrimitive(""));
+                label.add("0000000000_", new JsonPrimitive(""));
+                return;
+            }
+            if (name != null && name.equals("function_inputs") && path.equals("/api/admin.apps.activities.list")) {
+                // The keys are the workflow's input names, so keep one string input and one credential input
+                JsonObject functionInputs = element.getAsJsonObject();
+                List<Map.Entry<String, JsonElement>> inputs = new ArrayList<>(functionInputs.entrySet());
+                JsonElement stringInput = null;
+                JsonElement credentialInput = null;
+                for (Map.Entry<String, JsonElement> input : inputs) {
+                    functionInputs.remove(input.getKey());
+                    JsonElement value = input.getValue().isJsonObject() ? input.getValue().getAsJsonObject().get("value") : null;
+                    if (value != null && value.isJsonObject()) {
+                        credentialInput = credentialInput == null ? input.getValue() : credentialInput;
+                    } else {
+                        stringInput = stringInput == null ? input.getValue() : stringInput;
+                    }
+                }
+                if (stringInput != null) {
+                    functionInputs.add("0000000000", stringInput);
+                }
+                if (credentialInput != null) {
+                    functionInputs.add("0000000000_", credentialInput);
                 }
             }
             if (name != null && name.equals("bookmark")) {

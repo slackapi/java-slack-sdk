@@ -5,6 +5,21 @@
       "major_version": 123,
       "minor_version": 123
     },
+    "app_directory": {
+      "app_directory_categories": [
+        ""
+      ],
+      "use_direct_install": false,
+      "direct_install_url": "",
+      "installation_landing_page": "",
+      "privacy_policy_url": "",
+      "support_url": "",
+      "support_email": "",
+      "supported_languages": [
+        ""
+      ],
+      "pricing": ""
+    },
     "display_information": {
       "name": "",
       "long_description": "",
@@ -22,7 +37,13 @@
         "user_events": [
           ""
         ],
-        "request_url": ""
+        "request_url": "",
+        "metadata_subscriptions": [
+          {
+            "app_id": "",
+            "event_type": ""
+          }
+        ]
       },
       "interactivity": {
         "is_enabled": false,
@@ -35,19 +56,84 @@
       "org_deploy_enabled": false,
       "socket_mode_enabled": false,
       "token_rotation_enabled": false,
+      "app_level_token_rotation_enabled": false,
       "hermes_app_type": "",
       "function_runtime": "",
-      "is_mcp_enabled": false
+      "is_mcp_enabled": false,
+      "is_hosted": false,
+      "siws_links": {
+        "initiate_uri": ""
+      }
     },
     "features": {
+      "agent_view": {
+        "agent_description": "",
+        "suggested_prompts": [
+          {
+            "title": "",
+            "message": ""
+          }
+        ],
+        "actions": [
+          {
+            "name": "",
+            "description": ""
+          }
+        ]
+      },
       "app_home": {
+        "agent_tasks_enabled": false,
         "home_tab_enabled": false,
         "messages_tab_enabled": false,
         "messages_tab_read_only_enabled": false
       },
+      "assistant_view": {
+        "assistant_description": "",
+        "suggested_prompts": [
+          {
+            "title": "",
+            "message": ""
+          }
+        ],
+        "actions": [
+          {
+            "name": "",
+            "description": ""
+          }
+        ]
+      },
       "bot_user": {
         "display_name": "",
         "always_online": false
+      },
+      "code_channels": {
+        "enabled": false,
+        "slash_command_url": "",
+        "suppress_mention_ephemeral": false
+      },
+      "rich_previews": {
+        "allow_same_origin": false,
+        "domain_allowlist": [
+          ""
+        ],
+        "entity_types": [
+          ""
+        ],
+        "is_active": false,
+        "slug": {
+          "hide_display_id": false
+        }
+      },
+      "search": {
+        "search_filters_function_callback_id": "",
+        "search_function_callback_id": "",
+        "slackbot_metadata": {
+          "description": "",
+          "examples": [
+            ""
+          ],
+          "example_query": ""
+        }
       },
       "shortcuts": [
         {
@@ -83,13 +169,20 @@
         ],
         "user": [
           ""
+        ],
+        "bot_optional": [
+          ""
+        ],
+        "user_optional": [
+          ""
         ]
       },
       "redirect_urls": [
         ""
       ],
       "token_management_enabled": false,
-      "pkce_enabled": false
+      "pkce_enabled": false,
+      "is_enterprise_managed_auth_supported": false
     },
     "functions": {
       "Fn0000000000": {
@@ -203,6 +296,407 @@
             "maximum": 123
           }
         }
+      }
+    },
+    "workflows": {
+      "workflow": {
+        "title": "",
+        "description": "",
+        "input_parameters": {
+          "parameter_": {
+            "type": "",
+            "name": "",
+            "is_required": false,
+            "description": "",
+            "title": "",
+            "hint": "",
+            "minLength": 123,
+            "maxLength": 123,
+            "minimum": 123,
+            "maximum": 12.3
+          },
+          "parameter": {
+            "type": "",
+            "name": "",
+            "is_required": false,
+            "description": "",
+            "title": "",
+            "hint": "",
+            "minLength": 123,
+            "maxLength": 123,
+            "minimum": 123,
+            "maximum": 12.3
+          }
+        },
+        "steps": [
+          {
+            "id": "",
+            "function_id": "",
+            "inputs": {
+              "key_": {
+                "value": ""
+              },
+              "key": ""
+            }
+          }
+        ],
+        "suggested_triggers": [
+          {
+            "type": "",
+            "inputs": {
+              "key_": {
+                "value": ""
+              },
+              "key": ""
+            },
+            "name": "",
+            "description": ""
+          }
+        ]
+      },
+      "workflow_": {
+        "title": "",
+        "description": "",
+        "input_parameters": {
+          "parameter_": {
+            "type": "",
+            "name": "",
+            "is_required": false,
+            "description": "",
+            "title": "",
+            "hint": "",
+            "minLength": 123,
+            "maxLength": 123,
+            "minimum": 123,
+            "maximum": 12.3
+          },
+          "parameter": {
+            "type": "",
+            "name": "",
+            "is_required": false,
+            "description": "",
+            "title": "",
+            "hint": "",
+            "minLength": 123,
+            "maxLength": 123,
+            "minimum": 123,
+            "maximum": 12.3
+          }
+        },
+        "steps": [
+          {
+            "id": "",
+            "function_id": "",
+            "inputs": {
+              "key_": {
+                "value": ""
+              },
+              "key": ""
+            }
+          }
+        ],
+        "suggested_triggers": [
+          {
+            "type": "",
+            "inputs": {
+              "key_": {
+                "value": ""
+              },
+              "key": ""
+            },
+            "name": "",
+            "description": ""
+          }
+        ]
+      }
+    },
+    "datastores": {
+      "datastore": {
+        "primary_key": "",
+        "time_to_live_attribute": "",
+        "attributes": {
+          "attribute": {
+            "type": "",
+            "items": {
+              "type": ""
+            },
+            "properties": {
+              "key_": {
+                "type": ""
+              },
+              "key": {
+                "type": ""
+              }
+            }
+          },
+          "attribute_": {
+            "type": "",
+            "items": {
+              "type": ""
+            },
+            "properties": {
+              "key_": {
+                "type": ""
+              },
+              "key": {
+                "type": ""
+              }
+            }
+          }
+        }
+      },
+      "datastore_": {
+        "primary_key": "",
+        "time_to_live_attribute": "",
+        "attributes": {
+          "attribute": {
+            "type": "",
+            "items": {
+              "type": ""
+            },
+            "properties": {
+              "key_": {
+                "type": ""
+              },
+              "key": {
+                "type": ""
+              }
+            }
+          },
+          "attribute_": {
+            "type": "",
+            "items": {
+              "type": ""
+            },
+            "properties": {
+              "key_": {
+                "type": ""
+              },
+              "key": {
+                "type": ""
+              }
+            }
+          }
+        }
+      }
+    },
+    "outgoing_domains": [
+      ""
+    ],
+    "types": {
+      "type": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "is_required": false,
+        "is_hidden": false,
+        "hint": ""
+      },
+      "type_": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "is_required": false,
+        "is_hidden": false,
+        "hint": ""
+      }
+    },
+    "events": {
+      "event_": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "default": "",
+        "examples": [
+          ""
+        ],
+        "nullable": false,
+        "is_required": false,
+        "is_hidden": false,
+        "hint": "",
+        "required": [
+          ""
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key_": {
+            "type": ""
+          },
+          "key": {
+            "type": ""
+          }
+        },
+        "choices": [
+          {
+            "value": "",
+            "title": "",
+            "description": "",
+            "is_hidden": false,
+            "hint": ""
+          }
+        ],
+        "render_condition": {
+          "operator": "",
+          "is_required": false,
+          "conditions": [
+            {
+              "key_": "",
+              "key": ""
+            }
+          ]
+        }
+      },
+      "event": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "default": {
+          "key_": "",
+          "key": ""
+        },
+        "examples": [
+          {
+            "key_": "",
+            "key": ""
+          }
+        ],
+        "nullable": false,
+        "is_required": false,
+        "is_hidden": false,
+        "hint": "",
+        "required": [
+          ""
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key_": {
+            "type": ""
+          },
+          "key": {
+            "type": ""
+          }
+        },
+        "choices": [
+          {
+            "value": {
+              "key_": "",
+              "key": ""
+            },
+            "title": "",
+            "description": "",
+            "is_hidden": false,
+            "hint": ""
+          }
+        ],
+        "render_condition": {
+          "operator": "",
+          "is_required": false,
+          "conditions": [
+            {
+              "key_": "",
+              "key": ""
+            }
+          ]
+        }
+      }
+    },
+    "external_auth_providers": {
+      "oauth2": {
+        "provider_": {
+          "provider_type": "",
+          "options": {
+            "client_id": "",
+            "provider_name": "",
+            "authorization_url": "",
+            "token_url": "",
+            "scope": [
+              ""
+            ],
+            "authorization_url_extras": {
+              "key_": "",
+              "key": ""
+            },
+            "identity_config": {
+              "url": "",
+              "account_identifier": "",
+              "headers": {
+                "key_": "",
+                "key": ""
+              },
+              "body": {
+                "key_": "",
+                "key": ""
+              },
+              "http_method_type": ""
+            },
+            "use_pkce": false,
+            "token_url_config": {
+              "use_basic_auth_scheme": false
+            }
+          }
+        },
+        "provider": {
+          "provider_type": "",
+          "options": {
+            "client_id": "",
+            "provider_name": "",
+            "authorization_url": "",
+            "token_url": "",
+            "scope": [
+              ""
+            ],
+            "authorization_url_extras": {
+              "key_": "",
+              "key": ""
+            },
+            "identity_config": {
+              "url": "",
+              "account_identifier": "",
+              "headers": {
+                "key_": "",
+                "key": ""
+              },
+              "body": {
+                "key_": "",
+                "key": ""
+              },
+              "http_method_type": ""
+            },
+            "use_pkce": false,
+            "token_url_config": {
+              "use_basic_auth_scheme": false
+            }
+          }
+        }
+      }
+    },
+    "compliance": {
+      "fedramp_authorization": "",
+      "dod_srg_ilx": "",
+      "itar_compliant": ""
+    },
+    "mcp_servers": {
+      "mcp_server": {
+        "auth_provider_key": "",
+        "auth_type": "",
+        "description": "",
+        "headers": {
+          "X-Header_": "",
+          "X-Header": ""
+        },
+        "icon_emoji": "",
+        "url": ""
+      },
+      "mcp_server_": {
+        "auth_provider_key": "",
+        "auth_type": "",
+        "description": "",
+        "headers": {
+          "X-Header_": "",
+          "X-Header": ""
+        },
+        "icon_emoji": "",
+        "url": ""
       }
     }
   },

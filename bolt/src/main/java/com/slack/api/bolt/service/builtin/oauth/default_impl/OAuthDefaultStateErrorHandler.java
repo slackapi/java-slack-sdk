@@ -22,7 +22,7 @@ public class OAuthDefaultStateErrorHandler implements OAuthStateErrorHandler {
 
     @Override
     public Response handle(OAuthCallbackRequest request, Response response) {
-        log.warn("Invalid state parameter detected - payload: {}", request.getPayload());
+        log.warn("Invalid state parameter detected in OAuth callback");
 
         String url = request.getContext().getOauthCancellationUrl();
         if (url != null && !url.isEmpty()) {

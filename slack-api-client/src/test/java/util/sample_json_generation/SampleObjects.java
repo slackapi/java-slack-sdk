@@ -13,6 +13,7 @@ import com.slack.api.util.json.GsonFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.math.BigDecimal;
 import java.util.*;
 
 import static com.slack.api.model.block.Blocks.*;
@@ -457,12 +458,158 @@ public class SampleObjects {
         Functions.put("Fn0000000000_", f);
     }
 
+    public static Map<String, AppManifest.Workflow> Workflows = new HashMap<>();
+
+    static {
+        AppManifest.WorkflowParameterProperty p = initProperties(AppManifest.WorkflowParameterProperty.builder().build());
+        p.setMinimum(new BigDecimal("123"));
+        p.setMaximum(new BigDecimal("12.3"));
+        Map<String, AppManifest.WorkflowParameterProperty> properties = new HashMap<>();
+        properties.put("parameter", p);
+        properties.put("parameter_", p);
+        Map<String, Object> inputs = new HashMap<>();
+        inputs.put("key", "");
+        inputs.put("key_", Collections.singletonMap("value", ""));
+        AppManifest.Workflow workflow = initProperties(AppManifest.Workflow.builder()
+                .inputParameters(properties)
+                .steps(Arrays.asList(initProperties(AppManifest.WorkflowStep.builder().inputs(inputs).build())))
+                .suggestedTriggers(Arrays.asList(initProperties(AppManifest.SuggestedTrigger.builder().inputs(inputs).build())))
+                .build());
+        Workflows.put("workflow", workflow);
+        Workflows.put("workflow_", workflow);
+    }
+
+    public static Map<String, AppManifest.Datastore> Datastores = new HashMap<>();
+
+    static {
+        Map<String, Object> typed = new HashMap<>();
+        typed.put("type", "");
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("key", typed);
+        properties.put("key_", typed);
+        AppManifest.DatastoreAttribute attribute = initProperties(AppManifest.DatastoreAttribute.builder()
+                .items(typed)
+                .properties(properties)
+                .build());
+        Map<String, AppManifest.DatastoreAttribute> attributes = new HashMap<>();
+        attributes.put("attribute", attribute);
+        attributes.put("attribute_", attribute);
+        AppManifest.Datastore datastore = initProperties(AppManifest.Datastore.builder()
+                .attributes(attributes)
+                .build());
+        Datastores.put("datastore", datastore);
+        Datastores.put("datastore_", datastore);
+    }
+
+    public static Map<String, AppManifest.Type> Types = new HashMap<>();
+
+    static {
+        AppManifest.Type type = initProperties(AppManifest.Type.builder().build());
+        Types.put("type", type);
+        Types.put("type_", type);
+    }
+
+    public static Map<String, AppManifest.Event> Events = new HashMap<>();
+
+    static {
+        Map<String, Object> loose = new HashMap<>();
+        loose.put("key", "");
+        loose.put("key_", "");
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("key", Collections.singletonMap("type", ""));
+        properties.put("key_", Collections.singletonMap("type", ""));
+        Events.put("event", initProperties(AppManifest.Event.builder()
+                .defaultValue(loose)
+                .examples(Arrays.asList(loose))
+                .requiredProperties(Arrays.asList(""))
+                .properties(properties)
+                .choices(Arrays.asList(initProperties(AppManifest.Choice.builder().value(loose).build())))
+                .renderCondition(initProperties(AppManifest.RenderCondition.builder()
+                        .conditions(Arrays.asList(loose))
+                        .build()))
+                .build()));
+        Events.put("event_", initProperties(AppManifest.Event.builder()
+                .defaultValue("")
+                .examples(Arrays.asList(""))
+                .requiredProperties(Arrays.asList(""))
+                .properties(properties)
+                .choices(Arrays.asList(initProperties(AppManifest.Choice.builder().value("").build())))
+                .renderCondition(initProperties(AppManifest.RenderCondition.builder()
+                        .conditions(Arrays.asList(loose))
+                        .build()))
+                .build()));
+    }
+
+    public static AppManifest.ExternalAuthProviders ExternalAuthProviders;
+
+    static {
+        Map<String, Object> loose = new HashMap<>();
+        loose.put("key", "");
+        loose.put("key_", "");
+        Map<String, Object> tokenUrlConfig = new HashMap<>();
+        tokenUrlConfig.put("use_basic_auth_scheme", false);
+        AppManifest.OAuth2ProviderOptions options = initProperties(AppManifest.OAuth2ProviderOptions.builder()
+                .scope(Arrays.asList(""))
+                .authorizationUrlExtras(loose)
+                .identityConfig(initProperties(AppManifest.IdentityConfig.builder()
+                        .headers(loose)
+                        .body(loose)
+                        .build()))
+                .tokenUrlConfig(tokenUrlConfig)
+                .build());
+        AppManifest.OAuth2Provider provider = initProperties(AppManifest.OAuth2Provider.builder()
+                .options(options)
+                .build());
+        Map<String, AppManifest.OAuth2Provider> oauth2 = new HashMap<>();
+        oauth2.put("provider", provider);
+        oauth2.put("provider_", provider);
+        ExternalAuthProviders = AppManifest.ExternalAuthProviders.builder()
+                .oauth2(oauth2)
+                .build();
+    }
+
+    public static Map<String, AppManifest.McpServer> McpServers = new HashMap<>();
+
+    static {
+        Map<String, String> headers = new HashMap<>();
+        headers.put("X-Header", "");
+        headers.put("X-Header_", "");
+        AppManifest.McpServer server = initProperties(AppManifest.McpServer.builder()
+                .headers(headers)
+                .build());
+        McpServers.put("mcp_server", server);
+        McpServers.put("mcp_server_", server);
+    }
+
     public static AppManifest AppManifestObject = initProperties(AppManifest.builder()
             .metadata(initProperties(AppManifest.Metadata.builder().build()))
+            .appDirectory(initProperties(AppManifest.AppDirectory.builder()
+                    .appDirectoryCategories(Arrays.asList(""))
+                    .supportedLanguages(Arrays.asList(""))
+                    .build()))
             .displayInformation(initProperties(AppManifest.DisplayInformation.builder().build()))
             .features(initProperties(AppManifest.Features.builder()
+                    .agentView(initProperties(AppManifest.AgentView.builder()
+                            .suggestedPrompts(Arrays.asList(initProperties(AppManifest.SuggestedPrompt.builder().build())))
+                            .actions(Arrays.asList(initProperties(AppManifest.Action.builder().build())))
+                            .build()))
                     .appHome(initProperties(AppManifest.AppHome.builder().build()))
+                    .assistantView(initProperties(AppManifest.AssistantView.builder()
+                            .suggestedPrompts(Arrays.asList(initProperties(AppManifest.SuggestedPrompt.builder().build())))
+                            .actions(Arrays.asList(initProperties(AppManifest.Action.builder().build())))
+                            .build()))
                     .botUser(initProperties(AppManifest.BotUser.builder().build()))
+                    .codeChannels(initProperties(AppManifest.CodeChannels.builder().build()))
+                    .richPreviews(initProperties(AppManifest.RichPreviews.builder()
+                            .domainAllowlist(Arrays.asList(""))
+                            .entityTypes(Arrays.asList(""))
+                            .slug(initProperties(AppManifest.RichPreviewsSlug.builder().build()))
+                            .build()))
+                    .search(initProperties(AppManifest.Search.builder()
+                            .slackbotMetadata(initProperties(AppManifest.SearchSlackbotMetadata.builder()
+                                    .examples(Arrays.asList(""))
+                                    .build()))
+                            .build()))
                     .shortcuts(Arrays.asList(initProperties(AppManifest.Shortcut.builder().build())))
                     .slashCommands(Arrays.asList(initProperties(AppManifest.SlashCommand.builder().build())))
                     .unfurlDomains(Arrays.asList(""))
@@ -472,20 +619,32 @@ public class SampleObjects {
                     .build()))
             .settings(initProperties(AppManifest.Settings.builder()
                     .allowedIpAddressRanges(Arrays.asList(""))
+                    .siwsLinks(initProperties(AppManifest.SiwsLinks.builder().build()))
                     .interactivity(initProperties(AppManifest.Interactivity.builder().build()))
                     .eventSubscriptions(initProperties(AppManifest.EventSubscriptions.builder()
                             .botEvents(Arrays.asList(""))
                             .userEvents(Arrays.asList(""))
+                            .metadataSubscriptions(Arrays.asList(initProperties(AppManifest.MetadataSubscription.builder().build())))
                             .build()))
                     .build()))
             .oauthConfig(initProperties(AppManifest.OAuthConfig.builder()
                     .scopes(initProperties(AppManifest.Scopes.builder()
                             .bot(Arrays.asList(""))
                             .user(Arrays.asList(""))
+                            .botOptional(Arrays.asList(""))
+                            .userOptional(Arrays.asList(""))
                             .build()))
                     .redirectUrls(Arrays.asList(""))
                     .build()))
             .functions(Functions)
+            .workflows(Workflows)
+            .datastores(Datastores)
+            .outgoingDomains(Arrays.asList(""))
+            .types(Types)
+            .events(Events)
+            .externalAuthProviders(ExternalAuthProviders)
+            .compliance(initProperties(AppManifest.Compliance.builder().build()))
+            .mcpServers(McpServers)
             .build());
 
     public static Room Room = initProperties(com.slack.api.model.Room.builder()

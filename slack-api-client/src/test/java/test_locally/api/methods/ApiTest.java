@@ -7,7 +7,6 @@ import com.slack.api.util.thread.DaemonThreadExecutorServiceProvider;
 import com.slack.api.util.thread.ExecutorServiceProvider;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import util.MockSlackApiServer;
 
@@ -23,6 +22,7 @@ import static junit.framework.TestCase.fail;
 import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.greaterThan;
+import static util.MockSlackApi.DelayedApiTestFoo;
 import static util.MockSlackApi.ValidToken;
 
 public class ApiTest {
@@ -71,22 +71,16 @@ public class ApiTest {
     }
 
     @Test
-    @Ignore
     public void customTimeouts_read() throws Exception {
-        int retryCount = 0;
-        while (retryCount <= 100) {
-            SlackConfig config = new SlackConfig();
-            config.setMethodsEndpointUrlPrefix(server.getMethodsEndpointPrefix());
-            config.setHttpClientReadTimeoutMillis(1);
-            try {
-                Slack.getInstance(config).methods().apiTest(r -> r.foo("bar"));
-            } catch (IOException e) {
-                assertTrue(e.getMessage().equals("Read timed out") || e.getMessage().equals("timeout"));
-                break;
-            }
-            retryCount++;
+        SlackConfig config = new SlackConfig();
+        config.setMethodsEndpointUrlPrefix(server.getMethodsEndpointPrefix());
+        config.setHttpClientReadTimeoutMillis(1);
+        try {
+            Slack.getInstance(config).methods().apiTest(r -> r.foo(DelayedApiTestFoo));
+            fail("The call should time out");
+        } catch (IOException e) {
+            assertTrue(e.getMessage().equals("Read timed out") || e.getMessage().equals("timeout"));
         }
-        assertTrue(retryCount <= 100);
     }
 
     @Test
@@ -99,20 +93,15 @@ public class ApiTest {
 
     @Test
     public void customTimeouts_call() throws Exception {
-        int retryCount = 0;
-        while (retryCount <= 100) {
-            SlackConfig config = new SlackConfig();
-            config.setMethodsEndpointUrlPrefix(server.getMethodsEndpointPrefix());
-            config.setHttpClientCallTimeoutMillis(1);
-            try {
-                Slack.getInstance(config).methods().apiTest(r -> r.foo("bar"));
-            } catch (IOException e) {
-                assertTrue(e.getMessage().equals("Read timed out") || e.getMessage().equals("timeout"));
-                break;
-            }
-            retryCount++;
+        SlackConfig config = new SlackConfig();
+        config.setMethodsEndpointUrlPrefix(server.getMethodsEndpointPrefix());
+        config.setHttpClientCallTimeoutMillis(1);
+        try {
+            Slack.getInstance(config).methods().apiTest(r -> r.foo(DelayedApiTestFoo));
+            fail("The call should time out");
+        } catch (IOException e) {
+            assertTrue(e.getMessage().equals("Read timed out") || e.getMessage().equals("timeout"));
         }
-        assertTrue(retryCount <= 100);
     }
 
     @Test

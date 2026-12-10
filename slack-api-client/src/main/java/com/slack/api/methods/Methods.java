@@ -285,6 +285,18 @@ public class Methods {
     public static final String APPS_USER_CONNECTION_UPDATE = "apps.user.connection.update";
 
     // ------------------------------
+    // apps.icon
+    // ------------------------------
+
+    public static final String APPS_ICON_SET = "apps.icon.set";
+
+    // ------------------------------
+    // apps.managed.permissions
+    // ------------------------------
+
+    public static final String APPS_MANAGED_PERMISSIONS_SET = "apps.managed.permissions.set";
+
+    // ------------------------------
     // apps.manifest
     // ------------------------------
 
@@ -325,11 +337,26 @@ public class Methods {
     public static final String APPS_PERMISSIONS_USERS_REQUEST = "apps.permissions.users.request";
 
     // ------------------------------
+    // assistant.search
+    // ------------------------------
+
+    public static final String ASSISTANT_SEARCH_CONTEXT = "assistant.search.context";
+    public static final String ASSISTANT_SEARCH_INFO = "assistant.search.info";
+
+    // ------------------------------
     // assistant.threads
     // ------------------------------
 
+    /**
+     * @deprecated Use {@link #AGENTS_SESSIONS_SET_STATUS} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
+     */
+    @Deprecated
     public static final String ASSISTANT_THREADS_SET_STATUS = "assistant.threads.setStatus";
     public static final String ASSISTANT_THREADS_SET_SUGGESTED_PROMPTS = "assistant.threads.setSuggestedPrompts";
+    /**
+     * @deprecated Use {@link #AGENTS_SESSIONS_RENAME} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
+     */
+    @Deprecated
     public static final String ASSISTANT_THREADS_SET_TITLE = "assistant.threads.setTitle";
 
     // ------------------------------
@@ -515,6 +542,8 @@ public class Methods {
     // entity
     // ------------------------------
 
+    public static final String ENTITY_ACKNOWLEDGE_COMMENT_ACTION = "entity.acknowledgeCommentAction";
+    public static final String ENTITY_PRESENT_COMMENTS = "entity.presentComments";
     public static final String ENTITY_PRESENT_DETAILS = "entity.presentDetails";
 
     // ------------------------------
@@ -649,6 +678,7 @@ public class Methods {
     public static final String OAUTH_ACCESS = "oauth.access";
     public static final String OAUTH_V2_ACCESS = "oauth.v2.access";
     public static final String OAUTH_V2_EXCHANGE = "oauth.v2.exchange";
+    public static final String OAUTH_V2_USER_ACCESS = "oauth.v2.user.access";
     public static final String OAUTH_TOKEN = "oauth.token";
 
     // ------------------------------
@@ -720,6 +750,20 @@ public class Methods {
     public static final String SLACKLISTS_UPDATE = "slackLists.update";
 
     // ------------------------------
+    // slackbot.skillSets
+    // ------------------------------
+
+    public static final String SLACKBOT_SKILL_SETS_CREATE = "slackbot.skillSets.create";
+    public static final String SLACKBOT_SKILL_SETS_DELETE = "slackbot.skillSets.delete";
+    public static final String SLACKBOT_SKILL_SETS_INFO = "slackbot.skillSets.info";
+    public static final String SLACKBOT_SKILL_SETS_ITEMS_ADD = "slackbot.skillSets.items.add";
+    public static final String SLACKBOT_SKILL_SETS_ITEMS_REMOVE = "slackbot.skillSets.items.remove";
+    public static final String SLACKBOT_SKILL_SETS_LIBRARY_ADD = "slackbot.skillSets.library.add";
+    public static final String SLACKBOT_SKILL_SETS_LIBRARY_REMOVE = "slackbot.skillSets.library.remove";
+    public static final String SLACKBOT_SKILL_SETS_LIST = "slackbot.skillSets.list";
+    public static final String SLACKBOT_SKILL_SETS_UPDATE = "slackbot.skillSets.update";
+
+    // ------------------------------
     // slackbot.skills
     // ------------------------------
 
@@ -735,8 +779,23 @@ public class Methods {
     // stars
     // ------------------------------
 
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use {@link #TODOS_CREATE} instead.
+     */
+    @Deprecated
     public static final String STARS_ADD = "stars.add";
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use {@link #TODOS_LIST} instead.
+     */
+    @Deprecated
     public static final String STARS_LIST = "stars.list";
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use {@link #TODOS_UPDATE} to mark a to-do completed instead.
+     */
+    @Deprecated
     public static final String STARS_REMOVE = "stars.remove";
     // ------------------------------
     // team
@@ -757,6 +816,14 @@ public class Methods {
     // ------------------------------
 
     public static final String TEAM_PROFILE_GET = "team.profile.get";
+
+    // ------------------------------
+    // todos
+    // ------------------------------
+
+    public static final String TODOS_CREATE = "todos.create";
+    public static final String TODOS_LIST = "todos.list";
+    public static final String TODOS_UPDATE = "todos.update";
 
     // ------------------------------
     // usergroups
@@ -817,7 +884,22 @@ public class Methods {
     public static final String WORKFLOWS_FEATURED_LIST = "workflows.featured.list";
     public static final String WORKFLOWS_FEATURED_REMOVE = "workflows.featured.remove";
     public static final String WORKFLOWS_FEATURED_SET = "workflows.featured.set";
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     public static final String WORKFLOWS_STEP_COMPLETED = "workflows.stepCompleted";
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     public static final String WORKFLOWS_STEP_FAILED = "workflows.stepFailed";
+    /**
+     * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
+     * Use new custom steps instead: https://docs.slack.dev/workflows/workflow-steps
+     */
+    @Deprecated
     public static final String WORKFLOWS_UPDATE_STEP = "workflows.updateStep";
 }

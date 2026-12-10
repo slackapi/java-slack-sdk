@@ -146,7 +146,7 @@ public class SlackRequestParser {
                         slackRequest = new WorkflowStepEditRequest(requestBody, jsonPayload, headers);
                         break;
                     default:
-                        log.warn("No request pattern detected for {}", jsonPayload);
+                        log.warn("No request pattern detected (payload type: {})", payloadType);
                 }
             } else {
                 String requestUri = rawRequest.getRequestUri();
@@ -169,7 +169,7 @@ public class SlackRequestParser {
                     VerificationCodePayload payload = VerificationCodePayload.from(queryString);
                     slackRequest = new OAuthCallbackRequest(queryString, requestBody, payload, headers);
                 } else {
-                    log.warn("No request pattern detected for {}", requestBody);
+                    log.warn("No request pattern detected (request URI: {})", requestUri);
                 }
             }
             if (slackRequest != null) {

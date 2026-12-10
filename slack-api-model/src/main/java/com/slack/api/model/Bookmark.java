@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class Bookmark {
     private String id;
+    private String parentId;
     private String channelId;
     private String title;
     private String link;
