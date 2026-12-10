@@ -288,7 +288,7 @@ public class AdminApi_conversations_Test {
                 assertThat(get.getDurationDays(), is(0));
 
             } finally {
-                client.adminConversationsDelete(r -> r.channelId(channelId));
+                slack.methodsAsync(orgAdminUserToken).adminConversationsDelete(r -> r.channelId(channelId)).get();
             }
         }
     }
@@ -467,6 +467,70 @@ public class AdminApi_conversations_Test {
                     .channelIds(Arrays.asList("dummy"))
             ).get();
             assertThat(deletion.getError(), is("invalid_arguments"));
+        }
+    }
+
+    @Test
+    public void createForObjects() throws Exception {
+        if (orgAdminUserToken != null) {
+            AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);
+            AdminConversationsCreateForObjectsResponse creation = orgAdminClient.adminConversationsCreateForObjects(r -> r
+                    .objectId("0019000000DmehKAAR")
+                    .salesforceOrgId("00DGC00000024hsuWY")
+            ).get();
+            assertThat(creation.getError(), is("record_not_found"));
+        }
+    }
+
+    @Test
+    public void linkObjects() throws Exception {
+        if (orgAdminUserToken != null) {
+            AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);
+            AdminConversationsCreateResponse creation = orgAdminClient.adminConversationsCreate(r -> r
+                    .name("test-channel-" + System.currentTimeMillis())
+                    .teamId(teamId)
+                    .isPrivate(false)
+            ).get();
+            assertThat(creation.getError(), is(nullValue()));
+            try {
+                AdminConversationsLinkObjectsResponse linking = orgAdminClient.adminConversationsLinkObjects(r -> r
+                        .channel(creation.getChannelId())
+                        .recordId("0019000000DmehKAAR")
+                        .salesforceOrgId("00DGC00000024hsuWY")
+                ).get();
+                assertThat(linking.getError(), is("record_not_found"));
+            } finally {
+                AdminConversationsDeleteResponse deletion = orgAdminClient.adminConversationsDelete(r -> r
+                        .channelId(creation.getChannelId())
+                ).get();
+                assertThat(deletion.getError(), is(nullValue()));
+            }
+        }
+    }
+
+    @Test
+    public void unlinkObjects() throws Exception {
+        if (orgAdminUserToken != null) {
+            AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);
+            String channelName = "test-channel-" + System.currentTimeMillis();
+            AdminConversationsCreateResponse creation = orgAdminClient.adminConversationsCreate(r -> r
+                    .name(channelName)
+                    .teamId(teamId)
+                    .isPrivate(false)
+            ).get();
+            assertThat(creation.getError(), is(nullValue()));
+            try {
+                AdminConversationsUnlinkObjectsResponse unlinking = orgAdminClient.adminConversationsUnlinkObjects(r -> r
+                        .channel(creation.getChannelId())
+                        .newName(channelName + "-unlinked")
+                ).get();
+                assertThat(unlinking.getError(), is("restricted_action"));
+            } finally {
+                AdminConversationsDeleteResponse deletion = orgAdminClient.adminConversationsDelete(r -> r
+                        .channelId(creation.getChannelId())
+                ).get();
+                assertThat(deletion.getError(), is(nullValue()));
+            }
         }
     }
 

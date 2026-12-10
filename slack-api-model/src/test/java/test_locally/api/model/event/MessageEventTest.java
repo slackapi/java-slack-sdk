@@ -149,6 +149,34 @@ public class MessageEventTest {
     }
 
     @Test
+    public void deserialize_im_app_context() {
+        String json = "{\n" +
+                "        \"type\": \"message\",\n" +
+                "        \"channel\": \"D024BE91L\",\n" +
+                "        \"user\": \"U2147483697\",\n" +
+                "        \"text\": \"Hello hello can you hear me?\",\n" +
+                "        \"ts\": \"1355517523.000005\",\n" +
+                "        \"event_ts\": \"1355517523.000005\",\n" +
+                "        \"channel_type\": \"im\",\n" +
+                "        \"app_context\": {\n" +
+                "            \"entities\": [\n" +
+                "                {\n" +
+                "                    \"type\": \"slack#/types/channel_id\",\n" +
+                "                    \"value\": \"C01234ABDCE\",\n" +
+                "                    \"team_id\": \"T0ABCDE6543\"\n" +
+                "                }\n" +
+                "            ]\n" +
+                "        }\n" +
+                "}";
+        MessageEvent event = GsonFactory.createSnakeCase().fromJson(json, MessageEvent.class);
+        assertThat(event.getChannelType(), is("im"));
+        assertThat(event.getAppContext().getEntities().size(), is(1));
+        assertThat(event.getAppContext().getEntities().get(0).getType(), is("slack#/types/channel_id"));
+        assertThat(event.getAppContext().getEntities().get(0).getValue().getStringValue(), is("C01234ABDCE"));
+        assertThat(event.getAppContext().getEntities().get(0).getTeamId(), is("T0ABCDE6543"));
+    }
+
+    @Test
     public void deserialize_mpim() {
         String json = "{\n" +
                 "        \"type\": \"message\",\n" +

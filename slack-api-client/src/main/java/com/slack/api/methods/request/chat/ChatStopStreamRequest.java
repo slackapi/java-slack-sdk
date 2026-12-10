@@ -3,6 +3,7 @@ package com.slack.api.methods.request.chat;
 import com.slack.api.methods.SlackApiRequest;
 import com.slack.api.model.Message;
 import com.slack.api.model.block.LayoutBlock;
+import com.slack.api.model.chunk.Chunk;
 import lombok.Builder;
 import lombok.Data;
 
@@ -34,6 +35,11 @@ public class ChatStopStreamRequest implements SlackApiRequest {
      * Accepts message text formatted in markdown. Limit this field to 12,000 characters.
      */
     private String markdownText;
+
+    /**
+     * Array of streaming chunks. Can include markdown text chunk objects, task update chunk objects, plan update chunks, or blocks chunks.
+     */
+    private List<Chunk> chunks;
 
     /**
      * JSON object with event_type and event_payload fields, presented as a URL-encoded string.

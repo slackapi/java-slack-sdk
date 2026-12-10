@@ -28,6 +28,11 @@ public class OAuthV2AccessRequest implements SlackApiRequest {
     private String code;
 
     /**
+     * The code_verifier param used to generate the code_challenge originally. Used for PKCE.
+     */
+    private String codeVerifier;
+
+    /**
      * This must match the originally submitted URI (if one was sent).
      */
     private String redirectUri;

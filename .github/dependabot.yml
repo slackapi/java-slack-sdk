@@ -8,14 +8,8 @@ updates:
     schedule:
       interval: "monthly"
   - package-ecosystem: "npm"
-    directory: "/docs"
+    directory: "/"
     schedule:
       interval: "monthly"
-    groups:
-      docusaurus:
-        patterns:
-          - "@docusaurus/*"
-      react:
-        patterns:
-          - "react"
-          - "react-dom"
+    cooldown:
+      default-days: 7

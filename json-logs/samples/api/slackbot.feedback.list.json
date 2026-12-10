@@ -1,0 +1,34 @@
+{
+  "ok": false,
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": "",
+  "response_metadata": {
+    "messages": [
+      ""
+    ],
+    "next_cursor": ""
+  },
+  "feedback": [
+    {
+      "conversation_id": "",
+      "date_created": 12345,
+      "feedback_selections": [
+        ""
+      ],
+      "messages": [
+        {
+          "role": "",
+          "text": ""
+        }
+      ],
+      "messages_status": "",
+      "rating": "",
+      "team_id": "T00000000",
+      "unique_id": "",
+      "user_comments": "",
+      "user_id": "U00000000"
+    }
+  ]
+}
