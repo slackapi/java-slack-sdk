@@ -157,6 +157,10 @@ public class FieldValidationTest {
                 "getWarning",
                 "getResponseMetadata"
         );
+        verifyIfAllGettersReturnNonNull(parse("admin.conversations.createForObjects", AdminConversationsCreateForObjectsResponse.class),
+                "getWarning",
+                "getResponseMetadata"
+        );
         verifyIfAllGettersReturnNonNull(parse("admin.conversations.delete", AdminConversationsDeleteResponse.class),
                 "getWarning",
                 "getResponseMetadata"
@@ -174,6 +178,10 @@ public class FieldValidationTest {
                 "getResponseMetadata"
         );
         verifyIfAllGettersReturnNonNull(parse("admin.conversations.invite", AdminConversationsInviteResponse.class),
+                "getWarning",
+                "getResponseMetadata"
+        );
+        verifyIfAllGettersReturnNonNull(parse("admin.conversations.linkObjects", AdminConversationsLinkObjectsResponse.class),
                 "getWarning",
                 "getResponseMetadata"
         );
