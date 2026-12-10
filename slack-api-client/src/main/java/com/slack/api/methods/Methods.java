@@ -273,6 +273,12 @@ public class Methods {
     public static final String APPS_UNINSTALL = "apps.uninstall";
 
     // ------------------------------
+    // apps.auth.external
+    // ------------------------------
+
+    public static final String APPS_AUTH_EXTERNAL_DELETE = "apps.auth.external.delete";
+
+    // ------------------------------
     // apps.connections
     // ------------------------------
 

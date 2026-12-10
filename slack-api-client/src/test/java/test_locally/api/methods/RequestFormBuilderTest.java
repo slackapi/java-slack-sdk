@@ -8,6 +8,7 @@ import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlin
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
+import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.assistant.search.AssistantSearchContextRequest;
@@ -163,6 +164,22 @@ public class RequestFormBuilderTest {
         assertThat(list.size(), is(2));
         assertThat(list.name(1), is("list_id"));
         assertThat(list.value(1), is("F1234567890"));
+    }
+
+    @Test
+    public void appsAuthExternalDelete() {
+        FormBody form = RequestFormBuilder.toForm(AppsAuthExternalDeleteRequest.builder()
+                .appId("A12345")
+                .providerKey("google")
+                .externalTokenId("Et12345ABCDE")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A12345"));
+        assertThat(form.name(1), is("provider_key"));
+        assertThat(form.value(1), is("google"));
+        assertThat(form.name(2), is("external_token_id"));
+        assertThat(form.value(2), is("Et12345ABCDE"));
     }
 
     @Test
