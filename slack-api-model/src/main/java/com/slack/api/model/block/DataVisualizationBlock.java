@@ -20,12 +20,12 @@ public class DataVisualizationBlock implements LayoutBlock {
     private final String type = TYPE;
 
     /**
-     * The label displayed above the chart. Maximum 50 characters.
+     * A short label displayed above the chart. Maximum 50 characters.
      */
     private String title;
 
     /**
-     * The chart to render. One of pie, bar, area, or line.
+     * The chart-specific payload. Must be one of the following: {@code pie}, {@code bar}, {@code area}, or {@code line}.
      */
     private DataVisualizationChart chart;
 

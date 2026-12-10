@@ -16,12 +16,13 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class DataVisualizationSegment {
     /**
-     * The legend/hover text for the segment. Maximum 20 characters.
+     * Display name for this slice, shown in the legend and on hover. Maximum of 20 characters.
      */
     private String label;
 
     /**
-     * The weight of the segment. Must be greater than 0.
+     * Numeric weight of this slice. Must be greater than 0. Rendered percentage is the value divided by the sum
+     * of all segment values.
      */
     private Double value;
 }

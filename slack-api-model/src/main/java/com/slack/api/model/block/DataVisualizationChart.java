@@ -27,17 +27,17 @@ public class DataVisualizationChart {
     private String type;
 
     /**
-     * The segments of a pie chart. Required for pie charts; between 1 and 6 items.
+     * Labeled slices that make up the pie. Min 1, max 12. Required for a pie chart.
      */
     private List<DataVisualizationSegment> segments;
 
     /**
-     * The data series of a bar, area, or line chart. Required for those chart types; between 1 and 6 items.
+     * Series to plot as bar groups, filled areas, or lines. Min 1, max 12. Required for a bar, area, or line chart.
      */
     private List<DataVisualizationSeries> series;
 
     /**
-     * The axis configuration for a bar, area, or line chart. Required for those chart types.
+     * X-axis categories and axis titles. Required for a bar, area, or line chart.
      */
     private DataVisualizationAxisConfig axisConfig;
 }

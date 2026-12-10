@@ -18,12 +18,14 @@ import java.util.List;
 @AllArgsConstructor
 public class DataVisualizationSeries {
     /**
-     * The legend identifier for the series. Must be unique per chart. Maximum 20 characters.
+     * Human-readable identifier displayed in the chart legend. Must be unique across all series in the same chart.
+     * Maximum 20 characters.
      */
     private String name;
 
     /**
-     * The data points of the series, one per category. Between 1 and 20 items.
+     * Ordered data points. Min 1, max 20. Must contain exactly one entry for every label in
+     * {@code axis_config.categories}.
      */
     private List<DataVisualizationDataPoint> data;
 }

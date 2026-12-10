@@ -16,13 +16,13 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class DataVisualizationDataPoint {
     /**
-     * The x-axis category. Must match a category defined in the chart's
-     * {@link DataVisualizationAxisConfig axis config}. Maximum 20 characters.
+     * The x-axis category this point belongs to. Must match one of the values in {@code axis_config.categories}.
+     * Maximum of 20 characters.
      */
     private String label;
 
     /**
-     * The y-axis value. Negative values are permitted.
+     * Numeric y-axis value. Negative values are permitted.
      */
     private Double value;
 }

@@ -18,17 +18,18 @@ import java.util.List;
 @AllArgsConstructor
 public class DataVisualizationAxisConfig {
     /**
-     * The x-axis labels that define the display order of categories. Each maximum 20 characters.
+     * Category labels for the x-axis. Defines valid labels and their left-to-right display order. Each category
+     * label has a maximum of 20 characters.
      */
     private List<String> categories;
 
     /**
-     * The x-axis title. Maximum 50 characters.
+     * Descriptive title displayed below the x-axis (e.g., "Time of Day"). Maximum of 50 characters.
      */
     private String xLabel;
 
     /**
-     * The y-axis title. Maximum 50 characters.
+     * Descriptive title displayed beside the y-axis (e.g., "Latency (ms)"). Maximum of 50 characters.
      */
     private String yLabel;
 }
