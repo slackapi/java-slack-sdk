@@ -515,7 +515,13 @@
         "server_id": "",
         "manager_app_id": "",
         "record_id": "",
-        "credentials_returned": false
+        "credentials_returned": false,
+        "since": 123,
+        "until": 123,
+        "item_count": 123,
+        "span_count": 123,
+        "is_first_page": false,
+        "user_scopes_added": []
       }
     },
     {

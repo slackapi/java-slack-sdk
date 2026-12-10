@@ -21,7 +21,7 @@
                 "stringValue": "",
                 "boolValue": false,
                 "intValue": "",
-                "doubleValue": 12.3,
+                "doubleValue": 12345,
                 "arrayValue": {
                   "values": [
                     {
@@ -55,7 +55,7 @@
                       "stringValue": "",
                       "boolValue": false,
                       "intValue": "",
-                      "doubleValue": 12.3,
+                      "doubleValue": 12345,
                       "arrayValue": {
                         "values": [
                           {
