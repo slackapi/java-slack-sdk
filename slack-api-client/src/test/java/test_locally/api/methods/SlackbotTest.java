@@ -8,6 +8,7 @@ import com.slack.api.methods.response.admin.slackbot.skills.AdminSlackbotSkillsL
 import com.slack.api.methods.response.admin.slackbot.skills.AdminSlackbotSkillsPublishResponse;
 import com.slack.api.methods.response.admin.slackbot.skills.AdminSlackbotSkillsSetAutoEnabledResponse;
 import com.slack.api.methods.response.admin.slackbot.skills.AdminSlackbotSkillsUnpublishResponse;
+import com.slack.api.methods.response.slackbot.feedback.SlackbotFeedbackListResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsCreateResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsInfoResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsListResponse;
@@ -733,5 +734,93 @@ public class SlackbotTest {
         assertThat(response.getSkillSet().getDisplayName(), is("Sales toolkit"));
         assertThat(response.getSkillSet().getDescription(), is(nullValue()));
         assertThat(response.getSkillSet().getDateUpdated(), is(1790100000));
+    }
+
+    @Test
+    public void feedback() throws Exception {
+        assertThat(slack.methods(ValidToken).slackbotFeedbackList(r -> r
+                .since(1790000000L)
+                .until(1791221500L)
+                .limit(100)
+                .cursor("dGVhbTpDMDYxRkE1UEI=")
+        ).isOk(), is(true));
+    }
+
+    @Test
+    public void feedback_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).slackbotFeedbackList(r -> r
+                .since(1790000000L)
+                .until(1791221500L)
+        ).get().isOk(), is(true));
+    }
+
+    @Test
+    public void slackbotFeedbackListResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"feedback\": [\n" +
+                "    {\n" +
+                "      \"rating\": \"negative\",\n" +
+                "      \"date_created\": 1791221500,\n" +
+                "      \"team_id\": \"T0123ABCD\",\n" +
+                "      \"user_id\": \"U0123ABCD\",\n" +
+                "      \"user_comments\": \"It used last quarter's numbers.\",\n" +
+                "      \"unique_id\": \"aQ3x7Kp2mZ9vB4nL8cR1tY6w\",\n" +
+                "      \"conversation_id\": \"1791221475379849\",\n" +
+                "      \"messages_status\": \"shared\",\n" +
+                "      \"messages\": [\n" +
+                "        {\n" +
+                "          \"role\": \"user\",\n" +
+                "          \"text\": \"What were our Q3 sales numbers?\"\n" +
+                "        },\n" +
+                "        {\n" +
+                "          \"role\": \"assistant\",\n" +
+                "          \"text\": \"Q3 sales were $4.2M, up 8% from Q2.\"\n" +
+                "        }\n" +
+                "      ],\n" +
+                "      \"feedback_selections\": [\n" +
+                "        \"inaccurate_information\"\n" +
+                "      ]\n" +
+                "    },\n" +
+                "    {\n" +
+                "      \"rating\": \"positive\",\n" +
+                "      \"date_created\": 1791200000,\n" +
+                "      \"team_id\": \"T0123ABCD\",\n" +
+                "      \"user_id\": \"U0456EFGH\",\n" +
+                "      \"user_comments\": null,\n" +
+                "      \"unique_id\": null,\n" +
+                "      \"conversation_id\": null,\n" +
+                "      \"messages_status\": \"not_shared\",\n" +
+                "      \"messages\": null,\n" +
+                "      \"feedback_selections\": []\n" +
+                "    }\n" +
+                "  ],\n" +
+                "  \"response_metadata\": {\n" +
+                "    \"next_cursor\": \"dGVhbTpDMDYxRkE1UEI=\"\n" +
+                "  }\n" +
+                "}\n";
+        SlackbotFeedbackListResponse response = gson.fromJson(json, SlackbotFeedbackListResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getFeedback().size(), is(2));
+        assertThat(response.getFeedback().get(0).getRating(), is("negative"));
+        assertThat(response.getFeedback().get(0).getDateCreated(), is(1791221500L));
+        assertThat(response.getFeedback().get(0).getTeamId(), is("T0123ABCD"));
+        assertThat(response.getFeedback().get(0).getUserId(), is("U0123ABCD"));
+        assertThat(response.getFeedback().get(0).getUserComments(), is("It used last quarter's numbers."));
+        assertThat(response.getFeedback().get(0).getUniqueId(), is("aQ3x7Kp2mZ9vB4nL8cR1tY6w"));
+        assertThat(response.getFeedback().get(0).getConversationId(), is("1791221475379849"));
+        assertThat(response.getFeedback().get(0).getMessagesStatus(), is("shared"));
+        assertThat(response.getFeedback().get(0).getMessages().get(0).getRole(), is("user"));
+        assertThat(response.getFeedback().get(0).getMessages().get(1).getRole(), is("assistant"));
+        assertThat(response.getFeedback().get(0).getMessages().get(1).getText(), is("Q3 sales were $4.2M, up 8% from Q2."));
+        assertThat(response.getFeedback().get(0).getFeedbackSelections(), is(Collections.singletonList("inaccurate_information")));
+        assertThat(response.getFeedback().get(1).getUserComments(), is(nullValue()));
+        assertThat(response.getFeedback().get(1).getMessagesStatus(), is("not_shared"));
+        assertThat(response.getFeedback().get(1).getMessages(), is(nullValue()));
+        assertThat(response.getFeedback().get(1).getFeedbackSelections(), is(Collections.emptyList()));
+        assertThat(response.getResponseMetadata().getNextCursor(), is("dGVhbTpDMDYxRkE1UEI="));
     }
 }

@@ -13,6 +13,7 @@ import com.slack.api.methods.response.team.external_teams.TeamExternalTeamsListR
 import com.slack.api.methods.response.team.profile.TeamProfileGetResponse;
 import com.slack.api.model.*;
 import com.slack.api.model.admin.*;
+import com.slack.api.model.slackbot.Feedback;
 import com.slack.api.model.slackbot.Skill;
 import com.slack.api.model.slackbot.SkillSet;
 import com.slack.api.model.todo.Todo;
@@ -467,6 +468,8 @@ public class JsonDataRecorder {
                 } else if ((path.equals("/api/admin.slackbot.skills.list") || path.startsWith("/api/slackbot.skills.")
                         || path.equals("/api/slackbot.skillSets.info")) && name.equals("mcp_servers")) {
                     array.add(gson.toJsonTree(initProperties(new Skill.McpServer())));
+                } else if (path.equals("/api/slackbot.feedback.list") && name.equals("feedback")) {
+                    array.add(gson.toJsonTree(initProperties(new Feedback())));
                 } else if (path.equals("/api/slackbot.skillSets.info") && name.equals("items")) {
                     array.add(gson.toJsonTree(initProperties(new SlackbotSkillSetsInfoResponse.Item())));
                 } else if (path.equals("/api/slackbot.skillSets.list") && name.equals("skill_sets")) {
