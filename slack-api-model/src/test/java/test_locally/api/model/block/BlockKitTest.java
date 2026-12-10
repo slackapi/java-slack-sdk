@@ -1901,7 +1901,6 @@ public class BlockKitTest {
 
     @Test
     public void parseDataVisualizationPie() {
-        // https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block
         String json = "{\n" +
                 "  \"blocks\": [\n" +
                 "    {\n" +
@@ -1935,7 +1934,6 @@ public class BlockKitTest {
 
     @Test
     public void parseDataVisualizationBar() {
-        // https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block
         String json = "{\n" +
                 "  \"blocks\": [\n" +
                 "    {\n" +
@@ -1994,7 +1992,7 @@ public class BlockKitTest {
 
         Gson gson = GsonFactory.createSnakeCase();
         String output = gson.toJson(block);
-        DataVisualizationBlock parsed = gson.fromJson(output, DataVisualizationBlock.class);
+        DataVisualizationBlock parsed = (DataVisualizationBlock) gson.fromJson(output, LayoutBlock.class);
         assertThat(parsed.getTitle(), is("Sales by region"));
         assertThat(parsed.getBlockId(), is("dv-builder"));
         assertThat(parsed.getChart().getType(), is("pie"));
