@@ -174,6 +174,7 @@ import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsListRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryAddRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryRemoveRequest;
+import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.stars.StarsAddRequest;
 import com.slack.api.methods.request.stars.StarsListRequest;
 import com.slack.api.methods.request.stars.StarsRemoveRequest;
@@ -3524,6 +3525,15 @@ public class RequestFormBuilder {
         if (req.getMcpServers() != null) {
             setIfNotNull("mcp_servers", GSON.toJson(req.getMcpServers()), form);
         }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(SlackbotTracesListRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("since", req.getSince(), form);
+        setIfNotNull("until", req.getUntil(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
         return form;
     }
 

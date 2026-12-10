@@ -331,6 +331,7 @@
   "slackbot.skills.library.remove": "Tier3",
   "slackbot.skills.list": "Tier3",
   "slackbot.skills.update": "Tier3",
+  "slackbot.traces.list": "Tier3",
   "stars.add": "Tier2",
   "stars.list": "Tier3",
   "stars.remove": "Tier2",
