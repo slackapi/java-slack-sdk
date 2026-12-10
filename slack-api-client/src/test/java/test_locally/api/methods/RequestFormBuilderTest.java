@@ -23,6 +23,7 @@ import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsUpdate
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsAddRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsRemoveRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
+import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.team.TeamInfoRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.todos.TodosListRequest;
@@ -457,6 +458,24 @@ public class RequestFormBuilderTest {
                 .build()).build();
         assertThat(declared.name(1), is("mcp_servers"));
         assertThat(declared.value(1), is("[{\"service_type\":\"app\",\"app_id\":\"A0123ABCD\",\"server_id\":\"Amcp0456EFGH\"}]"));
+    }
+
+    @Test
+    public void slackbotTracesListWindow() {
+        FormBody form = RequestFormBuilder.toForm(SlackbotTracesListRequest.builder()
+                .since(1790000000L)
+                .until(1791221500L)
+                .limit(1000)
+                .cursor("dGVhbTpDMDYxRkE1UEI=").build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("since"));
+        assertThat(form.value(0), is("1790000000"));
+        assertThat(form.name(1), is("until"));
+        assertThat(form.value(1), is("1791221500"));
+        assertThat(form.name(2), is("limit"));
+        assertThat(form.value(2), is("1000"));
+        assertThat(form.name(3), is("cursor"));
+        assertThat(form.value(3), is("dGVhbTpDMDYxRkE1UEI="));
     }
 
     @Test

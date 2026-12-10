@@ -176,6 +176,7 @@ import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsListRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryAddRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryRemoveRequest;
+import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.team.*;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsDisconnectRequest;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRequest;
@@ -371,6 +372,7 @@ import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsListResponse
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsUpdateResponse;
 import com.slack.api.methods.response.slackbot.skills.library.SlackbotSkillsLibraryAddResponse;
 import com.slack.api.methods.response.slackbot.skills.library.SlackbotSkillsLibraryRemoveResponse;
+import com.slack.api.methods.response.slackbot.traces.SlackbotTracesListResponse;
 import com.slack.api.methods.response.stars.StarsAddResponse;
 import com.slack.api.methods.response.stars.StarsListResponse;
 import com.slack.api.methods.response.stars.StarsRemoveResponse;
@@ -3007,6 +3009,15 @@ public interface MethodsClient {
     SlackbotSkillsUpdateResponse slackbotSkillsUpdate(SlackbotSkillsUpdateRequest req) throws IOException, SlackApiException;
 
     SlackbotSkillsUpdateResponse slackbotSkillsUpdate(RequestConfigurator<SlackbotSkillsUpdateRequest.SlackbotSkillsUpdateRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    // ------------------------------
+    // slackbot.traces
+    // ------------------------------
+
+    SlackbotTracesListResponse slackbotTracesList(SlackbotTracesListRequest req) throws IOException, SlackApiException;
+
+    SlackbotTracesListResponse slackbotTracesList(RequestConfigurator<SlackbotTracesListRequest.SlackbotTracesListRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------

@@ -160,6 +160,7 @@ import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsListRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryAddRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryRemoveRequest;
+import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.stars.StarsAddRequest;
 import com.slack.api.methods.request.stars.StarsListRequest;
 import com.slack.api.methods.request.stars.StarsRemoveRequest;
@@ -348,6 +349,7 @@ import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsListResponse
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsUpdateResponse;
 import com.slack.api.methods.response.slackbot.skills.library.SlackbotSkillsLibraryAddResponse;
 import com.slack.api.methods.response.slackbot.skills.library.SlackbotSkillsLibraryRemoveResponse;
+import com.slack.api.methods.response.slackbot.traces.SlackbotTracesListResponse;
 import com.slack.api.methods.response.stars.StarsAddResponse;
 import com.slack.api.methods.response.stars.StarsListResponse;
 import com.slack.api.methods.response.stars.StarsRemoveResponse;
@@ -1822,6 +1824,14 @@ public interface AsyncMethodsClient {
     CompletableFuture<SlackbotSkillsUpdateResponse> slackbotSkillsUpdate(SlackbotSkillsUpdateRequest req);
 
     CompletableFuture<SlackbotSkillsUpdateResponse> slackbotSkillsUpdate(RequestConfigurator<SlackbotSkillsUpdateRequest.SlackbotSkillsUpdateRequestBuilder> req);
+
+    // ------------------------------
+    // slackbot.traces
+    // ------------------------------
+
+    CompletableFuture<SlackbotTracesListResponse> slackbotTracesList(SlackbotTracesListRequest req);
+
+    CompletableFuture<SlackbotTracesListResponse> slackbotTracesList(RequestConfigurator<SlackbotTracesListRequest.SlackbotTracesListRequestBuilder> req);
 
     // ------------------------------
     // stars

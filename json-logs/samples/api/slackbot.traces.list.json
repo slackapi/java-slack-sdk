@@ -1,0 +1,59 @@
+{
+  "ok": false,
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": "",
+  "response_metadata": {
+    "messages": [
+      ""
+    ],
+    "next_cursor": ""
+  },
+  "traces_data": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "",
+              "value": {
+                "stringValue": ""
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "",
+              "version": ""
+            },
+            "spans": [
+              {
+                "traceId": "",
+                "spanId": "",
+                "parentSpanId": "",
+                "name": "",
+                "kind": 12345,
+                "startTimeUnixNano": "",
+                "endTimeUnixNano": "",
+                "attributes": [
+                  {
+                    "key": "",
+                    "value": {
+                      "stringValue": ""
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 12345
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

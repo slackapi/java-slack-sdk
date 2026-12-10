@@ -496,6 +496,8 @@ public class MethodsRateLimits {
         setRateLimitTier(SLACKBOT_SKILLS_LIST, Tier3);
         setRateLimitTier(SLACKBOT_SKILLS_UPDATE, Tier3);
 
+        setRateLimitTier(SLACKBOT_TRACES_LIST, Tier3);
+
         setRateLimitTier(STARS_ADD, Tier2);
         setRateLimitTier(STARS_LIST, Tier3);
         setRateLimitTier(STARS_REMOVE, Tier2);
