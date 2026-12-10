@@ -33,6 +33,14 @@ public class DetailedLoggingListener extends HttpResponseListener {
                     body = body.replaceAll(
                             "\"refresh_token\":\"[^\"]+?\"", "\"refresh_token\":\"(redacted)\"");
                 }
+                if (body.contains("\"new_token\":")) {
+                    body = body.replaceAll(
+                            "\"new_token\":\"[^\"]+?\"", "\"new_token\":\"(redacted)\"");
+                }
+                if (body.contains("\"token\":")) {
+                    body = body.replaceAll(
+                            "\"token\":\"[^\"]+?\"", "\"token\":\"(redacted)\"");
+                }
             }
 
             Buffer requestBody = new Buffer();
@@ -63,6 +71,10 @@ public class DetailedLoggingListener extends HttpResponseListener {
                         if (textRequestBody.contains("token=")) {
                             textRequestBody = textRequestBody.replaceAll(
                                     "(^|&)token=[^\\&]+", "$1token=(redacted)");
+                        }
+                        if (textRequestBody.contains("new_token=")) {
+                            textRequestBody = textRequestBody.replaceAll(
+                                    "(^|&)new_token=[^\\&]+", "$1new_token=(redacted)");
                         }
                         if (textRequestBody.contains("code=")) {
                             textRequestBody = textRequestBody.replaceAll(
