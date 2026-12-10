@@ -240,6 +240,23 @@ public class AdminApiTest {
     }
 
     @Test
+    public void adminConversationsObjects() throws Exception {
+        MethodsClient methods = slack.methods(ValidToken);
+
+        assertThat(methods.adminConversationsCreateForObjects(r -> r
+                .objectId("0019000000DmehKAAR")
+                .salesforceOrgId("00DGC00000024hsuWY")
+                .inviteObjectTeam(true)).isOk(), is(true));
+        assertThat(methods.adminConversationsLinkObjects(r -> r
+                .channel("C123")
+                .recordId("0019000000DmehKAAR")
+                .salesforceOrgId("00DGC00000024hsuWY")).isOk(), is(true));
+        assertThat(methods.adminConversationsUnlinkObjects(r -> r
+                .channel("C123")
+                .newName("example-unlinked")).isOk(), is(true));
+    }
+
+    @Test
     public void adminConversationsWhitelist() throws Exception {
         MethodsClient methods = slack.methods(ValidToken);
 

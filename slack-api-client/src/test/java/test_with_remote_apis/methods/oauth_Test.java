@@ -8,6 +8,7 @@ import com.slack.api.methods.response.oauth.OAuthV2AccessResponse;
 import com.slack.api.methods.response.oauth.OAuthV2BeginShortTokenRotationResponse;
 import com.slack.api.methods.response.oauth.OAuthV2CompleteShortTokenRotationResponse;
 import com.slack.api.methods.response.oauth.OAuthV2ExchangeResponse;
+import com.slack.api.methods.response.oauth.OAuthV2UserAccessResponse;
 import com.slack.api.model.ErrorResponseMetadata;
 import config.Constants;
 import config.SlackTestConfig;
@@ -31,6 +32,8 @@ public class oauth_Test {
 
     static SlackTestConfig testConfig = SlackTestConfig.getInstance();
     static Slack slack = Slack.getInstance(testConfig.getConfig());
+
+    static String userToken = System.getenv(Constants.SLACK_SDK_TEST_USER_TOKEN);
 
     @BeforeClass
     public static void setUp() throws Exception {
@@ -70,6 +73,26 @@ public class oauth_Test {
     }
 
     @Test
+    public void accessV2_withCodeVerifier() throws IOException, SlackApiException {
+        OAuthV2AccessResponse response = slack.methods().oauthV2Access(r -> r
+                .clientId("2141029472.691202649728")
+                .code("")
+                .codeVerifier("secret12345"));
+        assertThat(response.getError(), is("invalid_code"));
+        assertThat(response.isOk(), is(false));
+    }
+
+    @Test
+    public void beginShortTokenRotation() throws IOException, SlackApiException {
+        OAuthV2BeginShortTokenRotationResponse response = slack.methods().oauthV2BeginShortTokenRotation(r -> r
+                .clientId("4123121235.9872358710")
+                .clientSecret("e1b9e11dfcd19c1982d5de12921e17e8c")
+                .token(userToken));
+        assertThat(response.getError(), is("invalid_client_id"));
+        assertThat(response.isOk(), is(false));
+    }
+
+    @Test
     public void accessV2Exchange() throws IOException, SlackApiException {
         OAuthV2ExchangeResponse response = slack.methods().oauthV2Exchange(r -> r
                 .token("xoxb-111")
@@ -80,16 +103,24 @@ public class oauth_Test {
         assertThat(response.isOk(), is(false));
     }
 
-    String userToken = System.getenv(Constants.SLACK_SDK_TEST_USER_TOKEN);
+    @Test
+    public void userAccess_withClientSecret() throws IOException, SlackApiException {
+        OAuthV2UserAccessResponse response = slack.methods().oauthV2UserAccess(r -> r
+                .clientId("2141029472.691202649728")
+                .clientSecret("e1b9e11dfcd19c1982d5de12921e17e8c")
+                .code("")
+                .redirectUri("http://example.com"));
+        assertThat(response.getError(), is("invalid_code"));
+        assertThat(response.isOk(), is(false));
+    }
 
     @Test
-    public void beginShortTokenRotation() throws IOException, SlackApiException {
-        // The example client_id from the docs is not the app this token was issued to
-        OAuthV2BeginShortTokenRotationResponse response = slack.methods().oauthV2BeginShortTokenRotation(r -> r
-                .clientId("4123121235.9872358710")
-                .clientSecret("e1b9e11dfcd19c1982d5de12921e17e8c")
-                .token(userToken));
-        assertThat(response.getError(), is("invalid_client_id"));
+    public void userAccess_withCodeVerifier() throws IOException, SlackApiException {
+        OAuthV2UserAccessResponse response = slack.methods().oauthV2UserAccess(r -> r
+                .clientId("2141029472.691202649728")
+                .code("")
+                .codeVerifier("secret12345"));
+        assertThat(response.getError(), is("invalid_code"));
         assertThat(response.isOk(), is(false));
     }
 

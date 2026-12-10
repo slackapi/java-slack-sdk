@@ -26,11 +26,11 @@ public class DetailedLoggingListener extends HttpResponseListener {
             String body = state.getParsedResponseBody();
             if (!state.getConfig().isLibraryMaintainerMode()) {
                 if (body.contains("\"access_token\":")) {
-                    body = body.replaceFirst(
+                    body = body.replaceAll(
                             "\"access_token\":\"[^\"]+?\"", "\"access_token\":\"(redacted)\"");
                 }
                 if (body.contains("\"refresh_token\":")) {
-                    body = body.replaceFirst(
+                    body = body.replaceAll(
                             "\"refresh_token\":\"[^\"]+?\"", "\"refresh_token\":\"(redacted)\"");
                 }
             }
@@ -53,8 +53,28 @@ public class DetailedLoggingListener extends HttpResponseListener {
                     textRequestBody = requestBody.buffer().readUtf8();
                     if (!state.getConfig().isLibraryMaintainerMode()) {
                         if (textRequestBody.contains("refresh_token=")) {
-                            textRequestBody = textRequestBody.replaceFirst(
-                                    "refresh_token=[^\\&]+", "refresh_token=(redacted)");
+                            textRequestBody = textRequestBody.replaceAll(
+                                    "(^|&)refresh_token=[^\\&]+", "$1refresh_token=(redacted)");
+                        }
+                        if (textRequestBody.contains("client_secret=")) {
+                            textRequestBody = textRequestBody.replaceAll(
+                                    "(^|&)client_secret=[^\\&]+", "$1client_secret=(redacted)");
+                        }
+                        if (textRequestBody.contains("token=")) {
+                            textRequestBody = textRequestBody.replaceAll(
+                                    "(^|&)token=[^\\&]+", "$1token=(redacted)");
+                        }
+                        if (textRequestBody.contains("code=")) {
+                            textRequestBody = textRequestBody.replaceAll(
+                                    "(^|&)code=[^\\&]+", "$1code=(redacted)");
+                        }
+                        if (textRequestBody.contains("code_verifier=")) {
+                            textRequestBody = textRequestBody.replaceAll(
+                                    "(^|&)code_verifier=[^\\&]+", "$1code_verifier=(redacted)");
+                        }
+                        if (textRequestBody.contains("assertion=")) {
+                            textRequestBody = textRequestBody.replaceAll(
+                                    "(^|&)assertion=[^\\&]+", "$1assertion=(redacted)");
                         }
                     }
                 }
