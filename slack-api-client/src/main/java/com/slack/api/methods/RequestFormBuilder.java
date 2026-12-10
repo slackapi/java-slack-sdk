@@ -538,6 +538,14 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(AdminConversationsCreateForObjectsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("object_id", req.getObjectId(), form);
+        setIfNotNull("salesforce_org_id", req.getSalesforceOrgId(), form);
+        setIfNotNull("invite_object_team", req.getInviteObjectTeam(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(AdminConversationsDeleteRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel_id", req.getChannelId(), form);
@@ -573,6 +581,14 @@ public class RequestFormBuilder {
         if (req.getUserIds() != null) {
             setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
         }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminConversationsLinkObjectsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("channel", req.getChannel(), form);
+        setIfNotNull("record_id", req.getRecordId(), form);
+        setIfNotNull("salesforce_org_id", req.getSalesforceOrgId(), form);
         return form;
     }
 
@@ -613,6 +629,13 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(AdminConversationsUnarchiveRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel_id", req.getChannelId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminConversationsUnlinkObjectsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("channel", req.getChannel(), form);
+        setIfNotNull("new_name", req.getNewName(), form);
         return form;
     }
 

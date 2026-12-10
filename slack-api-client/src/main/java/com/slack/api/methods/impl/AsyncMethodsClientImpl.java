@@ -725,6 +725,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    public CompletableFuture<AdminConversationsCreateForObjectsResponse> adminConversationsCreateForObjects(AdminConversationsCreateForObjectsRequest req) {
+        return executor.execute(ADMIN_CONVERSATIONS_CREATE_FOR_OBJECTS, toMap(req), () -> methods.adminConversationsCreateForObjects(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminConversationsCreateForObjectsResponse> adminConversationsCreateForObjects(RequestConfigurator<AdminConversationsCreateForObjectsRequest.AdminConversationsCreateForObjectsRequestBuilder> req) {
+        return adminConversationsCreateForObjects(req.configure(AdminConversationsCreateForObjectsRequest.builder()).build());
+    }
+
+    @Override
     public CompletableFuture<AdminConversationsDeleteResponse> adminConversationsDelete(AdminConversationsDeleteRequest req) {
         return executor.execute(ADMIN_CONVERSATIONS_DELETE, toMap(req), () -> methods.adminConversationsDelete(req));
     }
@@ -775,6 +785,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    public CompletableFuture<AdminConversationsLinkObjectsResponse> adminConversationsLinkObjects(AdminConversationsLinkObjectsRequest req) {
+        return executor.execute(ADMIN_CONVERSATIONS_LINK_OBJECTS, toMap(req), () -> methods.adminConversationsLinkObjects(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminConversationsLinkObjectsResponse> adminConversationsLinkObjects(RequestConfigurator<AdminConversationsLinkObjectsRequest.AdminConversationsLinkObjectsRequestBuilder> req) {
+        return adminConversationsLinkObjects(req.configure(AdminConversationsLinkObjectsRequest.builder()).build());
+    }
+
+    @Override
     public CompletableFuture<AdminConversationsRenameResponse> adminConversationsRename(AdminConversationsRenameRequest req) {
         return executor.execute(ADMIN_CONVERSATIONS_RENAME, toMap(req), () -> methods.adminConversationsRename(req));
     }
@@ -812,6 +832,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AdminConversationsUnarchiveResponse> adminConversationsUnarchive(RequestConfigurator<AdminConversationsUnarchiveRequest.AdminConversationsUnarchiveRequestBuilder> req) {
         return adminConversationsUnarchive(req.configure(AdminConversationsUnarchiveRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminConversationsUnlinkObjectsResponse> adminConversationsUnlinkObjects(AdminConversationsUnlinkObjectsRequest req) {
+        return executor.execute(ADMIN_CONVERSATIONS_UNLINK_OBJECTS, toMap(req), () -> methods.adminConversationsUnlinkObjects(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminConversationsUnlinkObjectsResponse> adminConversationsUnlinkObjects(RequestConfigurator<AdminConversationsUnlinkObjectsRequest.AdminConversationsUnlinkObjectsRequestBuilder> req) {
+        return adminConversationsUnlinkObjects(req.configure(AdminConversationsUnlinkObjectsRequest.builder()).build());
     }
 
     @Override

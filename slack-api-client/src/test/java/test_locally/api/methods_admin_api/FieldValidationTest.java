@@ -157,6 +157,10 @@ public class FieldValidationTest {
                 "getWarning",
                 "getResponseMetadata"
         );
+        verifyIfAllGettersReturnNonNull(parse("admin.conversations.createForObjects", AdminConversationsCreateForObjectsResponse.class),
+                "getWarning",
+                "getResponseMetadata"
+        );
         verifyIfAllGettersReturnNonNull(parse("admin.conversations.delete", AdminConversationsDeleteResponse.class),
                 "getWarning",
                 "getResponseMetadata"
@@ -177,6 +181,10 @@ public class FieldValidationTest {
                 "getWarning",
                 "getResponseMetadata"
         );
+        verifyIfAllGettersReturnNonNull(parse("admin.conversations.linkObjects", AdminConversationsLinkObjectsResponse.class),
+                "getWarning",
+                "getResponseMetadata"
+        );
         verifyIfAllGettersReturnNonNull(parse("admin.conversations.rename", AdminConversationsRenameResponse.class),
                 "getWarning",
                 "getResponseMetadata"
@@ -190,6 +198,10 @@ public class FieldValidationTest {
                 "getResponseMetadata"
         );
         verifyIfAllGettersReturnNonNull(parse("admin.conversations.unarchive", AdminConversationsUnarchiveResponse.class),
+                "getWarning",
+                "getResponseMetadata"
+        );
+        verifyIfAllGettersReturnNonNull(parse("admin.conversations.unlinkObjects", AdminConversationsUnlinkObjectsResponse.class),
                 "getWarning",
                 "getResponseMetadata"
         );

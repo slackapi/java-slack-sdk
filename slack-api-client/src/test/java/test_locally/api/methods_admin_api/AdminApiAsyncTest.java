@@ -144,6 +144,26 @@ public class AdminApiAsyncTest {
     }
 
     @Test
+    public void adminConversationsObjects() throws Exception {
+        AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
+
+        assertThat(methods.adminConversationsCreateForObjects(r -> r
+                .objectId("0019000000DmehKAAR")
+                .salesforceOrgId("00DGC00000024hsuWY")
+                .inviteObjectTeam(true))
+                .get().isOk(), is(true));
+        assertThat(methods.adminConversationsLinkObjects(r -> r
+                .channel("C123")
+                .recordId("0019000000DmehKAAR")
+                .salesforceOrgId("00DGC00000024hsuWY"))
+                .get().isOk(), is(true));
+        assertThat(methods.adminConversationsUnlinkObjects(r -> r
+                .channel("C123")
+                .newName("example-unlinked"))
+                .get().isOk(), is(true));
+    }
+
+    @Test
     public void adminConversationsWhitelist() throws Exception {
         AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
 
