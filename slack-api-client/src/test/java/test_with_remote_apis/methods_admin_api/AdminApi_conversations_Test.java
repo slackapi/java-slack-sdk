@@ -520,7 +520,6 @@ public class AdminApi_conversations_Test {
             ).get();
             assertThat(creation.getError(), is(nullValue()));
             try {
-                // The channel is not linked to a Salesforce record, so it cannot be unlinked
                 AdminConversationsUnlinkObjectsResponse unlinking = orgAdminClient.adminConversationsUnlinkObjects(r -> r
                         .channel(creation.getChannelId())
                         .newName(channelName + "-unlinked")
