@@ -131,6 +131,8 @@ import com.slack.api.methods.request.mpim.*;
 import com.slack.api.methods.request.oauth.OAuthAccessRequest;
 import com.slack.api.methods.request.oauth.OAuthTokenRequest;
 import com.slack.api.methods.request.oauth.OAuthV2AccessRequest;
+import com.slack.api.methods.request.oauth.OAuthV2BeginShortTokenRotationRequest;
+import com.slack.api.methods.request.oauth.OAuthV2CompleteShortTokenRotationRequest;
 import com.slack.api.methods.request.oauth.OAuthV2ExchangeRequest;
 import com.slack.api.methods.request.oauth.OAuthV2UserAccessRequest;
 import com.slack.api.methods.request.openid.connect.OpenIDConnectUserInfoRequest;
@@ -3069,6 +3071,21 @@ public class RequestFormBuilder {
         setIfNotNull("redirect_uri", req.getRedirectUri(), form);
         setIfNotNull("grant_type", req.getGrantType(), form);
         setIfNotNull("refresh_token", req.getRefreshToken(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(OAuthV2BeginShortTokenRotationRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("client_id", req.getClientId(), form);
+        setIfNotNull("client_secret", req.getClientSecret(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(OAuthV2CompleteShortTokenRotationRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("client_id", req.getClientId(), form);
+        setIfNotNull("client_secret", req.getClientSecret(), form);
+        setIfNotNull("new_token", req.getNewToken(), form);
         return form;
     }
 

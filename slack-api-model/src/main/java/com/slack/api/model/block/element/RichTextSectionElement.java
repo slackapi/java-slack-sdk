@@ -148,6 +148,46 @@ public class RichTextSectionElement extends BlockElement implements RichTextElem
         public static final String TYPE = "canvas";
         private final String type = TYPE;
         private String fileId;
+
+        /**
+         * Whether the title should be hidden.
+         */
+        private Boolean hideTitle;
+
+        /**
+         * True when this canvas element was inserted as a skill invocation.
+         */
+        private Boolean isSkillInvocation;
+
+        /**
+         * What the canvas is labeled.
+         */
+        private String label;
+
+        /**
+         * The section ID.
+         */
+        private String sectionId;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code underline}, and {@code unlink}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * Title of the canvas.
+         */
+        private String text;
+
+        /**
+         * URL of the canvas.
+         */
+        private String url;
+
+        public Canvas(String fileId) {
+            this(fileId, null, null, null, null, null, null, null);
+        }
     }
 
     // -------------------------------

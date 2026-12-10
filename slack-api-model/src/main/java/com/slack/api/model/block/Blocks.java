@@ -171,6 +171,12 @@ public class Blocks {
         return configurator.configure(DataVisualizationBlock.builder()).build();
     }
 
+    // LayoutGridBlock
+
+    public static LayoutGridBlock layout(ModelConfigurator<LayoutGridBlock.LayoutGridBlockBuilder> configurator) {
+        return configurator.configure(LayoutGridBlock.builder()).build();
+    }
+
     // PlanBlock
 
     public static PlanBlock plan(ModelConfigurator<PlanBlock.PlanBlockBuilder> configurator) {
