@@ -487,6 +487,11 @@ public class LogsResponse implements AuditApiResponse {
         private String managerAppId; // child_app_manifest_created etc.
         private String recordId;
         private Boolean credentialsReturned; // child_app_manifest_created
+        private Integer since; // slackbot_feedback_listed etc.
+        private Integer until; // slackbot_feedback_listed etc.
+        private Integer itemCount; // slackbot_feedback_listed
+        private Integer spanCount; // slackbot_traces_listed
+        private Boolean isFirstPage; // slackbot_feedback_listed etc.
     }
 
     @Data
