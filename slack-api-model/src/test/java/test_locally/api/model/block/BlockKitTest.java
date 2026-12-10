@@ -2223,6 +2223,95 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseRichTextCanvas() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"canvas\",\n" +
+                "              \"file_id\": \"F123ABC456\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.Canvas canvas = (RichTextSectionElement.Canvas) section.getElements().get(0);
+        assertThat(canvas.getType(), is("canvas"));
+        assertThat(canvas.getFileId(), is("F123ABC456"));
+        assertThat(canvas.getHideTitle(), is(nullValue()));
+        assertThat(canvas.getIsSkillInvocation(), is(nullValue()));
+        assertThat(canvas.getLabel(), is(nullValue()));
+        assertThat(canvas.getSectionId(), is(nullValue()));
+        assertThat(canvas.getStyle(), is(nullValue()));
+        assertThat(canvas.getText(), is(nullValue()));
+        assertThat(canvas.getUrl(), is(nullValue()));
+    }
+
+    @Test
+    public void richTextCanvasBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.Canvas.builder()
+                                                .fileId("F123ABC456")
+                                                .hideTitle(true)
+                                                .isSkillInvocation(false)
+                                                .label("Project plan")
+                                                .sectionId("temp:C:ABC123")
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .text("Q4 roadmap")
+                                                .url("https://example.slack.com/docs/T123ABC456/F123ABC456")
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"hide_title\":true"));
+        assertThat(output, containsString("\"is_skill_invocation\":false"));
+        assertThat(output, containsString("\"section_id\":\"temp:C:ABC123\""));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.Canvas canvas = (RichTextSectionElement.Canvas) section.getElements().get(0);
+        assertThat(canvas.getFileId(), is("F123ABC456"));
+        assertThat(canvas.getHideTitle(), is(true));
+        assertThat(canvas.getIsSkillInvocation(), is(false));
+        assertThat(canvas.getLabel(), is("Project plan"));
+        assertThat(canvas.getSectionId(), is("temp:C:ABC123"));
+        assertThat(canvas.getStyle().isBold(), is(true));
+        assertThat(canvas.getStyle().isClientHighlight(), is(true));
+        assertThat(canvas.getStyle().isItalic(), is(false));
+        assertThat(canvas.getText(), is("Q4 roadmap"));
+        assertThat(canvas.getUrl(), is("https://example.slack.com/docs/T123ABC456/F123ABC456"));
+    }
+
+    @Test
+    public void richTextCanvasKeepsFileIdSignatures() throws NoSuchMethodException {
+        RichTextSectionElement.Canvas.class.getConstructor();
+        RichTextSectionElement.Canvas.class.getConstructor(String.class);
+        assertEquals(String.class, RichTextSectionElement.Canvas.class.getMethod("getFileId").getReturnType());
+        RichTextSectionElement.Canvas.class.getMethod("setFileId", String.class);
+        RichTextSectionElement.Canvas.CanvasBuilder.class.getMethod("fileId", String.class);
+    }
+
+    @Test
     public void parseCardBlock() {
         // https://docs.slack.dev/reference/block-kit/blocks/card-block
         String json = "{\"blocks\":[\n" +
