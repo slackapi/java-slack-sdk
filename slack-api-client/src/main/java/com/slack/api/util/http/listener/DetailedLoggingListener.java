@@ -33,6 +33,10 @@ public class DetailedLoggingListener extends HttpResponseListener {
                     body = body.replaceAll(
                             "\"refresh_token\":\"[^\"]+?\"", "\"refresh_token\":\"(redacted)\"");
                 }
+                if (body.contains("\"new_token\":")) {
+                    body = body.replaceAll(
+                            "\"new_token\":\"[^\"]+?\"", "\"new_token\":\"(redacted)\"");
+                }
             }
 
             Buffer requestBody = new Buffer();
