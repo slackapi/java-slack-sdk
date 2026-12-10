@@ -10,6 +10,8 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.notNullValue;
+import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 @Slf4j
@@ -38,8 +40,8 @@ public class slackbot_traces_Test {
                     .since(until - 7 * 86400)
                     .until(until)
                     .limit(1));
-            assertThat(traces.getError(), is("missing_scope"));
-            assertThat(traces.getNeeded(), is("slackbot.metrics:read"));
+            assertThat(traces.getError(), is(nullValue()));
+            assertThat(traces.getTracesData(), is(notNullValue()));
         }
     }
 }
