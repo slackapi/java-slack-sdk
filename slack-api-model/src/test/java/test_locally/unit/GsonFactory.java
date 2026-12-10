@@ -3,11 +3,14 @@ package test_locally.unit;
 import com.google.gson.FieldNamingPolicy;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.slack.api.model.AppContext;
 import com.slack.api.model.Attachment;
 import com.slack.api.model.File;
 import com.slack.api.model.block.ContextBlockElement;
 import com.slack.api.model.block.ContextActionsBlockElement;
 import com.slack.api.model.block.LayoutBlock;
+import com.slack.api.model.block.composition.ActionCellFallback;
+import com.slack.api.model.block.composition.TableCell;
 import com.slack.api.model.block.composition.TextObject;
 import com.slack.api.model.block.element.BlockElement;
 import com.slack.api.model.block.element.RichTextElement;
@@ -39,13 +42,16 @@ public class GsonFactory {
                 .registerTypeAdapter(ContextActionsBlockElement.class, new GsonContextActionsBlockElementFactory(failOnUnknownProperties))
                 .registerTypeAdapter(TextObject.class, new GsonTextObjectFactory(failOnUnknownProperties))
                 .registerTypeAdapter(RichTextElement.class, new GsonRichTextElementFactory(failOnUnknownProperties))
+                .registerTypeAdapter(ActionCellFallback.class, new GsonActionCellFallbackFactory(failOnUnknownProperties))
+                .registerTypeAdapter(TableCell.class, new GsonTableCellFactory(failOnUnknownProperties))
                 .registerTypeAdapter(FunctionExecutedEvent.InputValue.class,
                         new GsonFunctionExecutedEventInputValueFactory(failOnUnknownProperties))
                 .registerTypeAdapter(Attachment.VideoHtml.class,
                         new GsonMessageAttachmentVideoHtmlFactory(failOnUnknownProperties))
                 .registerTypeAdapter(MessageChangedEvent.PreviousMessage.class,
                         new GsonMessageChangedEventPreviousMessageFactory(failOnUnknownProperties))
-                .registerTypeAdapter(ListRecord.Field.class, new GsonListRecordFieldFactory(failOnUnknownProperties));
+                .registerTypeAdapter(ListRecord.Field.class, new GsonListRecordFieldFactory(failOnUnknownProperties))
+                .registerTypeAdapter(AppContext.EntityValue.class, new GsonAppContextEntityValueFactory(failOnUnknownProperties));
 
         if (unknownPropertyDetection) {
             return builder.registerTypeAdapterFactory(new UnknownPropertyDetectionAdapterFactory()).create();
