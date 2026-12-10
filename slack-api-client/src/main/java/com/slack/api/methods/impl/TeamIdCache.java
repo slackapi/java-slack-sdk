@@ -44,8 +44,8 @@ public class TeamIdCache {
                 AuthTestResponse authTest = methodsImpl.parseJsonResponseAndRunListeners(null, null, response, AuthTestResponse.class);
                 if (authTest != null && authTest.isOk()) {
                     if (log.isDebugEnabled()) {
-                        log.debug("Created cache for an auth.test API call (token: {}, team_id: {})",
-                                token.substring(0, 16) + "...", authTest.getTeamId());
+                        log.debug("Created cache for an auth.test API call (token type: {}, team_id: {})",
+                                toTokenTypeHint(token), authTest.getTeamId());
                     }
                     // for org admin user's token, this value can be an enterprise_id
                     return authTest.getTeamId();
@@ -58,6 +58,33 @@ public class TeamIdCache {
             }
             return null;
         });
+    }
+
+    private static final List<String> KNOWN_TOKEN_TYPE_PREFIXES = Arrays.asList(
+            "xoxb-", "xoxp-", "xoxa-", "xoxs-", "xoxr-", "xapp-", "xoxe-"
+    );
+
+    private static final String ROTATED_TOKEN_PREFIX = "xoxe.";
+
+    /**
+     * Returns only a known Slack token type prefix (e.g., "xoxb-", "xapp-", "xoxe.xoxp-")
+     * so that no part of the secret is logged. Any other value results in "(unknown)".
+     */
+    static String toTokenTypeHint(String token) {
+        if (token != null) {
+            String rest = token;
+            String rotated = "";
+            if (token.startsWith(ROTATED_TOKEN_PREFIX)) {
+                rotated = ROTATED_TOKEN_PREFIX;
+                rest = token.substring(ROTATED_TOKEN_PREFIX.length());
+            }
+            for (String prefix : KNOWN_TOKEN_TYPE_PREFIXES) {
+                if (rest.startsWith(prefix)) {
+                    return rotated + prefix;
+                }
+            }
+        }
+        return "(unknown)";
     }
 
     private static String lookupOrResolve(String token, Function<String, String> compute) {
