@@ -439,6 +439,7 @@ public class MethodsRateLimits {
         setRateLimitTier(OAUTH_TOKEN, Tier4);
         setRateLimitTier(OAUTH_V2_ACCESS, Tier4);
         setRateLimitTier(OAUTH_V2_BEGIN_SHORT_TOKEN_ROTATION, Tier2);
+        setRateLimitTier(OAUTH_V2_COMPLETE_SHORT_TOKEN_ROTATION, Tier2);
         setRateLimitTier(OAUTH_V2_EXCHANGE, Tier3);
         setRateLimitTier(OAUTH_V2_USER_ACCESS, Tier4);
 

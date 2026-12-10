@@ -282,6 +282,7 @@
   "oauth.token": "Tier4",
   "oauth.v2.access": "Tier4",
   "oauth.v2.beginShortTokenRotation": "Tier2",
+  "oauth.v2.completeShortTokenRotation": "Tier2",
   "oauth.v2.exchange": "Tier3",
   "oauth.v2.user.access": "Tier4",
   "openid.connect.token": "Tier4",
