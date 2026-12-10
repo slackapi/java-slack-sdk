@@ -201,6 +201,10 @@ public class FieldValidationTest {
                 "getWarning",
                 "getResponseMetadata"
         );
+        verifyIfAllGettersReturnNonNull(parse("admin.conversations.unlinkObjects", AdminConversationsUnlinkObjectsResponse.class),
+                "getWarning",
+                "getResponseMetadata"
+        );
         verifyIfAllGettersReturnNonNull(parse("admin.conversations.ekm.listOriginalConnectedChannelInfo", AdminConversationsEkmListOriginalConnectedChannelInfoResponse.class),
                 "getWarning",
                 "getResponseMetadata"
