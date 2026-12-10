@@ -55,8 +55,7 @@ public class AppsUserConnectionRequestAuthRequest implements SlackApiRequest {
 
         /**
          * Whether this provider is currently connected or disconnected. Slack records this state for the user, so an
-         * omitted value would be indistinguishable from an explicit `false` and silently mark the user as disconnected.
-         * Required.
+         * omitted value is rejected with `invalid_arguments` instead of defaulting to `false`. Required.
          */
         private Boolean isConnected;
 
@@ -89,15 +88,12 @@ public class AppsUserConnectionRequestAuthRequest implements SlackApiRequest {
         private String disconnectUrl;
 
         /**
-         * Display name of the connected account, shown when `is_connected` is `true`. Slack keeps it for up to an hour
-         * to show your views and never saves it with a view, so send it every time you publish or update a view, and
-         * republish a Home tab to keep showing it. Maximum 75 characters.
+         * Display name of the connected account, shown when `is_connected` is `true`. Maximum 75 characters.
          */
         private PlainTextObject connectedIdentity;
 
         /**
-         * Additional context about the connection, such as an org, tenant, or workspace name. Kept the same way as
-         * `connected_identity`. Maximum 75 characters.
+         * Additional context about the connection, such as an org, tenant, or workspace name. Maximum 75 characters.
          */
         private PlainTextObject connectedContext;
 
