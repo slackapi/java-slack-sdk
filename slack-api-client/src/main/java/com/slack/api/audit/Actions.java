@@ -481,6 +481,13 @@ public class Actions {
         public static final String pref_salesforce_connect_requests_off = "pref.salesforce_connect_requests_off";
         public static final String mcp_slack_follow_thread_tool_called = "mcp_slack_follow_thread_tool_called";
         public static final String pref_slackbot_ai_all_conversations_instructions_changed = "pref.slackbot_ai_all_conversations_instructions_changed";
+        public static final String pref_canvas_export_google_docs_enabled = "pref.canvas_export_google_docs_enabled";
+        public static final String pref_canvas_export_microsoft_word_enabled = "pref.canvas_export_microsoft_word_enabled";
+        public static final String pref_default_group_channel_mode = "pref.default_group_channel_mode";
+        public static final String mcp_slack_update_developer_app_tool_called = "mcp_slack_update_developer_app_tool_called";
+        public static final String mcp_slack_create_salesforce_channel_tool_called = "mcp_slack_create_salesforce_channel_tool_called";
+        public static final String mcp_slack_search_salesforce_records_tool_called = "mcp_slack_search_salesforce_records_tool_called";
+        public static final String pref_mcp_link_user_trusted_hosts_enabled = "pref.mcp_link_user_trusted_hosts_enabled";
     }
 
     public static class User {
@@ -589,6 +596,15 @@ public class Actions {
         public static final String slack_ai_skill_set_removed_from_library = "slack_ai_skill_set_removed_from_library";
         public static final String user_passkeys_removed_sso_required = "user_passkeys_removed_sso_required";
         public static final String user_passkeys_removed_grid_migration = "user_passkeys_removed_grid_migration";
+        public static final String calendar_account_connected = "calendar_account_connected";
+        public static final String calendar_account_disconnected = "calendar_account_disconnected";
+        public static final String calendar_subscription_added = "calendar_subscription_added";
+        public static final String calendar_subscription_removed = "calendar_subscription_removed";
+        public static final String calendar_event_created = "calendar_event_created";
+        public static final String calendar_event_updated = "calendar_event_updated";
+        public static final String calendar_event_deleted = "calendar_event_deleted";
+        public static final String calendar_event_rsvp_updated = "calendar_event_rsvp_updated";
+        public static final String calendar_delegated_calendar_accessed = "calendar_delegated_calendar_accessed";
     }
 
     public static class File {
@@ -773,6 +789,12 @@ public class Actions {
         public static final String a2a_agent_credential_replaced = "a2a_agent_credential_replaced";
         public static final String a2a_agent_enabled = "a2a_agent_enabled";
         public static final String a2a_agent_disabled = "a2a_agent_disabled";
+        public static final String child_app_credentials_rotated = "child_app_credentials_rotated";
+        public static final String child_app_previous_credentials_revoked = "child_app_previous_credentials_revoked";
+        public static final String agent_dm_access_added = "agent_dm_access_added";
+        public static final String agent_dm_access_extended = "agent_dm_access_extended";
+        public static final String agent_dm_access_removed = "agent_dm_access_removed";
+        public static final String agent_dm_access_expired = "agent_dm_access_expired";
     }
 
     public static class Message {

@@ -8,6 +8,9 @@ import com.slack.api.model.block.*;
 import com.slack.api.model.block.composition.ActionCellFallback;
 import com.slack.api.model.block.composition.ActionCellObject;
 import com.slack.api.model.block.composition.ConfirmationDialogObject;
+import com.slack.api.model.block.composition.MarkdownTextObject;
+import com.slack.api.model.block.composition.OptionObject;
+import com.slack.api.model.block.composition.PlainTextObject;
 import com.slack.api.model.block.composition.RawNumberObject;
 import com.slack.api.model.block.composition.RawTextObject;
 import com.slack.api.model.block.composition.TableCell;
@@ -23,6 +26,8 @@ import java.util.Arrays;
 import static com.slack.api.model.block.Blocks.*;
 import static com.slack.api.model.block.composition.BlockCompositions.actionCell;
 import static com.slack.api.model.block.composition.BlockCompositions.asSectionFields;
+import static com.slack.api.model.block.composition.BlockCompositions.markdownText;
+import static com.slack.api.model.block.composition.BlockCompositions.option;
 import static com.slack.api.model.block.composition.BlockCompositions.plainText;
 import static com.slack.api.model.block.composition.BlockCompositions.rawNumber;
 import static com.slack.api.model.block.composition.BlockCompositions.rawText;
@@ -1053,6 +1058,10 @@ public class BlockKitTest {
                 "              \"text\": \"*this is plain_text text*\",\n" +
                 "              \"emoji\": true\n" +
                 "            },\n" +
+                "            \"description\": {\n" +
+                "              \"type\": \"plain_text\",\n" +
+                "              \"text\": \"this is a plain_text description\"\n" +
+                "            },\n" +
                 "            \"value\": \"value-0\"\n" +
                 "          },\n" +
                 "          {\n" +
@@ -1134,9 +1143,82 @@ public class BlockKitTest {
         CheckboxesElement checkboxes1 = (CheckboxesElement) input.getElement();
         assertThat(checkboxes1.getActionId(), is("input-action-id"));
 
+        OptionObject plainOption = checkboxes1.getOptions().get(0);
+        assertThat(plainOption.getDescriptionTextObject(), instanceOf(PlainTextObject.class));
+        assertThat(plainOption.getDescriptionTextObject().getType(), is("plain_text"));
+        assertThat(((PlainTextObject) plainOption.getDescriptionTextObject()).getText(), is("this is a plain_text description"));
+
         SectionBlock block = (SectionBlock) message.getBlocks().get(1);
         CheckboxesElement checkboxes2 = (CheckboxesElement) block.getAccessory();
         assertThat(checkboxes2.getActionId(), is("section-action-id"));
+
+        OptionObject mrkdwnOption = checkboxes2.getOptions().get(0);
+        assertThat(mrkdwnOption.getDescriptionTextObject(), instanceOf(MarkdownTextObject.class));
+        assertThat(mrkdwnOption.getDescriptionTextObject().getType(), is("mrkdwn"));
+        assertThat(((MarkdownTextObject) mrkdwnOption.getDescriptionTextObject()).getText(), is("*this is mrkdwn text*"));
+        assertThat(mrkdwnOption.getDescription().getText(), is("*this is mrkdwn text*"));
+    }
+
+    @Test
+    public void checkboxesOptionMarkdownDescription() {
+        SectionBlock section = section(s -> s
+                .text(plainText("Check out these charming checkboxes"))
+                .accessory(checkboxes(c -> c
+                        .actionId("this_is_an_action_id")
+                        .initialOptions(Arrays.asList(
+                                option(plainText("Checkbox 1"), "A1")
+                        ))
+                        .options(Arrays.asList(
+                                option(plainText("Checkbox 1"), "A1"),
+                                option(o -> o
+                                        .value("A2")
+                                        .text(plainText("Checkbox 2"))
+                                        .description(markdownText("*A description of option two*"))
+                                )
+                        ))
+                ))
+        );
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(section);
+        assertThat(output, containsString("\"description\":{\"type\":\"mrkdwn\",\"text\":\"*A description of option two*\"}"));
+
+        SectionBlock parsed = gson.fromJson(output, SectionBlock.class);
+        OptionObject option = ((CheckboxesElement) parsed.getAccessory()).getOptions().get(1);
+        assertThat(option.getDescriptionTextObject(), instanceOf(MarkdownTextObject.class));
+        assertThat(((MarkdownTextObject) option.getDescriptionTextObject()).getText(), is("*A description of option two*"));
+    }
+
+    @Test
+    public void optionObjectKeepsPlainTextDescriptionSignatures() throws NoSuchMethodException {
+        assertEquals(PlainTextObject.class, OptionObject.class.getMethod("getDescription").getReturnType());
+        OptionObject.class.getMethod("setDescription", PlainTextObject.class);
+        OptionObject.OptionObjectBuilder.class.getMethod("description", PlainTextObject.class);
+        OptionObject.class.getConstructor(com.slack.api.model.block.composition.TextObject.class, String.class, PlainTextObject.class, String.class);
+    }
+
+    @Test
+    public void checkboxesOptionPlainTextDescription() {
+        SectionBlock section = section(s -> s
+                .text(plainText("Check out these charming checkboxes"))
+                .accessory(checkboxes(c -> c
+                        .actionId("this_is_an_action_id")
+                        .options(Arrays.asList(
+                                option(o -> o
+                                        .value("A2")
+                                        .text(plainText("Checkbox 2"))
+                                        .description(plainText("A description of option two"))
+                                )
+                        ))
+                ))
+        );
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(section);
+        assertThat(output, containsString("\"description\":{\"type\":\"plain_text\",\"text\":\"A description of option two\"}"));
+
+        SectionBlock parsed = gson.fromJson(output, SectionBlock.class);
+        OptionObject option = ((CheckboxesElement) parsed.getAccessory()).getOptions().get(0);
+        assertThat(option.getDescriptionTextObject(), instanceOf(PlainTextObject.class));
+        assertThat(((PlainTextObject) option.getDescriptionTextObject()).getText(), is("A description of option two"));
     }
 
     @Test
@@ -2138,6 +2220,95 @@ public class BlockKitTest {
         assertThat(message.getBlocks().size(), is(1));
         RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
         assertThat(section.getElements().size(), is(10));
+    }
+
+    @Test
+    public void parseRichTextCanvas() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"canvas\",\n" +
+                "              \"file_id\": \"F123ABC456\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.Canvas canvas = (RichTextSectionElement.Canvas) section.getElements().get(0);
+        assertThat(canvas.getType(), is("canvas"));
+        assertThat(canvas.getFileId(), is("F123ABC456"));
+        assertThat(canvas.getHideTitle(), is(nullValue()));
+        assertThat(canvas.getIsSkillInvocation(), is(nullValue()));
+        assertThat(canvas.getLabel(), is(nullValue()));
+        assertThat(canvas.getSectionId(), is(nullValue()));
+        assertThat(canvas.getStyle(), is(nullValue()));
+        assertThat(canvas.getText(), is(nullValue()));
+        assertThat(canvas.getUrl(), is(nullValue()));
+    }
+
+    @Test
+    public void richTextCanvasBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.Canvas.builder()
+                                                .fileId("F123ABC456")
+                                                .hideTitle(true)
+                                                .isSkillInvocation(false)
+                                                .label("Project plan")
+                                                .sectionId("temp:C:ABC123")
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .text("Q4 roadmap")
+                                                .url("https://example.slack.com/docs/T123ABC456/F123ABC456")
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"hide_title\":true"));
+        assertThat(output, containsString("\"is_skill_invocation\":false"));
+        assertThat(output, containsString("\"section_id\":\"temp:C:ABC123\""));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.Canvas canvas = (RichTextSectionElement.Canvas) section.getElements().get(0);
+        assertThat(canvas.getFileId(), is("F123ABC456"));
+        assertThat(canvas.getHideTitle(), is(true));
+        assertThat(canvas.getIsSkillInvocation(), is(false));
+        assertThat(canvas.getLabel(), is("Project plan"));
+        assertThat(canvas.getSectionId(), is("temp:C:ABC123"));
+        assertThat(canvas.getStyle().isBold(), is(true));
+        assertThat(canvas.getStyle().isClientHighlight(), is(true));
+        assertThat(canvas.getStyle().isItalic(), is(false));
+        assertThat(canvas.getText(), is("Q4 roadmap"));
+        assertThat(canvas.getUrl(), is("https://example.slack.com/docs/T123ABC456/F123ABC456"));
+    }
+
+    @Test
+    public void richTextCanvasKeepsFileIdSignatures() throws NoSuchMethodException {
+        RichTextSectionElement.Canvas.class.getConstructor();
+        RichTextSectionElement.Canvas.class.getConstructor(String.class);
+        assertEquals(String.class, RichTextSectionElement.Canvas.class.getMethod("getFileId").getReturnType());
+        RichTextSectionElement.Canvas.class.getMethod("setFileId", String.class);
+        RichTextSectionElement.Canvas.CanvasBuilder.class.getMethod("fileId", String.class);
     }
 
     @Test
