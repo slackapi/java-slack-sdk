@@ -1,7 +1,6 @@
 package com.slack.api.methods.response.oauth;
 
 import com.slack.api.methods.SlackApiTextResponse;
-import com.slack.api.model.ErrorResponseMetadata;
 import lombok.Data;
 
 import java.util.List;
@@ -21,5 +20,4 @@ public class OAuthV2CompleteShortTokenRotationResponse implements SlackApiTextRe
     private transient Map<String, List<String>> httpResponseHeaders;
 
     private String token;
-    private ErrorResponseMetadata responseMetadata;
 }

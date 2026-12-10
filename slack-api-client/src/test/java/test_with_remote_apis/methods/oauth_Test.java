@@ -93,6 +93,17 @@ public class oauth_Test {
     }
 
     @Test
+    public void completeShortTokenRotation() throws IOException, SlackApiException {
+        OAuthV2CompleteShortTokenRotationResponse response = slack.methods().oauthV2CompleteShortTokenRotation(r -> r
+                .clientId("4123121235.9872358710")
+                .clientSecret("e1b9e11dfcd19c1982d5de12921e17e8c")
+                .token(userToken)
+                .newToken("xoxp-12345-67890-1928471-qemwiiwglagjacakvqbvbfkmvbsvsuzn"));
+        assertThat(response.getError(), is("invalid_client_id"));
+        assertThat(response.isOk(), is(false));
+    }
+
+    @Test
     public void accessV2Exchange() throws IOException, SlackApiException {
         OAuthV2ExchangeResponse response = slack.methods().oauthV2Exchange(r -> r
                 .token("xoxb-111")
@@ -121,18 +132,6 @@ public class oauth_Test {
                 .code("")
                 .codeVerifier("secret12345"));
         assertThat(response.getError(), is("invalid_code"));
-        assertThat(response.isOk(), is(false));
-    }
-
-    @Test
-    public void completeShortTokenRotation() throws IOException, SlackApiException {
-        // The example client_id from the docs is not the app this token was issued to
-        OAuthV2CompleteShortTokenRotationResponse response = slack.methods().oauthV2CompleteShortTokenRotation(r -> r
-                .clientId("4123121235.9872358710")
-                .clientSecret("e1b9e11dfcd19c1982d5de12921e17e8c")
-                .token(userToken)
-                .newToken("xoxp-12345-67890-1928471-qemwiiwglagjacakvqbvbfkmvbsvsuzn"));
-        assertThat(response.getError(), is("invalid_client_id"));
         assertThat(response.isOk(), is(false));
     }
 

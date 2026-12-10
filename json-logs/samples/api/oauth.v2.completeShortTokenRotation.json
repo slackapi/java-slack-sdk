@@ -1,13 +1,7 @@
 {
   "ok": false,
   "error": "",
+  "warning": "",
   "needed": "",
-  "provided": "",
-  "response_metadata": {
-    "messages": [
-      ""
-    ]
-  },
-  "token": "",
-  "warning": ""
+  "provided": ""
 }
