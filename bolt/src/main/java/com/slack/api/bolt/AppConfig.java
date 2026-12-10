@@ -35,6 +35,7 @@ public class AppConfig {
         private EnvVariableName() {
         }
 
+        public static final String SLACK_API_URL = "SLACK_API_URL";
         public static final String SLACK_BOT_TOKEN = "SLACK_BOT_TOKEN";
         public static final String SLACK_SIGNING_SECRET = "SLACK_SIGNING_SECRET";
         public static final String SLACK_VERIFICATION_TOKEN = "SLACK_VERIFICATION_TOKEN";
@@ -71,10 +72,18 @@ public class AppConfig {
 
     // We don't use SlackConfig.DEFAULT here to enable developers to customize the properties later on
     @Builder.Default
-    private transient Slack slack = Slack.getInstance(new SlackConfig(), buildSlackHttpClient());
+    private transient Slack slack = Slack.getInstance(buildSlackConfig(System.getenv(EnvVariableName.SLACK_API_URL)), buildSlackHttpClient());
 
     @Builder.Default
     private transient ExecutorServiceProvider executorServiceProvider = DaemonThreadExecutorServiceProvider.getInstance();
+
+    static SlackConfig buildSlackConfig(String slackApiUrl) {
+        SlackConfig config = new SlackConfig();
+        if (slackApiUrl != null && !slackApiUrl.isEmpty()) {
+            config.setMethodsEndpointUrlPrefix(slackApiUrl.endsWith("/") ? slackApiUrl : slackApiUrl + "/");
+        }
+        return config;
+    }
 
     private static SlackHttpClient buildSlackHttpClient() {
         Map<String, String> userAgentCustomInfo = new HashMap<>();

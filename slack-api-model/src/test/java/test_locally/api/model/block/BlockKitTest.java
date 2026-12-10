@@ -2,12 +2,20 @@ package test_locally.api.model.block;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
 import com.slack.api.model.Message;
 import com.slack.api.model.block.*;
+import com.slack.api.model.block.composition.ActionCellFallback;
+import com.slack.api.model.block.composition.ActionCellObject;
 import com.slack.api.model.block.composition.ConfirmationDialogObject;
 import com.slack.api.model.block.composition.MarkdownTextObject;
 import com.slack.api.model.block.composition.OptionObject;
 import com.slack.api.model.block.composition.PlainTextObject;
+import com.slack.api.model.block.composition.RawNumberObject;
+import com.slack.api.model.block.composition.RawTextObject;
+import com.slack.api.model.block.composition.TableCell;
+import com.slack.api.model.block.composition.UnknownActionCellFallback;
+import com.slack.api.model.block.composition.UnknownTableCell;
 import com.slack.api.model.block.element.*;
 import com.slack.api.model.view.View;
 import org.junit.Test;
@@ -16,10 +24,13 @@ import test_locally.unit.GsonFactory;
 import java.util.Arrays;
 
 import static com.slack.api.model.block.Blocks.*;
+import static com.slack.api.model.block.composition.BlockCompositions.actionCell;
 import static com.slack.api.model.block.composition.BlockCompositions.asSectionFields;
 import static com.slack.api.model.block.composition.BlockCompositions.markdownText;
 import static com.slack.api.model.block.composition.BlockCompositions.option;
 import static com.slack.api.model.block.composition.BlockCompositions.plainText;
+import static com.slack.api.model.block.composition.BlockCompositions.rawNumber;
+import static com.slack.api.model.block.composition.BlockCompositions.rawText;
 import static com.slack.api.model.block.element.BlockElements.checkboxes;
 import static com.slack.api.model.block.element.BlockElements.conversationsSelect;
 import static com.slack.api.model.view.Views.view;
@@ -2455,6 +2466,234 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseDataTableBlock() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"data_table\",\n" +
+                "      \"block_id\": \"bid\",\n" +
+                "      \"caption\": \"Quarterly results\",\n" +
+                "      \"page_size\": 10,\n" +
+                "      \"row_header_column_index\": 0,\n" +
+                "      \"rows\": [\n" +
+                "        [\n" +
+                "          { \"type\": \"raw_text\", \"text\": \"Team\" },\n" +
+                "          { \"type\": \"raw_text\", \"text\": \"Revenue\" },\n" +
+                "          { \"type\": \"raw_text\", \"text\": \"Action\" }\n" +
+                "        ],\n" +
+                "        [\n" +
+                "          {\n" +
+                "            \"type\": \"rich_text\",\n" +
+                "            \"elements\": [\n" +
+                "              {\n" +
+                "                \"type\": \"rich_text_section\",\n" +
+                "                \"elements\": [ { \"type\": \"text\", \"text\": \"Platform\" } ]\n" +
+                "              }\n" +
+                "            ]\n" +
+                "          },\n" +
+                "          { \"type\": \"raw_number\", \"value\": 1234.5, \"text\": \"$1,234.50\" },\n" +
+                "          {\n" +
+                "            \"type\": \"action_cell\",\n" +
+                "            \"element\": {\n" +
+                "              \"type\": \"button\",\n" +
+                "              \"text\": { \"type\": \"plain_text\", \"text\": \"Mark done\" },\n" +
+                "              \"action_id\": \"mark_done\",\n" +
+                "              \"value\": \"task_123\"\n" +
+                "            },\n" +
+                "            \"fallback\": { \"type\": \"raw_text\", \"text\": \"Open\" }\n" +
+                "          }\n" +
+                "        ]\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+
+        DataTableBlock block = (DataTableBlock) message.getBlocks().get(0);
+        assertThat(block.getType(), is("data_table"));
+        assertThat(block.getBlockId(), is("bid"));
+        assertThat(block.getCaption(), is("Quarterly results"));
+        assertThat(block.getPageSize(), is(10));
+        assertThat(block.getRowHeaderColumnIndex(), is(0));
+        assertThat(block.getRows().size(), is(2));
+
+        RawTextObject header = (RawTextObject) block.getRows().get(0).get(0);
+        assertThat(header.getType(), is("raw_text"));
+        assertThat(header.getText(), is("Team"));
+
+        TableCell richCell = block.getRows().get(1).get(0);
+        assertTrue(richCell instanceof RichTextBlock);
+        assertThat(richCell.getType(), is("rich_text"));
+
+        RawNumberObject numberCell = (RawNumberObject) block.getRows().get(1).get(1);
+        assertThat(numberCell.getType(), is("raw_number"));
+        assertThat(numberCell.getValue(), is(1234.5));
+        assertThat(numberCell.getText(), is("$1,234.50"));
+
+        ActionCellObject actionCell = (ActionCellObject) block.getRows().get(1).get(2);
+        assertThat(actionCell.getType(), is("action_cell"));
+        assertThat(actionCell.getElement().getActionId(), is("mark_done"));
+        assertThat(actionCell.getElement().getValue(), is("task_123"));
+        RawTextObject fallback = (RawTextObject) actionCell.getFallback();
+        assertThat(fallback.getText(), is("Open"));
+    }
+
+    @Test
+    public void buildDataTableBlock() {
+        DataTableBlock block = dataTable(t -> t
+                .blockId("bid")
+                .caption("Quarterly results")
+                .pageSize(10)
+                .rowHeaderColumnIndex(0)
+                .rows(Arrays.asList(
+                        Arrays.asList(
+                                rawText("Team"),
+                                rawText("Revenue"),
+                                rawText("Action")
+                        ),
+                        Arrays.asList(
+                                rawText("Platform"),
+                                rawNumber(1234.5, "$1,234.50"),
+                                actionCell(c -> c
+                                        .element(ButtonElement.builder()
+                                                .text(plainText("Mark done"))
+                                                .actionId("mark_done")
+                                                .value("task_123")
+                                                .build())
+                                        .fallback(rawText("Open")))
+                        )
+                )));
+        assertThat(block, is(notNullValue()));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String json = gson.toJson(block);
+        DataTableBlock restored = (DataTableBlock) gson.fromJson(json, LayoutBlock.class);
+        assertThat(restored.getType(), is("data_table"));
+        assertThat(restored.getCaption(), is("Quarterly results"));
+        assertThat(restored.getPageSize(), is(10));
+        assertThat(restored.getRows().size(), is(2));
+        RawNumberObject numberCell = (RawNumberObject) restored.getRows().get(1).get(1);
+        assertThat(numberCell.getValue(), is(1234.5));
+        ActionCellObject actionCell = (ActionCellObject) restored.getRows().get(1).get(2);
+        assertThat(actionCell.getElement().getActionId(), is("mark_done"));
+        assertThat(((RawTextObject) actionCell.getFallback()).getText(), is("Open"));
+    }
+
+    @Test
+    public void data_table_default_behavior_with_unknown_cell() {
+        String json = "{\n" +
+                "  \"type\": \"data_table\",\n" +
+                "  \"rows\": [\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Task\" },\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Owner\" }\n" +
+                "    ],\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Write docs\" },\n" +
+                "      { \"type\": \"unknown_cell_in_the_future\", \"user_id\": \"U123456\" }\n" +
+                "    ]\n" +
+                "  ]\n" +
+                "}";
+        Gson prodGson = GsonFactory.createSnakeCase(false, false);
+        DataTableBlock block = (DataTableBlock) prodGson.fromJson(json, LayoutBlock.class);
+        assertThat(block.getRows().get(1).size(), is(2));
+        TableCell cell = block.getRows().get(1).get(1);
+        assertTrue(cell instanceof UnknownTableCell);
+        assertThat(cell.getType(), is("unknown_cell_in_the_future"));
+    }
+
+    @Test
+    public void data_table_fail_on_unknown_cell() {
+        String json = "{\n" +
+                "  \"type\": \"data_table\",\n" +
+                "  \"rows\": [\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Task\" },\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Owner\" }\n" +
+                "    ],\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Write docs\" },\n" +
+                "      { \"type\": \"unknown_cell_in_the_future\", \"user_id\": \"U123456\" }\n" +
+                "    ]\n" +
+                "  ]\n" +
+                "}";
+        try {
+            GsonFactory.createSnakeCaseWithoutUnknownPropertyDetection(true)
+                    .fromJson(json, LayoutBlock.class);
+            fail("throwing JsonParseException is expected here");
+        } catch (JsonParseException e) {
+            assertThat(e.getMessage(), is("Unknown table cell type: unknown_cell_in_the_future"));
+        }
+    }
+
+    @Test
+    public void data_table_default_behavior_with_unknown_action_cell_fallback() {
+        String json = "{\n" +
+                "  \"type\": \"data_table\",\n" +
+                "  \"rows\": [\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Task\" },\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Action\" }\n" +
+                "    ],\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Write docs\" },\n" +
+                "      {\n" +
+                "        \"type\": \"action_cell\",\n" +
+                "        \"element\": { \"type\": \"button\", \"text\": { \"type\": \"plain_text\", \"text\": \"Mark done\" }, \"action_id\": \"mark_done\" },\n" +
+                "        \"fallback\": { \"type\": \"raw_number\", \"value\": 75, \"text\": \"75%\" }\n" +
+                "      }\n" +
+                "    ],\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Review docs\" },\n" +
+                "      {\n" +
+                "        \"type\": \"action_cell\",\n" +
+                "        \"element\": { \"type\": \"button\", \"text\": { \"type\": \"plain_text\", \"text\": \"Mark done\" }, \"action_id\": \"mark_done\" },\n" +
+                "        \"fallback\": { \"type\": \"unknown_fallback_in_the_future\", \"user_id\": \"U123456\" }\n" +
+                "      }\n" +
+                "    ]\n" +
+                "  ]\n" +
+                "}";
+        Gson prodGson = GsonFactory.createSnakeCase(false, false);
+        DataTableBlock block = (DataTableBlock) prodGson.fromJson(json, LayoutBlock.class);
+        RawNumberObject numberFallback = (RawNumberObject) ((ActionCellObject) block.getRows().get(1).get(1)).getFallback();
+        assertThat(numberFallback.getValue(), is(75.0));
+        assertThat(numberFallback.getText(), is("75%"));
+        ActionCellFallback unknownFallback = ((ActionCellObject) block.getRows().get(2).get(1)).getFallback();
+        assertTrue(unknownFallback instanceof UnknownActionCellFallback);
+        assertThat(unknownFallback.getType(), is("unknown_fallback_in_the_future"));
+    }
+
+    @Test
+    public void data_table_fail_on_unknown_action_cell_fallback() {
+        String json = "{\n" +
+                "  \"type\": \"data_table\",\n" +
+                "  \"rows\": [\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Task\" },\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Action\" }\n" +
+                "    ],\n" +
+                "    [\n" +
+                "      { \"type\": \"raw_text\", \"text\": \"Review docs\" },\n" +
+                "      {\n" +
+                "        \"type\": \"action_cell\",\n" +
+                "        \"element\": { \"type\": \"button\", \"text\": { \"type\": \"plain_text\", \"text\": \"Mark done\" }, \"action_id\": \"mark_done\" },\n" +
+                "        \"fallback\": { \"type\": \"unknown_fallback_in_the_future\", \"user_id\": \"U123456\" }\n" +
+                "      }\n" +
+                "    ]\n" +
+                "  ]\n" +
+                "}";
+        try {
+            GsonFactory.createSnakeCaseWithoutUnknownPropertyDetection(true)
+                    .fromJson(json, LayoutBlock.class);
+            fail("throwing JsonParseException is expected here");
+        } catch (JsonParseException e) {
+            assertThat(e.getMessage(), is("Unknown action cell fallback type: unknown_fallback_in_the_future"));
+        }
+    }
+
+    @Test
     public void parseTaskCardBlock() {
         String json = "{\n" +
                 "  \"blocks\": [\n" +
@@ -2528,6 +2767,151 @@ public class BlockKitTest {
         assertThat(taskCard.getTitle(), is("Processing data"));
         assertThat(taskCard.getStatus(), is("in_progress"));
         assertThat(taskCard.getSources().size(), is(1));
+    }
+
+    @Test
+    public void parsePlanBlock() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"plan\",\n" +
+                "      \"title\": \"Thinking completed\",\n" +
+                "      \"tasks\": [\n" +
+                "        {\n" +
+                "          \"task_id\": \"call_001\",\n" +
+                "          \"title\": \"Fetched user profile information\",\n" +
+                "          \"status\": \"in_progress\",\n" +
+                "          \"details\": {\n" +
+                "            \"type\": \"rich_text\",\n" +
+                "            \"block_id\": \"viMWO\",\n" +
+                "            \"elements\": [\n" +
+                "              {\n" +
+                "                \"type\": \"rich_text_section\",\n" +
+                "                \"elements\": [\n" +
+                "                  {\n" +
+                "                    \"type\": \"text\",\n" +
+                "                    \"text\": \"Searched database...\"\n" +
+                "                  }\n" +
+                "                ]\n" +
+                "              }\n" +
+                "            ]\n" +
+                "          },\n" +
+                "          \"output\": {\n" +
+                "            \"type\": \"rich_text\",\n" +
+                "            \"block_id\": \"viMWO\",\n" +
+                "            \"elements\": [\n" +
+                "              {\n" +
+                "                \"type\": \"rich_text_section\",\n" +
+                "                \"elements\": [\n" +
+                "                  {\n" +
+                "                    \"type\": \"text\",\n" +
+                "                    \"text\": \"Profile data loaded\"\n" +
+                "                  }\n" +
+                "                ]\n" +
+                "              }\n" +
+                "            ]\n" +
+                "          }\n" +
+                "        },\n" +
+                "        {\n" +
+                "          \"task_id\": \"call_002\",\n" +
+                "          \"title\": \"Checked user permissions\",\n" +
+                "          \"status\": \"in_progress\"\n" +
+                "        },\n" +
+                "        {\n" +
+                "          \"task_id\": \"call_003\",\n" +
+                "          \"title\": \"Generated comprehensive user report\",\n" +
+                "          \"status\": \"complete\",\n" +
+                "          \"output\": {\n" +
+                "            \"type\": \"rich_text\",\n" +
+                "            \"block_id\": \"crsk\",\n" +
+                "            \"elements\": [\n" +
+                "              {\n" +
+                "                \"type\": \"rich_text_section\",\n" +
+                "                \"elements\": [\n" +
+                "                  {\n" +
+                "                    \"type\": \"text\",\n" +
+                "                    \"text\": \"15 data points compiled\"\n" +
+                "                  }\n" +
+                "                ]\n" +
+                "              }\n" +
+                "            ]\n" +
+                "          }\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Gson gson = GsonFactory.createSnakeCase();
+        Message message = gson.fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+
+        PlanBlock plan = (PlanBlock) message.getBlocks().get(0);
+        assertThat(plan.getType(), is("plan"));
+        assertThat(plan.getTitle(), is("Thinking completed"));
+        assertThat(plan.getTasks().size(), is(3));
+
+        assertThat(plan.getTasks().get(0).getTaskId(), is("call_001"));
+        assertThat(plan.getTasks().get(0).getTitle(), is("Fetched user profile information"));
+        assertThat(plan.getTasks().get(0).getStatus(), is("in_progress"));
+        assertThat(plan.getTasks().get(0).getDetails().getBlockId(), is("viMWO"));
+        assertThat(plan.getTasks().get(0).getOutput().getBlockId(), is("viMWO"));
+
+        assertThat(plan.getTasks().get(1).getTaskId(), is("call_002"));
+        assertThat(plan.getTasks().get(1).getTitle(), is("Checked user permissions"));
+        assertThat(plan.getTasks().get(1).getStatus(), is("in_progress"));
+
+        assertThat(plan.getTasks().get(2).getTaskId(), is("call_003"));
+        assertThat(plan.getTasks().get(2).getTitle(), is("Generated comprehensive user report"));
+        assertThat(plan.getTasks().get(2).getStatus(), is("complete"));
+        assertThat(plan.getTasks().get(2).getOutput().getBlockId(), is("crsk"));
+    }
+
+    @Test
+    public void buildPlanBlock() {
+        PlanBlock plan = Blocks.plan(p -> p
+                .title("Thinking completed")
+                .tasks(Arrays.asList(
+                        Blocks.taskCard(t -> t
+                                .taskId("call_001")
+                                .title("Fetched user profile information")
+                                .status("in_progress")
+                                .details(Blocks.richText(r -> r
+                                        .blockId("viMWO")
+                                        .elements(Arrays.asList(RichTextSectionElement.builder()
+                                                .elements(Arrays.asList(RichTextSectionElement.Text.builder()
+                                                        .text("Searched database...")
+                                                        .build()))
+                                                .build()))))
+                                .output(Blocks.richText(r -> r
+                                        .blockId("viMWO")
+                                        .elements(Arrays.asList(RichTextSectionElement.builder()
+                                                .elements(Arrays.asList(RichTextSectionElement.Text.builder()
+                                                        .text("Profile data loaded")
+                                                        .build()))
+                                                .build()))))),
+                        Blocks.taskCard(t -> t
+                                .taskId("call_002")
+                                .title("Checked user permissions")
+                                .status("in_progress")),
+                        Blocks.taskCard(t -> t
+                                .taskId("call_003")
+                                .title("Generated comprehensive user report")
+                                .status("complete")
+                                .output(Blocks.richText(r -> r
+                                        .blockId("crsk")
+                                        .elements(Arrays.asList(RichTextSectionElement.builder()
+                                                .elements(Arrays.asList(RichTextSectionElement.Text.builder()
+                                                        .text("15 data points compiled")
+                                                        .build()))
+                                                .build()))))))));
+        assertThat(plan, is(notNullValue()));
+        assertThat(plan.getType(), is("plan"));
+        assertThat(plan.getTitle(), is("Thinking completed"));
+        assertThat(plan.getTasks().size(), is(3));
+        assertThat(plan.getTasks().get(0).getTaskId(), is("call_001"));
+        assertThat(plan.getTasks().get(1).getTaskId(), is("call_002"));
+        assertThat(plan.getTasks().get(2).getTaskId(), is("call_003"));
     }
 
     @Test
@@ -2613,5 +2997,157 @@ public class BlockKitTest {
         assertThat(json, is("{\"type\":\"auth_provider\",\"value\":\"acme\"," +
                 "\"name\":{\"type\":\"plain_text\",\"text\":\"Acme\"}," +
                 "\"is_connected\":false,\"auth_url\":\"https://acme.example.com/oauth\"}"));
+    }
+
+    @Test
+    public void parseTableBlock() {
+        // https://docs.slack.dev/reference/block-kit/blocks/table-block
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"table\",\n" +
+                "      \"column_settings\": [\n" +
+                "        {\n" +
+                "          \"is_wrapped\": true\n" +
+                "        },\n" +
+                "        {\n" +
+                "          \"align\": \"right\"\n" +
+                "        }\n" +
+                "      ],\n" +
+                "      \"rows\": [\n" +
+                "        [\n" +
+                "          {\n" +
+                "            \"type\": \"raw_text\",\n" +
+                "            \"text\": \"Header A\"\n" +
+                "          },\n" +
+                "          {\n" +
+                "            \"type\": \"raw_text\",\n" +
+                "            \"text\": \"Header B\"\n" +
+                "          }\n" +
+                "        ],\n" +
+                "        [\n" +
+                "          {\n" +
+                "            \"type\": \"raw_text\",\n" +
+                "            \"text\": \"Data 1A\"\n" +
+                "          },\n" +
+                "          {\n" +
+                "            \"type\": \"rich_text\",\n" +
+                "            \"elements\": [\n" +
+                "              {\n" +
+                "                \"type\": \"rich_text_section\",\n" +
+                "                \"elements\": [\n" +
+                "                  {\n" +
+                "                    \"text\": \"Data 1B\",\n" +
+                "                    \"type\": \"link\",\n" +
+                "                    \"url\": \"https://slack.com\"\n" +
+                "                  }\n" +
+                "                ]\n" +
+                "              }\n" +
+                "            ]\n" +
+                "          }\n" +
+                "        ],\n" +
+                "        [\n" +
+                "          {\n" +
+                "            \"type\": \"raw_text\",\n" +
+                "            \"text\": \"Data 2A\"\n" +
+                "          },\n" +
+                "          {\n" +
+                "            \"type\": \"rich_text\",\n" +
+                "            \"elements\": [\n" +
+                "              {\n" +
+                "                \"type\": \"rich_text_section\",\n" +
+                "                \"elements\": [\n" +
+                "                  {\n" +
+                "                    \"text\": \"Data 2B\",\n" +
+                "                    \"type\": \"link\",\n" +
+                "                    \"url\": \"https://slack.com\"\n" +
+                "                  }\n" +
+                "                ]\n" +
+                "              }\n" +
+                "            ]\n" +
+                "          }\n" +
+                "        ],\n" +
+                "        [\n" +
+                "          {\n" +
+                "            \"type\": \"raw_text\",\n" +
+                "            \"text\": \"Data 3A\"\n" +
+                "          },\n" +
+                "          {\n" +
+                "            \"type\": \"raw_number\",\n" +
+                "            \"value\": 400.5,\n" +
+                "            \"text\": \"$400.50\"\n" +
+                "          }\n" +
+                "        ]\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Gson gson = GsonFactory.createSnakeCase();
+        Message message = gson.fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+
+        TableBlock block = (TableBlock) message.getBlocks().get(0);
+        assertThat(block.getType(), is("table"));
+        assertThat(block.getColumnSettings().size(), is(2));
+        assertThat(block.getColumnSettings().get(0).getAlign(), is(nullValue()));
+        assertThat(block.getColumnSettings().get(0).getIsWrapped(), is(true));
+        assertThat(block.getColumnSettings().get(1).getAlign(), is("right"));
+        assertThat(block.getColumnSettings().get(1).getIsWrapped(), is(nullValue()));
+        assertThat(block.getRows().size(), is(4));
+
+        RawTextObject header = (RawTextObject) block.getRows().get(0).get(0);
+        assertThat(header.getType(), is("raw_text"));
+        assertThat(header.getText(), is("Header A"));
+
+        RichTextBlock richCell = (RichTextBlock) block.getRows().get(1).get(1);
+        assertThat(richCell.getType(), is("rich_text"));
+        RichTextSectionElement section = (RichTextSectionElement) richCell.getElements().get(0);
+        RichTextSectionElement.Link link = (RichTextSectionElement.Link) section.getElements().get(0);
+        assertThat(link.getText(), is("Data 1B"));
+        assertThat(link.getUrl(), is("https://slack.com"));
+
+        RawNumberObject numberCell = (RawNumberObject) block.getRows().get(3).get(1);
+        assertThat(numberCell.getType(), is("raw_number"));
+        assertThat(numberCell.getValue(), is(400.5));
+        assertThat(numberCell.getText(), is("$400.50"));
+
+        assertThat(
+                gson.toJsonTree(message.getBlocks()),
+                is(JsonParser.parseString(json).getAsJsonObject().get("blocks")));
+    }
+
+    @Test
+    public void buildTableBlock() {
+        TableBlock block = table(t -> t
+                .blockId("bid")
+                .columnSettings(Arrays.asList(
+                        TableBlock.ColumnSetting.builder().isWrapped(true).build(),
+                        TableBlock.ColumnSetting.builder().align("right").build()
+                ))
+                .rows(Arrays.asList(
+                        Arrays.asList(
+                                RawTextObject.builder().text("Item").build(),
+                                RawTextObject.builder().text("Cost").build()
+                        ),
+                        Arrays.asList(
+                                RawTextObject.builder().text("Rent").build(),
+                                RawNumberObject.builder().value(400.5).text("$400.50").build()
+                        )
+                )));
+        assertThat(block, is(notNullValue()));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String json = gson.toJson(block);
+        assertThat(json, is("{\"type\":\"table\"," +
+                "\"rows\":[" +
+                "[{\"type\":\"raw_text\",\"text\":\"Item\"},{\"type\":\"raw_text\",\"text\":\"Cost\"}]," +
+                "[{\"type\":\"raw_text\",\"text\":\"Rent\"},{\"type\":\"raw_number\",\"value\":400.5,\"text\":\"$400.50\"}]" +
+                "]," +
+                "\"column_settings\":[{\"is_wrapped\":true},{\"align\":\"right\"}]," +
+                "\"block_id\":\"bid\"}"));
+
+        TableBlock restored = (TableBlock) gson.fromJson(json, LayoutBlock.class);
+        assertThat(restored, is(block));
     }
 }

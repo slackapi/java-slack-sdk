@@ -51,6 +51,8 @@ public class GsonLayoutBlockFactory implements JsonDeserializer<LayoutBlock>, Js
                 return ContextActionsBlock.class;
             case ContextBlock.TYPE:
                 return ContextBlock.class;
+            case DataTableBlock.TYPE:
+                return DataTableBlock.class;
             case DividerBlock.TYPE:
                 return DividerBlock.class;
             case FileBlock.TYPE:
@@ -63,12 +65,16 @@ public class GsonLayoutBlockFactory implements JsonDeserializer<LayoutBlock>, Js
                 return InputBlock.class;
             case MarkdownBlock.TYPE:
                 return MarkdownBlock.class;
+            case PlanBlock.TYPE:
+                return PlanBlock.class;
             case RichTextBlock.TYPE:
                 return RichTextBlock.class;
             case SectionBlock.TYPE:
                 return SectionBlock.class;
             case ShareShortcutBlock.TYPE:
                 return ShareShortcutBlock.class;
+            case TableBlock.TYPE:
+                return TableBlock.class;
             case TaskCardBlock.TYPE:
                 return TaskCardBlock.class;
             case VideoBlock.TYPE:

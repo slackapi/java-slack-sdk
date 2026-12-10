@@ -159,6 +159,24 @@ public class Blocks {
         return configurator.configure(ContainerBlock.builder()).build();
     }
 
+    // DataTableBlock
+
+    public static DataTableBlock dataTable(ModelConfigurator<DataTableBlock.DataTableBlockBuilder> configurator) {
+        return configurator.configure(DataTableBlock.builder()).build();
+    }
+
+    // PlanBlock
+
+    public static PlanBlock plan(ModelConfigurator<PlanBlock.PlanBlockBuilder> configurator) {
+        return configurator.configure(PlanBlock.builder()).build();
+    }
+
+    // TableBlock
+
+    public static TableBlock table(ModelConfigurator<TableBlock.TableBlockBuilder> configurator) {
+        return configurator.configure(TableBlock.builder()).build();
+    }
+
     // TaskCardBlock
 
     public static TaskCardBlock taskCard(ModelConfigurator<TaskCardBlock.TaskCardBlockBuilder> configurator) {
