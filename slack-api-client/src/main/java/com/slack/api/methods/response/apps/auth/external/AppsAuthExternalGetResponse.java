@@ -1,6 +1,7 @@
 package com.slack.api.methods.response.apps.auth.external;
 
 import com.slack.api.methods.SlackApiTextResponse;
+import com.slack.api.model.ErrorResponseMetadata;
 import lombok.Data;
 
 import java.util.List;
@@ -17,4 +18,5 @@ public class AppsAuthExternalGetResponse implements SlackApiTextResponse {
     private transient Map<String, List<String>> httpResponseHeaders;
 
     private String externalToken;
+    private ErrorResponseMetadata responseMetadata;
 }
