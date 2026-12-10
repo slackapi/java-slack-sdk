@@ -18,7 +18,17 @@
             {
               "key": "",
               "value": {
-                "stringValue": ""
+                "stringValue": "",
+                "boolValue": false,
+                "intValue": "",
+                "doubleValue": 12.3,
+                "arrayValue": {
+                  "values": [
+                    {
+                      "stringValue": ""
+                    }
+                  ]
+                }
               }
             }
           ]
@@ -42,7 +52,17 @@
                   {
                     "key": "",
                     "value": {
-                      "stringValue": ""
+                      "stringValue": "",
+                      "boolValue": false,
+                      "intValue": "",
+                      "doubleValue": 12.3,
+                      "arrayValue": {
+                        "values": [
+                          {
+                            "stringValue": ""
+                          }
+                        ]
+                      }
                     }
                   }
                 ],
