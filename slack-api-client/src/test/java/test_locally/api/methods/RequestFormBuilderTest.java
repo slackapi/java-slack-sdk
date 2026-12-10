@@ -2,6 +2,7 @@ package test_locally.api.methods;
 
 import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
+import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
@@ -82,6 +83,22 @@ import static org.junit.Assert.assertTrue;
 public class RequestFormBuilderTest {
 
     private static final Gson GSON = GsonFactory.createSnakeCase();
+
+    @Test
+    public void adminConversationsCreateForObjects() {
+        FormBody form = RequestFormBuilder.toForm(AdminConversationsCreateForObjectsRequest.builder()
+                .objectId("0019000000DmehKAAR")
+                .salesforceOrgId("00DGC00000024hsuWY")
+                .inviteObjectTeam(true)
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("object_id"));
+        assertThat(form.value(0), is("0019000000DmehKAAR"));
+        assertThat(form.name(1), is("salesforce_org_id"));
+        assertThat(form.value(1), is("00DGC00000024hsuWY"));
+        assertThat(form.name(2), is("invite_object_team"));
+        assertThat(form.value(2), is("1"));
+    }
 
     @Test
     public void agentsConversationsSetPropertiesPrStatus() {

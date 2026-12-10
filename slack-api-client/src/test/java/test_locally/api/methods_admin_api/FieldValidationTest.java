@@ -157,6 +157,10 @@ public class FieldValidationTest {
                 "getWarning",
                 "getResponseMetadata"
         );
+        verifyIfAllGettersReturnNonNull(parse("admin.conversations.createForObjects", AdminConversationsCreateForObjectsResponse.class),
+                "getWarning",
+                "getResponseMetadata"
+        );
         verifyIfAllGettersReturnNonNull(parse("admin.conversations.delete", AdminConversationsDeleteResponse.class),
                 "getWarning",
                 "getResponseMetadata"
