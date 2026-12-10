@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
+import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
@@ -114,6 +115,19 @@ public class RequestFormBuilderTest {
         assertThat(form.value(1), is("0019000000DmehKAAR"));
         assertThat(form.name(2), is("salesforce_org_id"));
         assertThat(form.value(2), is("00DGC00000024hsuWY"));
+    }
+
+    @Test
+    public void adminConversationsUnlinkObjects() {
+        FormBody form = RequestFormBuilder.toForm(AdminConversationsUnlinkObjectsRequest.builder()
+                .channel("C0123456789")
+                .newName("example-unlinked")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("channel"));
+        assertThat(form.value(0), is("C0123456789"));
+        assertThat(form.name(1), is("new_name"));
+        assertThat(form.value(1), is("example-unlinked"));
     }
 
     @Test
