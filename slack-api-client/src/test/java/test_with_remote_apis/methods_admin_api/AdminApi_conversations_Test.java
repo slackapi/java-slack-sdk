@@ -474,7 +474,6 @@ public class AdminApi_conversations_Test {
     public void createForObjects() throws Exception {
         if (orgAdminUserToken != null) {
             AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);
-            // The object and org IDs are the examples from the docs, so no record is found
             AdminConversationsCreateForObjectsResponse creation = orgAdminClient.adminConversationsCreateForObjects(r -> r
                     .objectId("0019000000DmehKAAR")
                     .salesforceOrgId("00DGC00000024hsuWY")
