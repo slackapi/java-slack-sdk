@@ -1,18 +1,53 @@
 package test_locally.api.methods;
 
+import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
+import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
+import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
+import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
+import com.slack.api.methods.request.assistant.search.AssistantSearchContextRequest;
+import com.slack.api.methods.request.bookmarks.BookmarksListRequest;
 import com.slack.api.methods.request.calls.CallsAddRequest;
+import com.slack.api.methods.request.chat.ChatAppendStreamRequest;
 import com.slack.api.methods.request.chat.ChatPostMessageRequest;
+import com.slack.api.methods.request.chat.ChatStartStreamRequest;
+import com.slack.api.methods.request.chat.ChatStopStreamRequest;
 import com.slack.api.methods.request.chat.ChatUnfurlRequest;
+import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
+import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
+import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
+import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsUpdateRequest;
+import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsAddRequest;
+import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsRemoveRequest;
+import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.team.TeamInfoRequest;
+import com.slack.api.methods.request.todos.TodosCreateRequest;
+import com.slack.api.methods.request.todos.TodosListRequest;
+import com.slack.api.methods.request.todos.TodosUpdateRequest;
+import com.slack.api.methods.request.users.profile.UsersProfileSetRequest;
 import com.slack.api.model.Attachment;
 import com.slack.api.model.CallParticipant;
+import com.slack.api.model.EntityComment;
+import com.slack.api.model.EntityMetadata;
+import com.slack.api.model.Message;
+import com.slack.api.model.block.DividerBlock;
 import com.slack.api.model.block.LayoutBlock;
+import com.slack.api.model.block.RichTextBlock;
+import com.slack.api.model.block.SectionBlock;
 import com.slack.api.model.block.composition.OptionObject;
 import com.slack.api.model.block.composition.PlainTextObject;
+import com.slack.api.model.block.composition.SlackIconObject;
 import com.slack.api.model.block.element.OverflowMenuElement;
+import com.slack.api.model.block.element.RichTextSectionElement;
+import com.slack.api.model.block.element.UrlSourceElement;
+import com.slack.api.model.chunk.BlocksChunk;
+import com.slack.api.model.chunk.Chunk;
+import com.slack.api.model.chunk.MarkdownTextChunk;
+import com.slack.api.model.chunk.PlanUpdateChunk;
+import com.slack.api.model.chunk.TaskUpdateChunk;
+import com.slack.api.util.json.GsonFactory;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,16 +55,170 @@ import lombok.NoArgsConstructor;
 import okhttp3.FormBody;
 import org.junit.Test;
 
+import java.beans.Introspector;
+import java.io.File;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
+import java.lang.reflect.WildcardType;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.junit.Assert.assertTrue;
 
 public class RequestFormBuilderTest {
+
+    private static final Gson GSON = GsonFactory.createSnakeCase();
+
+    @Test
+    public void agentsConversationsSetPropertiesPrStatus() {
+        for (String prStatus : Arrays.asList("open", "")) {
+            FormBody form = RequestFormBuilder.toForm(AgentsConversationsSetPropertiesRequest.builder()
+                    .codeChannel(AgentsConversationsSetPropertiesRequest.CodeChannel.builder()
+                            .prStatus(prStatus)
+                            .build())
+                    .build()).build();
+            assertThat(form.size(), is(1));
+            assertThat(form.name(0), is("code_channel"));
+            assertThat(form.value(0), is("{\"pr_status\":\"" + prStatus + "\"}"));
+        }
+    }
+
+    @Test
+    public void agentsConversationsSetViewFileIdAndListId() {
+        FormBody html = RequestFormBuilder.toForm(AgentsConversationsSetViewRequest.builder()
+                .viewKey("reports/coverage.html")
+                .fileId("F1234567890")
+                .build()).build();
+        assertThat(html.size(), is(2));
+        assertThat(html.name(1), is("file_id"));
+        assertThat(html.value(1), is("F1234567890"));
+
+        FormBody list = RequestFormBuilder.toForm(AgentsConversationsSetViewRequest.builder()
+                .type("list")
+                .listId("F1234567890")
+                .build()).build();
+        assertThat(list.size(), is(2));
+        assertThat(list.name(1), is("list_id"));
+        assertThat(list.value(1), is("F1234567890"));
+    }
+
+    @Test
+    public void bookmarksListIncludeFolders() {
+        FormBody omitted = RequestFormBuilder.toForm(BookmarksListRequest.builder().build()).build();
+        assertThat(omitted.size(), is(0));
+
+        for (Boolean include : Arrays.asList(true, false)) {
+            FormBody form = RequestFormBuilder.toForm(BookmarksListRequest.builder()
+                    .includeFolders(include).build()).build();
+            assertThat(form.size(), is(1));
+            assertThat(form.name(0), is("include_folders"));
+            assertThat(form.value(0), is(include ? "1" : "0"));
+        }
+    }
+
+    @Test
+    public void chatAppendStreamChunks() {
+        FormBody form = RequestFormBuilder.toForm(ChatAppendStreamRequest.builder()
+                .channel("C0123456789")
+                .ts("1721609600.123456")
+                .chunks(Arrays.asList(PlanUpdateChunk.builder()
+                        .title("The new and improved plan")
+                        .build()))
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("chunks"));
+        assertThat(form.value(2), is("[{\"type\":\"plan_update\",\"title\":\"The new and improved plan\"}]"));
+    }
+
+    @Test
+    public void chatStartStreamChunks() {
+        FormBody form = RequestFormBuilder.toForm(ChatStartStreamRequest.builder()
+                .channel("C0123456789")
+                .threadTs("1721609600.123456")
+                .chunks(Arrays.asList(
+                        MarkdownTextChunk.builder()
+                                .text("We love Sandra")
+                                .build(),
+                        TaskUpdateChunk.builder()
+                                .id("unique_task_id")
+                                .title("Remind Sandra how amazing she is")
+                                .hideTitle(false)
+                                .icon(SlackIconObject.builder().name("star").build())
+                                .status("pending")
+                                .details("wow such good details")
+                                .output("amazing output here")
+                                .sources(Arrays.asList(UrlSourceElement.builder()
+                                        .text("Example.com")
+                                        .url("https://example.com")
+                                        .build()))
+                                .build(),
+                        PlanUpdateChunk.builder()
+                                .title("The new and improved plan")
+                                .build(),
+                        BlocksChunk.builder()
+                                .blocks(Arrays.asList(SectionBlock.builder()
+                                        .text(PlainTextObject.builder().text("The plan outline").build())
+                                        .build()))
+                                .build()))
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("chunks"));
+        assertThat(form.value(2), is("["
+                + "{\"type\":\"markdown_text\",\"text\":\"We love Sandra\"},"
+                + "{\"type\":\"task_update\",\"id\":\"unique_task_id\",\"title\":\"Remind Sandra how amazing she is\","
+                + "\"hide_title\":false,\"icon\":{\"type\":\"icon\",\"name\":\"star\"},\"status\":\"pending\","
+                + "\"details\":\"wow such good details\",\"output\":\"amazing output here\","
+                + "\"sources\":[{\"type\":\"url\",\"url\":\"https://example.com\",\"text\":\"Example.com\"}]},"
+                + "{\"type\":\"plan_update\",\"title\":\"The new and improved plan\"},"
+                + "{\"type\":\"blocks\",\"blocks\":[{\"type\":\"section\",\"text\":{\"type\":\"plain_text\",\"text\":\"The plan outline\"}}]}"
+                + "]"));
+    }
+
+    @Test
+    public void chatStartStreamTaskDisplayMode() {
+        FormBody omitted = RequestFormBuilder.toForm(ChatStartStreamRequest.builder()
+                .channel("C0123456789")
+                .threadTs("1721609600.123456")
+                .build()).build();
+        assertThat(omitted.size(), is(2));
+
+        FormBody form = RequestFormBuilder.toForm(ChatStartStreamRequest.builder()
+                .channel("C0123456789")
+                .threadTs("1721609600.123456")
+                .taskDisplayMode("plan")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("task_display_mode"));
+        assertThat(form.value(2), is("plan"));
+    }
+
+    @Test
+    public void chatStopStreamChunks() {
+        FormBody form = RequestFormBuilder.toForm(ChatStopStreamRequest.builder()
+                .channel("C0123456789")
+                .ts("1721609600.123456")
+                .chunks(Arrays.asList(TaskUpdateChunk.builder()
+                        .id("unique_task_id")
+                        .status("complete")
+                        .build()))
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("chunks"));
+        assertThat(form.value(2), is("[{\"type\":\"task_update\",\"id\":\"unique_task_id\",\"status\":\"complete\"}]"));
+    }
 
     @Test
     public void teamInfoSlackbotAvailability() {
@@ -43,6 +232,306 @@ public class RequestFormBuilderTest {
             assertThat(form.name(0), is("include_slackbot_availability"));
             assertThat(form.value(0), is(include ? "1" : "0"));
         }
+    }
+
+    @Test
+    public void todosCreateFreeTextAndMessage() {
+        FormBody freeText = RequestFormBuilder.toForm(TodosCreateRequest.builder()
+                .title("Book travel for the offsite")
+                .dateDue(4294967295L).build()).build();
+        assertThat(freeText.size(), is(2));
+        assertThat(freeText.name(0), is("title"));
+        assertThat(freeText.value(0), is("Book travel for the offsite"));
+        assertThat(freeText.name(1), is("date_due"));
+        assertThat(freeText.value(1), is("4294967295"));
+
+        FormBody message = RequestFormBuilder.toForm(TodosCreateRequest.builder()
+                .channelId("C0123456789")
+                .messageTs("1752969600.000200").build()).build();
+        assertThat(message.size(), is(2));
+        assertThat(message.name(0), is("channel_id"));
+        assertThat(message.value(0), is("C0123456789"));
+        assertThat(message.name(1), is("message_ts"));
+        assertThat(message.value(1), is("1752969600.000200"));
+    }
+
+    @Test
+    public void todosListOptions() {
+        FormBody form = RequestFormBuilder.toForm(TodosListRequest.builder()
+                .status("all")
+                .sortBy("date_created")
+                .sortDirection("desc")
+                .limit(50)
+                .cursor("dXNlcjpVMDYxTkZUVDI=").build()).build();
+        assertThat(form.size(), is(5));
+        assertThat(form.name(0), is("status"));
+        assertThat(form.value(0), is("all"));
+        assertThat(form.name(1), is("sort_by"));
+        assertThat(form.value(1), is("date_created"));
+        assertThat(form.name(2), is("sort_direction"));
+        assertThat(form.value(2), is("desc"));
+        assertThat(form.name(3), is("limit"));
+        assertThat(form.value(3), is("50"));
+        assertThat(form.name(4), is("cursor"));
+        assertThat(form.value(4), is("dXNlcjpVMDYxTkZUVDI="));
+    }
+
+    @Test
+    public void todosUpdateOptions() {
+        FormBody cleared = RequestFormBuilder.toForm(TodosUpdateRequest.builder()
+                .todoId("bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo")
+                .dateDue(0L).build()).build();
+        assertThat(cleared.size(), is(2));
+        assertThat(cleared.name(0), is("todo_id"));
+        assertThat(cleared.value(0), is("bWVzc2FnZTpDMDEyMzQ1Njc4OToxNzUyODk5OTk5LjAwMDEwMDo"));
+        assertThat(cleared.name(1), is("date_due"));
+        assertThat(cleared.value(1), is("0"));
+
+        FormBody snoozed = RequestFormBuilder.toForm(TodosUpdateRequest.builder()
+                .todoId("bWFudWFsOlRkMDlBQkNERUY")
+                .status("snoozed")
+                .title("Book travel for the offsite")
+                .dateSnoozedUntil(4294967295L).build()).build();
+        assertThat(snoozed.size(), is(4));
+        assertThat(snoozed.name(0), is("todo_id"));
+        assertThat(snoozed.value(0), is("bWFudWFsOlRkMDlBQkNERUY"));
+        assertThat(snoozed.name(1), is("status"));
+        assertThat(snoozed.value(1), is("snoozed"));
+        assertThat(snoozed.name(2), is("title"));
+        assertThat(snoozed.value(2), is("Book travel for the offsite"));
+        assertThat(snoozed.name(3), is("date_snoozed_until"));
+        assertThat(snoozed.value(3), is("4294967295"));
+    }
+
+    @Test
+    public void testChatPostMessageFieldsAreSerializedOnce() {
+        FormBody form = RequestFormBuilder.toForm(ChatPostMessageRequest.builder()
+                .channel("C1234567890")
+                .text("A threaded reply")
+                .threadTs("1234567890.123456")
+                .parse("none")
+                .metadataAsString("{\"event_type\":\"test\",\"event_payload\":{}}")
+                .blocksAsString("[]")
+                .attachmentsAsString("[]")
+                .username("Test bot")
+                .asUser(false)
+                .iconUrl("https://example.com/icon.png")
+                .iconEmoji(":wave:")
+                .build()).build();
+
+        List<String> fieldNames = new ArrayList<>();
+        for (int i = 0; i < form.size(); i++) {
+            fieldNames.add(form.name(i));
+        }
+        assertThat(fieldNames, containsInAnyOrder(
+                "channel", "thread_ts", "text", "parse", "link_names", "mrkdwn", "metadata",
+                "blocks", "attachments", "unfurl_links", "unfurl_media", "username", "as_user",
+                "icon_url", "icon_emoji", "reply_broadcast"));
+        assertThat(form.value(fieldNames.indexOf("thread_ts")), is("1234567890.123456"));
+    }
+
+    @Test
+    public void testAllFormsSerializeFieldNamesOnce() throws ReflectiveOperationException {
+        int checked = 0;
+        Method[] methods = RequestFormBuilder.class.getDeclaredMethods();
+        Arrays.sort(methods, Comparator.comparing(Method::toString));
+        for (Method method : methods) {
+            if (!method.getName().equals("toForm")) {
+                continue;
+            }
+            checked++;
+            assertUniqueFormFields(method, "all fields", Collections.emptySet());
+
+            // JSON strings take precedence over objects, so an all-fields request skips those object paths.
+            Set<String> jsonFields = new HashSet<>();
+            for (Field field : method.getParameterTypes()[0].getDeclaredFields()) {
+                if (isJsonString(field)) {
+                    jsonFields.add(field.getName());
+                }
+            }
+            if (!jsonFields.isEmpty()) {
+                assertUniqueFormFields(method, "structured inputs", jsonFields);
+            }
+
+            if (method.getParameterTypes()[0] == ChatPostMessageRequest.class) {
+                // Legacy metadata takes precedence over both event-and-entity representations.
+                assertUniqueFormFields(method, "event and entity JSON", new HashSet<>(Arrays.asList(
+                        "metadataAsString", "metadata")));
+                Set<String> omitted = new HashSet<>(jsonFields);
+                omitted.add("metadata");
+                assertUniqueFormFields(method, "event and entity object", omitted);
+            }
+            if (method.getParameterTypes()[0] == UsersProfileSetRequest.class) {
+                assertUniqueFormFields(method, "single profile field", Collections.singleton("profile"));
+            }
+            for (Field field : method.getParameterTypes()[0].getDeclaredFields()) {
+                if (field.getName().equals("documentContent")) {
+                    assertUniqueFormFields(method, "markdown", Collections.singleton("documentContent"));
+                }
+            }
+        }
+        assertTrue("No toForm methods found", checked > 0);
+    }
+
+    @Test
+    public void adminSlackbotSkillsPublishSkillIds() {
+        FormBody form = RequestFormBuilder.toForm(AdminSlackbotSkillsPublishRequest.builder()
+                .skillIds(Arrays.asList("F0123ABCD", "F0456EFGH")).build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("skill_ids"));
+        assertThat(form.value(0), is("F0123ABCD,F0456EFGH"));
+    }
+
+    @Test
+    public void slackbotSkillSetsItemsSkillIds() {
+        FormBody addition = RequestFormBuilder.toForm(SlackbotSkillSetsItemsAddRequest.builder()
+                .skillSetId("F0789IJKL")
+                .skillIds(Arrays.asList("F0123ABCD", "F0456EFGH")).build()).build();
+        assertThat(addition.size(), is(2));
+        assertThat(addition.name(0), is("skill_set_id"));
+        assertThat(addition.value(0), is("F0789IJKL"));
+        assertThat(addition.name(1), is("skill_ids"));
+        assertThat(addition.value(1), is("F0123ABCD,F0456EFGH"));
+
+        FormBody removal = RequestFormBuilder.toForm(SlackbotSkillSetsItemsRemoveRequest.builder()
+                .skillSetId("F0789IJKL")
+                .skillIds(Collections.singletonList("F0123ABCD")).build()).build();
+        assertThat(removal.size(), is(2));
+        assertThat(removal.name(1), is("skill_ids"));
+        assertThat(removal.value(1), is("F0123ABCD"));
+    }
+
+    @Test
+    public void slackbotSkillSetsUpdateDescription() {
+        FormBody omitted = RequestFormBuilder.toForm(SlackbotSkillSetsUpdateRequest.builder()
+                .skillSetId("F0789IJKL").build()).build();
+        assertThat(omitted.size(), is(1));
+        assertThat(omitted.name(0), is("skill_set_id"));
+
+        FormBody cleared = RequestFormBuilder.toForm(SlackbotSkillSetsUpdateRequest.builder()
+                .skillSetId("F0789IJKL").description("").build()).build();
+        assertThat(cleared.size(), is(2));
+        assertThat(cleared.name(1), is("description"));
+        assertThat(cleared.value(1), is(""));
+    }
+
+    @Test
+    public void slackbotSkillsUpdateMcpServers() {
+        FormBody omitted = RequestFormBuilder.toForm(SlackbotSkillsUpdateRequest.builder()
+                .skillId("F0123ABCD").build()).build();
+        assertThat(omitted.size(), is(1));
+        assertThat(omitted.name(0), is("skill_id"));
+
+        FormBody cleared = RequestFormBuilder.toForm(SlackbotSkillsUpdateRequest.builder()
+                .skillId("F0123ABCD").mcpServers(Collections.emptyList()).build()).build();
+        assertThat(cleared.size(), is(2));
+        assertThat(cleared.name(1), is("mcp_servers"));
+        assertThat(cleared.value(1), is("[]"));
+
+        FormBody declared = RequestFormBuilder.toForm(SlackbotSkillsUpdateRequest.builder()
+                .skillId("F0123ABCD")
+                .mcpServers(Arrays.asList(SlackbotSkillsUpdateRequest.McpServer.builder()
+                        .serviceType("app")
+                        .appId("A0123ABCD")
+                        .serverId("Amcp0456EFGH")
+                        .build()))
+                .build()).build();
+        assertThat(declared.name(1), is("mcp_servers"));
+        assertThat(declared.value(1), is("[{\"service_type\":\"app\",\"app_id\":\"A0123ABCD\",\"server_id\":\"Amcp0456EFGH\"}]"));
+    }
+
+    @Test
+    public void entityAcknowledgeCommentActionComment() {
+        FormBody form = RequestFormBuilder.toForm(EntityAcknowledgeCommentActionRequest.builder()
+                .triggerId("1234567890123.1234567890123.abcdef01234567890abcdef012345689")
+                .comment(EntityComment.builder()
+                        .id("comment-identifier-002")
+                        .sender(EntityMetadata.EntityPayload.User.builder().userId("U123456789").build())
+                        .timestamp(1741164358)
+                        .comment(EntityComment.Content.builder().value("Plain text comment").format("markdown").build())
+                        .build())
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("trigger_id"));
+        assertThat(form.name(1), is("comment"));
+        assertThat(form.value(1), is("{\"comment\":{\"format\":\"markdown\",\"value\":\"Plain text comment\"},"
+                + "\"id\":\"comment-identifier-002\","
+                + "\"sender\":{\"user_id\":\"U123456789\"},"
+                + "\"timestamp\":1741164358}"));
+    }
+
+    @Test
+    public void entityAcknowledgeCommentActionError() {
+        FormBody form = RequestFormBuilder.toForm(EntityAcknowledgeCommentActionRequest.builder()
+                .triggerId("1234567890123.1234567890123.abcdef01234567890abcdef012345689")
+                .error("The comment could not be saved")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("error"));
+        assertThat(form.value(1), is("The comment could not be saved"));
+    }
+
+    @Test
+    public void entityPresentCommentsComments() {
+        FormBody form = RequestFormBuilder.toForm(EntityPresentCommentsRequest.builder()
+                .comments(Arrays.asList(EntityComment.builder()
+                        .comment(EntityComment.Content.builder()
+                                .blocks(RichTextBlock.builder()
+                                        .elements(Arrays.asList(RichTextSectionElement.builder()
+                                                .elements(Arrays.asList(RichTextSectionElement.Text.builder()
+                                                        .text("Check out these different block types with paragraph breaks between them:\n\n")
+                                                        .build()))
+                                                .build()))
+                                        .build())
+                                .build())
+                        .id("comment-identifier-001")
+                        .sender(EntityMetadata.EntityPayload.User.builder().userId("U123456789").build())
+                        .timestamp(1741164235)
+                        .replyUsers(Arrays.asList(EntityMetadata.EntityPayload.User.builder().userId("U234567890").build()))
+                        .build()))
+                .triggerId("1234567890123.1234567890123.abcdef01234567890abcdef012345689")
+                .canPostComment(true)
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("comments"));
+        assertThat(form.value(0), is("[{\"comment\":{\"blocks\":{\"type\":\"rich_text\",\"elements\":[{\"type\":\"rich_text_section\",\"elements\":["
+                + "{\"type\":\"text\",\"text\":\"Check out these different block types with paragraph breaks between them:\\n\\n\"}]}]}},"
+                + "\"id\":\"comment-identifier-001\","
+                + "\"sender\":{\"user_id\":\"U123456789\"},"
+                + "\"timestamp\":1741164235,"
+                + "\"reply_users\":[{\"user_id\":\"U234567890\"}]}]"));
+        assertThat(form.name(1), is("trigger_id"));
+        assertThat(form.name(2), is("can_post_comment"));
+        assertThat(form.value(2), is("1"));
+    }
+
+    @Test
+    public void entityPresentCommentsError() {
+        FormBody form = RequestFormBuilder.toForm(EntityPresentCommentsRequest.builder()
+                .comments(Collections.emptyList())
+                .triggerId("1234567890123.1234567890123.abcdef01234567890abcdef012345689")
+                .error(EntityPresentDetailsRequest.Error.builder()
+                        .status("custom")
+                        .customMessage("The comments could not be loaded")
+                        .build())
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("error"));
+        assertThat(form.value(2), is("{\"status\":\"custom\",\"custom_message\":\"The comments could not be loaded\"}"));
+    }
+
+    @Test
+    public void entityPresentDetailsError() {
+        FormBody form = RequestFormBuilder.toForm(EntityPresentDetailsRequest.builder()
+                .triggerId("1234567890123.1234567890123.abcdef01234567890abcdef012345689")
+                .error(EntityPresentDetailsRequest.Error.builder()
+                        .status("custom")
+                        .customMessage("The details could not be loaded")
+                        .build())
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("error"));
+        assertThat(form.value(2), is("{\"status\":\"custom\",\"custom_message\":\"The details could not be loaded\"}"));
     }
 
     @Test
@@ -273,6 +762,204 @@ public class RequestFormBuilderTest {
         assertThat(form.name(0), is("user_id"));
         assertThat(form.name(1), is("primary_provider"));
         assertThat(form.value(1), is("{\"value\":\"github\"}"));
+    }
+
+    @Test
+    public void testAssistantSearchContextSerialization() {
+        // GIVEN
+        AssistantSearchContextRequest request = AssistantSearchContextRequest.builder()
+                .query("project gizmo")
+                .actionToken("xoxe-123")
+                .channelTypes(new ArrayList<String>() {{
+                    add("public_channel");
+                    add("private_channel");
+                }})
+                .contentTypes(new ArrayList<String>() {{
+                    add("messages");
+                    add("files");
+                }})
+                .includeBots(true)
+                .includeDeletedUsers(false)
+                .before(1717200000)
+                .after(1717113600)
+                .includeContextMessages(true)
+                .contextChannelId("C12345678")
+                .cursor("dXNlcjpVMDYxTkZUVDI=")
+                .limit(10)
+                .sort("timestamp")
+                .sortDir("desc")
+                .includeMessageBlocks(true)
+                .highlight(false)
+                .termClauses(new ArrayList<String>() {{
+                    add("launch");
+                    add("milestone");
+                }})
+                .modifiers("from:@sergei")
+                .includeArchivedChannels(true)
+                .disableSemanticSearch(false)
+                .build();
+
+        // WHEN
+        FormBody form = RequestFormBuilder.toForm(request).build();
+
+        // THEN
+        assertThat(form.size(), is(20));
+        assertThat(form.name(0), is("query"));
+        assertThat(form.value(0), is("project gizmo"));
+        assertThat(form.name(1), is("action_token"));
+        assertThat(form.value(1), is("xoxe-123"));
+        assertThat(form.name(2), is("channel_types"));
+        assertThat(form.value(2), is("public_channel,private_channel"));
+        assertThat(form.name(3), is("content_types"));
+        assertThat(form.value(3), is("messages,files"));
+        assertThat(form.name(4), is("include_bots"));
+        assertThat(form.value(4), is("1"));
+        assertThat(form.name(5), is("include_deleted_users"));
+        assertThat(form.value(5), is("0"));
+        assertThat(form.name(6), is("before"));
+        assertThat(form.value(6), is("1717200000"));
+        assertThat(form.name(7), is("after"));
+        assertThat(form.value(7), is("1717113600"));
+        assertThat(form.name(8), is("include_context_messages"));
+        assertThat(form.value(8), is("1"));
+        assertThat(form.name(9), is("context_channel_id"));
+        assertThat(form.value(9), is("C12345678"));
+        assertThat(form.name(10), is("cursor"));
+        assertThat(form.value(10), is("dXNlcjpVMDYxTkZUVDI="));
+        assertThat(form.name(11), is("limit"));
+        assertThat(form.value(11), is("10"));
+        assertThat(form.name(12), is("sort"));
+        assertThat(form.value(12), is("timestamp"));
+        assertThat(form.name(13), is("sort_dir"));
+        assertThat(form.value(13), is("desc"));
+        assertThat(form.name(14), is("include_message_blocks"));
+        assertThat(form.value(14), is("1"));
+        assertThat(form.name(15), is("highlight"));
+        assertThat(form.value(15), is("0"));
+        assertThat(form.name(16), is("term_clauses"));
+        assertThat(form.value(16), is("[\"launch\",\"milestone\"]"));
+        assertThat(form.name(17), is("modifiers"));
+        assertThat(form.value(17), is("from:@sergei"));
+        assertThat(form.name(18), is("include_archived_channels"));
+        assertThat(form.value(18), is("1"));
+        assertThat(form.name(19), is("disable_semantic_search"));
+        assertThat(form.value(19), is("0"));
+    }
+
+    @Test
+    public void testAssistantSearchContextSkipsNullJsonClauses() {
+        // GIVEN
+        AssistantSearchContextRequest request = AssistantSearchContextRequest.builder()
+                .query("project gizmo")
+                .build();
+
+        // WHEN
+        FormBody form = RequestFormBuilder.toForm(request).build();
+
+        // THEN
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("query"));
+        assertThat(form.value(0), is("project gizmo"));
+    }
+
+    private static void assertUniqueFormFields(Method toForm, String input, Set<String> omittedFields)
+            throws ReflectiveOperationException {
+        Class<?> requestType = toForm.getParameterTypes()[0];
+        Object builder = requestType.getMethod("builder").invoke(null);
+        Object request = builder.getClass().getMethod("build").invoke(builder);
+        for (Field field : requestType.getDeclaredFields()) {
+            if (Modifier.isStatic(field.getModifiers()) || omittedFields.contains(field.getName())) {
+                continue;
+            }
+            field.setAccessible(true);
+            if (isJsonString(field)) {
+                String name = field.getName();
+                String objectFieldName = name.startsWith("raw")
+                        ? Introspector.decapitalize(name.substring(3))
+                        : name.substring(0, name.length() - "AsString".length());
+                Type objectType = requestType.getDeclaredField(objectFieldName).getGenericType();
+                field.set(request, GSON.toJson(sampleValue(objectType)));
+            } else {
+                field.set(request, sampleValue(field.getGenericType()));
+            }
+        }
+
+        FormBody form = FormBody.Builder.class.cast(toForm.invoke(null, request)).build();
+        Set<String> names = new HashSet<>();
+        for (int i = 0; i < form.size(); i++) {
+            assertTrue(requestType.getSimpleName() + " / " + input + ": duplicate form field " + form.name(i),
+                    names.add(form.name(i)));
+        }
+    }
+
+    private static boolean isJsonString(Field field) {
+        return field.getType() == String.class
+                && (field.getName().endsWith("AsString") || field.getName().startsWith("raw"));
+    }
+
+    private static Object sampleValue(Type type) {
+        if (type instanceof ParameterizedType) {
+            ParameterizedType parameterized = (ParameterizedType) type;
+            Type[] arguments = parameterized.getActualTypeArguments();
+            if (parameterized.getRawType() == List.class) {
+                return Collections.singletonList(sampleValue(arguments[0]));
+            }
+            if (parameterized.getRawType() == Map.class) {
+                return Collections.singletonMap(sampleValue(arguments[0]), sampleValue(arguments[1]));
+            }
+        }
+        if (type instanceof WildcardType) {
+            return sampleValue(((WildcardType) type).getUpperBounds()[0]);
+        }
+        if (type == String.class || type == Object.class) {
+            return "value";
+        }
+        if (type == boolean.class || type == Boolean.class) {
+            return true;
+        }
+        if (type == int.class || type == Integer.class) {
+            return 1;
+        }
+        if (type == Long.class) {
+            return 1L;
+        }
+        if (type == byte[].class) {
+            return new byte[] {1};
+        }
+        if (type == File.class) {
+            // FilesUploadRequest also supports multipart; toForm only reads its text fields.
+            return new File("unused-by-toForm");
+        }
+        if (type == LayoutBlock.class) {
+            return DividerBlock.builder().build();
+        }
+        if (type == Chunk.class) {
+            return MarkdownTextChunk.builder().text("value").build();
+        }
+        if (type == Attachment.class) {
+            return Attachment.builder().fallback("fallback").build();
+        }
+        if (type == EntityMetadata.class) {
+            return EntityMetadata.builder().entityPayload(EntityMetadata.EntityPayload.builder().build()).build();
+        }
+        if (type == ChatUnfurlRequest.UnfurlMetadata.class) {
+            return ChatUnfurlRequest.UnfurlMetadata.builder().entities(new EntityMetadata[0]).build();
+        }
+        if (type == Message.EventAndEntityMetadata.class) {
+            return Message.EventAndEntityMetadata.builder().entities(new EntityMetadata[0]).build();
+        }
+        if (type instanceof Class) {
+            Class<?> valueType = (Class<?>) type;
+            if (valueType.isEnum()) {
+                return valueType.getEnumConstants()[0];
+            }
+            if (valueType.getName().startsWith("com.slack.api.")
+                    && !valueType.isInterface() && !Modifier.isAbstract(valueType.getModifiers())) {
+                // Nested JSON contents do not affect the outer form's field names.
+                return GSON.fromJson("{}", valueType);
+            }
+        }
+        throw new AssertionError("Add a sample value for request field type: " + type);
     }
 
     @Data

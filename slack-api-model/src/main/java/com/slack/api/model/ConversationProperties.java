@@ -29,6 +29,7 @@ public class ConversationProperties {
     private RecordChannel recordChannel;
     private CodeChannel codeChannel;
     private AgentSession agentSession;
+    private Boolean isChannelSetupEligible;
 
     @Data
     @Builder
@@ -128,6 +129,8 @@ public class ConversationProperties {
         private String recordType;
         private String recordLabel;
         private String recordLabelPlural;
+        private Boolean nameSync;
+        private Boolean nameOverride;
     }
 
     @Data
@@ -136,6 +139,11 @@ public class ConversationProperties {
     @AllArgsConstructor
     public static class CodeChannel {
         private List<ContextBarItem> contextBarItems;
+        private String prStatus;
+
+        public CodeChannel(List<ContextBarItem> contextBarItems) {
+            this(contextBarItems, null);
+        }
     }
 
     @Data
@@ -160,6 +168,9 @@ public class ConversationProperties {
         private List<String> encodedAgentBotUserIds;
         private String title;
         private OriginLink originLink;
+        private String encodedInitiatorUserId;
+        private Long dateStatusProcessingExpire;
+        private List<AgentStatus> agentStatuses;
     }
 
     @Data
@@ -169,5 +180,14 @@ public class ConversationProperties {
     public static class OriginLink {
         private String channelId;
         private String ts;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class AgentStatus {
+        private String agentBotUserId;
+        private String status;
     }
 }

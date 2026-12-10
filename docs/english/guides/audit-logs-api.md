@@ -46,7 +46,7 @@ LogsResponse response = audit.getLogs(req -> req
 );
 ```
 
-Refer to the [Javadoc](https://oss.sonatype.org/service/local/repositories/releases/archive/com/slack/api/slack-api-client/sdkLatestVersion/slack-api-client-sdkLatestVersion-javadoc.jar/!/com/slack/api/audit/response/LogsResponse.html) to know the response data structure.
+Refer to the [Javadoc](https://javadoc.io/doc/com.slack.api/slack-api-client/sdkLatestVersion/com/slack/api/audit/response/LogsResponse.html) to know the response data structure.
 
 ### `getSchemas()`
 
@@ -58,11 +58,11 @@ import com.slack.api.audit.response.SchemasResponse;
 SchemasResponse response = audit.getSchemas();
 ```
 
-Refer to the [Javadoc](https://oss.sonatype.org/service/local/repositories/releases/archive/com/slack/api/slack-api-client/sdkLatestVersion/slack-api-client-sdkLatestVersion-javadoc.jar/!/com/slack/api/audit/response/SchemasResponse.html) to know the response data structure.
+Refer to the [Javadoc](https://javadoc.io/doc/com.slack.api/slack-api-client/sdkLatestVersion/com/slack/api/audit/response/SchemasResponse.html) to know the response data structure.
 
 ### `getActions()`
 
-This endpoint returns information about the kind of actions that the Audit Logs API returns as [a list of all actions](https://oss.sonatype.org/service/local/repositories/releases/archive/com/slack/api/slack-api-client/sdkLatestVersion/slack-api-client-sdkLatestVersion-javadoc.jar/!/com/slack/api/audit/Actions.html) and a short description of each. Authentication is not required.
+This endpoint returns information about the kind of actions that the Audit Logs API returns as [a list of all actions](https://javadoc.io/doc/com.slack.api/slack-api-client/sdkLatestVersion/com/slack/api/audit/Actions.html) and a short description of each. Authentication is not required.
 
 ```java
 import com.slack.api.audit.response.ActionsResponse;
@@ -70,7 +70,7 @@ import com.slack.api.audit.response.ActionsResponse;
 ActionsResponse response = audit.getActions();
 ```
 
-Refer to the [Javadoc](https://oss.sonatype.org/service/local/repositories/releases/archive/com/slack/api/slack-api-client/sdkLatestVersion/slack-api-client-sdkLatestVersion-javadoc.jar/!/com/slack/api/audit/response/ActionsResponse.html) to know the response data structure.
+Refer to the [Javadoc](https://javadoc.io/doc/com.slack.api/slack-api-client/sdkLatestVersion/com/slack/api/audit/response/ActionsResponse.html) to know the response data structure.
 
 
 ---
