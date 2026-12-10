@@ -288,7 +288,7 @@ public class AdminApi_conversations_Test {
                 assertThat(get.getDurationDays(), is(0));
 
             } finally {
-                client.adminConversationsDelete(r -> r.channelId(channelId));
+                slack.methodsAsync(orgAdminUserToken).adminConversationsDelete(r -> r.channelId(channelId)).get();
             }
         }
     }
