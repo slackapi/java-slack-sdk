@@ -2002,6 +2002,202 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseLayoutGridBlock() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"layout\",\n" +
+                "      \"block_id\": \"deal_summary_layout\",\n" +
+                "      \"label\": \"Deal summary for Borant Corp\",\n" +
+                "      \"is_label_visible\": true,\n" +
+                "      \"rows\": [\n" +
+                "        {\n" +
+                "          \"items\": [\n" +
+                "            {\n" +
+                "              \"block\": {\n" +
+                "                \"type\": \"section\",\n" +
+                "                \"text\": {\n" +
+                "                  \"type\": \"mrkdwn\",\n" +
+                "                  \"text\": \"*Stage*\\nNegotiation\"\n" +
+                "                }\n" +
+                "              }\n" +
+                "            },\n" +
+                "            {\n" +
+                "              \"block\": {\n" +
+                "                \"type\": \"section\",\n" +
+                "                \"text\": {\n" +
+                "                  \"type\": \"mrkdwn\",\n" +
+                "                  \"text\": \"*Amount*\\n$125,000\"\n" +
+                "                }\n" +
+                "              }\n" +
+                "            },\n" +
+                "            {\n" +
+                "              \"block\": {\n" +
+                "                \"type\": \"section\",\n" +
+                "                \"text\": {\n" +
+                "                  \"type\": \"mrkdwn\",\n" +
+                "                  \"text\": \"*Close*\\n2026-08-15\"\n" +
+                "                }\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        },\n" +
+                "        {\n" +
+                "          \"items\": [\n" +
+                "            {\n" +
+                "              \"block\": {\n" +
+                "                \"type\": \"section\",\n" +
+                "                \"text\": {\n" +
+                "                  \"type\": \"mrkdwn\",\n" +
+                "                  \"text\": \"*Next Steps*\\nSchedule sponsor meeting and finalize agreement\"\n" +
+                "                }\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        },\n" +
+                "        {\n" +
+                "          \"items\": [\n" +
+                "            {\n" +
+                "              \"width\": \"narrow\",\n" +
+                "              \"horizontal_alignment\": \"end\",\n" +
+                "              \"block\": {\n" +
+                "                \"type\": \"actions\",\n" +
+                "                \"elements\": [\n" +
+                "                  {\n" +
+                "                    \"type\": \"button\",\n" +
+                "                    \"text\": {\n" +
+                "                      \"type\": \"plain_text\",\n" +
+                "                      \"text\": \"View in Salesforce\"\n" +
+                "                    },\n" +
+                "                    \"style\": \"primary\"\n" +
+                "                  },\n" +
+                "                  {\n" +
+                "                    \"type\": \"button\",\n" +
+                "                    \"text\": {\n" +
+                "                      \"type\": \"plain_text\",\n" +
+                "                      \"text\": \"Update Stage\"\n" +
+                "                    },\n" +
+                "                    \"style\": \"danger\"\n" +
+                "                  }\n" +
+                "                ]\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        LayoutGridBlock block = (LayoutGridBlock) message.getBlocks().get(0);
+        assertThat(block.getType(), is("layout"));
+        assertThat(block.getBlockId(), is("deal_summary_layout"));
+        assertThat(block.getLabel(), is("Deal summary for Borant Corp"));
+        assertThat(block.getIsLabelVisible(), is(true));
+        assertThat(block.getGridLines(), is(nullValue()));
+        assertThat(block.getFallback(), is(nullValue()));
+        assertThat(block.getRows().size(), is(3));
+        assertThat(block.getRows().get(0).getItems().size(), is(3));
+        LayoutItem first = block.getRows().get(0).getItems().get(0);
+        assertThat(first.getWidth(), is(nullValue()));
+        assertThat(first.getHorizontalAlignment(), is(nullValue()));
+        SectionBlock section = (SectionBlock) first.getBlock();
+        assertThat(section.getText().getText(), is("*Stage*\nNegotiation"));
+        LayoutItem actionsItem = block.getRows().get(2).getItems().get(0);
+        assertThat(actionsItem.getWidth(), is("narrow"));
+        assertThat(actionsItem.getHorizontalAlignment(), is("end"));
+        ActionsBlock actions = (ActionsBlock) actionsItem.getBlock();
+        assertThat(actions.getElements().size(), is(2));
+        ButtonElement button = (ButtonElement) actions.getElements().get(1);
+        assertThat(button.getText().getText(), is("Update Stage"));
+        assertThat(button.getStyle(), is("danger"));
+    }
+
+    @Test
+    public void parseLayoutGridBlockFallback() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"layout\",\n" +
+                "      \"label\": \"Deal summary for Borant Corp\",\n" +
+                "      \"grid_lines\": \"rows\",\n" +
+                "      \"rows\": [\n" +
+                "        {\n" +
+                "          \"items\": [\n" +
+                "            {\n" +
+                "              \"block\": {\n" +
+                "                \"type\": \"divider\"\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ],\n" +
+                "      \"fallback\": [\n" +
+                "        {\n" +
+                "          \"type\": \"section\",\n" +
+                "          \"text\": {\n" +
+                "            \"type\": \"mrkdwn\",\n" +
+                "            \"text\": \"*Deal summary for Borant Corp*\\nStage: Negotiation · Amount: $125,000 · Close: 2026-10-15\"\n" +
+                "          }\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        LayoutGridBlock block = (LayoutGridBlock) message.getBlocks().get(0);
+        assertThat(block.getGridLines(), is("rows"));
+        assertThat(block.getRows().get(0).getItems().get(0).getBlock(), is(instanceOf(DividerBlock.class)));
+        assertThat(block.getFallback().size(), is(1));
+        SectionBlock fallback = (SectionBlock) block.getFallback().get(0);
+        assertThat(fallback.getText().getText(), is("*Deal summary for Borant Corp*\nStage: Negotiation · Amount: $125,000 · Close: 2026-10-15"));
+    }
+
+    @Test
+    public void layoutGridBlockBuilderRoundTrip() {
+        LayoutGridBlock block = layout(l -> l
+                .blockId("deal_summary_layout")
+                .label("Deal summary for Borant Corp")
+                .isLabelVisible(true)
+                .gridLines("outer")
+                .rows(Arrays.asList(
+                        LayoutRow.builder()
+                                .items(Arrays.asList(
+                                        LayoutItem.builder()
+                                                .width("wide")
+                                                .horizontalAlignment("center")
+                                                .block(section(s -> s.text(plainText("Negotiation"))))
+                                                .build()
+                                ))
+                                .build()
+                ))
+                .fallback(Arrays.asList(
+                        header(h -> h.text(plainText("Deal summary for Borant Corp")))
+                )));
+        assertThat(block, is(notNullValue()));
+        assertThat(block.getType(), is("layout"));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        LayoutGridBlock parsed = (LayoutGridBlock) gson.fromJson(output, LayoutBlock.class);
+        assertThat(parsed.getBlockId(), is("deal_summary_layout"));
+        assertThat(parsed.getLabel(), is("Deal summary for Borant Corp"));
+        assertThat(parsed.getIsLabelVisible(), is(true));
+        assertThat(parsed.getGridLines(), is("outer"));
+        LayoutItem item = parsed.getRows().get(0).getItems().get(0);
+        assertThat(item.getWidth(), is("wide"));
+        assertThat(item.getHorizontalAlignment(), is("center"));
+        SectionBlock section = (SectionBlock) item.getBlock();
+        assertThat(section.getText().getText(), is("Negotiation"));
+        HeaderBlock fallback = (HeaderBlock) parsed.getFallback().get(0);
+        assertThat(fallback.getText().getText(), is("Deal summary for Borant Corp"));
+    }
+
+    @Test
     public void parseRichTextElements() {
         String json = "{\n" +
                 "  \"blocks\": [\n" +
