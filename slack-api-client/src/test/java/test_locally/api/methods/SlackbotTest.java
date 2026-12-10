@@ -1,6 +1,8 @@
 package test_locally.api.methods;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.slack.api.Slack;
 import com.slack.api.SlackConfig;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsCreateRequest;
@@ -19,6 +21,7 @@ import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsCreateRespon
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsInfoResponse;
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsListResponse;
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsUpdateResponse;
+import com.slack.api.methods.response.slackbot.traces.SlackbotTracesListResponse;
 import com.slack.api.util.json.GsonFactory;
 import config.SlackTestConfig;
 import org.junit.After;
@@ -821,6 +824,95 @@ public class SlackbotTest {
         assertThat(response.getFeedback().get(1).getMessagesStatus(), is("not_shared"));
         assertThat(response.getFeedback().get(1).getMessages(), is(nullValue()));
         assertThat(response.getFeedback().get(1).getFeedbackSelections(), is(Collections.emptyList()));
+        assertThat(response.getResponseMetadata().getNextCursor(), is("dGVhbTpDMDYxRkE1UEI="));
+    }
+
+    @Test
+    public void traces() throws Exception {
+        assertThat(slack.methods(ValidToken).slackbotTracesList(r -> r
+                .since(1790000000L)
+                .until(1791221500L)
+                .limit(500)
+                .cursor("dGVhbTpDMDYxRkE1UEI=")
+        ).isOk(), is(true));
+    }
+
+    @Test
+    public void traces_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).slackbotTracesList(r -> r
+                .since(1790000000L)
+                .until(1791221500L)
+        ).get().isOk(), is(true));
+    }
+
+    @Test
+    public void slackbotTracesListResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String tracesData = "{\n" +
+                "    \"resourceSpans\": [\n" +
+                "      {\n" +
+                "        \"resource\": {\n" +
+                "          \"attributes\": [\n" +
+                "            {\n" +
+                "              \"key\": \"service.name\",\n" +
+                "              \"value\": {\n" +
+                "                \"stringValue\": \"slackbot\"\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        },\n" +
+                "        \"scopeSpans\": [\n" +
+                "          {\n" +
+                "            \"scope\": {\n" +
+                "              \"name\": \"slack.slackbot\",\n" +
+                "              \"version\": \"1\"\n" +
+                "            },\n" +
+                "            \"spans\": [\n" +
+                "              {\n" +
+                "                \"traceId\": \"4bf92f3577b34da6a3ce929d0e0e4736\",\n" +
+                "                \"spanId\": \"a1b2c3d4e5f60718\",\n" +
+                "                \"parentSpanId\": \"00f067aa0ba902b7\",\n" +
+                "                \"name\": \"execute_tool mcp_search\",\n" +
+                "                \"kind\": 1,\n" +
+                "                \"startTimeUnixNano\": \"1791221477000000000\",\n" +
+                "                \"endTimeUnixNano\": \"1791221479400000000\",\n" +
+                "                \"attributes\": [\n" +
+                "                  {\n" +
+                "                    \"key\": \"gen_ai.slack.unique_id\",\n" +
+                "                    \"value\": {\n" +
+                "                      \"stringValue\": \"aQ3x7Kp2mZ9vB4nL8cR1tY6w\"\n" +
+                "                    }\n" +
+                "                  }\n" +
+                "                ],\n" +
+                "                \"status\": {\n" +
+                "                  \"code\": 2\n" +
+                "                }\n" +
+                "              }\n" +
+                "            ]\n" +
+                "          }\n" +
+                "        ]\n" +
+                "      }\n" +
+                "    ]\n" +
+                "  }";
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"traces_data\": " + tracesData + ",\n" +
+                "  \"response_metadata\": {\n" +
+                "    \"next_cursor\": \"dGVhbTpDMDYxRkE1UEI=\"\n" +
+                "  }\n" +
+                "}\n";
+        SlackbotTracesListResponse response = gson.fromJson(json, SlackbotTracesListResponse.class);
+        assertThat(response.isOk(), is(true));
+        JsonObject span = response.getTracesData()
+                .getAsJsonArray("resourceSpans").get(0).getAsJsonObject()
+                .getAsJsonArray("scopeSpans").get(0).getAsJsonObject()
+                .getAsJsonArray("spans").get(0).getAsJsonObject();
+        assertThat(span.get("traceId").getAsString(), is("4bf92f3577b34da6a3ce929d0e0e4736"));
+        assertThat(span.get("parentSpanId").getAsString(), is("00f067aa0ba902b7"));
+        assertThat(span.get("startTimeUnixNano").getAsString(), is("1791221477000000000"));
+        assertThat(gson.toJson(response.getTracesData()), is(gson.toJson(JsonParser.parseString(tracesData))));
         assertThat(response.getResponseMetadata().getNextCursor(), is("dGVhbTpDMDYxRkE1UEI="));
     }
 }
