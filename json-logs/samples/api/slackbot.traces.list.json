@@ -1,0 +1,79 @@
+{
+  "ok": false,
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": "",
+  "response_metadata": {
+    "messages": [
+      ""
+    ],
+    "next_cursor": ""
+  },
+  "traces_data": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "",
+              "value": {
+                "stringValue": "",
+                "boolValue": false,
+                "intValue": "",
+                "doubleValue": 12345,
+                "arrayValue": {
+                  "values": [
+                    {
+                      "stringValue": ""
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "",
+              "version": ""
+            },
+            "spans": [
+              {
+                "traceId": "",
+                "spanId": "",
+                "parentSpanId": "",
+                "name": "",
+                "kind": 12345,
+                "startTimeUnixNano": "",
+                "endTimeUnixNano": "",
+                "attributes": [
+                  {
+                    "key": "",
+                    "value": {
+                      "stringValue": "",
+                      "boolValue": false,
+                      "intValue": "",
+                      "doubleValue": 12345,
+                      "arrayValue": {
+                        "values": [
+                          {
+                            "stringValue": ""
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "status": {
+                  "code": 12345
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

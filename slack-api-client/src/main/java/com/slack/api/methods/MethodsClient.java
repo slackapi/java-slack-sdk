@@ -127,6 +127,8 @@ import com.slack.api.methods.request.mpim.*;
 import com.slack.api.methods.request.oauth.OAuthAccessRequest;
 import com.slack.api.methods.request.oauth.OAuthTokenRequest;
 import com.slack.api.methods.request.oauth.OAuthV2AccessRequest;
+import com.slack.api.methods.request.oauth.OAuthV2BeginShortTokenRotationRequest;
+import com.slack.api.methods.request.oauth.OAuthV2CompleteShortTokenRotationRequest;
 import com.slack.api.methods.request.oauth.OAuthV2ExchangeRequest;
 import com.slack.api.methods.request.oauth.OAuthV2UserAccessRequest;
 import com.slack.api.methods.request.openid.connect.OpenIDConnectTokenRequest;
@@ -159,6 +161,7 @@ import com.slack.api.methods.request.slack_lists.SlackListsItemsInfoRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsListRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsUpdateRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsUpdateRequest;
+import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsCreateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsDeleteRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsInfoRequest;
@@ -175,6 +178,7 @@ import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsListRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryAddRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryRemoveRequest;
+import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.team.*;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsDisconnectRequest;
 import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRequest;
@@ -324,6 +328,8 @@ import com.slack.api.methods.response.mpim.*;
 import com.slack.api.methods.response.oauth.OAuthAccessResponse;
 import com.slack.api.methods.response.oauth.OAuthTokenResponse;
 import com.slack.api.methods.response.oauth.OAuthV2AccessResponse;
+import com.slack.api.methods.response.oauth.OAuthV2BeginShortTokenRotationResponse;
+import com.slack.api.methods.response.oauth.OAuthV2CompleteShortTokenRotationResponse;
 import com.slack.api.methods.response.oauth.OAuthV2ExchangeResponse;
 import com.slack.api.methods.response.oauth.OAuthV2UserAccessResponse;
 import com.slack.api.methods.response.openid.connect.OpenIDConnectTokenResponse;
@@ -353,6 +359,7 @@ import com.slack.api.methods.response.slack_lists.SlackListsItemsInfoResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsItemsListResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsItemsUpdateResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsUpdateResponse;
+import com.slack.api.methods.response.slackbot.feedback.SlackbotFeedbackListResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsCreateResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsDeleteResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsInfoResponse;
@@ -369,6 +376,7 @@ import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsListResponse
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsUpdateResponse;
 import com.slack.api.methods.response.slackbot.skills.library.SlackbotSkillsLibraryAddResponse;
 import com.slack.api.methods.response.slackbot.skills.library.SlackbotSkillsLibraryRemoveResponse;
+import com.slack.api.methods.response.slackbot.traces.SlackbotTracesListResponse;
 import com.slack.api.methods.response.stars.StarsAddResponse;
 import com.slack.api.methods.response.stars.StarsListResponse;
 import com.slack.api.methods.response.stars.StarsRemoveResponse;
@@ -663,6 +671,13 @@ public interface MethodsClient {
             RequestConfigurator<AdminConversationsCreateRequest.AdminConversationsCreateRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    AdminConversationsCreateForObjectsResponse adminConversationsCreateForObjects(AdminConversationsCreateForObjectsRequest req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsCreateForObjectsResponse adminConversationsCreateForObjects(
+            RequestConfigurator<AdminConversationsCreateForObjectsRequest.AdminConversationsCreateForObjectsRequestBuilder> req)
+            throws IOException, SlackApiException;
+
     AdminConversationsDeleteResponse adminConversationsDelete(AdminConversationsDeleteRequest req)
             throws IOException, SlackApiException;
 
@@ -698,6 +713,13 @@ public interface MethodsClient {
             RequestConfigurator<AdminConversationsInviteRequest.AdminConversationsInviteRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    AdminConversationsLinkObjectsResponse adminConversationsLinkObjects(AdminConversationsLinkObjectsRequest req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsLinkObjectsResponse adminConversationsLinkObjects(
+            RequestConfigurator<AdminConversationsLinkObjectsRequest.AdminConversationsLinkObjectsRequestBuilder> req)
+            throws IOException, SlackApiException;
+
     AdminConversationsRenameResponse adminConversationsRename(AdminConversationsRenameRequest req)
             throws IOException, SlackApiException;
 
@@ -724,6 +746,13 @@ public interface MethodsClient {
 
     AdminConversationsUnarchiveResponse adminConversationsUnarchive(
             RequestConfigurator<AdminConversationsUnarchiveRequest.AdminConversationsUnarchiveRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsUnlinkObjectsResponse adminConversationsUnlinkObjects(AdminConversationsUnlinkObjectsRequest req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsUnlinkObjectsResponse adminConversationsUnlinkObjects(
+            RequestConfigurator<AdminConversationsUnlinkObjectsRequest.AdminConversationsUnlinkObjectsRequestBuilder> req)
             throws IOException, SlackApiException;
 
     AdminConversationsGetCustomRetentionResponse adminConversationsGetCustomRetention(
@@ -1587,9 +1616,17 @@ public interface MethodsClient {
     // assistant.threads
     // ------------------------------
 
+    /**
+     * @deprecated Use {@link #agentsSessionsSetStatus(AgentsSessionsSetStatusRequest)} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
+     */
+    @Deprecated
     AssistantThreadsSetStatusResponse assistantThreadsSetStatus(AssistantThreadsSetStatusRequest req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Use {@link #agentsSessionsSetStatus(AgentsSessionsSetStatusRequest)} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
+     */
+    @Deprecated
     AssistantThreadsSetStatusResponse assistantThreadsSetStatus(
             RequestConfigurator<AssistantThreadsSetStatusRequest.AssistantThreadsSetStatusRequestBuilder> req)
             throws IOException, SlackApiException;
@@ -1601,9 +1638,17 @@ public interface MethodsClient {
             RequestConfigurator<AssistantThreadsSetSuggestedPromptsRequest.AssistantThreadsSetSuggestedPromptsRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Use {@link #agentsSessionsRename(AgentsSessionsRenameRequest)} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
+     */
+    @Deprecated
     AssistantThreadsSetTitleResponse assistantThreadsSetTitle(AssistantThreadsSetTitleRequest req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Use {@link #agentsSessionsRename(AgentsSessionsRenameRequest)} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
+     */
+    @Deprecated
     AssistantThreadsSetTitleResponse assistantThreadsSetTitle(
             RequestConfigurator<AssistantThreadsSetTitleRequest.AssistantThreadsSetTitleRequestBuilder> req)
             throws IOException, SlackApiException;
@@ -2683,6 +2728,20 @@ public interface MethodsClient {
     OAuthV2AccessResponse oauthV2Access(RequestConfigurator<OAuthV2AccessRequest.OAuthV2AccessRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    OAuthV2BeginShortTokenRotationResponse oauthV2BeginShortTokenRotation(OAuthV2BeginShortTokenRotationRequest req)
+            throws IOException, SlackApiException;
+
+    OAuthV2BeginShortTokenRotationResponse oauthV2BeginShortTokenRotation(
+            RequestConfigurator<OAuthV2BeginShortTokenRotationRequest.OAuthV2BeginShortTokenRotationRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    OAuthV2CompleteShortTokenRotationResponse oauthV2CompleteShortTokenRotation(OAuthV2CompleteShortTokenRotationRequest req)
+            throws IOException, SlackApiException;
+
+    OAuthV2CompleteShortTokenRotationResponse oauthV2CompleteShortTokenRotation(
+            RequestConfigurator<OAuthV2CompleteShortTokenRotationRequest.OAuthV2CompleteShortTokenRotationRequestBuilder> req)
+            throws IOException, SlackApiException;
+
     OAuthV2ExchangeResponse oauthV2Exchange(OAuthV2ExchangeRequest req) throws IOException, SlackApiException;
 
     OAuthV2ExchangeResponse oauthV2Exchange(
@@ -2895,6 +2954,15 @@ public interface MethodsClient {
             throws IOException, SlackApiException;
 
     // ------------------------------
+    // slackbot.feedback
+    // ------------------------------
+
+    SlackbotFeedbackListResponse slackbotFeedbackList(SlackbotFeedbackListRequest req) throws IOException, SlackApiException;
+
+    SlackbotFeedbackListResponse slackbotFeedbackList(RequestConfigurator<SlackbotFeedbackListRequest.SlackbotFeedbackListRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    // ------------------------------
     // slackbot.skillSets
     // ------------------------------
 
@@ -2983,33 +3051,60 @@ public interface MethodsClient {
             throws IOException, SlackApiException;
 
     // ------------------------------
+    // slackbot.traces
+    // ------------------------------
+
+    SlackbotTracesListResponse slackbotTracesList(SlackbotTracesListRequest req) throws IOException, SlackApiException;
+
+    SlackbotTracesListResponse slackbotTracesList(RequestConfigurator<SlackbotTracesListRequest.SlackbotTracesListRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    // ------------------------------
     // stars
     // ------------------------------
 
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use {@link #todosCreate(TodosCreateRequest)} instead.
+     */
     @Deprecated
-    // https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
     StarsAddResponse starsAdd(StarsAddRequest req) throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use {@link #todosCreate(TodosCreateRequest)} instead.
+     */
     @Deprecated
-    // https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
     StarsAddResponse starsAdd(RequestConfigurator<StarsAddRequest.StarsAddRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use {@link #todosList(TodosListRequest)} instead.
+     */
     @Deprecated
-    // https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
     StarsListResponse starsList(StarsListRequest req) throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use {@link #todosList(TodosListRequest)} instead.
+     */
     @Deprecated
-    // https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
     StarsListResponse starsList(RequestConfigurator<StarsListRequest.StarsListRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use {@link #todosUpdate(TodosUpdateRequest)} to mark a to-do completed instead.
+     */
     @Deprecated
-    // https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
     StarsRemoveResponse starsRemove(StarsRemoveRequest req) throws IOException, SlackApiException;
 
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use {@link #todosUpdate(TodosUpdateRequest)} to mark a to-do completed instead.
+     */
     @Deprecated
-    // https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
     StarsRemoveResponse starsRemove(RequestConfigurator<StarsRemoveRequest.StarsRemoveRequestBuilder> req)
             throws IOException, SlackApiException;
 

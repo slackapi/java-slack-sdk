@@ -92,16 +92,19 @@ public class MethodsRateLimits {
                 ADMIN_CONVERSATIONS_ARCHIVE,
                 ADMIN_CONVERSATIONS_CONVERT_TO_PRIVATE,
                 ADMIN_CONVERSATIONS_CREATE,
+                ADMIN_CONVERSATIONS_CREATE_FOR_OBJECTS,
                 ADMIN_CONVERSATIONS_DELETE,
                 ADMIN_CONVERSATIONS_DISCONNECT_SHARED,
                 ADMIN_CONVERSATIONS_GET_CONVERSATION_PREFS,
                 ADMIN_CONVERSATIONS_GET_TEAMS,
                 ADMIN_CONVERSATIONS_INVITE,
+                ADMIN_CONVERSATIONS_LINK_OBJECTS,
                 ADMIN_CONVERSATIONS_RENAME,
                 ADMIN_CONVERSATIONS_SEARCH,
                 ADMIN_CONVERSATIONS_SET_CONVERSATION_PREFS,
                 ADMIN_CONVERSATIONS_SET_TEAMS,
                 ADMIN_CONVERSATIONS_UNARCHIVE,
+                ADMIN_CONVERSATIONS_UNLINK_OBJECTS,
                 ADMIN_CONVERSATIONS_EKM_LIST_ORIGINAL_CONNECTED_CHANNEL_INFO,
                 ADMIN_CONVERSATIONS_GET_CUSTOM_RETENTION,
                 ADMIN_CONVERSATIONS_REMOVE_CUSTOM_RETENTION,
@@ -243,7 +246,7 @@ public class MethodsRateLimits {
         setRateLimitTier(AGENTS_CONVERSATIONS_SET_VIEW, Tier3);
 
         setRateLimitTier(AGENTS_SESSIONS_RENAME, Tier3);
-        setRateLimitTier(AGENTS_SESSIONS_SET_STATUS, Tier3);
+        setRateLimitTier(AGENTS_SESSIONS_SET_STATUS, SpecialTier_assistant_threads_setStatus);
 
         setRateLimitTier(API_TEST, Tier4);
         setRateLimitTier(APPS_CONNECTIONS_OPEN, Tier1);
@@ -435,6 +438,8 @@ public class MethodsRateLimits {
         setRateLimitTier(OAUTH_ACCESS, Tier4);
         setRateLimitTier(OAUTH_TOKEN, Tier4);
         setRateLimitTier(OAUTH_V2_ACCESS, Tier4);
+        setRateLimitTier(OAUTH_V2_BEGIN_SHORT_TOKEN_ROTATION, Tier2);
+        setRateLimitTier(OAUTH_V2_COMPLETE_SHORT_TOKEN_ROTATION, Tier2);
         setRateLimitTier(OAUTH_V2_EXCHANGE, Tier3);
         setRateLimitTier(OAUTH_V2_USER_ACCESS, Tier4);
 
@@ -476,6 +481,8 @@ public class MethodsRateLimits {
         setRateLimitTier(SLACKLISTS_ITEMS_UPDATE, Tier3);
         setRateLimitTier(SLACKLISTS_UPDATE, Tier2);
 
+        setRateLimitTier(SLACKBOT_FEEDBACK_LIST, Tier2);
+
         setRateLimitTier(SLACKBOT_SKILL_SETS_CREATE, Tier2);
         setRateLimitTier(SLACKBOT_SKILL_SETS_DELETE, Tier2);
         setRateLimitTier(SLACKBOT_SKILL_SETS_INFO, Tier3);
@@ -493,6 +500,8 @@ public class MethodsRateLimits {
         setRateLimitTier(SLACKBOT_SKILLS_LIBRARY_REMOVE, Tier3);
         setRateLimitTier(SLACKBOT_SKILLS_LIST, Tier3);
         setRateLimitTier(SLACKBOT_SKILLS_UPDATE, Tier3);
+
+        setRateLimitTier(SLACKBOT_TRACES_LIST, Tier3);
 
         setRateLimitTier(STARS_ADD, Tier2);
         setRateLimitTier(STARS_LIST, Tier3);

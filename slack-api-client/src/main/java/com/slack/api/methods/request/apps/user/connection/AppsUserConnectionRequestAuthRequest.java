@@ -41,56 +41,68 @@ public class AppsUserConnectionRequestAuthRequest implements SlackApiRequest {
     public static class PrimaryProvider {
 
         /**
-         * Unique identifier for this provider within the app, up to 150 characters.
-         * The connect button's `action_id` is derived from it (`auth_provider_connect_{value}`). Required.
+         * Unique identifier for this provider within the app. Sent as the `value` of the Connect button and the
+         * standalone Disconnect button in interaction payloads, which identifies the provider. Their `action_id`s are
+         * always `auth_provider_connect` and `auth_provider_disconnect`. A Disconnect folded into your `accessory`
+         * overflow menu arrives on that overflow's `action_id` instead. Maximum 150 characters. Required.
          */
         private String value;
 
         /**
-         * Human-readable name of the provider, up to 75 characters. Required.
+         * Human-readable name of the provider. Maximum 75 characters. Required.
          */
         private PlainTextObject name;
 
         /**
-         * Whether this provider is currently connected. Required: Slack records this state against the user,
-         * so an omitted value is rejected with `invalid_arguments` instead of defaulting to false.
+         * Whether this provider is currently connected or disconnected. Slack records this state for the user, so an
+         * omitted value is rejected with `invalid_arguments` instead of defaulting to `false`. Required.
          */
         private Boolean isConnected;
 
         /**
-         * Brief description of what this connection enables, up to 150 characters.
+         * Brief description of what this connection enables. Shown only while the user isn't connected. Maximum 150
+         * characters.
          */
         private PlainTextObject description;
 
         /**
-         * URL for the provider icon image. Must be https. Defaults to the app's avatar.
+         * URL for the provider icon image. Must be HTTPs format. Falls back to the app's avatar when absent. If the
+         * image fails to load, Slack shows a default icon. Maximum 3,000 characters.
          */
         private String iconUrl;
 
         /**
-         * OAuth redirect URL opened when the user clicks Connect.
-         * Must be https, on a host (or a subdomain of one) registered in the app manifest's `features.user_connections.auth_hosts`.
+         * OAuth redirect URL opened when the user clicks Connect. Must be HTTPs format on a host listed in
+         * `features.user_connections.auth_hosts`, or
+         * <a href="https://docs.slack.dev/authentication/standardized-auth#local-development">localhost while you develop</a>.
+         * Maximum 3,000 characters.
          */
         private String authUrl;
 
         /**
-         * URL opened when the user clicks Disconnect.
-         * Must be https, on a host (or a subdomain of one) registered in the app manifest's `features.user_connections.auth_hosts`.
+         * URL opened when the user clicks Disconnect. Must be HTTPs format on a host listed in
+         * `features.user_connections.auth_hosts`, or
+         * <a href="https://docs.slack.dev/authentication/standardized-auth#local-development">localhost while you develop</a>.
+         * Maximum 3,000 characters.
          */
         private String disconnectUrl;
 
         /**
-         * Display name of the connected account, up to 75 characters. Shown when `is_connected` is true.
+         * Display name of the connected account, shown when `is_connected` is `true`. Maximum 75 characters.
          */
         private PlainTextObject connectedIdentity;
 
         /**
-         * Additional context about the connection (e.g., org or workspace name), up to 75 characters.
+         * Additional context about the connection, such as an org, tenant, or workspace name. Maximum 75 characters.
          */
         private PlainTextObject connectedContext;
 
         /**
-         * Overflow menu shown when connected (e.g., Switch accounts, Disconnect). Requires 2 to 5 `options`.
+         * Overflow menu shown when connected (e.g., Switch accounts). Slack adds Disconnect as its first option, so up
+         * to four of your own options are shown. Picking Disconnect arrives on this overflow's `action_id` with a
+         * `selected_option.value` of `auth_provider_disconnect` and no provider `value`. Options of your own that use
+         * that value are dropped. Don't use `auth_provider_connect` or `auth_provider_disconnect` as the overflow's
+         * `action_id`.
          */
         private OverflowMenuElement accessory;
     }

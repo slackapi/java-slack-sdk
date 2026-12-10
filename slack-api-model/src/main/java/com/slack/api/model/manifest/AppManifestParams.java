@@ -3,6 +3,7 @@ package com.slack.api.model.manifest;
 import com.google.gson.annotations.SerializedName;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -88,6 +89,21 @@ public class AppManifestParams {
         private Boolean isMcpEnabled;
         private Boolean isHosted;
         private SiwsLinks siwsLinks;
+        /**
+         * An object with a single boolean property, {@code incoming_webhooks_enabled}. Manifest validation accepts
+         * this field, but it has no effect: it doesn't turn on incoming webhooks, and it isn't included when the
+         * manifest is exported. Turn on incoming webhooks in your app settings instead.
+         */
+        private IncomingWebhooks incomingWebhooks;
+
+        public Settings(String description, String longDescription, String backgroundColor,
+                EventSubscriptions eventSubscriptions, Interactivity interactivity, List<String> allowedIpAddressRanges,
+                Boolean orgDeployEnabled, Boolean socketModeEnabled, Boolean tokenRotationEnabled,
+                String functionRuntime) {
+            this(description, longDescription, backgroundColor, eventSubscriptions, interactivity,
+                    allowedIpAddressRanges, orgDeployEnabled, socketModeEnabled, tokenRotationEnabled, null,
+                    functionRuntime, null, null, null, null);
+        }
     }
 
     @Data
@@ -96,6 +112,14 @@ public class AppManifestParams {
     @AllArgsConstructor
     public static class SiwsLinks {
         private String initiateUri;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class IncomingWebhooks {
+        private Boolean incomingWebhooksEnabled;
     }
 
     @Data
@@ -117,6 +141,10 @@ public class AppManifestParams {
         private List<String> userEvents;
         private String requestUrl;
         private List<MetadataSubscription> metadataSubscriptions;
+
+        public EventSubscriptions(List<String> botEvents, List<String> userEvents, String requestUrl) {
+            this(botEvents, userEvents, requestUrl, null);
+        }
     }
 
     @Data
@@ -144,6 +172,12 @@ public class AppManifestParams {
         private List<SlashCommand> slashCommands;
         private List<String> unfurlDomains;
         private UserConnections userConnections;
+
+        public Features(AppHome appHome, BotUser botUser, List<Shortcut> shortcuts, List<SlashCommand> slashCommands,
+                List<String> unfurlDomains, UserConnections userConnections) {
+            this(null, appHome, null, botUser, null, null, null, shortcuts, slashCommands, unfurlDomains,
+                    userConnections);
+        }
     }
 
     @Data
@@ -165,6 +199,10 @@ public class AppManifestParams {
         private Boolean homeTabEnabled;
         private Boolean messagesTabEnabled;
         private Boolean messagesTabReadOnlyEnabled;
+
+        public AppHome(Boolean homeTabEnabled, Boolean messagesTabEnabled, Boolean messagesTabReadOnlyEnabled) {
+            this(null, homeTabEnabled, messagesTabEnabled, messagesTabReadOnlyEnabled);
+        }
     }
 
     @Data
@@ -296,6 +334,10 @@ public class AppManifestParams {
         private Boolean tokenManagementEnabled; // run-on-slack
         private Boolean pkceEnabled;
         private Boolean isEnterpriseManagedAuthSupported;
+
+        public OAuthConfig(Scopes scopes, List<String> redirectUrls, Boolean tokenManagementEnabled) {
+            this(scopes, redirectUrls, tokenManagementEnabled, null, null);
+        }
     }
     @Data
     @Builder
@@ -306,12 +348,19 @@ public class AppManifestParams {
         private List<String> user;
         private List<String> botOptional;
         private List<String> userOptional;
+
+        public Scopes(List<String> bot, List<String> user) {
+            this(bot, user, null, null);
+        }
     }
 
     // Automation platform
     private Map<String, Function> functions;
+    private Map<String, Workflow> workflows;
     private Map<String, Datastore> datastores;
     private List<String> outgoingDomains;
+    private Map<String, Type> types;
+    private Map<String, Event> events;
     private ExternalAuthProviders externalAuthProviders;
     private Compliance compliance;
     private Map<String, McpServer> mcpServers;
@@ -319,7 +368,7 @@ public class AppManifestParams {
     public AppManifestParams(Metadata metadata, DisplayInformation displayInformation, Settings settings,
             Features features, OAuthConfig oauthConfig, Map<String, Function> functions) {
         this(metadata, null, displayInformation, settings, features, oauthConfig, functions,
-                null, null, null, null, null);
+                null, null, null, null, null, null, null, null);
     }
 
     @Data
@@ -358,12 +407,93 @@ public class AppManifestParams {
         private String description; // optional
         private String title; // optional
         private String hint; // optional
+        private String name;
+        @SerializedName("is_required")
+        private Boolean required;
         @SerializedName("minLength")
         private Integer minLength; // type: string
         @SerializedName("maxLength")
         private Integer maxLength; // type: string
         private Integer minimum; // type: number
         private Integer maximum; // type: number
+
+        public ParameterProperty(String type, String description, String title, String hint, Integer minLength,
+                Integer maxLength, Integer minimum, Integer maximum) {
+            this(type, description, title, hint, null, null, minLength, maxLength, minimum, maximum);
+        }
+    }
+
+    /**
+     * A workflow with the fields the app manifest reference documents. Step inputs and trigger inputs stay loose maps.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Workflow {
+        private String title;
+        private String description;
+        private WorkflowInputParameters inputParameters;
+        private List<WorkflowStep> steps;
+        private List<SuggestedTrigger> suggestedTriggers;
+    }
+
+    /**
+     * Workflow input parameters with the fields of {@link InputParameters}, keyed to {@link WorkflowParameterProperty}.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class WorkflowInputParameters {
+        private Map<String, WorkflowParameterProperty> properties;
+        private List<String> required;
+    }
+
+    /**
+     * A workflow input parameter with the fields of {@link ParameterProperty}, and {@code minimum} and
+     * {@code maximum} bounds that keep decimals.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class WorkflowParameterProperty {
+        private String type;
+        private String description;
+        private String title;
+        private String hint;
+        private String name;
+        @SerializedName("is_required")
+        private Boolean required;
+        @SerializedName("minLength")
+        private Integer minLength;
+        @SerializedName("maxLength")
+        private Integer maxLength;
+        private BigDecimal minimum;
+        private BigDecimal maximum;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class WorkflowStep {
+        private String id;
+        private String functionId;
+        private Map<String, Object> inputs;
+        private String type;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class SuggestedTrigger {
+        private String type;
+        private Map<String, Object> inputs;
+        private String name;
+        private String description;
     }
 
     @Data
@@ -384,6 +514,79 @@ public class AppManifestParams {
         private String type;
         private Map<String, Object> items;
         private Map<String, Object> properties;
+    }
+
+    /**
+     * A custom type with the fields the app manifest reference documents. Other fields, like an object type's
+     * {@code properties} or an array type's {@code items}, aren't kept.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Type {
+        private String type;
+        private String title;
+        private String description;
+        @SerializedName("is_required")
+        private Boolean required;
+        @SerializedName("is_hidden")
+        private Boolean hidden;
+        private String hint;
+    }
+
+    /**
+     * A message metadata event with the fields the app manifest reference documents. The {@code properties} and
+     * {@code render_condition} conditions stay loose maps.
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Event {
+        private String type;
+        private String title;
+        private String description;
+        @SerializedName("default")
+        private Object defaultValue;
+        private List<Object> examples;
+        private Boolean nullable;
+        @SerializedName("is_required")
+        private Boolean required;
+        @SerializedName("is_hidden")
+        private Boolean hidden;
+        private String hint;
+        @SerializedName("required")
+        private List<String> requiredProperties;
+        @SerializedName("additionalProperties")
+        private Boolean additionalProperties;
+        private Map<String, Object> properties;
+        private List<Choice> choices;
+        private RenderCondition renderCondition;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Choice {
+        private Object value;
+        private String title;
+        private String description;
+        @SerializedName("is_hidden")
+        private Boolean hidden;
+        private String hint;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class RenderCondition {
+        private String operator;
+        @SerializedName("is_required")
+        private Boolean required;
+        private List<Map<String, Object>> conditions;
     }
 
     @Data
@@ -413,10 +616,20 @@ public class AppManifestParams {
         private String authorizationUrl;
         private String tokenUrl;
         private List<String> scope;
+        private Map<String, ScopeGroup> scopeGroups;
         private Map<String, Object> authorizationUrlExtras;
         private IdentityConfig identityConfig;
         private Boolean usePkce;
+        private Boolean useAppAwareRedirectCallback;
         private TokenUrlConfig tokenUrlConfig;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ScopeGroup {
+        private List<String> scope;
     }
 
     @Data

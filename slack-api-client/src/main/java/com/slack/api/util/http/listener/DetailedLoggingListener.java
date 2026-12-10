@@ -22,7 +22,7 @@ public class DetailedLoggingListener extends HttpResponseListener {
 
     // The same secret-bearing response fields as ResponsePrettyPrintingListener
     private static final Pattern SECRET_RESPONSE_FIELD = Pattern.compile(
-            "\"(token|access_token|refresh_token|id_token|bot_access_token"
+            "\"(token|access_token|refresh_token|id_token|new_token|bot_access_token"
                     + "|client_secret|signing_secret|verification_token)\":\"[^\"]+?\"");
 
     private static final Pattern INCOMING_WEBHOOK_URL = Pattern.compile(
@@ -65,6 +65,10 @@ public class DetailedLoggingListener extends HttpResponseListener {
                         if (textRequestBody.contains("token=")) {
                             textRequestBody = textRequestBody.replaceAll(
                                     "(^|&)token=[^\\&]+", "$1token=(redacted)");
+                        }
+                        if (textRequestBody.contains("new_token=")) {
+                            textRequestBody = textRequestBody.replaceAll(
+                                    "(^|&)new_token=[^\\&]+", "$1new_token=(redacted)");
                         }
                         if (textRequestBody.contains("code=")) {
                             textRequestBody = textRequestBody.replaceAll(

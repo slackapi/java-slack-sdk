@@ -8,6 +8,9 @@ import com.slack.api.model.block.*;
 import com.slack.api.model.block.composition.ActionCellFallback;
 import com.slack.api.model.block.composition.ActionCellObject;
 import com.slack.api.model.block.composition.ConfirmationDialogObject;
+import com.slack.api.model.block.composition.MarkdownTextObject;
+import com.slack.api.model.block.composition.OptionObject;
+import com.slack.api.model.block.composition.PlainTextObject;
 import com.slack.api.model.block.composition.RawNumberObject;
 import com.slack.api.model.block.composition.RawTextObject;
 import com.slack.api.model.block.composition.TableCell;
@@ -23,6 +26,8 @@ import java.util.Arrays;
 import static com.slack.api.model.block.Blocks.*;
 import static com.slack.api.model.block.composition.BlockCompositions.actionCell;
 import static com.slack.api.model.block.composition.BlockCompositions.asSectionFields;
+import static com.slack.api.model.block.composition.BlockCompositions.markdownText;
+import static com.slack.api.model.block.composition.BlockCompositions.option;
 import static com.slack.api.model.block.composition.BlockCompositions.plainText;
 import static com.slack.api.model.block.composition.BlockCompositions.rawNumber;
 import static com.slack.api.model.block.composition.BlockCompositions.rawText;
@@ -1053,6 +1058,10 @@ public class BlockKitTest {
                 "              \"text\": \"*this is plain_text text*\",\n" +
                 "              \"emoji\": true\n" +
                 "            },\n" +
+                "            \"description\": {\n" +
+                "              \"type\": \"plain_text\",\n" +
+                "              \"text\": \"this is a plain_text description\"\n" +
+                "            },\n" +
                 "            \"value\": \"value-0\"\n" +
                 "          },\n" +
                 "          {\n" +
@@ -1134,9 +1143,82 @@ public class BlockKitTest {
         CheckboxesElement checkboxes1 = (CheckboxesElement) input.getElement();
         assertThat(checkboxes1.getActionId(), is("input-action-id"));
 
+        OptionObject plainOption = checkboxes1.getOptions().get(0);
+        assertThat(plainOption.getDescriptionTextObject(), instanceOf(PlainTextObject.class));
+        assertThat(plainOption.getDescriptionTextObject().getType(), is("plain_text"));
+        assertThat(((PlainTextObject) plainOption.getDescriptionTextObject()).getText(), is("this is a plain_text description"));
+
         SectionBlock block = (SectionBlock) message.getBlocks().get(1);
         CheckboxesElement checkboxes2 = (CheckboxesElement) block.getAccessory();
         assertThat(checkboxes2.getActionId(), is("section-action-id"));
+
+        OptionObject mrkdwnOption = checkboxes2.getOptions().get(0);
+        assertThat(mrkdwnOption.getDescriptionTextObject(), instanceOf(MarkdownTextObject.class));
+        assertThat(mrkdwnOption.getDescriptionTextObject().getType(), is("mrkdwn"));
+        assertThat(((MarkdownTextObject) mrkdwnOption.getDescriptionTextObject()).getText(), is("*this is mrkdwn text*"));
+        assertThat(mrkdwnOption.getDescription().getText(), is("*this is mrkdwn text*"));
+    }
+
+    @Test
+    public void checkboxesOptionMarkdownDescription() {
+        SectionBlock section = section(s -> s
+                .text(plainText("Check out these charming checkboxes"))
+                .accessory(checkboxes(c -> c
+                        .actionId("this_is_an_action_id")
+                        .initialOptions(Arrays.asList(
+                                option(plainText("Checkbox 1"), "A1")
+                        ))
+                        .options(Arrays.asList(
+                                option(plainText("Checkbox 1"), "A1"),
+                                option(o -> o
+                                        .value("A2")
+                                        .text(plainText("Checkbox 2"))
+                                        .description(markdownText("*A description of option two*"))
+                                )
+                        ))
+                ))
+        );
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(section);
+        assertThat(output, containsString("\"description\":{\"type\":\"mrkdwn\",\"text\":\"*A description of option two*\"}"));
+
+        SectionBlock parsed = gson.fromJson(output, SectionBlock.class);
+        OptionObject option = ((CheckboxesElement) parsed.getAccessory()).getOptions().get(1);
+        assertThat(option.getDescriptionTextObject(), instanceOf(MarkdownTextObject.class));
+        assertThat(((MarkdownTextObject) option.getDescriptionTextObject()).getText(), is("*A description of option two*"));
+    }
+
+    @Test
+    public void optionObjectKeepsPlainTextDescriptionSignatures() throws NoSuchMethodException {
+        assertEquals(PlainTextObject.class, OptionObject.class.getMethod("getDescription").getReturnType());
+        OptionObject.class.getMethod("setDescription", PlainTextObject.class);
+        OptionObject.OptionObjectBuilder.class.getMethod("description", PlainTextObject.class);
+        OptionObject.class.getConstructor(com.slack.api.model.block.composition.TextObject.class, String.class, PlainTextObject.class, String.class);
+    }
+
+    @Test
+    public void checkboxesOptionPlainTextDescription() {
+        SectionBlock section = section(s -> s
+                .text(plainText("Check out these charming checkboxes"))
+                .accessory(checkboxes(c -> c
+                        .actionId("this_is_an_action_id")
+                        .options(Arrays.asList(
+                                option(o -> o
+                                        .value("A2")
+                                        .text(plainText("Checkbox 2"))
+                                        .description(plainText("A description of option two"))
+                                )
+                        ))
+                ))
+        );
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(section);
+        assertThat(output, containsString("\"description\":{\"type\":\"plain_text\",\"text\":\"A description of option two\"}"));
+
+        SectionBlock parsed = gson.fromJson(output, SectionBlock.class);
+        OptionObject option = ((CheckboxesElement) parsed.getAccessory()).getOptions().get(0);
+        assertThat(option.getDescriptionTextObject(), instanceOf(PlainTextObject.class));
+        assertThat(((PlainTextObject) option.getDescriptionTextObject()).getText(), is("A description of option two"));
     }
 
     @Test
@@ -1900,6 +1982,304 @@ public class BlockKitTest {
 
 
     @Test
+    public void parseDataVisualizationPie() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"data_visualization\",\n" +
+                "      \"block_id\": \"dv1\",\n" +
+                "      \"title\": \"Sales by region\",\n" +
+                "      \"chart\": {\n" +
+                "        \"type\": \"pie\",\n" +
+                "        \"segments\": [\n" +
+                "          { \"label\": \"North\", \"value\": 40 },\n" +
+                "          { \"label\": \"South\", \"value\": 60 }\n" +
+                "        ]\n" +
+                "      }\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        DataVisualizationBlock block = (DataVisualizationBlock) message.getBlocks().get(0);
+        assertThat(block.getType(), is("data_visualization"));
+        assertThat(block.getBlockId(), is("dv1"));
+        assertThat(block.getTitle(), is("Sales by region"));
+        assertThat(block.getChart().getType(), is("pie"));
+        assertThat(block.getChart().getSegments().size(), is(2));
+        assertThat(block.getChart().getSegments().get(0).getLabel(), is("North"));
+        assertThat(block.getChart().getSegments().get(0).getValue(), is(40.0));
+        assertThat(block.getChart().getSeries(), is(nullValue()));
+        assertThat(block.getChart().getAxisConfig(), is(nullValue()));
+    }
+
+    @Test
+    public void parseDataVisualizationBar() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"data_visualization\",\n" +
+                "      \"title\": \"Revenue\",\n" +
+                "      \"chart\": {\n" +
+                "        \"type\": \"bar\",\n" +
+                "        \"series\": [\n" +
+                "          {\n" +
+                "            \"name\": \"2025\",\n" +
+                "            \"data\": [\n" +
+                "              { \"label\": \"Q1\", \"value\": 100 },\n" +
+                "              { \"label\": \"Q2\", \"value\": -20 }\n" +
+                "            ]\n" +
+                "          }\n" +
+                "        ],\n" +
+                "        \"axis_config\": {\n" +
+                "          \"categories\": [\"Q1\", \"Q2\"],\n" +
+                "          \"x_label\": \"Quarter\",\n" +
+                "          \"y_label\": \"USD\"\n" +
+                "        }\n" +
+                "      }\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        DataVisualizationBlock block = (DataVisualizationBlock) message.getBlocks().get(0);
+        assertThat(block.getTitle(), is("Revenue"));
+        assertThat(block.getChart().getType(), is("bar"));
+        assertThat(block.getChart().getSeries().size(), is(1));
+        assertThat(block.getChart().getSeries().get(0).getName(), is("2025"));
+        assertThat(block.getChart().getSeries().get(0).getData().size(), is(2));
+        assertThat(block.getChart().getSeries().get(0).getData().get(1).getValue(), is(-20.0));
+        assertThat(block.getChart().getAxisConfig().getCategories(), is(Arrays.asList("Q1", "Q2")));
+        assertThat(block.getChart().getAxisConfig().getXLabel(), is("Quarter"));
+        assertThat(block.getChart().getAxisConfig().getYLabel(), is("USD"));
+        assertThat(block.getChart().getSegments(), is(nullValue()));
+    }
+
+    @Test
+    public void dataVisualizationBuilderRoundTrip() {
+        DataVisualizationBlock block = dataVisualization(dv -> dv
+                .blockId("dv-builder")
+                .title("Sales by region")
+                .chart(DataVisualizationChart.builder()
+                        .type("pie")
+                        .segments(Arrays.asList(
+                                DataVisualizationSegment.builder().label("North").value(40.0).build(),
+                                DataVisualizationSegment.builder().label("South").value(60.0).build()
+                        ))
+                        .build()));
+        assertThat(block, is(notNullValue()));
+        assertThat(block.getType(), is("data_visualization"));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        DataVisualizationBlock parsed = (DataVisualizationBlock) gson.fromJson(output, LayoutBlock.class);
+        assertThat(parsed.getTitle(), is("Sales by region"));
+        assertThat(parsed.getBlockId(), is("dv-builder"));
+        assertThat(parsed.getChart().getType(), is("pie"));
+        assertThat(parsed.getChart().getSegments().size(), is(2));
+        assertThat(parsed.getChart().getSegments().get(1).getLabel(), is("South"));
+        assertThat(parsed.getChart().getSegments().get(1).getValue(), is(60.0));
+    }
+
+    @Test
+    public void parseLayoutGridBlock() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"layout\",\n" +
+                "      \"block_id\": \"deal_summary_layout\",\n" +
+                "      \"label\": \"Deal summary for Borant Corp\",\n" +
+                "      \"is_label_visible\": true,\n" +
+                "      \"rows\": [\n" +
+                "        {\n" +
+                "          \"items\": [\n" +
+                "            {\n" +
+                "              \"block\": {\n" +
+                "                \"type\": \"section\",\n" +
+                "                \"text\": {\n" +
+                "                  \"type\": \"mrkdwn\",\n" +
+                "                  \"text\": \"*Stage*\\nNegotiation\"\n" +
+                "                }\n" +
+                "              }\n" +
+                "            },\n" +
+                "            {\n" +
+                "              \"block\": {\n" +
+                "                \"type\": \"section\",\n" +
+                "                \"text\": {\n" +
+                "                  \"type\": \"mrkdwn\",\n" +
+                "                  \"text\": \"*Amount*\\n$125,000\"\n" +
+                "                }\n" +
+                "              }\n" +
+                "            },\n" +
+                "            {\n" +
+                "              \"block\": {\n" +
+                "                \"type\": \"section\",\n" +
+                "                \"text\": {\n" +
+                "                  \"type\": \"mrkdwn\",\n" +
+                "                  \"text\": \"*Close*\\n2026-08-15\"\n" +
+                "                }\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        },\n" +
+                "        {\n" +
+                "          \"items\": [\n" +
+                "            {\n" +
+                "              \"block\": {\n" +
+                "                \"type\": \"section\",\n" +
+                "                \"text\": {\n" +
+                "                  \"type\": \"mrkdwn\",\n" +
+                "                  \"text\": \"*Next Steps*\\nSchedule sponsor meeting and finalize agreement\"\n" +
+                "                }\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        },\n" +
+                "        {\n" +
+                "          \"items\": [\n" +
+                "            {\n" +
+                "              \"width\": \"narrow\",\n" +
+                "              \"horizontal_alignment\": \"end\",\n" +
+                "              \"block\": {\n" +
+                "                \"type\": \"actions\",\n" +
+                "                \"elements\": [\n" +
+                "                  {\n" +
+                "                    \"type\": \"button\",\n" +
+                "                    \"text\": {\n" +
+                "                      \"type\": \"plain_text\",\n" +
+                "                      \"text\": \"View in Salesforce\"\n" +
+                "                    },\n" +
+                "                    \"style\": \"primary\"\n" +
+                "                  },\n" +
+                "                  {\n" +
+                "                    \"type\": \"button\",\n" +
+                "                    \"text\": {\n" +
+                "                      \"type\": \"plain_text\",\n" +
+                "                      \"text\": \"Update Stage\"\n" +
+                "                    },\n" +
+                "                    \"style\": \"danger\"\n" +
+                "                  }\n" +
+                "                ]\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        LayoutGridBlock block = (LayoutGridBlock) message.getBlocks().get(0);
+        assertThat(block.getType(), is("layout"));
+        assertThat(block.getBlockId(), is("deal_summary_layout"));
+        assertThat(block.getLabel(), is("Deal summary for Borant Corp"));
+        assertThat(block.getIsLabelVisible(), is(true));
+        assertThat(block.getGridLines(), is(nullValue()));
+        assertThat(block.getFallback(), is(nullValue()));
+        assertThat(block.getRows().size(), is(3));
+        assertThat(block.getRows().get(0).getItems().size(), is(3));
+        LayoutItem first = block.getRows().get(0).getItems().get(0);
+        assertThat(first.getWidth(), is(nullValue()));
+        assertThat(first.getHorizontalAlignment(), is(nullValue()));
+        SectionBlock section = (SectionBlock) first.getBlock();
+        assertThat(section.getText().getText(), is("*Stage*\nNegotiation"));
+        LayoutItem actionsItem = block.getRows().get(2).getItems().get(0);
+        assertThat(actionsItem.getWidth(), is("narrow"));
+        assertThat(actionsItem.getHorizontalAlignment(), is("end"));
+        ActionsBlock actions = (ActionsBlock) actionsItem.getBlock();
+        assertThat(actions.getElements().size(), is(2));
+        ButtonElement button = (ButtonElement) actions.getElements().get(1);
+        assertThat(button.getText().getText(), is("Update Stage"));
+        assertThat(button.getStyle(), is("danger"));
+    }
+
+    @Test
+    public void parseLayoutGridBlockFallback() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"layout\",\n" +
+                "      \"label\": \"Deal summary for Borant Corp\",\n" +
+                "      \"grid_lines\": \"rows\",\n" +
+                "      \"rows\": [\n" +
+                "        {\n" +
+                "          \"items\": [\n" +
+                "            {\n" +
+                "              \"block\": {\n" +
+                "                \"type\": \"divider\"\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ],\n" +
+                "      \"fallback\": [\n" +
+                "        {\n" +
+                "          \"type\": \"section\",\n" +
+                "          \"text\": {\n" +
+                "            \"type\": \"mrkdwn\",\n" +
+                "            \"text\": \"*Deal summary for Borant Corp*\\nStage: Negotiation · Amount: $125,000 · Close: 2026-10-15\"\n" +
+                "          }\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        LayoutGridBlock block = (LayoutGridBlock) message.getBlocks().get(0);
+        assertThat(block.getGridLines(), is("rows"));
+        assertThat(block.getRows().get(0).getItems().get(0).getBlock(), is(instanceOf(DividerBlock.class)));
+        assertThat(block.getFallback().size(), is(1));
+        SectionBlock fallback = (SectionBlock) block.getFallback().get(0);
+        assertThat(fallback.getText().getText(), is("*Deal summary for Borant Corp*\nStage: Negotiation · Amount: $125,000 · Close: 2026-10-15"));
+    }
+
+    @Test
+    public void layoutGridBlockBuilderRoundTrip() {
+        LayoutGridBlock block = layout(l -> l
+                .blockId("deal_summary_layout")
+                .label("Deal summary for Borant Corp")
+                .isLabelVisible(true)
+                .gridLines("outer")
+                .rows(Arrays.asList(
+                        LayoutRow.builder()
+                                .items(Arrays.asList(
+                                        LayoutItem.builder()
+                                                .width("wide")
+                                                .horizontalAlignment("center")
+                                                .block(section(s -> s.text(plainText("Negotiation"))))
+                                                .build()
+                                ))
+                                .build()
+                ))
+                .fallback(Arrays.asList(
+                        header(h -> h.text(plainText("Deal summary for Borant Corp")))
+                )));
+        assertThat(block, is(notNullValue()));
+        assertThat(block.getType(), is("layout"));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        LayoutGridBlock parsed = (LayoutGridBlock) gson.fromJson(output, LayoutBlock.class);
+        assertThat(parsed.getBlockId(), is("deal_summary_layout"));
+        assertThat(parsed.getLabel(), is("Deal summary for Borant Corp"));
+        assertThat(parsed.getIsLabelVisible(), is(true));
+        assertThat(parsed.getGridLines(), is("outer"));
+        LayoutItem item = parsed.getRows().get(0).getItems().get(0);
+        assertThat(item.getWidth(), is("wide"));
+        assertThat(item.getHorizontalAlignment(), is("center"));
+        SectionBlock section = (SectionBlock) item.getBlock();
+        assertThat(section.getText().getText(), is("Negotiation"));
+        HeaderBlock fallback = (HeaderBlock) parsed.getFallback().get(0);
+        assertThat(fallback.getText().getText(), is("Deal summary for Borant Corp"));
+    }
+
+    @Test
     public void parseRichTextElements() {
         String json = "{\n" +
                 "  \"blocks\": [\n" +
@@ -2036,6 +2416,95 @@ public class BlockKitTest {
         assertThat(message.getBlocks().size(), is(1));
         RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
         assertThat(section.getElements().size(), is(10));
+    }
+
+    @Test
+    public void parseRichTextCanvas() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"canvas\",\n" +
+                "              \"file_id\": \"F123ABC456\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.Canvas canvas = (RichTextSectionElement.Canvas) section.getElements().get(0);
+        assertThat(canvas.getType(), is("canvas"));
+        assertThat(canvas.getFileId(), is("F123ABC456"));
+        assertThat(canvas.getHideTitle(), is(nullValue()));
+        assertThat(canvas.getIsSkillInvocation(), is(nullValue()));
+        assertThat(canvas.getLabel(), is(nullValue()));
+        assertThat(canvas.getSectionId(), is(nullValue()));
+        assertThat(canvas.getStyle(), is(nullValue()));
+        assertThat(canvas.getText(), is(nullValue()));
+        assertThat(canvas.getUrl(), is(nullValue()));
+    }
+
+    @Test
+    public void richTextCanvasBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.Canvas.builder()
+                                                .fileId("F123ABC456")
+                                                .hideTitle(true)
+                                                .isSkillInvocation(false)
+                                                .label("Project plan")
+                                                .sectionId("temp:C:ABC123")
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .text("Q4 roadmap")
+                                                .url("https://example.slack.com/docs/T123ABC456/F123ABC456")
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"hide_title\":true"));
+        assertThat(output, containsString("\"is_skill_invocation\":false"));
+        assertThat(output, containsString("\"section_id\":\"temp:C:ABC123\""));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.Canvas canvas = (RichTextSectionElement.Canvas) section.getElements().get(0);
+        assertThat(canvas.getFileId(), is("F123ABC456"));
+        assertThat(canvas.getHideTitle(), is(true));
+        assertThat(canvas.getIsSkillInvocation(), is(false));
+        assertThat(canvas.getLabel(), is("Project plan"));
+        assertThat(canvas.getSectionId(), is("temp:C:ABC123"));
+        assertThat(canvas.getStyle().isBold(), is(true));
+        assertThat(canvas.getStyle().isClientHighlight(), is(true));
+        assertThat(canvas.getStyle().isItalic(), is(false));
+        assertThat(canvas.getText(), is("Q4 roadmap"));
+        assertThat(canvas.getUrl(), is("https://example.slack.com/docs/T123ABC456/F123ABC456"));
+    }
+
+    @Test
+    public void richTextCanvasKeepsFileIdSignatures() throws NoSuchMethodException {
+        RichTextSectionElement.Canvas.class.getConstructor();
+        RichTextSectionElement.Canvas.class.getConstructor(String.class);
+        assertEquals(String.class, RichTextSectionElement.Canvas.class.getMethod("getFileId").getReturnType());
+        RichTextSectionElement.Canvas.class.getMethod("setFileId", String.class);
+        RichTextSectionElement.Canvas.CanvasBuilder.class.getMethod("fileId", String.class);
     }
 
     @Test

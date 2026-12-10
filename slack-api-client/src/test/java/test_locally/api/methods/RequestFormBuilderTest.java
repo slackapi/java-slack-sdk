@@ -2,6 +2,9 @@ package test_locally.api.methods;
 
 import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
+import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
+import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
+import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
@@ -18,10 +21,14 @@ import com.slack.api.methods.request.chat.ChatUnfurlRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
+import com.slack.api.methods.request.oauth.OAuthV2BeginShortTokenRotationRequest;
+import com.slack.api.methods.request.oauth.OAuthV2CompleteShortTokenRotationRequest;
+import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsAddRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsRemoveRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
+import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.team.TeamInfoRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.todos.TodosListRequest;
@@ -81,6 +88,51 @@ import static org.junit.Assert.assertTrue;
 public class RequestFormBuilderTest {
 
     private static final Gson GSON = GsonFactory.createSnakeCase();
+
+    @Test
+    public void adminConversationsCreateForObjects() {
+        FormBody form = RequestFormBuilder.toForm(AdminConversationsCreateForObjectsRequest.builder()
+                .objectId("0019000000DmehKAAR")
+                .salesforceOrgId("00DGC00000024hsuWY")
+                .inviteObjectTeam(true)
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("object_id"));
+        assertThat(form.value(0), is("0019000000DmehKAAR"));
+        assertThat(form.name(1), is("salesforce_org_id"));
+        assertThat(form.value(1), is("00DGC00000024hsuWY"));
+        assertThat(form.name(2), is("invite_object_team"));
+        assertThat(form.value(2), is("1"));
+    }
+
+    @Test
+    public void adminConversationsLinkObjects() {
+        FormBody form = RequestFormBuilder.toForm(AdminConversationsLinkObjectsRequest.builder()
+                .channel("C0123456789")
+                .recordId("0019000000DmehKAAR")
+                .salesforceOrgId("00DGC00000024hsuWY")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("channel"));
+        assertThat(form.value(0), is("C0123456789"));
+        assertThat(form.name(1), is("record_id"));
+        assertThat(form.value(1), is("0019000000DmehKAAR"));
+        assertThat(form.name(2), is("salesforce_org_id"));
+        assertThat(form.value(2), is("00DGC00000024hsuWY"));
+    }
+
+    @Test
+    public void adminConversationsUnlinkObjects() {
+        FormBody form = RequestFormBuilder.toForm(AdminConversationsUnlinkObjectsRequest.builder()
+                .channel("C0123456789")
+                .newName("example-unlinked")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("channel"));
+        assertThat(form.value(0), is("C0123456789"));
+        assertThat(form.name(1), is("new_name"));
+        assertThat(form.value(1), is("example-unlinked"));
+    }
 
     @Test
     public void agentsConversationsSetPropertiesPrStatus() {
@@ -218,6 +270,37 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(3));
         assertThat(form.name(2), is("chunks"));
         assertThat(form.value(2), is("[{\"type\":\"task_update\",\"id\":\"unique_task_id\",\"status\":\"complete\"}]"));
+    }
+
+    @Test
+    public void oauthV2BeginShortTokenRotation() {
+        FormBody form = RequestFormBuilder.toForm(OAuthV2BeginShortTokenRotationRequest.builder()
+                .clientId("4123121235.9872358710")
+                .clientSecret("e1b9e11dfcd19c1982d5de12921e17e8c")
+                .token("xoxp-12345-67890-1928471-abcdefg")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("client_id"));
+        assertThat(form.value(0), is("4123121235.9872358710"));
+        assertThat(form.name(1), is("client_secret"));
+        assertThat(form.value(1), is("e1b9e11dfcd19c1982d5de12921e17e8c"));
+    }
+
+    @Test
+    public void oauthV2CompleteShortTokenRotation() {
+        FormBody form = RequestFormBuilder.toForm(OAuthV2CompleteShortTokenRotationRequest.builder()
+                .clientId("4123121235.9872358710")
+                .clientSecret("e1b9e11dfcd19c1982d5de12921e17e8c")
+                .token("xoxp-12345-67890-1928471-abcdefg")
+                .newToken("xoxp-12345-67890-1928471-qemwiiwglagjacakvqbvbfkmvbsvsuzn")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("client_id"));
+        assertThat(form.value(0), is("4123121235.9872358710"));
+        assertThat(form.name(1), is("client_secret"));
+        assertThat(form.value(1), is("e1b9e11dfcd19c1982d5de12921e17e8c"));
+        assertThat(form.name(2), is("new_token"));
+        assertThat(form.value(2), is("xoxp-12345-67890-1928471-qemwiiwglagjacakvqbvbfkmvbsvsuzn"));
     }
 
     @Test
@@ -383,6 +466,24 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void slackbotFeedbackListWindow() {
+        FormBody form = RequestFormBuilder.toForm(SlackbotFeedbackListRequest.builder()
+                .since(1790000000L)
+                .until(1791221500L)
+                .limit(100)
+                .cursor("dGVhbTpDMDYxRkE1UEI=").build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("since"));
+        assertThat(form.value(0), is("1790000000"));
+        assertThat(form.name(1), is("until"));
+        assertThat(form.value(1), is("1791221500"));
+        assertThat(form.name(2), is("limit"));
+        assertThat(form.value(2), is("100"));
+        assertThat(form.name(3), is("cursor"));
+        assertThat(form.value(3), is("dGVhbTpDMDYxRkE1UEI="));
+    }
+
+    @Test
     public void slackbotSkillSetsItemsSkillIds() {
         FormBody addition = RequestFormBuilder.toForm(SlackbotSkillSetsItemsAddRequest.builder()
                 .skillSetId("F0789IJKL")
@@ -438,6 +539,24 @@ public class RequestFormBuilderTest {
                 .build()).build();
         assertThat(declared.name(1), is("mcp_servers"));
         assertThat(declared.value(1), is("[{\"service_type\":\"app\",\"app_id\":\"A0123ABCD\",\"server_id\":\"Amcp0456EFGH\"}]"));
+    }
+
+    @Test
+    public void slackbotTracesListWindow() {
+        FormBody form = RequestFormBuilder.toForm(SlackbotTracesListRequest.builder()
+                .since(1790000000L)
+                .until(1791221500L)
+                .limit(1000)
+                .cursor("dGVhbTpDMDYxRkE1UEI=").build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("since"));
+        assertThat(form.value(0), is("1790000000"));
+        assertThat(form.name(1), is("until"));
+        assertThat(form.value(1), is("1791221500"));
+        assertThat(form.name(2), is("limit"));
+        assertThat(form.value(2), is("1000"));
+        assertThat(form.name(3), is("cursor"));
+        assertThat(form.value(3), is("dGVhbTpDMDYxRkE1UEI="));
     }
 
     @Test

@@ -128,6 +128,8 @@ import com.slack.api.methods.request.mpim.*;
 import com.slack.api.methods.request.oauth.OAuthAccessRequest;
 import com.slack.api.methods.request.oauth.OAuthTokenRequest;
 import com.slack.api.methods.request.oauth.OAuthV2AccessRequest;
+import com.slack.api.methods.request.oauth.OAuthV2BeginShortTokenRotationRequest;
+import com.slack.api.methods.request.oauth.OAuthV2CompleteShortTokenRotationRequest;
 import com.slack.api.methods.request.oauth.OAuthV2ExchangeRequest;
 import com.slack.api.methods.request.oauth.OAuthV2UserAccessRequest;
 import com.slack.api.methods.request.openid.connect.OpenIDConnectTokenRequest;
@@ -157,6 +159,7 @@ import com.slack.api.methods.request.slack_lists.SlackListsItemsInfoRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsListRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsUpdateRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsUpdateRequest;
+import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsCreateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsDeleteRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsInfoRequest;
@@ -173,6 +176,7 @@ import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsListRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryAddRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryRemoveRequest;
+import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.stars.StarsAddRequest;
 import com.slack.api.methods.request.stars.StarsListRequest;
 import com.slack.api.methods.request.stars.StarsRemoveRequest;
@@ -328,6 +332,8 @@ import com.slack.api.methods.response.mpim.*;
 import com.slack.api.methods.response.oauth.OAuthAccessResponse;
 import com.slack.api.methods.response.oauth.OAuthTokenResponse;
 import com.slack.api.methods.response.oauth.OAuthV2AccessResponse;
+import com.slack.api.methods.response.oauth.OAuthV2BeginShortTokenRotationResponse;
+import com.slack.api.methods.response.oauth.OAuthV2CompleteShortTokenRotationResponse;
 import com.slack.api.methods.response.oauth.OAuthV2ExchangeResponse;
 import com.slack.api.methods.response.oauth.OAuthV2UserAccessResponse;
 import com.slack.api.methods.response.openid.connect.OpenIDConnectTokenResponse;
@@ -357,6 +363,7 @@ import com.slack.api.methods.response.slack_lists.SlackListsItemsInfoResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsItemsListResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsItemsUpdateResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsUpdateResponse;
+import com.slack.api.methods.response.slackbot.feedback.SlackbotFeedbackListResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsCreateResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsDeleteResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsInfoResponse;
@@ -373,6 +380,7 @@ import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsListResponse
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsUpdateResponse;
 import com.slack.api.methods.response.slackbot.skills.library.SlackbotSkillsLibraryAddResponse;
 import com.slack.api.methods.response.slackbot.skills.library.SlackbotSkillsLibraryRemoveResponse;
+import com.slack.api.methods.response.slackbot.traces.SlackbotTracesListResponse;
 import com.slack.api.methods.response.stars.StarsAddResponse;
 import com.slack.api.methods.response.stars.StarsListResponse;
 import com.slack.api.methods.response.stars.StarsRemoveResponse;
@@ -719,6 +727,16 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
+    public AdminConversationsCreateForObjectsResponse adminConversationsCreateForObjects(AdminConversationsCreateForObjectsRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_CONVERSATIONS_CREATE_FOR_OBJECTS, getToken(req), AdminConversationsCreateForObjectsResponse.class);
+    }
+
+    @Override
+    public AdminConversationsCreateForObjectsResponse adminConversationsCreateForObjects(RequestConfigurator<AdminConversationsCreateForObjectsRequest.AdminConversationsCreateForObjectsRequestBuilder> req) throws IOException, SlackApiException {
+        return adminConversationsCreateForObjects(req.configure(AdminConversationsCreateForObjectsRequest.builder()).build());
+    }
+
+    @Override
     public AdminConversationsDeleteResponse adminConversationsDelete(AdminConversationsDeleteRequest req) throws IOException, SlackApiException {
         return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_CONVERSATIONS_DELETE, getToken(req), AdminConversationsDeleteResponse.class);
     }
@@ -769,6 +787,16 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
+    public AdminConversationsLinkObjectsResponse adminConversationsLinkObjects(AdminConversationsLinkObjectsRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_CONVERSATIONS_LINK_OBJECTS, getToken(req), AdminConversationsLinkObjectsResponse.class);
+    }
+
+    @Override
+    public AdminConversationsLinkObjectsResponse adminConversationsLinkObjects(RequestConfigurator<AdminConversationsLinkObjectsRequest.AdminConversationsLinkObjectsRequestBuilder> req) throws IOException, SlackApiException {
+        return adminConversationsLinkObjects(req.configure(AdminConversationsLinkObjectsRequest.builder()).build());
+    }
+
+    @Override
     public AdminConversationsRenameResponse adminConversationsRename(AdminConversationsRenameRequest req) throws IOException, SlackApiException {
         return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_CONVERSATIONS_RENAME, getToken(req), AdminConversationsRenameResponse.class);
     }
@@ -806,6 +834,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public AdminConversationsUnarchiveResponse adminConversationsUnarchive(RequestConfigurator<AdminConversationsUnarchiveRequest.AdminConversationsUnarchiveRequestBuilder> req) throws IOException, SlackApiException {
         return adminConversationsUnarchive(req.configure(AdminConversationsUnarchiveRequest.builder()).build());
+    }
+
+    @Override
+    public AdminConversationsUnlinkObjectsResponse adminConversationsUnlinkObjects(AdminConversationsUnlinkObjectsRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_CONVERSATIONS_UNLINK_OBJECTS, getToken(req), AdminConversationsUnlinkObjectsResponse.class);
+    }
+
+    @Override
+    public AdminConversationsUnlinkObjectsResponse adminConversationsUnlinkObjects(RequestConfigurator<AdminConversationsUnlinkObjectsRequest.AdminConversationsUnlinkObjectsRequestBuilder> req) throws IOException, SlackApiException {
+        return adminConversationsUnlinkObjects(req.configure(AdminConversationsUnlinkObjectsRequest.builder()).build());
     }
 
     @Override
@@ -1835,11 +1873,13 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
+    @Deprecated
     public AssistantThreadsSetStatusResponse assistantThreadsSetStatus(AssistantThreadsSetStatusRequest req) throws IOException, SlackApiException {
         return postFormWithTokenAndParseResponse(toForm(req), Methods.ASSISTANT_THREADS_SET_STATUS, getToken(req), AssistantThreadsSetStatusResponse.class);
     }
 
     @Override
+    @Deprecated
     public AssistantThreadsSetStatusResponse assistantThreadsSetStatus(RequestConfigurator<AssistantThreadsSetStatusRequest.AssistantThreadsSetStatusRequestBuilder> req) throws IOException, SlackApiException {
         return assistantThreadsSetStatus(req.configure(AssistantThreadsSetStatusRequest.builder()).build());
     }
@@ -1855,11 +1895,13 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
+    @Deprecated
     public AssistantThreadsSetTitleResponse assistantThreadsSetTitle(AssistantThreadsSetTitleRequest req) throws IOException, SlackApiException {
         return postFormWithTokenAndParseResponse(toForm(req), Methods.ASSISTANT_THREADS_SET_TITLE, getToken(req), AssistantThreadsSetTitleResponse.class);
     }
 
     @Override
+    @Deprecated
     public AssistantThreadsSetTitleResponse assistantThreadsSetTitle(RequestConfigurator<AssistantThreadsSetTitleRequest.AssistantThreadsSetTitleRequestBuilder> req) throws IOException, SlackApiException {
         return assistantThreadsSetTitle(req.configure(AssistantThreadsSetTitleRequest.builder()).build());
     }
@@ -3355,18 +3397,13 @@ public class MethodsClientImpl implements MethodsClient {
 
     @Override
     public OAuthV2AccessResponse oauthV2Access(OAuthV2AccessRequest req) throws IOException, SlackApiException {
-        FormBody.Builder form = new FormBody.Builder();
-        if (req.getCode() != null) {
-            form.add("code", req.getCode());
-        }
-        if (req.getRedirectUri() != null) {
-            form.add("redirect_uri", req.getRedirectUri());
-        }
-        if (req.getGrantType() != null) {
-            form.add("grant_type", req.getGrantType());
-        }
-        if (req.getRefreshToken() != null) {
-            form.add("refresh_token", req.getRefreshToken());
+        FormBody.Builder form = toForm(req);
+        boolean isPublicClient = req.getClientSecret() == null;
+        if (isPublicClient) {
+            if (req.getClientId() != null) {
+                form.add("client_id", req.getClientId());
+            }
+            return postFormAndParseResponse(form, Methods.OAUTH_V2_ACCESS, OAuthV2AccessResponse.class);
         }
         String authorizationHeader = Credentials.basic(req.getClientId(), req.getClientSecret());
         return postFormWithAuthorizationHeaderAndParseResponse(form, endpointUrlPrefix + Methods.OAUTH_V2_ACCESS, authorizationHeader, OAuthV2AccessResponse.class);
@@ -3375,6 +3412,26 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public OAuthV2AccessResponse oauthV2Access(RequestConfigurator<OAuthV2AccessRequest.OAuthV2AccessRequestBuilder> req) throws IOException, SlackApiException {
         return oauthV2Access(req.configure(OAuthV2AccessRequest.builder()).build());
+    }
+
+    @Override
+    public OAuthV2BeginShortTokenRotationResponse oauthV2BeginShortTokenRotation(OAuthV2BeginShortTokenRotationRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.OAUTH_V2_BEGIN_SHORT_TOKEN_ROTATION, getToken(req), OAuthV2BeginShortTokenRotationResponse.class);
+    }
+
+    @Override
+    public OAuthV2BeginShortTokenRotationResponse oauthV2BeginShortTokenRotation(RequestConfigurator<OAuthV2BeginShortTokenRotationRequest.OAuthV2BeginShortTokenRotationRequestBuilder> req) throws IOException, SlackApiException {
+        return oauthV2BeginShortTokenRotation(req.configure(OAuthV2BeginShortTokenRotationRequest.builder()).build());
+    }
+
+    @Override
+    public OAuthV2CompleteShortTokenRotationResponse oauthV2CompleteShortTokenRotation(OAuthV2CompleteShortTokenRotationRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.OAUTH_V2_COMPLETE_SHORT_TOKEN_ROTATION, getToken(req), OAuthV2CompleteShortTokenRotationResponse.class);
+    }
+
+    @Override
+    public OAuthV2CompleteShortTokenRotationResponse oauthV2CompleteShortTokenRotation(RequestConfigurator<OAuthV2CompleteShortTokenRotationRequest.OAuthV2CompleteShortTokenRotationRequestBuilder> req) throws IOException, SlackApiException {
+        return oauthV2CompleteShortTokenRotation(req.configure(OAuthV2CompleteShortTokenRotationRequest.builder()).build());
     }
 
     @Override
@@ -3757,6 +3814,16 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
+    public SlackbotFeedbackListResponse slackbotFeedbackList(SlackbotFeedbackListRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.SLACKBOT_FEEDBACK_LIST, getToken(req), SlackbotFeedbackListResponse.class);
+    }
+
+    @Override
+    public SlackbotFeedbackListResponse slackbotFeedbackList(RequestConfigurator<SlackbotFeedbackListRequest.SlackbotFeedbackListRequestBuilder> req) throws IOException, SlackApiException {
+        return slackbotFeedbackList(req.configure(SlackbotFeedbackListRequest.builder()).build());
+    }
+
+    @Override
     public SlackbotSkillSetsCreateResponse slackbotSkillSetsCreate(SlackbotSkillSetsCreateRequest req) throws IOException, SlackApiException {
         return postFormWithTokenAndParseResponse(toForm(req), Methods.SLACKBOT_SKILL_SETS_CREATE, getToken(req), SlackbotSkillSetsCreateResponse.class);
     }
@@ -3914,6 +3981,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public SlackbotSkillsUpdateResponse slackbotSkillsUpdate(RequestConfigurator<SlackbotSkillsUpdateRequest.SlackbotSkillsUpdateRequestBuilder> req) throws IOException, SlackApiException {
         return slackbotSkillsUpdate(req.configure(SlackbotSkillsUpdateRequest.builder()).build());
+    }
+
+    @Override
+    public SlackbotTracesListResponse slackbotTracesList(SlackbotTracesListRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.SLACKBOT_TRACES_LIST, getToken(req), SlackbotTracesListResponse.class);
+    }
+
+    @Override
+    public SlackbotTracesListResponse slackbotTracesList(RequestConfigurator<SlackbotTracesListRequest.SlackbotTracesListRequestBuilder> req) throws IOException, SlackApiException {
+        return slackbotTracesList(req.configure(SlackbotTracesListRequest.builder()).build());
     }
 
     @Override

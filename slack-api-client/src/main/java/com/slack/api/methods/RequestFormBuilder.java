@@ -128,6 +128,9 @@ import com.slack.api.methods.request.migration.MigrationExchangeRequest;
 import com.slack.api.methods.request.mpim.*;
 import com.slack.api.methods.request.oauth.OAuthAccessRequest;
 import com.slack.api.methods.request.oauth.OAuthTokenRequest;
+import com.slack.api.methods.request.oauth.OAuthV2AccessRequest;
+import com.slack.api.methods.request.oauth.OAuthV2BeginShortTokenRotationRequest;
+import com.slack.api.methods.request.oauth.OAuthV2CompleteShortTokenRotationRequest;
 import com.slack.api.methods.request.oauth.OAuthV2ExchangeRequest;
 import com.slack.api.methods.request.oauth.OAuthV2UserAccessRequest;
 import com.slack.api.methods.request.openid.connect.OpenIDConnectUserInfoRequest;
@@ -156,6 +159,7 @@ import com.slack.api.methods.request.slack_lists.SlackListsItemsInfoRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsListRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsUpdateRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsUpdateRequest;
+import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsCreateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsDeleteRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsInfoRequest;
@@ -172,6 +176,7 @@ import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsListRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryAddRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryRemoveRequest;
+import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.stars.StarsAddRequest;
 import com.slack.api.methods.request.stars.StarsListRequest;
 import com.slack.api.methods.request.stars.StarsRemoveRequest;
@@ -535,6 +540,14 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(AdminConversationsCreateForObjectsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("object_id", req.getObjectId(), form);
+        setIfNotNull("salesforce_org_id", req.getSalesforceOrgId(), form);
+        setIfNotNull("invite_object_team", req.getInviteObjectTeam(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(AdminConversationsDeleteRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel_id", req.getChannelId(), form);
@@ -570,6 +583,14 @@ public class RequestFormBuilder {
         if (req.getUserIds() != null) {
             setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
         }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminConversationsLinkObjectsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("channel", req.getChannel(), form);
+        setIfNotNull("record_id", req.getRecordId(), form);
+        setIfNotNull("salesforce_org_id", req.getSalesforceOrgId(), form);
         return form;
     }
 
@@ -610,6 +631,13 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(AdminConversationsUnarchiveRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel_id", req.getChannelId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminConversationsUnlinkObjectsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("channel", req.getChannel(), form);
+        setIfNotNull("new_name", req.getNewName(), form);
         return form;
     }
 
@@ -3019,6 +3047,31 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(OAuthV2AccessRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("code", req.getCode(), form);
+        setIfNotNull("code_verifier", req.getCodeVerifier(), form);
+        setIfNotNull("redirect_uri", req.getRedirectUri(), form);
+        setIfNotNull("grant_type", req.getGrantType(), form);
+        setIfNotNull("refresh_token", req.getRefreshToken(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(OAuthV2BeginShortTokenRotationRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("client_id", req.getClientId(), form);
+        setIfNotNull("client_secret", req.getClientSecret(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(OAuthV2CompleteShortTokenRotationRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("client_id", req.getClientId(), form);
+        setIfNotNull("client_secret", req.getClientSecret(), form);
+        setIfNotNull("new_token", req.getNewToken(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(OAuthV2ExchangeRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("client_id", req.getClientId(), form);
@@ -3357,6 +3410,15 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(SlackbotFeedbackListRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("since", req.getSince(), form);
+        setIfNotNull("until", req.getUntil(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(SlackbotSkillSetsCreateRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("display_name", req.getDisplayName(), form);
@@ -3480,6 +3542,15 @@ public class RequestFormBuilder {
         if (req.getMcpServers() != null) {
             setIfNotNull("mcp_servers", GSON.toJson(req.getMcpServers()), form);
         }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(SlackbotTracesListRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("since", req.getSince(), form);
+        setIfNotNull("until", req.getUntil(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
         return form;
     }
 

@@ -66,15 +66,18 @@ public class Methods {
     public static final String ADMIN_CONVERSATIONS_ARCHIVE = "admin.conversations.archive";
     public static final String ADMIN_CONVERSATIONS_CONVERT_TO_PRIVATE = "admin.conversations.convertToPrivate";
     public static final String ADMIN_CONVERSATIONS_CREATE = "admin.conversations.create";
+    public static final String ADMIN_CONVERSATIONS_CREATE_FOR_OBJECTS = "admin.conversations.createForObjects";
     public static final String ADMIN_CONVERSATIONS_DELETE = "admin.conversations.delete";
     public static final String ADMIN_CONVERSATIONS_DISCONNECT_SHARED = "admin.conversations.disconnectShared";
     public static final String ADMIN_CONVERSATIONS_GET_CONVERSATION_PREFS = "admin.conversations.getConversationPrefs";
     public static final String ADMIN_CONVERSATIONS_GET_TEAMS = "admin.conversations.getTeams";
     public static final String ADMIN_CONVERSATIONS_INVITE = "admin.conversations.invite";
+    public static final String ADMIN_CONVERSATIONS_LINK_OBJECTS = "admin.conversations.linkObjects";
     public static final String ADMIN_CONVERSATIONS_RENAME = "admin.conversations.rename";
     public static final String ADMIN_CONVERSATIONS_SEARCH = "admin.conversations.search";
     public static final String ADMIN_CONVERSATIONS_SET_CONVERSATION_PREFS = "admin.conversations.setConversationPrefs";
     public static final String ADMIN_CONVERSATIONS_UNARCHIVE = "admin.conversations.unarchive";
+    public static final String ADMIN_CONVERSATIONS_UNLINK_OBJECTS = "admin.conversations.unlinkObjects";
     public static final String ADMIN_CONVERSATIONS_GET_CUSTOM_RETENTION = "admin.conversations.getCustomRetention";
     public static final String ADMIN_CONVERSATIONS_REMOVE_CUSTOM_RETENTION = "admin.conversations.removeCustomRetention";
     public static final String ADMIN_CONVERSATIONS_SET_CUSTOM_RETENTION = "admin.conversations.setCustomRetention";
@@ -346,8 +349,16 @@ public class Methods {
     // assistant.threads
     // ------------------------------
 
+    /**
+     * @deprecated Use {@link #AGENTS_SESSIONS_SET_STATUS} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
+     */
+    @Deprecated
     public static final String ASSISTANT_THREADS_SET_STATUS = "assistant.threads.setStatus";
     public static final String ASSISTANT_THREADS_SET_SUGGESTED_PROMPTS = "assistant.threads.setSuggestedPrompts";
+    /**
+     * @deprecated Use {@link #AGENTS_SESSIONS_RENAME} instead: https://docs.slack.dev/ai/migrating-to-agent-messaging#migration-replace
+     */
+    @Deprecated
     public static final String ASSISTANT_THREADS_SET_TITLE = "assistant.threads.setTitle";
 
     // ------------------------------
@@ -668,6 +679,8 @@ public class Methods {
 
     public static final String OAUTH_ACCESS = "oauth.access";
     public static final String OAUTH_V2_ACCESS = "oauth.v2.access";
+    public static final String OAUTH_V2_BEGIN_SHORT_TOKEN_ROTATION = "oauth.v2.beginShortTokenRotation";
+    public static final String OAUTH_V2_COMPLETE_SHORT_TOKEN_ROTATION = "oauth.v2.completeShortTokenRotation";
     public static final String OAUTH_V2_EXCHANGE = "oauth.v2.exchange";
     public static final String OAUTH_V2_USER_ACCESS = "oauth.v2.user.access";
     public static final String OAUTH_TOKEN = "oauth.token";
@@ -741,6 +754,12 @@ public class Methods {
     public static final String SLACKLISTS_UPDATE = "slackLists.update";
 
     // ------------------------------
+    // slackbot.feedback
+    // ------------------------------
+
+    public static final String SLACKBOT_FEEDBACK_LIST = "slackbot.feedback.list";
+
+    // ------------------------------
     // slackbot.skillSets
     // ------------------------------
 
@@ -767,11 +786,32 @@ public class Methods {
     public static final String SLACKBOT_SKILLS_UPDATE = "slackbot.skills.update";
 
     // ------------------------------
+    // slackbot.traces
+    // ------------------------------
+
+    public static final String SLACKBOT_TRACES_LIST = "slackbot.traces.list";
+
+    // ------------------------------
     // stars
     // ------------------------------
 
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use {@link #TODOS_CREATE} instead.
+     */
+    @Deprecated
     public static final String STARS_ADD = "stars.add";
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use {@link #TODOS_LIST} instead.
+     */
+    @Deprecated
     public static final String STARS_LIST = "stars.list";
+    /**
+     * @deprecated Stars can no longer be viewed or interacted with by end-users: https://docs.slack.dev/changelog/2023-07-its-later-already-for-stars-and-reminders
+     * Use {@link #TODOS_UPDATE} to mark a to-do completed instead.
+     */
+    @Deprecated
     public static final String STARS_REMOVE = "stars.remove";
     // ------------------------------
     // team

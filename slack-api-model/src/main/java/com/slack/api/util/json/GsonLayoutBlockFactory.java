@@ -53,6 +53,8 @@ public class GsonLayoutBlockFactory implements JsonDeserializer<LayoutBlock>, Js
                 return ContextBlock.class;
             case DataTableBlock.TYPE:
                 return DataTableBlock.class;
+            case DataVisualizationBlock.TYPE:
+                return DataVisualizationBlock.class;
             case DividerBlock.TYPE:
                 return DividerBlock.class;
             case FileBlock.TYPE:
@@ -63,6 +65,8 @@ public class GsonLayoutBlockFactory implements JsonDeserializer<LayoutBlock>, Js
                 return ImageBlock.class;
             case InputBlock.TYPE:
                 return InputBlock.class;
+            case LayoutGridBlock.TYPE:
+                return LayoutGridBlock.class;
             case MarkdownBlock.TYPE:
                 return MarkdownBlock.class;
             case PlanBlock.TYPE:

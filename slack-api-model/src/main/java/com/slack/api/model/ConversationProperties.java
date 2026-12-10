@@ -140,6 +140,10 @@ public class ConversationProperties {
     public static class CodeChannel {
         private List<ContextBarItem> contextBarItems;
         private String prStatus;
+
+        public CodeChannel(List<ContextBarItem> contextBarItems) {
+            this(contextBarItems, null);
+        }
     }
 
     @Data

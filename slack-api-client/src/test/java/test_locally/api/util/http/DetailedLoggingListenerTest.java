@@ -284,6 +284,89 @@ public class DetailedLoggingListenerTest {
         assertThat(logResponse("https://slack.com/api/auth.test", body), containsString("secret-ticket"));
     }
 
+    @Test
+    public void redactsNewTokenInBeginShortTokenRotationResponseBody() {
+        Logger logger = (Logger) LoggerFactory.getLogger(DetailedLoggingListener.class);
+        Level originalLevel = logger.getLevel();
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        logger.setLevel(Level.DEBUG);
+        try {
+            DetailedLoggingListener listener = new DetailedLoggingListener();
+            SlackConfig config = new SlackConfig();
+
+            FormBody formBody = new FormBody.Builder()
+                    .add("client_id", "12345.67890")
+                    .add("client_secret", "super-secret-client-secret")
+                    .build();
+            Request request = new Request.Builder()
+                    .url("https://slack.com/api/oauth.v2.beginShortTokenRotation")
+                    .post(formBody)
+                    .build();
+            Response response = new Response.Builder()
+                    .request(request)
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(200)
+                    .message("OK")
+                    .build();
+
+            String responseBody = "{\"ok\":true,\"new_token\":\"xoxp-1-2-3-new-secret-token\"}";
+            HttpResponseListener.State state = new HttpResponseListener.State(config, response, responseBody);
+            listener.accept(state);
+
+            String logged = appender.list.get(0).getFormattedMessage();
+            assertThat(logged, not(containsString("xoxp-1-2-3-new-secret-token")));
+            assertThat(logged, containsString("\"new_token\":\"(redacted)\""));
+        } finally {
+            logger.detachAppender(appender);
+            logger.setLevel(originalLevel);
+        }
+    }
+
+    @Test
+    public void redactsNewTokenAndTokenInCompleteShortTokenRotation() {
+        Logger logger = (Logger) LoggerFactory.getLogger(DetailedLoggingListener.class);
+        Level originalLevel = logger.getLevel();
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        logger.setLevel(Level.DEBUG);
+        try {
+            DetailedLoggingListener listener = new DetailedLoggingListener();
+            SlackConfig config = new SlackConfig();
+
+            FormBody formBody = new FormBody.Builder()
+                    .add("client_id", "12345.67890")
+                    .add("client_secret", "super-secret-client-secret")
+                    .add("new_token", "xoxp-1-2-3-new-secret-request-token")
+                    .build();
+            Request request = new Request.Builder()
+                    .url("https://slack.com/api/oauth.v2.completeShortTokenRotation")
+                    .post(formBody)
+                    .build();
+            Response response = new Response.Builder()
+                    .request(request)
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(200)
+                    .message("OK")
+                    .build();
+
+            String responseBody = "{\"ok\":true,\"token\":\"xoxp-1-2-3-new-secret-response-token\"}";
+            HttpResponseListener.State state = new HttpResponseListener.State(config, response, responseBody);
+            listener.accept(state);
+
+            String logged = appender.list.get(0).getFormattedMessage();
+            assertThat(logged, containsString("new_token=(redacted)"));
+            assertThat(logged, containsString("\"token\":\"(redacted)\""));
+            assertThat(logged, not(containsString("xoxp-1-2-3-new-secret-request-token")));
+            assertThat(logged, not(containsString("xoxp-1-2-3-new-secret-response-token")));
+        } finally {
+            logger.detachAppender(appender);
+            logger.setLevel(originalLevel);
+        }
+    }
+
     private static String logResponse(String url, String responseBody) {
         Logger logger = (Logger) LoggerFactory.getLogger(DetailedLoggingListener.class);
         Level originalLevel = logger.getLevel();

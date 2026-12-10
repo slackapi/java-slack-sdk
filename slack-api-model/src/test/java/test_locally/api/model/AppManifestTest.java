@@ -6,15 +6,19 @@ import com.slack.api.model.manifest.AppManifestParams;
 import org.junit.Test;
 import test_locally.unit.GsonFactory;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
+import static org.hamcrest.CoreMatchers.nullValue;
+import static org.hamcrest.CoreMatchers.sameInstance;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -111,6 +115,199 @@ public class AppManifestTest {
         AppManifest appManifest = GsonFactory.createSnakeCase(true, true)
                 .fromJson(json, AppManifest.class);
         assertThat(appManifest.getSettings(), is(notNullValue()));
+    }
+
+    @Test
+    public void releasedSettingsConstructor() {
+        AppManifest.EventSubscriptions eventSubscriptions = new AppManifest.EventSubscriptions();
+        AppManifest.Interactivity interactivity = new AppManifest.Interactivity();
+        List<String> allowedIpAddressRanges = Arrays.asList("192.0.2.0/24");
+        AppManifest.Settings settings = new AppManifest.Settings("description", "long description", "#000000",
+                eventSubscriptions, interactivity, allowedIpAddressRanges, true, false, true, false, "hermes",
+                "remote", true);
+        assertThat(settings.getDescription(), is("description"));
+        assertThat(settings.getLongDescription(), is("long description"));
+        assertThat(settings.getBackgroundColor(), is("#000000"));
+        assertThat(settings.getEventSubscriptions(), sameInstance(eventSubscriptions));
+        assertThat(settings.getInteractivity(), sameInstance(interactivity));
+        assertThat(settings.getAllowedIpAddressRanges(), sameInstance(allowedIpAddressRanges));
+        assertThat(settings.getOrgDeployEnabled(), is(true));
+        assertThat(settings.getSocketModeEnabled(), is(false));
+        assertThat(settings.getTokenRotationEnabled(), is(true));
+        assertThat(settings.getAppLevelTokenRotationEnabled(), is(false));
+        assertThat(settings.getHermesAppType(), is("hermes"));
+        assertThat(settings.getFunctionRuntime(), is("remote"));
+        assertThat(settings.getIsMcpEnabled(), is(true));
+        assertThat(settings.getIsHosted(), is(nullValue()));
+        assertThat(settings.getSiwsLinks(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedEventSubscriptionsConstructor() {
+        AppManifest.EventSubscriptions eventSubscriptions = new AppManifest.EventSubscriptions(
+                Arrays.asList("app_mention"), Arrays.asList("reaction_added"), "https://example.com/slack/events");
+        assertThat(eventSubscriptions.getBotEvents(), is(Arrays.asList("app_mention")));
+        assertThat(eventSubscriptions.getUserEvents(), is(Arrays.asList("reaction_added")));
+        assertThat(eventSubscriptions.getRequestUrl(), is("https://example.com/slack/events"));
+        assertThat(eventSubscriptions.getMetadataSubscriptions(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedFeaturesConstructor() {
+        AppManifest.AppHome appHome = new AppManifest.AppHome();
+        AppManifest.BotUser botUser = new AppManifest.BotUser();
+        List<AppManifest.Shortcut> shortcuts = Collections.singletonList(new AppManifest.Shortcut());
+        List<AppManifest.SlashCommand> slashCommands = Collections.singletonList(new AppManifest.SlashCommand());
+        List<String> unfurlDomains = Arrays.asList("example.com");
+        AppManifest.UserConnections userConnections = new AppManifest.UserConnections();
+        AppManifest.Features features = new AppManifest.Features(appHome, botUser, shortcuts, slashCommands,
+                unfurlDomains, userConnections);
+        assertThat(features.getAppHome(), sameInstance(appHome));
+        assertThat(features.getBotUser(), sameInstance(botUser));
+        assertThat(features.getShortcuts(), sameInstance(shortcuts));
+        assertThat(features.getSlashCommands(), sameInstance(slashCommands));
+        assertThat(features.getUnfurlDomains(), sameInstance(unfurlDomains));
+        assertThat(features.getUserConnections(), sameInstance(userConnections));
+        assertThat(features.getAgentView(), is(nullValue()));
+        assertThat(features.getAssistantView(), is(nullValue()));
+        assertThat(features.getCodeChannels(), is(nullValue()));
+        assertThat(features.getRichPreviews(), is(nullValue()));
+        assertThat(features.getSearch(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedAppHomeConstructor() {
+        AppManifest.AppHome appHome = new AppManifest.AppHome(true, false, true);
+        assertThat(appHome.getHomeTabEnabled(), is(true));
+        assertThat(appHome.getMessagesTabEnabled(), is(false));
+        assertThat(appHome.getMessagesTabReadOnlyEnabled(), is(true));
+        assertThat(appHome.getAgentTasksEnabled(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedOAuthConfigConstructor() {
+        AppManifest.Scopes scopes = new AppManifest.Scopes();
+        List<String> redirectUrls = Arrays.asList("https://example.com/slack/oauth_redirect");
+        AppManifest.OAuthConfig oauthConfig = new AppManifest.OAuthConfig(scopes, redirectUrls, true, false);
+        assertThat(oauthConfig.getScopes(), sameInstance(scopes));
+        assertThat(oauthConfig.getRedirectUrls(), sameInstance(redirectUrls));
+        assertThat(oauthConfig.getTokenManagementEnabled(), is(true));
+        assertThat(oauthConfig.getPkceEnabled(), is(false));
+        assertThat(oauthConfig.getIsEnterpriseManagedAuthSupported(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedScopesConstructor() {
+        AppManifest.Scopes scopes = new AppManifest.Scopes(Arrays.asList("chat:write"), Arrays.asList("search:read"));
+        assertThat(scopes.getBot(), is(Arrays.asList("chat:write")));
+        assertThat(scopes.getUser(), is(Arrays.asList("search:read")));
+        assertThat(scopes.getBotOptional(), is(nullValue()));
+        assertThat(scopes.getUserOptional(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedSettingsParamsConstructor() {
+        AppManifestParams.EventSubscriptions eventSubscriptions = new AppManifestParams.EventSubscriptions();
+        AppManifestParams.Interactivity interactivity = new AppManifestParams.Interactivity();
+        List<String> allowedIpAddressRanges = Arrays.asList("192.0.2.0/24");
+        AppManifestParams.Settings settings = new AppManifestParams.Settings("description", "long description",
+                "#000000", eventSubscriptions, interactivity, allowedIpAddressRanges, true, false, true, "remote");
+        assertThat(settings.getDescription(), is("description"));
+        assertThat(settings.getLongDescription(), is("long description"));
+        assertThat(settings.getBackgroundColor(), is("#000000"));
+        assertThat(settings.getEventSubscriptions(), sameInstance(eventSubscriptions));
+        assertThat(settings.getInteractivity(), sameInstance(interactivity));
+        assertThat(settings.getAllowedIpAddressRanges(), sameInstance(allowedIpAddressRanges));
+        assertThat(settings.getOrgDeployEnabled(), is(true));
+        assertThat(settings.getSocketModeEnabled(), is(false));
+        assertThat(settings.getTokenRotationEnabled(), is(true));
+        assertThat(settings.getFunctionRuntime(), is("remote"));
+        assertThat(settings.getAppLevelTokenRotationEnabled(), is(nullValue()));
+        assertThat(settings.getIsMcpEnabled(), is(nullValue()));
+        assertThat(settings.getIsHosted(), is(nullValue()));
+        assertThat(settings.getSiwsLinks(), is(nullValue()));
+        assertThat(settings.getIncomingWebhooks(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedEventSubscriptionsParamsConstructor() {
+        AppManifestParams.EventSubscriptions eventSubscriptions = new AppManifestParams.EventSubscriptions(
+                Arrays.asList("app_mention"), Arrays.asList("reaction_added"), "https://example.com/slack/events");
+        assertThat(eventSubscriptions.getBotEvents(), is(Arrays.asList("app_mention")));
+        assertThat(eventSubscriptions.getUserEvents(), is(Arrays.asList("reaction_added")));
+        assertThat(eventSubscriptions.getRequestUrl(), is("https://example.com/slack/events"));
+        assertThat(eventSubscriptions.getMetadataSubscriptions(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedFeaturesParamsConstructor() {
+        AppManifestParams.AppHome appHome = new AppManifestParams.AppHome();
+        AppManifestParams.BotUser botUser = new AppManifestParams.BotUser();
+        List<AppManifestParams.Shortcut> shortcuts = Collections.singletonList(new AppManifestParams.Shortcut());
+        List<AppManifestParams.SlashCommand> slashCommands =
+                Collections.singletonList(new AppManifestParams.SlashCommand());
+        List<String> unfurlDomains = Arrays.asList("example.com");
+        AppManifestParams.UserConnections userConnections = new AppManifestParams.UserConnections();
+        AppManifestParams.Features features = new AppManifestParams.Features(appHome, botUser, shortcuts,
+                slashCommands, unfurlDomains, userConnections);
+        assertThat(features.getAppHome(), sameInstance(appHome));
+        assertThat(features.getBotUser(), sameInstance(botUser));
+        assertThat(features.getShortcuts(), sameInstance(shortcuts));
+        assertThat(features.getSlashCommands(), sameInstance(slashCommands));
+        assertThat(features.getUnfurlDomains(), sameInstance(unfurlDomains));
+        assertThat(features.getUserConnections(), sameInstance(userConnections));
+        assertThat(features.getAgentView(), is(nullValue()));
+        assertThat(features.getAssistantView(), is(nullValue()));
+        assertThat(features.getCodeChannels(), is(nullValue()));
+        assertThat(features.getRichPreviews(), is(nullValue()));
+        assertThat(features.getSearch(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedAppHomeParamsConstructor() {
+        AppManifestParams.AppHome appHome = new AppManifestParams.AppHome(true, false, true);
+        assertThat(appHome.getHomeTabEnabled(), is(true));
+        assertThat(appHome.getMessagesTabEnabled(), is(false));
+        assertThat(appHome.getMessagesTabReadOnlyEnabled(), is(true));
+        assertThat(appHome.getAgentTasksEnabled(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedOAuthConfigParamsConstructor() {
+        AppManifestParams.Scopes scopes = new AppManifestParams.Scopes();
+        List<String> redirectUrls = Arrays.asList("https://example.com/slack/oauth_redirect");
+        AppManifestParams.OAuthConfig oauthConfig = new AppManifestParams.OAuthConfig(scopes, redirectUrls, true);
+        assertThat(oauthConfig.getScopes(), sameInstance(scopes));
+        assertThat(oauthConfig.getRedirectUrls(), sameInstance(redirectUrls));
+        assertThat(oauthConfig.getTokenManagementEnabled(), is(true));
+        assertThat(oauthConfig.getPkceEnabled(), is(nullValue()));
+        assertThat(oauthConfig.getIsEnterpriseManagedAuthSupported(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedScopesParamsConstructor() {
+        AppManifestParams.Scopes scopes = new AppManifestParams.Scopes(Arrays.asList("chat:write"),
+                Arrays.asList("search:read"));
+        assertThat(scopes.getBot(), is(Arrays.asList("chat:write")));
+        assertThat(scopes.getUser(), is(Arrays.asList("search:read")));
+        assertThat(scopes.getBotOptional(), is(nullValue()));
+        assertThat(scopes.getUserOptional(), is(nullValue()));
+    }
+
+    @Test
+    public void releasedParameterPropertyParamsConstructor() {
+        AppManifestParams.ParameterProperty property = new AppManifestParams.ParameterProperty("string",
+                "description", "title", "hint", 1, 2, 3, 4);
+        assertThat(property.getType(), is("string"));
+        assertThat(property.getDescription(), is("description"));
+        assertThat(property.getTitle(), is("title"));
+        assertThat(property.getHint(), is("hint"));
+        assertThat(property.getMinLength(), is(1));
+        assertThat(property.getMaxLength(), is(2));
+        assertThat(property.getMinimum(), is(3));
+        assertThat(property.getMaximum(), is(4));
+        assertThat(property.getName(), is(nullValue()));
+        assertThat(property.getRequired(), is(nullValue()));
     }
 
     @Test
@@ -483,6 +680,20 @@ public class AppManifestTest {
     }
 
     @Test
+    public void incomingWebhooksSettings() {
+        AppManifestParams params = AppManifestParams.builder()
+                .settings(AppManifestParams.Settings.builder()
+                        .incomingWebhooks(AppManifestParams.IncomingWebhooks.builder()
+                                .incomingWebhooksEnabled(true)
+                                .build())
+                        .build())
+                .build();
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        assertThat(gson.toJson(params), containsString(
+                "\"settings\":{\"incoming_webhooks\":{\"incoming_webhooks_enabled\":true}}"));
+    }
+
+    @Test
     public void datastoresAndOutgoingDomains() {
         String json = "{\n" +
                 "    \"display_information\": {\n" +
@@ -589,12 +800,16 @@ public class AppManifestTest {
                                 .options(AppManifestParams.OAuth2ProviderOptions.builder()
                                         .clientId("1234567890")
                                         .scope(Collections.singletonList("profile"))
+                                        .scopeGroups(Collections.singletonMap("admin", AppManifestParams.ScopeGroup.builder()
+                                                .scope(Collections.singletonList("admin"))
+                                                .build()))
                                         .identityConfig(AppManifestParams.IdentityConfig.builder()
                                                 .url("https://acme.example.com/userinfo")
                                                 .accountIdentifier("$.user.id")
                                                 .httpMethodType("GET")
                                                 .build())
                                         .usePkce(true)
+                                        .useAppAwareRedirectCallback(true)
                                         .tokenUrlConfig(AppManifestParams.TokenUrlConfig.builder()
                                                 .useBasicAuthScheme(false)
                                                 .build())
@@ -603,7 +818,7 @@ public class AppManifestTest {
                         .build())
                 .build();
         assertThat(gson.toJson(params), containsString(
-                "\"external_auth_providers\":{\"oauth2\":{\"acme\":{\"provider_type\":\"CUSTOM\",\"options\":{\"client_id\":\"1234567890\",\"scope\":[\"profile\"],\"identity_config\":{\"url\":\"https://acme.example.com/userinfo\",\"account_identifier\":\"$.user.id\",\"http_method_type\":\"GET\"},\"use_pkce\":true,\"token_url_config\":{\"use_basic_auth_scheme\":false}}}}}"));
+                "\"external_auth_providers\":{\"oauth2\":{\"acme\":{\"provider_type\":\"CUSTOM\",\"options\":{\"client_id\":\"1234567890\",\"scope\":[\"profile\"],\"scope_groups\":{\"admin\":{\"scope\":[\"admin\"]}},\"identity_config\":{\"url\":\"https://acme.example.com/userinfo\",\"account_identifier\":\"$.user.id\",\"http_method_type\":\"GET\"},\"use_pkce\":true,\"use_app_aware_redirect_callback\":true,\"token_url_config\":{\"use_basic_auth_scheme\":false}}}}}"));
     }
 
     @Test
@@ -668,6 +883,275 @@ public class AppManifestTest {
         assertThat(paramsJson, containsString(
                 "\"app_directory\":{\"app_directory_categories\":[\"Productivity\"],\"use_direct_install\":true,\"direct_install_url\":\"https://example.com/slack/install\",\"installation_landing_page\":\"https://example.com/slack\",\"privacy_policy_url\":\"https://example.com/privacy\",\"support_url\":\"https://example.com/support\",\"support_email\":\"support@example.com\",\"supported_languages\":[\"English\"],\"pricing\":\"Free\"}"));
         assertThat(paramsJson, containsString("\"compliance\":{\"fedramp_authorization\":\"Moderate\",\"dod_srg_ilx\":\"IL4\",\"itar_compliant\":\"Yes\"}"));
+    }
+
+    @Test
+    public void typesAndParameters() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"time-off\"\n" +
+                "    },\n" +
+                "    \"functions\": {\n" +
+                "        \"review_request\": {\n" +
+                "            \"title\": \"Review request\",\n" +
+                "            \"description\": \"Asks the approver to review a request\",\n" +
+                "            \"input_parameters\": {\n" +
+                "                \"approver\": {\n" +
+                "                    \"type\": \"#/types/approver\",\n" +
+                "                    \"name\": \"approver\",\n" +
+                "                    \"is_required\": true\n" +
+                "                }\n" +
+                "            },\n" +
+                "            \"output_parameters\": {}\n" +
+                "        }\n" +
+                "    },\n" +
+                "    \"types\": {\n" +
+                "        \"approver\": {\n" +
+                "            \"type\": \"slack#/types/user_id\",\n" +
+                "            \"title\": \"Approver\",\n" +
+                "            \"description\": \"Person who approves the request\",\n" +
+                "            \"is_required\": true,\n" +
+                "            \"is_hidden\": false,\n" +
+                "            \"hint\": \"Select a manager\"\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest manifest = gson.fromJson(json, AppManifest.class);
+        AppManifest.ParameterProperty parameter = manifest.getFunctions().get("review_request")
+                .getInputParameters().get("approver");
+        assertThat(parameter.getType(), is("#/types/approver"));
+        assertThat(parameter.isRequired(), is(true));
+        AppManifest.Type approver = manifest.getTypes().get("approver");
+        assertThat(approver.getType(), is("slack#/types/user_id"));
+        assertThat(approver.getTitle(), is("Approver"));
+        assertThat(approver.getDescription(), is("Person who approves the request"));
+        assertThat(approver.getRequired(), is(true));
+        assertThat(approver.getHidden(), is(false));
+        assertThat(approver.getHint(), is("Select a manager"));
+
+        Map<String, AppManifestParams.Type> types = new LinkedHashMap<>();
+        types.put("approver", AppManifestParams.Type.builder()
+                .type("slack#/types/user_id")
+                .title("Approver")
+                .required(true)
+                .hidden(false)
+                .build());
+        AppManifestParams params = AppManifestParams.builder()
+                .functions(Collections.singletonMap("review_request", AppManifestParams.Function.builder()
+                        .inputParameters(AppManifestParams.InputParameters.builder()
+                                .properties(Collections.singletonMap("approver", AppManifestParams.ParameterProperty.builder()
+                                        .type("#/types/approver")
+                                        .name("approver")
+                                        .required(true)
+                                        .build()))
+                                .build())
+                        .build()))
+                .types(types)
+                .build();
+        String paramsJson = gson.toJson(params);
+        assertThat(paramsJson, containsString(
+                "\"properties\":{\"approver\":{\"type\":\"#/types/approver\",\"name\":\"approver\",\"is_required\":true}}"));
+        assertThat(paramsJson, containsString(
+                "\"types\":{\"approver\":{\"type\":\"slack#/types/user_id\",\"title\":\"Approver\",\"is_required\":true,\"is_hidden\":false}}"));
+    }
+
+    @Test
+    public void events() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"tickets\"\n" +
+                "    },\n" +
+                "    \"events\": {\n" +
+                "        \"ticket_created\": {\n" +
+                "            \"title\": \"Ticket created\",\n" +
+                "            \"type\": \"object\",\n" +
+                "            \"properties\": {\n" +
+                "                \"ticket_id\": { \"type\": \"string\" },\n" +
+                "                \"priority\": { \"type\": \"string\" },\n" +
+                "                \"assignee\": { \"type\": \"slack#/types/user_id\" }\n" +
+                "            },\n" +
+                "            \"required\": [\"ticket_id\"],\n" +
+                "            \"additionalProperties\": false,\n" +
+                "            \"choices\": [\n" +
+                "                { \"value\": \"high\", \"title\": \"High\", \"is_hidden\": false }\n" +
+                "            ],\n" +
+                "            \"render_condition\": {\n" +
+                "                \"operator\": \"AND\",\n" +
+                "                \"is_required\": true,\n" +
+                "                \"conditions\": [{ \"property\": \"priority\" }]\n" +
+                "            }\n" +
+                "        },\n" +
+                "        \"incident_opened\": {\n" +
+                "            \"type\": \"#/types/incident\",\n" +
+                "            \"description\": \"An incident was opened\",\n" +
+                "            \"default\": \"sev3\",\n" +
+                "            \"examples\": [\"sev1\", \"sev2\"],\n" +
+                "            \"nullable\": false,\n" +
+                "            \"is_required\": true,\n" +
+                "            \"is_hidden\": false,\n" +
+                "            \"hint\": \"Pick a severity\"\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest manifest = gson.fromJson(json, AppManifest.class);
+        AppManifest.Event ticketCreated = manifest.getEvents().get("ticket_created");
+        assertThat(ticketCreated.getTitle(), is("Ticket created"));
+        assertThat(ticketCreated.getType(), is("object"));
+        assertThat(ticketCreated.getProperties().size(), is(3));
+        assertThat(ticketCreated.getRequiredProperties(), is(Collections.singletonList("ticket_id")));
+        assertThat(ticketCreated.getAdditionalProperties(), is(false));
+        AppManifest.Choice choice = ticketCreated.getChoices().get(0);
+        assertThat(choice.getValue(), is((Object) "high"));
+        assertThat(choice.getTitle(), is("High"));
+        assertThat(choice.getHidden(), is(false));
+        AppManifest.RenderCondition renderCondition = ticketCreated.getRenderCondition();
+        assertThat(renderCondition.getOperator(), is("AND"));
+        assertThat(renderCondition.getRequired(), is(true));
+        assertThat(renderCondition.getConditions().get(0).get("property"), is((Object) "priority"));
+        AppManifest.Event incidentOpened = manifest.getEvents().get("incident_opened");
+        assertThat(incidentOpened.getType(), is("#/types/incident"));
+        assertThat(incidentOpened.getDescription(), is("An incident was opened"));
+        assertThat(incidentOpened.getDefaultValue(), is((Object) "sev3"));
+        assertThat(incidentOpened.getExamples(), is(Arrays.<Object>asList("sev1", "sev2")));
+        assertThat(incidentOpened.getNullable(), is(false));
+        assertThat(incidentOpened.getRequired(), is(true));
+        assertThat(incidentOpened.getHidden(), is(false));
+        assertThat(incidentOpened.getHint(), is("Pick a severity"));
+
+        AppManifestParams params = AppManifestParams.builder()
+                .events(Collections.singletonMap("ticket_created", AppManifestParams.Event.builder()
+                        .type("object")
+                        .defaultValue(Collections.singletonMap("priority", "low"))
+                        .required(true)
+                        .hidden(false)
+                        .requiredProperties(Collections.singletonList("ticket_id"))
+                        .additionalProperties(false)
+                        .choices(Collections.singletonList(AppManifestParams.Choice.builder()
+                                .value("high")
+                                .title("High")
+                                .description("Most urgent")
+                                .hidden(false)
+                                .hint("Pages on-call")
+                                .build()))
+                        .renderCondition(AppManifestParams.RenderCondition.builder()
+                                .operator("AND")
+                                .required(true)
+                                .conditions(Collections.singletonList(Collections.singletonMap("property", "priority")))
+                                .build())
+                        .build()))
+                .build();
+        String paramsJson = gson.toJson(params);
+        assertThat(paramsJson, containsString("\"events\":{\"ticket_created\":{\"type\":\"object\","
+                + "\"default\":{\"priority\":\"low\"},\"is_required\":true,\"is_hidden\":false,"
+                + "\"required\":[\"ticket_id\"],\"additionalProperties\":false,"
+                + "\"choices\":[{\"value\":\"high\",\"title\":\"High\",\"description\":\"Most urgent\",\"is_hidden\":false,\"hint\":\"Pages on-call\"}],"
+                + "\"render_condition\":{\"operator\":\"AND\",\"is_required\":true,\"conditions\":[{\"property\":\"priority\"}]}}}"));
+    }
+
+    @Test
+    public void workflows() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"announcements\"\n" +
+                "    },\n" +
+                "    \"workflows\": {\n" +
+                "        \"post_announcement\": {\n" +
+                "            \"title\": \"Post an announcement\",\n" +
+                "            \"description\": \"Sends an announcement to a channel\",\n" +
+                "            \"input_parameters\": {\n" +
+                "                \"channel_id\": {\n" +
+                "                    \"type\": \"slack#/types/channel_id\",\n" +
+                "                    \"name\": \"channel_id\"\n" +
+                "                },\n" +
+                "                \"distance\": {\n" +
+                "                    \"type\": \"number\",\n" +
+                "                    \"minimum\": 0,\n" +
+                "                    \"maximum\": 26.2\n" +
+                "                }\n" +
+                "            },\n" +
+                "            \"steps\": [\n" +
+                "                {\n" +
+                "                    \"id\": \"0\",\n" +
+                "                    \"function_id\": \"slack#/functions/send_message\",\n" +
+                "                    \"inputs\": {\n" +
+                "                        \"channel_id\": \"{{inputs.channel_id}}\",\n" +
+                "                        \"message\": \"Hello!\"\n" +
+                "                    }\n" +
+                "                }\n" +
+                "            ],\n" +
+                "            \"suggested_triggers\": [\n" +
+                "                {\n" +
+                "                    \"type\": \"shortcut\",\n" +
+                "                    \"name\": \"Announce\",\n" +
+                "                    \"description\": \"Starts the announcement workflow\",\n" +
+                "                    \"inputs\": {\n" +
+                "                        \"channel_id\": { \"value\": \"{{data.channel_id}}\" }\n" +
+                "                    }\n" +
+                "                }\n" +
+                "            ]\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest manifest = gson.fromJson(json, AppManifest.class);
+        AppManifest.Workflow workflow = manifest.getWorkflows().get("post_announcement");
+        assertThat(workflow.getTitle(), is("Post an announcement"));
+        assertThat(workflow.getDescription(), is("Sends an announcement to a channel"));
+        assertThat(workflow.getInputParameters().get("channel_id").getType(), is("slack#/types/channel_id"));
+        assertThat(workflow.getInputParameters().get("distance").getMinimum().toString(), is("0"));
+        assertThat(workflow.getInputParameters().get("distance").getMaximum().toString(), is("26.2"));
+        AppManifest.WorkflowStep step = workflow.getSteps().get(0);
+        assertThat(step.getId(), is("0"));
+        assertThat(step.getFunctionId(), is("slack#/functions/send_message"));
+        assertThat(step.getInputs().get("message"), is((Object) "Hello!"));
+        AppManifest.SuggestedTrigger trigger = workflow.getSuggestedTriggers().get(0);
+        assertThat(trigger.getType(), is("shortcut"));
+        assertThat(trigger.getName(), is("Announce"));
+        assertThat(trigger.getDescription(), is("Starts the announcement workflow"));
+        assertThat(trigger.getInputs().containsKey("channel_id"), is(true));
+
+        AppManifestParams params = AppManifestParams.builder()
+                .workflows(Collections.singletonMap("post_announcement", AppManifestParams.Workflow.builder()
+                        .title("Post an announcement")
+                        .description("Sends an announcement to a channel")
+                        .inputParameters(AppManifestParams.WorkflowInputParameters.builder()
+                                .properties(Collections.singletonMap("channel_id", AppManifestParams.WorkflowParameterProperty.builder()
+                                        .type("slack#/types/channel_id")
+                                        .build()))
+                                .required(Collections.singletonList("channel_id"))
+                                .build())
+                        .steps(Collections.singletonList(AppManifestParams.WorkflowStep.builder()
+                                .id("0")
+                                .functionId("slack#/functions/send_message")
+                                .inputs(Collections.singletonMap("message", "Hello!"))
+                                .type("function")
+                                .build()))
+                        .suggestedTriggers(Collections.singletonList(AppManifestParams.SuggestedTrigger.builder()
+                                .type("shortcut")
+                                .inputs(Collections.singletonMap("channel_id", Collections.singletonMap("value", "{{data.channel_id}}")))
+                                .name("Announce")
+                                .description("Starts the announcement workflow")
+                                .build()))
+                        .build()))
+                .build();
+        String paramsJson = gson.toJson(params);
+        assertThat(paramsJson, containsString("\"workflows\":{\"post_announcement\":{\"title\":\"Post an announcement\","
+                + "\"description\":\"Sends an announcement to a channel\","
+                + "\"input_parameters\":{\"properties\":{\"channel_id\":{\"type\":\"slack#/types/channel_id\"}},\"required\":[\"channel_id\"]},"
+                + "\"steps\":[{\"id\":\"0\",\"function_id\":\"slack#/functions/send_message\",\"inputs\":{\"message\":\"Hello!\"},\"type\":\"function\"}],"
+                + "\"suggested_triggers\":[{\"type\":\"shortcut\",\"inputs\":{\"channel_id\":{\"value\":\"{{data.channel_id}}\"}},"
+                + "\"name\":\"Announce\",\"description\":\"Starts the announcement workflow\"}]}}"));
+        String parameterJson = gson.toJson(AppManifestParams.WorkflowParameterProperty.builder()
+                .type("number")
+                .minimum(BigDecimal.ZERO)
+                .maximum(new BigDecimal("26.2"))
+                .build());
+        assertThat(parameterJson, is("{\"type\":\"number\",\"minimum\":0,\"maximum\":26.2}"));
     }
 
     @Test

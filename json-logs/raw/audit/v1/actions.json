@@ -467,7 +467,16 @@
       "mcp_slack_delete_developer_app_tool_called",
       "mcp_slack_find_salesforce_record_tool_called",
       "mcp_slack_find_salesforce_channel_tool_called",
-      "mcp_slack_list_workspaces_tool_called"
+      "mcp_slack_list_workspaces_tool_called",
+      "mcp_slack_follow_thread_tool_called",
+      "pref.slackbot_ai_all_conversations_instructions_changed",
+      "pref.canvas_export_google_docs_enabled",
+      "pref.canvas_export_microsoft_word_enabled",
+      "pref.default_group_channel_mode",
+      "mcp_slack_update_developer_app_tool_called",
+      "mcp_slack_create_salesforce_channel_tool_called",
+      "mcp_slack_search_salesforce_records_tool_called",
+      "pref.mcp_link_user_trusted_hosts_enabled"
     ],
     "user": [
       "custom_tos_accepted",
@@ -569,7 +578,18 @@
       "slack_ai_skill_set_skills_added",
       "slack_ai_skill_set_skills_removed",
       "slack_ai_skill_set_added_to_library",
-      "slack_ai_skill_set_removed_from_library"
+      "slack_ai_skill_set_removed_from_library",
+      "user_passkeys_removed_sso_required",
+      "user_passkeys_removed_grid_migration",
+      "calendar_account_connected",
+      "calendar_account_disconnected",
+      "calendar_subscription_added",
+      "calendar_subscription_removed",
+      "calendar_event_created",
+      "calendar_event_updated",
+      "calendar_event_deleted",
+      "calendar_event_rsvp_updated",
+      "calendar_delegated_calendar_accessed"
     ],
     "file": [
       "file_downloaded",
@@ -741,7 +761,13 @@
       "a2a_agent_binding_updated",
       "a2a_agent_credential_replaced",
       "a2a_agent_disabled",
-      "a2a_agent_enabled"
+      "a2a_agent_enabled",
+      "child_app_credentials_rotated",
+      "child_app_previous_credentials_revoked",
+      "agent_dm_access_added",
+      "agent_dm_access_extended",
+      "agent_dm_access_removed",
+      "agent_dm_access_expired"
     ],
     "workflow_builder": [
       "workflow_created",
