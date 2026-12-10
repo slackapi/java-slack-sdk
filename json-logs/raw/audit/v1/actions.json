@@ -469,7 +469,10 @@
       "mcp_slack_find_salesforce_channel_tool_called",
       "mcp_slack_list_workspaces_tool_called",
       "mcp_slack_follow_thread_tool_called",
-      "pref.slackbot_ai_all_conversations_instructions_changed"
+      "pref.slackbot_ai_all_conversations_instructions_changed",
+      "pref.canvas_export_google_docs_enabled",
+      "pref.canvas_export_microsoft_word_enabled",
+      "pref.default_group_channel_mode"
     ],
     "user": [
       "custom_tos_accepted",

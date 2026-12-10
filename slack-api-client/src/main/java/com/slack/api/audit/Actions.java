@@ -481,6 +481,9 @@ public class Actions {
         public static final String pref_salesforce_connect_requests_off = "pref.salesforce_connect_requests_off";
         public static final String mcp_slack_follow_thread_tool_called = "mcp_slack_follow_thread_tool_called";
         public static final String pref_slackbot_ai_all_conversations_instructions_changed = "pref.slackbot_ai_all_conversations_instructions_changed";
+        public static final String pref_canvas_export_google_docs_enabled = "pref.canvas_export_google_docs_enabled";
+        public static final String pref_canvas_export_microsoft_word_enabled = "pref.canvas_export_microsoft_word_enabled";
+        public static final String pref_default_group_channel_mode = "pref.default_group_channel_mode";
     }
 
     public static class User {
