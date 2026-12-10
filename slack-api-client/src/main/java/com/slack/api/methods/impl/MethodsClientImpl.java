@@ -157,6 +157,7 @@ import com.slack.api.methods.request.slack_lists.SlackListsItemsInfoRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsListRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsUpdateRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsUpdateRequest;
+import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsCreateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsDeleteRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsInfoRequest;
@@ -173,6 +174,7 @@ import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsListRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryAddRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryRemoveRequest;
+import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.stars.StarsAddRequest;
 import com.slack.api.methods.request.stars.StarsListRequest;
 import com.slack.api.methods.request.stars.StarsRemoveRequest;
@@ -357,6 +359,7 @@ import com.slack.api.methods.response.slack_lists.SlackListsItemsInfoResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsItemsListResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsItemsUpdateResponse;
 import com.slack.api.methods.response.slack_lists.SlackListsUpdateResponse;
+import com.slack.api.methods.response.slackbot.feedback.SlackbotFeedbackListResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsCreateResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsDeleteResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsInfoResponse;
@@ -373,6 +376,7 @@ import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsListResponse
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsUpdateResponse;
 import com.slack.api.methods.response.slackbot.skills.library.SlackbotSkillsLibraryAddResponse;
 import com.slack.api.methods.response.slackbot.skills.library.SlackbotSkillsLibraryRemoveResponse;
+import com.slack.api.methods.response.slackbot.traces.SlackbotTracesListResponse;
 import com.slack.api.methods.response.stars.StarsAddResponse;
 import com.slack.api.methods.response.stars.StarsListResponse;
 import com.slack.api.methods.response.stars.StarsRemoveResponse;
@@ -3786,6 +3790,16 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
+    public SlackbotFeedbackListResponse slackbotFeedbackList(SlackbotFeedbackListRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.SLACKBOT_FEEDBACK_LIST, getToken(req), SlackbotFeedbackListResponse.class);
+    }
+
+    @Override
+    public SlackbotFeedbackListResponse slackbotFeedbackList(RequestConfigurator<SlackbotFeedbackListRequest.SlackbotFeedbackListRequestBuilder> req) throws IOException, SlackApiException {
+        return slackbotFeedbackList(req.configure(SlackbotFeedbackListRequest.builder()).build());
+    }
+
+    @Override
     public SlackbotSkillSetsCreateResponse slackbotSkillSetsCreate(SlackbotSkillSetsCreateRequest req) throws IOException, SlackApiException {
         return postFormWithTokenAndParseResponse(toForm(req), Methods.SLACKBOT_SKILL_SETS_CREATE, getToken(req), SlackbotSkillSetsCreateResponse.class);
     }
@@ -3943,6 +3957,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public SlackbotSkillsUpdateResponse slackbotSkillsUpdate(RequestConfigurator<SlackbotSkillsUpdateRequest.SlackbotSkillsUpdateRequestBuilder> req) throws IOException, SlackApiException {
         return slackbotSkillsUpdate(req.configure(SlackbotSkillsUpdateRequest.builder()).build());
+    }
+
+    @Override
+    public SlackbotTracesListResponse slackbotTracesList(SlackbotTracesListRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.SLACKBOT_TRACES_LIST, getToken(req), SlackbotTracesListResponse.class);
+    }
+
+    @Override
+    public SlackbotTracesListResponse slackbotTracesList(RequestConfigurator<SlackbotTracesListRequest.SlackbotTracesListRequestBuilder> req) throws IOException, SlackApiException {
+        return slackbotTracesList(req.configure(SlackbotTracesListRequest.builder()).build());
     }
 
     @Override

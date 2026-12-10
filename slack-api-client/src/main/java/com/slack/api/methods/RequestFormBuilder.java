@@ -157,6 +157,7 @@ import com.slack.api.methods.request.slack_lists.SlackListsItemsInfoRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsListRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsItemsUpdateRequest;
 import com.slack.api.methods.request.slack_lists.SlackListsUpdateRequest;
+import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsCreateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsDeleteRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsInfoRequest;
@@ -173,6 +174,7 @@ import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsListRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryAddRequest;
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryRemoveRequest;
+import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.stars.StarsAddRequest;
 import com.slack.api.methods.request.stars.StarsListRequest;
 import com.slack.api.methods.request.stars.StarsRemoveRequest;
@@ -3391,6 +3393,15 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(SlackbotFeedbackListRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("since", req.getSince(), form);
+        setIfNotNull("until", req.getUntil(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(SlackbotSkillSetsCreateRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("display_name", req.getDisplayName(), form);
@@ -3514,6 +3525,15 @@ public class RequestFormBuilder {
         if (req.getMcpServers() != null) {
             setIfNotNull("mcp_servers", GSON.toJson(req.getMcpServers()), form);
         }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(SlackbotTracesListRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("since", req.getSince(), form);
+        setIfNotNull("until", req.getUntil(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
         return form;
     }
 

@@ -1,6 +1,8 @@
 package test_locally.api.methods;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.slack.api.Slack;
 import com.slack.api.SlackConfig;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsCreateRequest;
@@ -8,6 +10,7 @@ import com.slack.api.methods.response.admin.slackbot.skills.AdminSlackbotSkillsL
 import com.slack.api.methods.response.admin.slackbot.skills.AdminSlackbotSkillsPublishResponse;
 import com.slack.api.methods.response.admin.slackbot.skills.AdminSlackbotSkillsSetAutoEnabledResponse;
 import com.slack.api.methods.response.admin.slackbot.skills.AdminSlackbotSkillsUnpublishResponse;
+import com.slack.api.methods.response.slackbot.feedback.SlackbotFeedbackListResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsCreateResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsInfoResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsListResponse;
@@ -18,6 +21,7 @@ import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsCreateRespon
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsInfoResponse;
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsListResponse;
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsUpdateResponse;
+import com.slack.api.methods.response.slackbot.traces.SlackbotTracesListResponse;
 import com.slack.api.util.json.GsonFactory;
 import config.SlackTestConfig;
 import org.junit.After;
@@ -733,5 +737,182 @@ public class SlackbotTest {
         assertThat(response.getSkillSet().getDisplayName(), is("Sales toolkit"));
         assertThat(response.getSkillSet().getDescription(), is(nullValue()));
         assertThat(response.getSkillSet().getDateUpdated(), is(1790100000));
+    }
+
+    @Test
+    public void feedback() throws Exception {
+        assertThat(slack.methods(ValidToken).slackbotFeedbackList(r -> r
+                .since(1790000000L)
+                .until(1791221500L)
+                .limit(100)
+                .cursor("dGVhbTpDMDYxRkE1UEI=")
+        ).isOk(), is(true));
+    }
+
+    @Test
+    public void feedback_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).slackbotFeedbackList(r -> r
+                .since(1790000000L)
+                .until(1791221500L)
+        ).get().isOk(), is(true));
+    }
+
+    @Test
+    public void slackbotFeedbackListResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"feedback\": [\n" +
+                "    {\n" +
+                "      \"rating\": \"negative\",\n" +
+                "      \"date_created\": 1791221500,\n" +
+                "      \"team_id\": \"T0123ABCD\",\n" +
+                "      \"user_id\": \"U0123ABCD\",\n" +
+                "      \"user_comments\": \"It used last quarter's numbers.\",\n" +
+                "      \"unique_id\": \"aQ3x7Kp2mZ9vB4nL8cR1tY6w\",\n" +
+                "      \"conversation_id\": \"1791221475379849\",\n" +
+                "      \"messages_status\": \"shared\",\n" +
+                "      \"messages\": [\n" +
+                "        {\n" +
+                "          \"role\": \"user\",\n" +
+                "          \"text\": \"What were our Q3 sales numbers?\"\n" +
+                "        },\n" +
+                "        {\n" +
+                "          \"role\": \"assistant\",\n" +
+                "          \"text\": \"Q3 sales were $4.2M, up 8% from Q2.\"\n" +
+                "        }\n" +
+                "      ],\n" +
+                "      \"feedback_selections\": [\n" +
+                "        \"inaccurate_information\"\n" +
+                "      ]\n" +
+                "    },\n" +
+                "    {\n" +
+                "      \"rating\": \"positive\",\n" +
+                "      \"date_created\": 1791200000,\n" +
+                "      \"team_id\": \"T0123ABCD\",\n" +
+                "      \"user_id\": \"U0456EFGH\",\n" +
+                "      \"user_comments\": null,\n" +
+                "      \"unique_id\": null,\n" +
+                "      \"conversation_id\": null,\n" +
+                "      \"messages_status\": \"not_shared\",\n" +
+                "      \"messages\": null,\n" +
+                "      \"feedback_selections\": []\n" +
+                "    }\n" +
+                "  ],\n" +
+                "  \"response_metadata\": {\n" +
+                "    \"next_cursor\": \"dGVhbTpDMDYxRkE1UEI=\"\n" +
+                "  }\n" +
+                "}\n";
+        SlackbotFeedbackListResponse response = gson.fromJson(json, SlackbotFeedbackListResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getFeedback().size(), is(2));
+        assertThat(response.getFeedback().get(0).getRating(), is("negative"));
+        assertThat(response.getFeedback().get(0).getDateCreated(), is(1791221500L));
+        assertThat(response.getFeedback().get(0).getTeamId(), is("T0123ABCD"));
+        assertThat(response.getFeedback().get(0).getUserId(), is("U0123ABCD"));
+        assertThat(response.getFeedback().get(0).getUserComments(), is("It used last quarter's numbers."));
+        assertThat(response.getFeedback().get(0).getUniqueId(), is("aQ3x7Kp2mZ9vB4nL8cR1tY6w"));
+        assertThat(response.getFeedback().get(0).getConversationId(), is("1791221475379849"));
+        assertThat(response.getFeedback().get(0).getMessagesStatus(), is("shared"));
+        assertThat(response.getFeedback().get(0).getMessages().get(0).getRole(), is("user"));
+        assertThat(response.getFeedback().get(0).getMessages().get(1).getRole(), is("assistant"));
+        assertThat(response.getFeedback().get(0).getMessages().get(1).getText(), is("Q3 sales were $4.2M, up 8% from Q2."));
+        assertThat(response.getFeedback().get(0).getFeedbackSelections(), is(Collections.singletonList("inaccurate_information")));
+        assertThat(response.getFeedback().get(1).getUserComments(), is(nullValue()));
+        assertThat(response.getFeedback().get(1).getMessagesStatus(), is("not_shared"));
+        assertThat(response.getFeedback().get(1).getMessages(), is(nullValue()));
+        assertThat(response.getFeedback().get(1).getFeedbackSelections(), is(Collections.emptyList()));
+        assertThat(response.getResponseMetadata().getNextCursor(), is("dGVhbTpDMDYxRkE1UEI="));
+    }
+
+    @Test
+    public void traces() throws Exception {
+        assertThat(slack.methods(ValidToken).slackbotTracesList(r -> r
+                .since(1790000000L)
+                .until(1791221500L)
+                .limit(500)
+                .cursor("dGVhbTpDMDYxRkE1UEI=")
+        ).isOk(), is(true));
+    }
+
+    @Test
+    public void traces_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).slackbotTracesList(r -> r
+                .since(1790000000L)
+                .until(1791221500L)
+        ).get().isOk(), is(true));
+    }
+
+    @Test
+    public void slackbotTracesListResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String tracesData = "{\n" +
+                "    \"resourceSpans\": [\n" +
+                "      {\n" +
+                "        \"resource\": {\n" +
+                "          \"attributes\": [\n" +
+                "            {\n" +
+                "              \"key\": \"service.name\",\n" +
+                "              \"value\": {\n" +
+                "                \"stringValue\": \"slackbot\"\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        },\n" +
+                "        \"scopeSpans\": [\n" +
+                "          {\n" +
+                "            \"scope\": {\n" +
+                "              \"name\": \"slack.slackbot\",\n" +
+                "              \"version\": \"1\"\n" +
+                "            },\n" +
+                "            \"spans\": [\n" +
+                "              {\n" +
+                "                \"traceId\": \"4bf92f3577b34da6a3ce929d0e0e4736\",\n" +
+                "                \"spanId\": \"a1b2c3d4e5f60718\",\n" +
+                "                \"parentSpanId\": \"00f067aa0ba902b7\",\n" +
+                "                \"name\": \"execute_tool mcp_search\",\n" +
+                "                \"kind\": 1,\n" +
+                "                \"startTimeUnixNano\": \"1791221477000000000\",\n" +
+                "                \"endTimeUnixNano\": \"1791221479400000000\",\n" +
+                "                \"attributes\": [\n" +
+                "                  {\n" +
+                "                    \"key\": \"gen_ai.slack.unique_id\",\n" +
+                "                    \"value\": {\n" +
+                "                      \"stringValue\": \"aQ3x7Kp2mZ9vB4nL8cR1tY6w\"\n" +
+                "                    }\n" +
+                "                  }\n" +
+                "                ],\n" +
+                "                \"status\": {\n" +
+                "                  \"code\": 2\n" +
+                "                }\n" +
+                "              }\n" +
+                "            ]\n" +
+                "          }\n" +
+                "        ]\n" +
+                "      }\n" +
+                "    ]\n" +
+                "  }";
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"traces_data\": " + tracesData + ",\n" +
+                "  \"response_metadata\": {\n" +
+                "    \"next_cursor\": \"dGVhbTpDMDYxRkE1UEI=\"\n" +
+                "  }\n" +
+                "}\n";
+        SlackbotTracesListResponse response = gson.fromJson(json, SlackbotTracesListResponse.class);
+        assertThat(response.isOk(), is(true));
+        JsonObject span = response.getTracesData()
+                .getAsJsonArray("resourceSpans").get(0).getAsJsonObject()
+                .getAsJsonArray("scopeSpans").get(0).getAsJsonObject()
+                .getAsJsonArray("spans").get(0).getAsJsonObject();
+        assertThat(span.get("traceId").getAsString(), is("4bf92f3577b34da6a3ce929d0e0e4736"));
+        assertThat(span.get("parentSpanId").getAsString(), is("00f067aa0ba902b7"));
+        assertThat(span.get("startTimeUnixNano").getAsString(), is("1791221477000000000"));
+        assertThat(gson.toJson(response.getTracesData()), is(gson.toJson(JsonParser.parseString(tracesData))));
+        assertThat(response.getResponseMetadata().getNextCursor(), is("dGVhbTpDMDYxRkE1UEI="));
     }
 }

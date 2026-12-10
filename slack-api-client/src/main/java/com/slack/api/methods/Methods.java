@@ -752,6 +752,12 @@ public class Methods {
     public static final String SLACKLISTS_UPDATE = "slackLists.update";
 
     // ------------------------------
+    // slackbot.feedback
+    // ------------------------------
+
+    public static final String SLACKBOT_FEEDBACK_LIST = "slackbot.feedback.list";
+
+    // ------------------------------
     // slackbot.skillSets
     // ------------------------------
 
@@ -776,6 +782,12 @@ public class Methods {
     public static final String SLACKBOT_SKILLS_LIBRARY_REMOVE = "slackbot.skills.library.remove";
     public static final String SLACKBOT_SKILLS_LIST = "slackbot.skills.list";
     public static final String SLACKBOT_SKILLS_UPDATE = "slackbot.skills.update";
+
+    // ------------------------------
+    // slackbot.traces
+    // ------------------------------
+
+    public static final String SLACKBOT_TRACES_LIST = "slackbot.traces.list";
 
     // ------------------------------
     // stars
