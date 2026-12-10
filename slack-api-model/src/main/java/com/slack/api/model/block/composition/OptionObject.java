@@ -1,9 +1,14 @@
 package com.slack.api.model.block.composition;
 
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 
 /**
  * https://docs.slack.dev/messaging/migrating-outmoded-message-compositions-to-blocks
@@ -12,6 +17,8 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@EqualsAndHashCode(doNotUseGetters = true)
+@ToString(doNotUseGetters = true)
 public class OptionObject {
 
     /**
@@ -35,6 +42,8 @@ public class OptionObject {
      * radio button group items can also use mrkdwn formatting.
      * Maximum length for the text within this field is 75 characters.
      */
+    @Getter(AccessLevel.NONE)
+    @Setter(AccessLevel.NONE)
     private TextObject description;
 
     /**
@@ -47,4 +56,49 @@ public class OptionObject {
      * A URL to load in the user's browser when the option is clicked.
      */
     private String url;
+
+    public OptionObject(TextObject text, String value, PlainTextObject description, String url) {
+        this(text, value, (TextObject) description, url);
+    }
+
+    /**
+     * Returns the description as a plain_text object. A mrkdwn description keeps its text but loses its formatting.
+     *
+     * @deprecated Use {@link #getDescriptionTextObject()}, which returns a mrkdwn description as a
+     * {@link MarkdownTextObject}.
+     */
+    @Deprecated
+    public PlainTextObject getDescription() {
+        if (description == null || description instanceof PlainTextObject) {
+            return (PlainTextObject) description;
+        }
+        return PlainTextObject.builder().text(description.getText()).build();
+    }
+
+    /**
+     * Returns the description as a plain_text or mrkdwn text object.
+     */
+    public TextObject getDescriptionTextObject() {
+        return description;
+    }
+
+    public void setDescription(PlainTextObject description) {
+        this.description = description;
+    }
+
+    public void setDescription(TextObject description) {
+        this.description = description;
+    }
+
+    public static class OptionObjectBuilder {
+        public OptionObjectBuilder description(PlainTextObject description) {
+            this.description = description;
+            return this;
+        }
+
+        public OptionObjectBuilder description(TextObject description) {
+            this.description = description;
+            return this;
+        }
+    }
 }

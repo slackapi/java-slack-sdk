@@ -1144,23 +1144,23 @@ public class BlockKitTest {
         assertThat(checkboxes1.getActionId(), is("input-action-id"));
 
         OptionObject plainOption = checkboxes1.getOptions().get(0);
-        assertThat(plainOption.getDescription(), instanceOf(PlainTextObject.class));
-        assertThat(plainOption.getDescription().getType(), is("plain_text"));
-        assertThat(((PlainTextObject) plainOption.getDescription()).getText(), is("this is a plain_text description"));
+        assertThat(plainOption.getDescriptionTextObject(), instanceOf(PlainTextObject.class));
+        assertThat(plainOption.getDescriptionTextObject().getType(), is("plain_text"));
+        assertThat(((PlainTextObject) plainOption.getDescriptionTextObject()).getText(), is("this is a plain_text description"));
 
         SectionBlock block = (SectionBlock) message.getBlocks().get(1);
         CheckboxesElement checkboxes2 = (CheckboxesElement) block.getAccessory();
         assertThat(checkboxes2.getActionId(), is("section-action-id"));
 
         OptionObject mrkdwnOption = checkboxes2.getOptions().get(0);
-        assertThat(mrkdwnOption.getDescription(), instanceOf(MarkdownTextObject.class));
-        assertThat(mrkdwnOption.getDescription().getType(), is("mrkdwn"));
-        assertThat(((MarkdownTextObject) mrkdwnOption.getDescription()).getText(), is("*this is mrkdwn text*"));
+        assertThat(mrkdwnOption.getDescriptionTextObject(), instanceOf(MarkdownTextObject.class));
+        assertThat(mrkdwnOption.getDescriptionTextObject().getType(), is("mrkdwn"));
+        assertThat(((MarkdownTextObject) mrkdwnOption.getDescriptionTextObject()).getText(), is("*this is mrkdwn text*"));
+        assertThat(mrkdwnOption.getDescription().getText(), is("*this is mrkdwn text*"));
     }
 
     @Test
     public void checkboxesOptionMarkdownDescription() {
-        // https://docs.slack.dev/reference/block-kit/block-elements/checkboxes-element
         SectionBlock section = section(s -> s
                 .text(plainText("Check out these charming checkboxes"))
                 .accessory(checkboxes(c -> c
@@ -1184,8 +1184,8 @@ public class BlockKitTest {
 
         SectionBlock parsed = gson.fromJson(output, SectionBlock.class);
         OptionObject option = ((CheckboxesElement) parsed.getAccessory()).getOptions().get(1);
-        assertThat(option.getDescription(), instanceOf(MarkdownTextObject.class));
-        assertThat(((MarkdownTextObject) option.getDescription()).getText(), is("*A description of option two*"));
+        assertThat(option.getDescriptionTextObject(), instanceOf(MarkdownTextObject.class));
+        assertThat(((MarkdownTextObject) option.getDescriptionTextObject()).getText(), is("*A description of option two*"));
     }
 
     @Test
@@ -1209,8 +1209,8 @@ public class BlockKitTest {
 
         SectionBlock parsed = gson.fromJson(output, SectionBlock.class);
         OptionObject option = ((CheckboxesElement) parsed.getAccessory()).getOptions().get(0);
-        assertThat(option.getDescription(), instanceOf(PlainTextObject.class));
-        assertThat(((PlainTextObject) option.getDescription()).getText(), is("A description of option two"));
+        assertThat(option.getDescriptionTextObject(), instanceOf(PlainTextObject.class));
+        assertThat(((PlainTextObject) option.getDescriptionTextObject()).getText(), is("A description of option two"));
     }
 
     @Test
