@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -21,5 +22,6 @@ public class LayoutRow {
     /**
      * Can be from 1–3 layout item objects, rendered horizontally in order.
      */
-    private List<LayoutItem> items;
+    @Builder.Default
+    private List<LayoutItem> items = new ArrayList<>();
 }

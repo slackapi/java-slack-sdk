@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -29,14 +30,15 @@ public class LayoutGridBlock implements LayoutBlock {
      * {@code is_label_visible} is {@code true}, and carries no heading semantics. A layout block's
      * contribution to the enclosing surface's block and character limits includes its {@code label}
      * plus every nested child block, so a dense layout consumes proportionally more of the surface
-     * budget. Refer to accessibility considerations.
+     * budget.
      */
     private String label;
 
     /**
      * Array of layout row objects. Minimum 1, maximum 5.
      */
-    private List<LayoutRow> rows;
+    @Builder.Default
+    private List<LayoutRow> rows = new ArrayList<>();
 
     /**
      * When set to {@code true}, renders the {@code label} as bold text above the grid. Defaults to {@code false}.
@@ -44,7 +46,7 @@ public class LayoutGridBlock implements LayoutBlock {
     private Boolean isLabelVisible;
 
     /**
-     * One of {@code none} (default), {@code rows}, or {@code outer}. Refer to how items share space.
+     * One of {@code none} (default), {@code rows}, or {@code outer}.
      */
     private String gridLines;
 

@@ -22,7 +22,7 @@ public class LayoutItem {
     private LayoutBlock block;
 
     /**
-     * One of {@code narrow}, {@code standard} (default), or {@code wide}. Refer to how items share space.
+     * One of {@code narrow}, {@code standard} (default), or {@code wide}.
      */
     private String width;
 
