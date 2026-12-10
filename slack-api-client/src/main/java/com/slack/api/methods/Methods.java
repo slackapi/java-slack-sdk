@@ -752,6 +752,12 @@ public class Methods {
     public static final String SLACKLISTS_UPDATE = "slackLists.update";
 
     // ------------------------------
+    // slackbot.feedback
+    // ------------------------------
+
+    public static final String SLACKBOT_FEEDBACK_LIST = "slackbot.feedback.list";
+
+    // ------------------------------
     // slackbot.skillSets
     // ------------------------------
 
