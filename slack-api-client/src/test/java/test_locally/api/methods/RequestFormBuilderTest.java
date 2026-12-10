@@ -21,6 +21,8 @@ import com.slack.api.methods.request.chat.ChatUnfurlRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
+import com.slack.api.methods.request.oauth.OAuthV2BeginShortTokenRotationRequest;
+import com.slack.api.methods.request.oauth.OAuthV2CompleteShortTokenRotationRequest;
 import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsAddRequest;
@@ -268,6 +270,37 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(3));
         assertThat(form.name(2), is("chunks"));
         assertThat(form.value(2), is("[{\"type\":\"task_update\",\"id\":\"unique_task_id\",\"status\":\"complete\"}]"));
+    }
+
+    @Test
+    public void oauthV2BeginShortTokenRotation() {
+        FormBody form = RequestFormBuilder.toForm(OAuthV2BeginShortTokenRotationRequest.builder()
+                .clientId("4123121235.9872358710")
+                .clientSecret("e1b9e11dfcd19c1982d5de12921e17e8c")
+                .token("xoxp-12345-67890-1928471-abcdefg")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("client_id"));
+        assertThat(form.value(0), is("4123121235.9872358710"));
+        assertThat(form.name(1), is("client_secret"));
+        assertThat(form.value(1), is("e1b9e11dfcd19c1982d5de12921e17e8c"));
+    }
+
+    @Test
+    public void oauthV2CompleteShortTokenRotation() {
+        FormBody form = RequestFormBuilder.toForm(OAuthV2CompleteShortTokenRotationRequest.builder()
+                .clientId("4123121235.9872358710")
+                .clientSecret("e1b9e11dfcd19c1982d5de12921e17e8c")
+                .token("xoxp-12345-67890-1928471-abcdefg")
+                .newToken("xoxp-12345-67890-1928471-qemwiiwglagjacakvqbvbfkmvbsvsuzn")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("client_id"));
+        assertThat(form.value(0), is("4123121235.9872358710"));
+        assertThat(form.name(1), is("client_secret"));
+        assertThat(form.value(1), is("e1b9e11dfcd19c1982d5de12921e17e8c"));
+        assertThat(form.name(2), is("new_token"));
+        assertThat(form.value(2), is("xoxp-12345-67890-1928471-qemwiiwglagjacakvqbvbfkmvbsvsuzn"));
     }
 
     @Test
