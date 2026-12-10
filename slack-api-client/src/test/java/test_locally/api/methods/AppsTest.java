@@ -22,7 +22,6 @@ import util.MockSlackApiServer;
 import java.util.Arrays;
 
 import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static test_locally.api.status.ApiTest.ValidToken;
 
@@ -74,18 +73,11 @@ public class AppsTest {
         Gson gson = GsonFactory.createSnakeCase(SlackTestConfig.getInstance().getConfig());
         String json = "{\n" +
                 "  \"ok\": true,\n" +
-                "  \"external_token\": \"example-access-token\",\n" +
-                "  \"token_response_extras\": {\n" +
-                "    \"instance_url\": \"https://example.my.salesforce.com\"\n" +
-                "  }\n" +
+                "  \"external_token\": \"example-access-token\"\n" +
                 "}\n";
         AppsAuthExternalGetResponse response = gson.fromJson(json, AppsAuthExternalGetResponse.class);
         assertThat(response.isOk(), is(true));
         assertThat(response.getExternalToken(), is("example-access-token"));
-        assertThat(response.getTokenResponseExtras().get("instance_url"), is("https://example.my.salesforce.com"));
-
-        String withoutExtras = "{\"ok\": true, \"external_token\": \"example-access-token\", \"token_response_extras\": null}";
-        assertThat(gson.fromJson(withoutExtras, AppsAuthExternalGetResponse.class).getTokenResponseExtras(), is(nullValue()));
     }
 
     @Test

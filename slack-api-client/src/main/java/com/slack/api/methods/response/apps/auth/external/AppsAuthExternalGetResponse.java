@@ -17,5 +17,4 @@ public class AppsAuthExternalGetResponse implements SlackApiTextResponse {
     private transient Map<String, List<String>> httpResponseHeaders;
 
     private String externalToken;
-    private Map<String, Object> tokenResponseExtras;
 }
