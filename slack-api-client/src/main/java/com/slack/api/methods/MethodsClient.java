@@ -59,6 +59,7 @@ import com.slack.api.methods.request.agents.sessions.AgentsSessionsSetStatusRequ
 import com.slack.api.methods.request.api.ApiTestRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
 import com.slack.api.methods.request.apps.AppsDisconnectManagerRequest;
+import com.slack.api.methods.request.apps.AppsManagedInstallRequest;
 import com.slack.api.methods.request.apps.AppsUninstallRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
@@ -268,6 +269,7 @@ import com.slack.api.methods.response.agents.sessions.AgentsSessionsSetStatusRes
 import com.slack.api.methods.response.api.ApiTestResponse;
 import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
 import com.slack.api.methods.response.apps.AppsDisconnectManagerResponse;
+import com.slack.api.methods.response.apps.AppsManagedInstallResponse;
 import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalDeleteResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
@@ -1415,6 +1417,11 @@ public interface MethodsClient {
     AppsDisconnectManagerResponse appsDisconnectManager(AppsDisconnectManagerRequest req) throws IOException, SlackApiException;
 
     AppsDisconnectManagerResponse appsDisconnectManager(RequestConfigurator<AppsDisconnectManagerRequest.AppsDisconnectManagerRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AppsManagedInstallResponse appsManagedInstall(AppsManagedInstallRequest req) throws IOException, SlackApiException;
+
+    AppsManagedInstallResponse appsManagedInstall(RequestConfigurator<AppsManagedInstallRequest.AppsManagedInstallRequestBuilder> req)
             throws IOException, SlackApiException;
 
     AppsUninstallResponse appsUninstall(AppsUninstallRequest req) throws IOException, SlackApiException;

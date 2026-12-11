@@ -272,6 +272,7 @@ public class Methods {
 
     public static final String APPS_CONNECT_MANAGER = "apps.connectManager";
     public static final String APPS_DISCONNECT_MANAGER = "apps.disconnectManager";
+    public static final String APPS_MANAGED_INSTALL = "apps.managedInstall";
     public static final String APPS_UNINSTALL = "apps.uninstall";
 
     // ------------------------------

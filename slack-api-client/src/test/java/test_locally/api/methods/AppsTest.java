@@ -6,6 +6,7 @@ import com.slack.api.SlackConfig;
 import com.slack.api.methods.metrics.MemoryMetricsDatastore;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
+import com.slack.api.methods.response.apps.AppsManagedInstallResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
 import com.slack.api.methods.response.apps.managed.permissions.AppsManagedPermissionsSetResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionBulkUpdateResponse;
@@ -208,6 +209,45 @@ public class AppsTest {
         assertThat(slack.methodsAsync(ValidToken).appsIconSet(r -> r
                 .appId("A12345678")
                 .url("https://www.example.com/icon.png")).get().isOk(), is(true));
+    }
+
+    @Test
+    public void appsManagedInstall() throws Exception {
+        assertThat(slack.methods(ValidToken).appsManagedInstall(r -> r
+                .appId("A12345678")
+                .teamIds(Arrays.asList("T00000001", "T00000002"))
+                .botScopes(Arrays.asList("chat:write"))).isOk(), is(true));
+    }
+
+    @Test
+    public void appsManagedInstall_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).appsManagedInstall(r -> r
+                .appId("A12345678")
+                .requestApproval(true)
+                .approvalRequestReason("Install the example app")).get().isOk(), is(true));
+    }
+
+    @Test
+    public void appsManagedInstallResponse() {
+        Gson gson = GsonFactory.createSnakeCase(SlackTestConfig.getInstance().getConfig());
+        String json = "{\n" +
+                "  \"ok\": false,\n" +
+                "  \"error\": \"app_approval_request_pending\",\n" +
+                "  \"oauth_authorize_url\": \"https://slack.com/oauth/v2/authorize?client_id=12345.67890&scope=chat:write\",\n" +
+                "  \"request_id\": \"Ar12345678\",\n" +
+                "  \"errors\": [\n" +
+                "    {\n" +
+                "      \"code\": \"app_approval_request_pending\",\n" +
+                "      \"message\": \"An approval request is pending\",\n" +
+                "      \"pointer\": \"\"\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}\n";
+        AppsManagedInstallResponse response = gson.fromJson(json, AppsManagedInstallResponse.class);
+        assertThat(response.isOk(), is(false));
+        assertThat(response.getOauthAuthorizeUrl(), is("https://slack.com/oauth/v2/authorize?client_id=12345.67890&scope=chat:write"));
+        assertThat(response.getRequestId(), is("Ar12345678"));
+        assertThat(response.getErrors().get(0).getCode(), is("app_approval_request_pending"));
     }
 
     @Test
