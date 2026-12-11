@@ -63,6 +63,10 @@
       "is_hosted": false,
       "siws_links": {
         "initiate_uri": ""
+      },
+      "managed_app_settings": {
+        "external_app_management_url": "",
+        "is_install_from_slack_disabled": false
       }
     },
     "features": {
@@ -582,6 +586,50 @@
               "key_": "",
               "key": ""
             },
+            "title": "",
+            "description": "",
+            "is_hidden": false,
+            "hint": ""
+          }
+        ],
+        "render_condition": {
+          "operator": "",
+          "is_required": false,
+          "conditions": [
+            {
+              "key_": "",
+              "key": ""
+            }
+          ]
+        }
+      },
+      "event__": {
+        "type": "",
+        "title": "",
+        "description": "",
+        "default": false,
+        "examples": [
+          ""
+        ],
+        "nullable": false,
+        "is_required": false,
+        "is_hidden": false,
+        "hint": "",
+        "required": [
+          ""
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key_": {
+            "type": ""
+          },
+          "key": {
+            "type": ""
+          }
+        },
+        "choices": [
+          {
+            "value": 123,
             "title": "",
             "description": "",
             "is_hidden": false,

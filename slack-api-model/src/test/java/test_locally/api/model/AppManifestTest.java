@@ -680,6 +680,38 @@ public class AppManifestTest {
     }
 
     @Test
+    public void managedAppSettings() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"managed\"\n" +
+                "    },\n" +
+                "    \"settings\": {\n" +
+                "        \"managed_app_settings\": {\n" +
+                "            \"external_app_management_url\": \"https://example.com/apps/A0123456789\",\n" +
+                "            \"is_install_from_slack_disabled\": true\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest.ManagedAppSettings managedAppSettings = gson.fromJson(json, AppManifest.class)
+                .getSettings().getManagedAppSettings();
+        assertThat(managedAppSettings.getExternalAppManagementUrl(), is("https://example.com/apps/A0123456789"));
+        assertThat(managedAppSettings.getIsInstallFromSlackDisabled(), is(true));
+
+        AppManifestParams params = AppManifestParams.builder()
+                .settings(AppManifestParams.Settings.builder()
+                        .managedAppSettings(AppManifestParams.ManagedAppSettings.builder()
+                                .externalAppManagementUrl("https://example.com/apps/A0123456789")
+                                .isInstallFromSlackDisabled(true)
+                                .build())
+                        .build())
+                .build();
+        assertThat(gson.toJson(params), containsString(
+                "\"settings\":{\"managed_app_settings\":{\"external_app_management_url\":\"https://example.com/apps/A0123456789\",\"is_install_from_slack_disabled\":true}}"));
+    }
+
+    @Test
     public void incomingWebhooksSettings() {
         AppManifestParams params = AppManifestParams.builder()
                 .settings(AppManifestParams.Settings.builder()
@@ -1167,5 +1199,21 @@ public class AppManifestTest {
                 Collections.singletonMap("sample", AppManifestParams.Function.builder().title("Sample").build()));
         assertThat(params.getDisplayInformation().getName(), is("positional"));
         assertThat(params.getFunctions().get("sample").getTitle(), is("Sample"));
+
+        AppManifest.SiwsLinks siwsLinks = AppManifest.SiwsLinks.builder().initiateUri("https://example.com/siws").build();
+        AppManifest.Settings settings = new AppManifest.Settings(null, null, null, null, null, null, null, null, null,
+                null, null, null, null, true, siwsLinks);
+        assertThat(settings.getIsHosted(), is(true));
+        assertThat(settings.getSiwsLinks(), sameInstance(siwsLinks));
+        assertThat(settings.getManagedAppSettings(), is(nullValue()));
+
+        AppManifestParams.IncomingWebhooks incomingWebhooks = AppManifestParams.IncomingWebhooks.builder()
+                .incomingWebhooksEnabled(true)
+                .build();
+        AppManifestParams.Settings paramsSettings = new AppManifestParams.Settings(null, null, null, null, null, null,
+                null, null, null, null, null, null, true, null, incomingWebhooks);
+        assertThat(paramsSettings.getIsHosted(), is(true));
+        assertThat(paramsSettings.getIncomingWebhooks(), sameInstance(incomingWebhooks));
+        assertThat(paramsSettings.getManagedAppSettings(), is(nullValue()));
     }
 }

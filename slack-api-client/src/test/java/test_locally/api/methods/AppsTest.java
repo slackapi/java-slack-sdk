@@ -1,15 +1,19 @@
 package test_locally.api.methods;
 
+import com.google.gson.Gson;
 import com.slack.api.Slack;
 import com.slack.api.SlackConfig;
 import com.slack.api.methods.metrics.MemoryMetricsDatastore;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
+import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
 import com.slack.api.methods.response.apps.managed.permissions.AppsManagedPermissionsSetResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionBulkUpdateResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionRequestAuthResponse;
 import com.slack.api.model.block.composition.OptionObject;
 import com.slack.api.model.block.composition.PlainTextObject;
 import com.slack.api.model.block.element.OverflowMenuElement;
+import com.slack.api.util.json.GsonFactory;
+import config.SlackTestConfig;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -36,6 +40,44 @@ public class AppsTest {
     @After
     public void tearDown() throws Exception {
         server.stop();
+    }
+
+    @Test
+    public void appsAuthExternalDelete() throws Exception {
+        assertThat(slack.methods(ValidToken).appsAuthExternalDelete(r -> r
+                .externalTokenId("Et12345ABCDE")).isOk(), is(true));
+    }
+
+    @Test
+    public void appsAuthExternalDelete_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).appsAuthExternalDelete(r -> r
+                .appId("A12345")
+                .providerKey("google")).get().isOk(), is(true));
+    }
+
+    @Test
+    public void appsAuthExternalGet() throws Exception {
+        assertThat(slack.methods(ValidToken).appsAuthExternalGet(r -> r
+                .externalTokenId("Et12345ABCDE")
+                .forceRefresh(true)).isOk(), is(true));
+    }
+
+    @Test
+    public void appsAuthExternalGet_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).appsAuthExternalGet(r -> r
+                .externalTokenId("Et12345ABCDE")).get().isOk(), is(true));
+    }
+
+    @Test
+    public void appsAuthExternalGetResponse() {
+        Gson gson = GsonFactory.createSnakeCase(SlackTestConfig.getInstance().getConfig());
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"external_token\": \"example-access-token\"\n" +
+                "}\n";
+        AppsAuthExternalGetResponse response = gson.fromJson(json, AppsAuthExternalGetResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getExternalToken(), is("example-access-token"));
     }
 
     @Test

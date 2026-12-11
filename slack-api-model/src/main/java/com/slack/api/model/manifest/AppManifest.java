@@ -105,6 +105,22 @@ public class AppManifest {
         private Boolean isMcpEnabled;
         private Boolean isHosted;
         private SiwsLinks siwsLinks;
+        /**
+         * A subgroup of settings that describe how a managed app installs. Only the manager app can set them, with its
+         * user or bot token, and the app's users can't change or remove them.
+         */
+        private ManagedAppSettings managedAppSettings;
+
+        public Settings(String description, String longDescription, String backgroundColor,
+                EventSubscriptions eventSubscriptions, Interactivity interactivity, List<String> allowedIpAddressRanges,
+                Boolean orgDeployEnabled, Boolean socketModeEnabled, Boolean tokenRotationEnabled,
+                Boolean appLevelTokenRotationEnabled, String hermesAppType, String functionRuntime,
+                Boolean isMcpEnabled, Boolean isHosted, SiwsLinks siwsLinks) {
+            this(description, longDescription, backgroundColor, eventSubscriptions, interactivity,
+                    allowedIpAddressRanges, orgDeployEnabled, socketModeEnabled, tokenRotationEnabled,
+                    appLevelTokenRotationEnabled, hermesAppType, functionRuntime, isMcpEnabled, isHosted, siwsLinks,
+                    null);
+        }
 
         public Settings(String description, String longDescription, String backgroundColor,
                 EventSubscriptions eventSubscriptions, Interactivity interactivity, List<String> allowedIpAddressRanges,
@@ -113,7 +129,7 @@ public class AppManifest {
                 Boolean isMcpEnabled) {
             this(description, longDescription, backgroundColor, eventSubscriptions, interactivity,
                     allowedIpAddressRanges, orgDeployEnabled, socketModeEnabled, tokenRotationEnabled,
-                    appLevelTokenRotationEnabled, hermesAppType, functionRuntime, isMcpEnabled, null, null);
+                    appLevelTokenRotationEnabled, hermesAppType, functionRuntime, isMcpEnabled, null, null, null);
         }
     }
 
@@ -123,6 +139,15 @@ public class AppManifest {
     @AllArgsConstructor
     public static class SiwsLinks {
         private String initiateUri;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ManagedAppSettings {
+        private String externalAppManagementUrl;
+        private Boolean isInstallFromSlackDisabled;
     }
 
     @Data

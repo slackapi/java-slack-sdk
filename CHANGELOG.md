@@ -1,5 +1,36 @@
 # java-slack-sdk
 
+## 1.59.0
+
+### Minor Changes
+
+- 789776d: Adds the [`admin.conversations.createForObjects`](https://docs.slack.dev/reference/methods/admin.conversations.createForObjects) method.
+- 3d4ba06: Adds the [`admin.conversations.linkObjects`](https://docs.slack.dev/reference/methods/admin.conversations.linkObjects) method.
+- 2bf982b: Adds the [`admin.conversations.unlinkObjects`](https://docs.slack.dev/reference/methods/admin.conversations.unlinkObjects) method.
+- 83453c6: Adds the [`apps.auth.external.delete`](https://docs.slack.dev/reference/methods/apps.auth.external.delete) method.
+- 6fda427: Adds the [`apps.auth.external.get`](https://docs.slack.dev/reference/methods/apps.auth.external.get) method.
+- e471c89: The Audit Logs API `Actions` constants add the `agent_dm_access_added`, `agent_dm_access_expired`, `agent_dm_access_extended`, `agent_dm_access_removed`, `calendar_account_connected`, `calendar_account_disconnected`, `calendar_delegated_calendar_accessed`, `calendar_event_created`, `calendar_event_deleted`, `calendar_event_rsvp_updated`, `calendar_event_updated`, `calendar_subscription_added`, `calendar_subscription_removed`, `child_app_credentials_rotated`, `child_app_previous_credentials_revoked`, `mcp_slack_create_salesforce_channel_tool_called`, `mcp_slack_search_salesforce_records_tool_called`, `mcp_slack_update_developer_app_tool_called`, `pref.canvas_export_google_docs_enabled`, `pref.canvas_export_microsoft_word_enabled`, `pref.default_group_channel_mode` and `pref.mcp_link_user_trusted_hosts_enabled` [actions](https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference#actions).
+- e471c89: The Audit Logs API [`logs`](https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference) entry `details` add `since`, `until`, `itemCount`, `spanCount` and `isFirstPage` for the `slackbot_feedback_listed` and `slackbot_traces_listed` actions, and `userScopesAdded` for the `app_manifest_updated` action.
+- 77d73e0: Adds the [`attachment_mention`](https://docs.slack.dev/reference/block-kit/block-elements/attachment-mention-element) rich text element as `RichTextSectionElement.AttachmentMention`.
+- 2ca7ec8: Adds the documented [`canvas`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-element) rich text element fields to `RichTextSectionElement.Canvas`: `label`, `hide_title`, `section_id`, `style`, `text`, `url` and `is_skill_invocation`.
+- 688cd9a: Adds the [`canvas_message_unfurl`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element) rich text element as `RichTextSectionElement.CanvasMessageUnfurl`.
+- c314c6a: Adds the [`canvas_user_mention`](https://docs.slack.dev/reference/block-kit/block-elements/canvas-user-mention-element) rich text element as `RichTextSectionElement.CanvasUserMention`.
+- c78c536: Adds the [`data_visualization`](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block) block as `DataVisualizationBlock`, with the chart's segments, series, data points and axis config.
+- e844c8d: Adds the [`layout`](https://docs.slack.dev/reference/block-kit/blocks/layout-block) block as `LayoutGridBlock`, with its layout rows and layout items.
+- 29a8674: Adds the [`message_mention`](https://docs.slack.dev/reference/block-kit/block-elements/message-mention-element) rich text element as `RichTextSectionElement.MessageMention`.
+- 41fd526: `OptionObject.description` accepts a `mrkdwn` text object for [checkboxes](https://docs.slack.dev/reference/block-kit/block-elements/checkboxes-element) and [radio buttons](https://docs.slack.dev/reference/block-kit/block-elements/radio-button-group-element) options, as the [option object](https://docs.slack.dev/reference/block-kit/composition-objects/option-object) allows. The new `getDescriptionTextObject()` returns a `TextObject` (a `MarkdownTextObject` for `mrkdwn`), and `getDescription()` is deprecated: it still returns a `PlainTextObject`, with a `mrkdwn` description's text but not its formatting.
+- 3ed477d: Adds the `language` field to `RichTextPreformattedElement`, the [`rich_text_preformatted`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-preformatted-element) element, for syntax highlighting, with a matching `language` function in the Kotlin builder.
+- a3a4b7a: Adds the [`work_object_mention`](https://docs.slack.dev/reference/block-kit/block-elements/work-object-mention-element) rich text element as `RichTextSectionElement.WorkObjectMention`.
+- 95bce5b: Adds the [`workflow_mention`](https://docs.slack.dev/reference/block-kit/block-elements/workflow-mention-element) rich text element as `RichTextSectionElement.WorkflowMention`.
+- 50dab13: Adds the [`oauth.v2.beginShortTokenRotation`](https://docs.slack.dev/reference/methods/oauth.v2.beginShortTokenRotation) method.
+- c511067: Adds the [`oauth.v2.completeShortTokenRotation`](https://docs.slack.dev/reference/methods/oauth.v2.completeShortTokenRotation) method.
+- 15c3aa1: Adds the [`slackbot.feedback.list`](https://docs.slack.dev/reference/methods/slackbot.feedback.list) method.
+- 33817af: Adds the [`slackbot.traces.list`](https://docs.slack.dev/reference/methods/slackbot.traces.list) method.
+
+### Patch Changes
+
+- cff4f70: Matches the `AuthProviderBlock` and `AppsUserConnectionRequestAuthRequest.PrimaryProvider` field descriptions to the [`auth_provider`](https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block) block reference, where the **Connect** and **Disconnect** buttons use the fixed `auth_provider_connect` and `auth_provider_disconnect` action IDs and send the provider as their `value`.
+
 ## 1.58.0
 
 ### Minor Changes
