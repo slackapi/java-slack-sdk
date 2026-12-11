@@ -95,6 +95,22 @@ public class AppManifestParams {
          * manifest is exported. Turn on incoming webhooks in your app settings instead.
          */
         private IncomingWebhooks incomingWebhooks;
+        /**
+         * A subgroup of settings that describe how a managed app installs. Only the manager app can set them, with its
+         * user or bot token, and the app's users can't change or remove them.
+         */
+        private ManagedAppSettings managedAppSettings;
+
+        public Settings(String description, String longDescription, String backgroundColor,
+                EventSubscriptions eventSubscriptions, Interactivity interactivity, List<String> allowedIpAddressRanges,
+                Boolean orgDeployEnabled, Boolean socketModeEnabled, Boolean tokenRotationEnabled,
+                Boolean appLevelTokenRotationEnabled, String functionRuntime, Boolean isMcpEnabled, Boolean isHosted,
+                SiwsLinks siwsLinks, IncomingWebhooks incomingWebhooks) {
+            this(description, longDescription, backgroundColor, eventSubscriptions, interactivity,
+                    allowedIpAddressRanges, orgDeployEnabled, socketModeEnabled, tokenRotationEnabled,
+                    appLevelTokenRotationEnabled, functionRuntime, isMcpEnabled, isHosted, siwsLinks, incomingWebhooks,
+                    null);
+        }
 
         public Settings(String description, String longDescription, String backgroundColor,
                 EventSubscriptions eventSubscriptions, Interactivity interactivity, List<String> allowedIpAddressRanges,
@@ -102,7 +118,7 @@ public class AppManifestParams {
                 String functionRuntime) {
             this(description, longDescription, backgroundColor, eventSubscriptions, interactivity,
                     allowedIpAddressRanges, orgDeployEnabled, socketModeEnabled, tokenRotationEnabled, null,
-                    functionRuntime, null, null, null, null);
+                    functionRuntime, null, null, null, null, null);
         }
     }
 
@@ -112,6 +128,15 @@ public class AppManifestParams {
     @AllArgsConstructor
     public static class SiwsLinks {
         private String initiateUri;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ManagedAppSettings {
+        private String externalAppManagementUrl;
+        private Boolean isInstallFromSlackDisabled;
     }
 
     @Data
