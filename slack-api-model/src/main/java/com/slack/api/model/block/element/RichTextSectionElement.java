@@ -144,6 +144,78 @@ public class RichTextSectionElement extends BlockElement implements RichTextElem
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    public static class AttachmentMention implements RichTextElement {
+        public static final String TYPE = "attachment_mention";
+        private final String type = TYPE;
+
+        /**
+         * The app ID that produced the unfurl. Used to fetch the app's profile for use in rendering.
+         */
+        private String appId;
+
+        /**
+         * The encoded channel ID where this attachment lives.
+         */
+        private String channelId;
+
+        /**
+         * The Work Object entity ID when the attachment is a Work Object.
+         */
+        private String entityId;
+
+        /**
+         * Whether the work object supports full size preview.
+         */
+        private Boolean fullSizePreviewEnabled;
+
+        /**
+         * An optional icon name identifier for the attachment (e.g., sf-account, sf-record, sf-list for Salesforce attachments).
+         */
+        private String iconName;
+
+        /**
+         * An optional override of the icon URL. This will typically be used for adding the Work Object product icon,
+         * which can be different from the app's icon.
+         */
+        private String iconUrl;
+
+        /**
+         * The product name for the Work Object (e.g., Google Docs, Google Sheets). Used to determine per-product click
+         * behavior preferences when the attachment is not available.
+         */
+        private String productName;
+
+        /**
+         * An optional type identifier for the referenced object (e.g., list_view, record for Salesforce attachments).
+         */
+        private String referenceObjectType;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code underline}, and {@code unlink}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * Fallback text if attachment not found.
+         */
+        private String text;
+
+        /**
+         * The encoded message timestamp where this attachment lives.
+         */
+        private String ts;
+
+        /**
+         * The URL of the app attachment or entity to reference.
+         */
+        private String url;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class Canvas implements RichTextElement {
         public static final String TYPE = "canvas";
         private final String type = TYPE;
@@ -188,6 +260,196 @@ public class RichTextSectionElement extends BlockElement implements RichTextElem
         public Canvas(String fileId) {
             this(fileId, null, null, null, null, null, null, null);
         }
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CanvasMessageUnfurl implements RichTextElement {
+        public static final String TYPE = "canvas_message_unfurl";
+        private final String type = TYPE;
+
+        /**
+         * The channel the root message was posted in.
+         */
+        private String rootMessageChannel;
+
+        /**
+         * The timestamp of the root message.
+         */
+        private String rootMessageTs;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, and {@code underline}.
+         */
+        private LimitedTextStyle style;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class CanvasUserMention implements RichTextElement {
+        public static final String TYPE = "canvas_user_mention";
+        private final String type = TYPE;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code underline}, and {@code unlink}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * The ID of the thread.
+         */
+        private String threadId;
+
+        /**
+         * The ID of the user to mention within canvas content.
+         */
+        private String userId;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class MessageMention implements RichTextElement {
+        public static final String TYPE = "message_mention";
+        private final String type = TYPE;
+
+        /**
+         * ID of the author of the message.
+         */
+        private String authorId;
+
+        /**
+         * The ID of the channel containing the message.
+         */
+        private String channelId;
+
+        /**
+         * The timestamp of the message to link to.
+         */
+        private String messageTs;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code underline}, and {@code unlink}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * Text representing the message.
+         */
+        private String text;
+
+        /**
+         * Timestamp of when the message mention occurred.
+         */
+        private String threadTs;
+
+        /**
+         * URL of the message.
+         */
+        private String url;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class WorkObjectMention implements RichTextElement {
+        public static final String TYPE = "work_object_mention";
+        private final String type = TYPE;
+
+        /**
+         * The ID of the app associated with the Work Object.
+         */
+        private String appId;
+
+        /**
+         * The ID of the Work Object entity.
+         */
+        private String entityId;
+
+        /**
+         * Whether the Work Object supports full size preview.
+         */
+        private Boolean fullSizePreviewEnabled;
+
+        /**
+         * Optional product icon URL for the Work Object.
+         */
+        private String iconUrl;
+
+        /**
+         * The product name for the Work Object. Used to determine per-product click behavior preferences.
+         */
+        private String productName;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code unlink}, and {@code underline}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * The display text for the Work Object reference.
+         */
+        private String text;
+
+        /**
+         * The URL of the Work Object.
+         */
+        private String url;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class WorkflowMention implements RichTextElement {
+        public static final String TYPE = "workflow_mention";
+        private final String type = TYPE;
+
+        /**
+         * The encoded channel ID where this workflow mention lives.
+         */
+        private String channelId;
+
+        /**
+         * The ID of the function trigger for the workflow.
+         */
+        private String functionTriggerId;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code unlink}, and {@code underline}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * The display text for the workflow link.
+         */
+        private String text;
+
+        /**
+         * The encoded message timestamp where this workflow mention lives.
+         */
+        private String ts;
+
+        /**
+         * URL of the workflow.
+         */
+        private String url;
+
+        /**
+         * The ID of the workflow to link to.
+         */
+        private String workflowId;
     }
 
     // -------------------------------

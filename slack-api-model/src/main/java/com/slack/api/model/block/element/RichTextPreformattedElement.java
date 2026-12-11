@@ -21,4 +21,14 @@ public class RichTextPreformattedElement extends BlockElement implements RichTex
     private List<RichTextElement> elements = new ArrayList<>();
     private Integer border;
 
+    /**
+     * The language of the code block, used for syntax highlighting (e.g., {@code "python"}, {@code "javascript"},
+     * {@code "json"}).
+     */
+    private String language;
+
+    public RichTextPreformattedElement(List<RichTextElement> elements, Integer border) {
+        this(elements, border, null);
+    }
+
 }

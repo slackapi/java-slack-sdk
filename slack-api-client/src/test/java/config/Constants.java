@@ -50,6 +50,8 @@ public class Constants {
 
     // For agents.conversations: an existing canvas with comments
     public static final String SLACK_SDK_TEST_AGENTS_CANVAS_ID = "SLACK_SDK_TEST_AGENTS_CANVAS_ID";
+    // a token the bot token app holds through external auth (apps.auth.external.*)
+    public static final String SLACK_SDK_TEST_EXTERNAL_TOKEN_ID = "SLACK_SDK_TEST_EXTERNAL_TOKEN_ID";
 
     // Slack Connect API tests
     // both sender and receiver apps need to be installed into a workspace under Enterprise Grid org

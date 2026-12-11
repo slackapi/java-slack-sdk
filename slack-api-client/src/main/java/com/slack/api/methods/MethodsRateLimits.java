@@ -249,6 +249,8 @@ public class MethodsRateLimits {
         setRateLimitTier(AGENTS_SESSIONS_SET_STATUS, SpecialTier_assistant_threads_setStatus);
 
         setRateLimitTier(API_TEST, Tier4);
+        setRateLimitTier(APPS_AUTH_EXTERNAL_DELETE, Tier4);
+        setRateLimitTier(APPS_AUTH_EXTERNAL_GET, Tier3);
         setRateLimitTier(APPS_CONNECTIONS_OPEN, Tier1);
         setRateLimitTier(APPS_UNINSTALL, Tier1);
         setRateLimitTier(APPS_EVENT_AUTHORIZATIONS_LIST, Tier4);
