@@ -2609,6 +2609,72 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseRichTextCanvasMessageUnfurl() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"canvas_message_unfurl\",\n" +
+                "              \"root_message_ts\": \"1783613573\",\n" +
+                "              \"root_message_channel\": \"CABCDEFGHI\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.CanvasMessageUnfurl unfurl = (RichTextSectionElement.CanvasMessageUnfurl) section.getElements().get(0);
+        assertThat(unfurl.getType(), is("canvas_message_unfurl"));
+        assertThat(unfurl.getRootMessageChannel(), is("CABCDEFGHI"));
+        assertThat(unfurl.getRootMessageTs(), is("1783613573"));
+        assertThat(unfurl.getStyle(), is(nullValue()));
+    }
+
+    @Test
+    public void richTextCanvasMessageUnfurlBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.CanvasMessageUnfurl.builder()
+                                                .rootMessageChannel("CABCDEFGHI")
+                                                .rootMessageTs("1783613573")
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"type\":\"canvas_message_unfurl\""));
+        assertThat(output, containsString("\"root_message_channel\":\"CABCDEFGHI\""));
+        assertThat(output, containsString("\"root_message_ts\":\"1783613573\""));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.CanvasMessageUnfurl unfurl = (RichTextSectionElement.CanvasMessageUnfurl) section.getElements().get(0);
+        assertThat(unfurl.getRootMessageChannel(), is("CABCDEFGHI"));
+        assertThat(unfurl.getRootMessageTs(), is("1783613573"));
+        assertThat(unfurl.getStyle().isBold(), is(true));
+        assertThat(unfurl.getStyle().isClientHighlight(), is(true));
+        assertThat(unfurl.getStyle().isItalic(), is(false));
+    }
+
+    @Test
     public void parseRichTextMessageMention() {
         String json = "{\n" +
                 "  \"blocks\": [\n" +
