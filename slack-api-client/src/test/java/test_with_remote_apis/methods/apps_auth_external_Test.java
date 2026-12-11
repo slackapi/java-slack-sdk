@@ -11,6 +11,8 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.nullValue;
+import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 @Slf4j
@@ -20,6 +22,7 @@ public class apps_auth_external_Test {
     static Slack slack = Slack.getInstance(testConfig.getConfig());
 
     static String botToken = System.getenv(Constants.SLACK_SDK_TEST_BOT_TOKEN);
+    static String externalTokenId = System.getenv(Constants.SLACK_SDK_TEST_EXTERNAL_TOKEN_ID);
 
     @BeforeClass
     public static void setUp() throws Exception {
@@ -42,11 +45,11 @@ public class apps_auth_external_Test {
 
     @Test
     public void get() throws Exception {
-        if (botToken != null) {
+        if (botToken != null && externalTokenId != null) {
             AppsAuthExternalGetResponse response = slack.methods(botToken).appsAuthExternalGet(r -> r
-                    .externalTokenId("Et12345ABCDE")
-                    .forceRefresh(true));
-            assertThat(response.getError(), is("token_not_found"));
+                    .externalTokenId(externalTokenId));
+            assertThat(response.getError(), is(nullValue()));
+            assertThat(response.getExternalToken(), is(notNullValue()));
         }
     }
 }
