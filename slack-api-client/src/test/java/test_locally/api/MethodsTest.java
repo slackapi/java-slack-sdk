@@ -38,7 +38,6 @@ public class MethodsTest {
         List<String> excludedMethodNames = Arrays.asList(
                 // These next-generation platform related APIs work only on the automation platform.
                 // Thus, we don't have short-term plans to add them to this Java SDK.
-                "apps.auth.external.delete",
                 "apps.auth.external.get",
                 "apps.datastore.delete",
                 "apps.datastore.get",

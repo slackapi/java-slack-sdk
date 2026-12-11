@@ -39,6 +39,19 @@ public class AppsTest {
     }
 
     @Test
+    public void appsAuthExternalDelete() throws Exception {
+        assertThat(slack.methods(ValidToken).appsAuthExternalDelete(r -> r
+                .externalTokenId("Et12345ABCDE")).isOk(), is(true));
+    }
+
+    @Test
+    public void appsAuthExternalDelete_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).appsAuthExternalDelete(r -> r
+                .appId("A12345")
+                .providerKey("google")).get().isOk(), is(true));
+    }
+
+    @Test
     public void appsUserConnectionUpdate() throws Exception {
         assertThat(slack.methods(ValidToken).appsUserConnectionUpdate(r -> r
                 .userId("U12345678").status("connected")).isOk(), is(true));
