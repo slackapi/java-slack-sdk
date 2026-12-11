@@ -9,6 +9,7 @@ import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPu
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
+import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.assistant.search.AssistantSearchContextRequest;
@@ -182,6 +183,19 @@ public class RequestFormBuilderTest {
         assertThat(form.value(1), is("google"));
         assertThat(form.name(2), is("external_token_id"));
         assertThat(form.value(2), is("Et12345ABCDE"));
+    }
+
+    @Test
+    public void appsAuthExternalGet() {
+        FormBody form = RequestFormBuilder.toForm(AppsAuthExternalGetRequest.builder()
+                .externalTokenId("Et12345ABCDE")
+                .forceRefresh(true)
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("external_token_id"));
+        assertThat(form.value(0), is("Et12345ABCDE"));
+        assertThat(form.name(1), is("force_refresh"));
+        assertThat(form.value(1), is("1"));
     }
 
     @Test
