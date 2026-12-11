@@ -1,0 +1,18 @@
+{
+  "ok": false,
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": "",
+  "collaborators": [
+    {
+      "user_id": "U00000000"
+    }
+  ],
+  "response_metadata": {
+    "messages": [
+      ""
+    ],
+    "next_cursor": ""
+  }
+}
