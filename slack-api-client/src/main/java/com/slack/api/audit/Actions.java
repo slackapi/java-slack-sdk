@@ -488,6 +488,8 @@ public class Actions {
         public static final String mcp_slack_create_salesforce_channel_tool_called = "mcp_slack_create_salesforce_channel_tool_called";
         public static final String mcp_slack_search_salesforce_records_tool_called = "mcp_slack_search_salesforce_records_tool_called";
         public static final String pref_mcp_link_user_trusted_hosts_enabled = "pref.mcp_link_user_trusted_hosts_enabled";
+        public static final String premium_api_usage_export_started = "premium_api_usage_export_started";
+        public static final String pref_slackbot_channel_connector_app_ids = "pref.slackbot_channel_connector_app_ids";
     }
 
     public static class User {

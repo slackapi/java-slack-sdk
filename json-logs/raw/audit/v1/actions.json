@@ -476,7 +476,9 @@
       "mcp_slack_update_developer_app_tool_called",
       "mcp_slack_create_salesforce_channel_tool_called",
       "mcp_slack_search_salesforce_records_tool_called",
-      "pref.mcp_link_user_trusted_hosts_enabled"
+      "pref.mcp_link_user_trusted_hosts_enabled",
+      "premium_api_usage_export_started",
+      "pref.slackbot_channel_connector_app_ids"
     ],
     "user": [
       "custom_tos_accepted",

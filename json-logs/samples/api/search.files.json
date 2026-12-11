@@ -85,10 +85,10 @@
                 "ts": "0000000000.000000",
                 "channel_name": "",
                 "team_id": "T00000000",
-                "access": "",
                 "share_user_id": "U00000000",
                 "source": "",
-                "is_silent_share": false
+                "is_silent_share": false,
+                "access": ""
               }
             ],
             "C00000001": [
@@ -110,10 +110,10 @@
                 "ts": "0000000000.000000",
                 "channel_name": "",
                 "team_id": "T00000000",
-                "access": "",
                 "share_user_id": "U00000000",
                 "source": "",
-                "is_silent_share": false
+                "is_silent_share": false,
+                "access": ""
               }
             ]
           },
@@ -202,8 +202,7 @@
         "sent_to_self": false,
         "bot_id": "B00000000",
         "editors": [
-          "",
-          "U00000000"
+          ""
         ],
         "url_static_preview": "https://www.example.com/",
         "quip_thread_id": "",
@@ -1572,7 +1571,8 @@
                             "unicode": ""
                           }
                         ],
-                        "border": 123
+                        "border": 123,
+                        "language": ""
                       },
                       {
                         "type": "rich_text_quote",
@@ -2167,7 +2167,8 @@
                             "unicode": ""
                           }
                         ],
-                        "border": 123
+                        "border": 123,
+                        "language": ""
                       },
                       {
                         "type": "rich_text_quote",
@@ -2461,7 +2462,8 @@
                         ]
                       }
                     ],
-                    "border": 123
+                    "border": 123,
+                    "language": ""
                   },
                   {
                     "type": "rich_text_quote",
@@ -2759,7 +2761,8 @@
                             "unicode": ""
                           }
                         ],
-                        "border": 123
+                        "border": 123,
+                        "language": ""
                       },
                       {
                         "type": "rich_text_quote",
@@ -3351,7 +3354,8 @@
                             "unicode": ""
                           }
                         ],
-                        "border": 123
+                        "border": 123,
+                        "language": ""
                       },
                       {
                         "type": "rich_text_quote",
@@ -6184,7 +6188,8 @@
                                   "unicode": ""
                                 }
                               ],
-                              "border": 123
+                              "border": 123,
+                              "language": ""
                             },
                             {
                               "type": "rich_text_quote",
@@ -6779,7 +6784,8 @@
                                   "unicode": ""
                                 }
                               ],
-                              "border": 123
+                              "border": 123,
+                              "language": ""
                             },
                             {
                               "type": "rich_text_quote",
@@ -7073,7 +7079,8 @@
                               ]
                             }
                           ],
-                          "border": 123
+                          "border": 123,
+                          "language": ""
                         },
                         {
                           "type": "rich_text_quote",
@@ -7371,7 +7378,8 @@
                                   "unicode": ""
                                 }
                               ],
-                              "border": 123
+                              "border": 123,
+                              "language": ""
                             },
                             {
                               "type": "rich_text_quote",
@@ -7963,7 +7971,8 @@
                                   "unicode": ""
                                 }
                               ],
-                              "border": 123
+                              "border": 123,
+                              "language": ""
                             },
                             {
                               "type": "rich_text_quote",
@@ -13070,7 +13079,8 @@
                                 "unicode": ""
                               }
                             ],
-                            "border": 123
+                            "border": 123,
+                            "language": ""
                           },
                           {
                             "type": "rich_text_quote",
@@ -13665,7 +13675,8 @@
                                 "unicode": ""
                               }
                             ],
-                            "border": 123
+                            "border": 123,
+                            "language": ""
                           },
                           {
                             "type": "rich_text_quote",
@@ -13959,7 +13970,8 @@
                             ]
                           }
                         ],
-                        "border": 123
+                        "border": 123,
+                        "language": ""
                       },
                       {
                         "type": "rich_text_quote",
@@ -14257,7 +14269,8 @@
                                 "unicode": ""
                               }
                             ],
-                            "border": 123
+                            "border": 123,
+                            "language": ""
                           },
                           {
                             "type": "rich_text_quote",
@@ -14849,7 +14862,8 @@
                                 "unicode": ""
                               }
                             ],
-                            "border": 123
+                            "border": 123,
+                            "language": ""
                           },
                           {
                             "type": "rich_text_quote",
@@ -17814,7 +17828,8 @@
                                   "unicode": ""
                                 }
                               ],
-                              "border": 123
+                              "border": 123,
+                              "language": ""
                             },
                             {
                               "type": "rich_text_quote",
@@ -18409,7 +18424,8 @@
                                   "unicode": ""
                                 }
                               ],
-                              "border": 123
+                              "border": 123,
+                              "language": ""
                             },
                             {
                               "type": "rich_text_quote",
@@ -18703,7 +18719,8 @@
                               ]
                             }
                           ],
-                          "border": 123
+                          "border": 123,
+                          "language": ""
                         },
                         {
                           "type": "rich_text_quote",
@@ -19001,7 +19018,8 @@
                                   "unicode": ""
                                 }
                               ],
-                              "border": 123
+                              "border": 123,
+                              "language": ""
                             },
                             {
                               "type": "rich_text_quote",
@@ -19593,7 +19611,8 @@
                                   "unicode": ""
                                 }
                               ],
-                              "border": 123
+                              "border": 123,
+                              "language": ""
                             },
                             {
                               "type": "rich_text_quote",
@@ -22476,7 +22495,8 @@
                                 "unicode": ""
                               }
                             ],
-                            "border": 123
+                            "border": 123,
+                            "language": ""
                           },
                           {
                             "type": "rich_text_quote",
@@ -23071,7 +23091,8 @@
                                 "unicode": ""
                               }
                             ],
-                            "border": 123
+                            "border": 123,
+                            "language": ""
                           },
                           {
                             "type": "rich_text_quote",
@@ -23365,7 +23386,8 @@
                             ]
                           }
                         ],
-                        "border": 123
+                        "border": 123,
+                        "language": ""
                       },
                       {
                         "type": "rich_text_quote",
@@ -23663,7 +23685,8 @@
                                 "unicode": ""
                               }
                             ],
-                            "border": 123
+                            "border": 123,
+                            "language": ""
                           },
                           {
                             "type": "rich_text_quote",
@@ -24255,7 +24278,8 @@
                                 "unicode": ""
                               }
                             ],
-                            "border": 123
+                            "border": 123,
+                            "language": ""
                           },
                           {
                             "type": "rich_text_quote",
@@ -27009,7 +27033,8 @@
                         "unicode": ""
                       }
                     ],
-                    "border": 123
+                    "border": 123,
+                    "language": ""
                   },
                   {
                     "type": "rich_text_quote",
@@ -27604,7 +27629,8 @@
                         "unicode": ""
                       }
                     ],
-                    "border": 123
+                    "border": 123,
+                    "language": ""
                   },
                   {
                     "type": "rich_text_quote",
@@ -27898,7 +27924,8 @@
                     ]
                   }
                 ],
-                "border": 123
+                "border": 123,
+                "language": ""
               },
               {
                 "type": "rich_text_quote",
@@ -28196,7 +28223,8 @@
                         "unicode": ""
                       }
                     ],
-                    "border": 123
+                    "border": 123,
+                    "language": ""
                   },
                   {
                     "type": "rich_text_quote",
@@ -28788,7 +28816,8 @@
                         "unicode": ""
                       }
                     ],
-                    "border": 123
+                    "border": 123,
+                    "language": ""
                   },
                   {
                     "type": "rich_text_quote",
@@ -30651,7 +30680,8 @@
                               "unicode": ""
                             }
                           ],
-                          "border": 123
+                          "border": 123,
+                          "language": ""
                         },
                         {
                           "type": "rich_text_quote",
@@ -31246,7 +31276,8 @@
                               "unicode": ""
                             }
                           ],
-                          "border": 123
+                          "border": 123,
+                          "language": ""
                         },
                         {
                           "type": "rich_text_quote",
@@ -31540,7 +31571,8 @@
                           ]
                         }
                       ],
-                      "border": 123
+                      "border": 123,
+                      "language": ""
                     },
                     {
                       "type": "rich_text_quote",
@@ -31838,7 +31870,8 @@
                               "unicode": ""
                             }
                           ],
-                          "border": 123
+                          "border": 123,
+                          "language": ""
                         },
                         {
                           "type": "rich_text_quote",
@@ -32430,7 +32463,8 @@
                               "unicode": ""
                             }
                           ],
-                          "border": 123
+                          "border": 123,
+                          "language": ""
                         },
                         {
                           "type": "rich_text_quote",
@@ -35395,7 +35429,8 @@
                                 "unicode": ""
                               }
                             ],
-                            "border": 123
+                            "border": 123,
+                            "language": ""
                           },
                           {
                             "type": "rich_text_quote",
@@ -35990,7 +36025,8 @@
                                 "unicode": ""
                               }
                             ],
-                            "border": 123
+                            "border": 123,
+                            "language": ""
                           },
                           {
                             "type": "rich_text_quote",
@@ -36284,7 +36320,8 @@
                             ]
                           }
                         ],
-                        "border": 123
+                        "border": 123,
+                        "language": ""
                       },
                       {
                         "type": "rich_text_quote",
@@ -36582,7 +36619,8 @@
                                 "unicode": ""
                               }
                             ],
-                            "border": 123
+                            "border": 123,
+                            "language": ""
                           },
                           {
                             "type": "rich_text_quote",
@@ -37174,7 +37212,8 @@
                                 "unicode": ""
                               }
                             ],
-                            "border": 123
+                            "border": 123,
+                            "language": ""
                           },
                           {
                             "type": "rich_text_quote",
@@ -40057,7 +40096,8 @@
                               "unicode": ""
                             }
                           ],
-                          "border": 123
+                          "border": 123,
+                          "language": ""
                         },
                         {
                           "type": "rich_text_quote",
@@ -40652,7 +40692,8 @@
                               "unicode": ""
                             }
                           ],
-                          "border": 123
+                          "border": 123,
+                          "language": ""
                         },
                         {
                           "type": "rich_text_quote",
@@ -40946,7 +40987,8 @@
                           ]
                         }
                       ],
-                      "border": 123
+                      "border": 123,
+                      "language": ""
                     },
                     {
                       "type": "rich_text_quote",
@@ -41244,7 +41286,8 @@
                               "unicode": ""
                             }
                           ],
-                          "border": 123
+                          "border": 123,
+                          "language": ""
                         },
                         {
                           "type": "rich_text_quote",
@@ -41836,7 +41879,8 @@
                               "unicode": ""
                             }
                           ],
-                          "border": 123
+                          "border": 123,
+                          "language": ""
                         },
                         {
                           "type": "rich_text_quote",
