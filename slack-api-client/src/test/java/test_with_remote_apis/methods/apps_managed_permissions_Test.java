@@ -38,10 +38,10 @@ public class apps_managed_permissions_Test {
     }
 
     @Test
-    public void set() throws Exception {
+    public void set_everyone() throws Exception {
         if (managerAppToken != null) {
             MethodsClient client = slack.methods(managerAppToken);
-            // A managed app is one the manager app creates, and its permissions can be set before it's installed
+            // A managed app is one the manager app creates, and its permissions can be set once, before it's installed
             AppManifestParams manifest = AppManifestParams.builder()
                     .displayInformation(AppManifestParams.DisplayInformation.builder()
                             .name("managed-permissions-test-app")
@@ -56,7 +56,26 @@ public class apps_managed_permissions_Test {
                         .permissions("everyone"));
                 assertThat(everyone.getError(), is(nullValue()));
                 assertThat(everyone.getPermissionType(), is("everyone"));
+            } finally {
+                AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));
+                assertThat(deletion.getError(), is(nullValue()));
+            }
+        }
+    }
 
+    @Test
+    public void set_app_owner() throws Exception {
+        if (managerAppToken != null) {
+            MethodsClient client = slack.methods(managerAppToken);
+            AppManifestParams manifest = AppManifestParams.builder()
+                    .displayInformation(AppManifestParams.DisplayInformation.builder()
+                            .name("managed-permissions-test-app")
+                            .build())
+                    .build();
+            AppsManifestCreateResponse creation = client.appsManifestCreate(r -> r.manifest(manifest));
+            assertThat(creation.getError(), is(nullValue()));
+            String appId = creation.getAppId();
+            try {
                 String userId = client.authTest(r -> r).getUserId();
                 AppsManagedPermissionsSetResponse appOwner = client.appsManagedPermissionsSet(r -> r
                         .appId(appId)
