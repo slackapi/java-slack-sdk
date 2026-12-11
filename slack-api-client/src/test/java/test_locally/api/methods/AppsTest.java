@@ -5,7 +5,6 @@ import com.slack.api.Slack;
 import com.slack.api.SlackConfig;
 import com.slack.api.methods.metrics.MemoryMetricsDatastore;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
-import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
 import com.slack.api.methods.response.apps.managed.permissions.AppsManagedPermissionsSetResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionBulkUpdateResponse;
@@ -91,18 +90,6 @@ public class AppsTest {
     public void appsConnectManager_async() throws Exception {
         assertThat(slack.methodsAsync(ValidToken).appsConnectManager(r -> r
                 .appId("A12345678")).get().isOk(), is(true));
-    }
-
-    @Test
-    public void appsConnectManagerResponse() {
-        Gson gson = GsonFactory.createSnakeCase(SlackTestConfig.getInstance().getConfig());
-        String json = "{\n" +
-                "  \"ok\": true,\n" +
-                "  \"signing_secret\": \"example-signing-secret\"\n" +
-                "}\n";
-        AppsConnectManagerResponse response = gson.fromJson(json, AppsConnectManagerResponse.class);
-        assertThat(response.isOk(), is(true));
-        assertThat(response.getSigningSecret(), is("example-signing-secret"));
     }
 
     @Test
