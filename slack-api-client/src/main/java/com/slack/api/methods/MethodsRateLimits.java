@@ -251,6 +251,9 @@ public class MethodsRateLimits {
         setRateLimitTier(API_TEST, Tier4);
         setRateLimitTier(APPS_AUTH_EXTERNAL_DELETE, Tier4);
         setRateLimitTier(APPS_AUTH_EXTERNAL_GET, Tier3);
+        setRateLimitTier(APPS_COLLABORATORS_ADD, Tier2);
+        setRateLimitTier(APPS_COLLABORATORS_LIST, Tier2);
+        setRateLimitTier(APPS_COLLABORATORS_REMOVE, Tier1);
         setRateLimitTier(APPS_CONNECT_MANAGER, Tier1);
         setRateLimitTier(APPS_CONNECTIONS_OPEN, Tier1);
         setRateLimitTier(APPS_UNINSTALL, Tier1);
