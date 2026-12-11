@@ -2822,6 +2822,89 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseRichTextWorkflowMention() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"workflow_mention\",\n" +
+                "              \"workflow_id\": \"Wf123ABC456\",\n" +
+                "              \"function_trigger_id\": \"Ft123ABC456\",\n" +
+                "              \"text\": \"Run workflow\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.WorkflowMention mention = (RichTextSectionElement.WorkflowMention) section.getElements().get(0);
+        assertThat(mention.getType(), is("workflow_mention"));
+        assertThat(mention.getChannelId(), is(nullValue()));
+        assertThat(mention.getFunctionTriggerId(), is("Ft123ABC456"));
+        assertThat(mention.getStyle(), is(nullValue()));
+        assertThat(mention.getText(), is("Run workflow"));
+        assertThat(mention.getTs(), is(nullValue()));
+        assertThat(mention.getUrl(), is(nullValue()));
+        assertThat(mention.getWorkflowId(), is("Wf123ABC456"));
+    }
+
+    @Test
+    public void richTextWorkflowMentionBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.WorkflowMention.builder()
+                                                .channelId("C123ABC456")
+                                                .functionTriggerId("Ft123ABC456")
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .text("Run workflow")
+                                                .ts("1720710212.123456")
+                                                .url("https://slack.com/shortcuts/Ft123ABC456")
+                                                .workflowId("Wf123ABC456")
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"type\":\"workflow_mention\""));
+        assertThat(output, containsString("\"channel_id\":\"C123ABC456\""));
+        assertThat(output, containsString("\"function_trigger_id\":\"Ft123ABC456\""));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        assertThat(output, containsString("\"text\":\"Run workflow\""));
+        assertThat(output, containsString("\"ts\":\"1720710212.123456\""));
+        assertThat(output, containsString("\"url\":\"https://slack.com/shortcuts/Ft123ABC456\""));
+        assertThat(output, containsString("\"workflow_id\":\"Wf123ABC456\""));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.WorkflowMention mention = (RichTextSectionElement.WorkflowMention) section.getElements().get(0);
+        assertThat(mention.getChannelId(), is("C123ABC456"));
+        assertThat(mention.getFunctionTriggerId(), is("Ft123ABC456"));
+        assertThat(mention.getStyle().isBold(), is(true));
+        assertThat(mention.getStyle().isClientHighlight(), is(true));
+        assertThat(mention.getStyle().isItalic(), is(false));
+        assertThat(mention.getText(), is("Run workflow"));
+        assertThat(mention.getTs(), is("1720710212.123456"));
+        assertThat(mention.getUrl(), is("https://slack.com/shortcuts/Ft123ABC456"));
+        assertThat(mention.getWorkflowId(), is("Wf123ABC456"));
+    }
+
+    @Test
     public void parseCardBlock() {
         // https://docs.slack.dev/reference/block-kit/blocks/card-block
         String json = "{\"blocks\":[\n" +
