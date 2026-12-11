@@ -285,6 +285,7 @@ public class Methods {
 
     public static final String APPS_COLLABORATORS_ADD = "apps.collaborators.add";
     public static final String APPS_COLLABORATORS_LIST = "apps.collaborators.list";
+    public static final String APPS_COLLABORATORS_REMOVE = "apps.collaborators.remove";
 
     // ------------------------------
     // apps.connections

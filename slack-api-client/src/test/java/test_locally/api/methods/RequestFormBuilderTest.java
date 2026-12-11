@@ -12,6 +12,7 @@ import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRe
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
 import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsAddRequest;
 import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsListRequest;
+import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsRemoveRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.assistant.search.AssistantSearchContextRequest;
@@ -227,6 +228,19 @@ public class RequestFormBuilderTest {
         assertThat(form.value(1), is("1"));
         assertThat(form.name(2), is("cursor"));
         assertThat(form.value(2), is("dXNlcjpVMDYxTkZUVDI="));
+    }
+
+    @Test
+    public void appsCollaboratorsRemove() {
+        FormBody form = RequestFormBuilder.toForm(AppsCollaboratorsRemoveRequest.builder()
+                .appId("A12345")
+                .userId("U12345")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A12345"));
+        assertThat(form.name(1), is("user_id"));
+        assertThat(form.value(1), is("U12345"));
     }
 
     @Test

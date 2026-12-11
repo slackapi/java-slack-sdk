@@ -4,6 +4,7 @@ import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.response.apps.collaborators.AppsCollaboratorsAddResponse;
 import com.slack.api.methods.response.apps.collaborators.AppsCollaboratorsListResponse;
+import com.slack.api.methods.response.apps.collaborators.AppsCollaboratorsRemoveResponse;
 import com.slack.api.methods.response.apps.manifest.AppsManifestCreateResponse;
 import com.slack.api.methods.response.apps.manifest.AppsManifestDeleteResponse;
 import com.slack.api.model.manifest.AppManifestParams;
@@ -15,6 +16,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.hasItems;
@@ -106,6 +108,43 @@ public class apps_collaborators_Test {
                 assertThat(everyone.getError(), is(nullValue()));
                 assertThat(everyone.getCollaborators().size(), is(2));
                 assertThat(everyone.getResponseMetadata().getNextCursor(), is(""));
+            } finally {
+                AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));
+                assertThat(deletion.getError(), is(nullValue()));
+            }
+        }
+    }
+
+    @Test
+    public void remove() throws Exception {
+        if (managerAppToken != null && collaboratorUserId != null) {
+            MethodsClient client = slack.methods(managerAppToken);
+            AppManifestParams manifest = AppManifestParams.builder()
+                    .displayInformation(AppManifestParams.DisplayInformation.builder()
+                            .name("collaborators-test-app")
+                            .build())
+                    .build();
+            AppsManifestCreateResponse creation = client.appsManifestCreate(r -> r.manifest(manifest));
+            assertThat(creation.getError(), is(nullValue()));
+            String appId = creation.getAppId();
+            try {
+                String userId = client.authTest(r -> r).getUserId();
+                AppsCollaboratorsAddResponse addition = client.appsCollaboratorsAdd(r -> r
+                        .appId(appId)
+                        .userId(collaboratorUserId));
+                assertThat(addition.getError(), is(nullValue()));
+                AppsCollaboratorsRemoveResponse removal = client.appsCollaboratorsRemove(r -> r
+                        .appId(appId)
+                        .userId(collaboratorUserId));
+                assertThat(removal.getError(), is(nullValue()));
+                assertThat(removal.getWarnings().isEmpty(), is(false));
+                AppsCollaboratorsListResponse remaining = client.appsCollaboratorsList(r -> r.appId(appId));
+                assertThat(remaining.getError(), is(nullValue()));
+                List<String> userIds = new ArrayList<>();
+                for (AppsCollaboratorsListResponse.Collaborator collaborator : remaining.getCollaborators()) {
+                    userIds.add(collaborator.getUserId());
+                }
+                assertThat(userIds, is(Collections.singletonList(userId)));
             } finally {
                 AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));
                 assertThat(deletion.getError(), is(nullValue()));

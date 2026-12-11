@@ -7,6 +7,7 @@ import com.slack.api.methods.metrics.MemoryMetricsDatastore;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
 import com.slack.api.methods.response.apps.collaborators.AppsCollaboratorsListResponse;
+import com.slack.api.methods.response.apps.collaborators.AppsCollaboratorsRemoveResponse;
 import com.slack.api.methods.response.apps.managed.permissions.AppsManagedPermissionsSetResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionBulkUpdateResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionRequestAuthResponse;
@@ -132,6 +133,36 @@ public class AppsTest {
         assertThat(response.getCollaborators().get(0).getUserId(), is("U12345678"));
         assertThat(response.getCollaborators().get(1).getUserId(), is("U87654321"));
         assertThat(response.getResponseMetadata().getNextCursor(), is(""));
+    }
+
+    @Test
+    public void appsCollaboratorsRemove() throws Exception {
+        assertThat(slack.methods(ValidToken).appsCollaboratorsRemove(r -> r
+                .appId("A12345")
+                .userId("U12345")).isOk(), is(true));
+    }
+
+    @Test
+    public void appsCollaboratorsRemove_async() throws Exception {
+        config.getMethodsConfig().setExecutorName("appsCollaboratorsRemove_async");
+        assertThat(slack.methodsAsync(ValidToken).appsCollaboratorsRemove(r -> r
+                .appId("A12345")
+                .userId("U12345")).get().isOk(), is(true));
+    }
+
+    @Test
+    public void appsCollaboratorsRemoveResponse() {
+        Gson gson = GsonFactory.createSnakeCase(SlackTestConfig.getInstance().getConfig());
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"warnings\": [\n" +
+                "    \"Remember to rotate any secrets including app-level tokens that the removed app collaborator may have had access to\"\n" +
+                "  ]\n" +
+                "}\n";
+        AppsCollaboratorsRemoveResponse response = gson.fromJson(json, AppsCollaboratorsRemoveResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getWarnings().size(), is(1));
+        assertThat(response.getWarnings().get(0), is("Remember to rotate any secrets including app-level tokens that the removed app collaborator may have had access to"));
     }
 
     @Test
