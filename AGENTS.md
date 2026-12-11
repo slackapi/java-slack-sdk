@@ -591,7 +591,7 @@ Exercise the sync and async clients, each argument, pagination through `next_cur
 
 ### Pull requests for new methods
 
-Open one pull request per method, titled `feat: add <method> method`, using `.github/pull_request_template.md` with **slack-api-client** ticked under Category. The Node SDK's response type for the method is generated from this pull request's sample, so link the Node pull request when there is one. When several methods are added together, stack their pull requests in sorted method order, each based on the one before, since they edit the same lines (the `MethodsTest` list and count, and adjacent inserts).
+Open one pull request per method, titled `feat: add <method> method`, using `.github/PULL_REQUEST_TEMPLATE.md` with **slack-api-client** ticked under Category. The Node SDK's response type for the method is generated from this pull request's sample, so link the Node pull request when there is one. When several methods are added together, stack their pull requests in sorted method order, each based on the one before, since they edit the same lines (the `MethodsTest` list and count, and adjacent inserts).
 
 ### Summary checklist
 
