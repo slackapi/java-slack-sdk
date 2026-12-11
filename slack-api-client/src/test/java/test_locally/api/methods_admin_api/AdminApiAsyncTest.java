@@ -55,6 +55,16 @@ public class AdminApiAsyncTest {
     }
 
     @Test
+    public void adminAnalyticsChannels() throws Exception {
+        AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
+
+        assertThat(methods.adminAnalyticsChannelsActivity(r -> r
+                .date("2026-09-30")
+                .limit(100))
+                .get().isOk(), is(true));
+    }
+
+    @Test
     public void adminApps() throws Exception {
         AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
 

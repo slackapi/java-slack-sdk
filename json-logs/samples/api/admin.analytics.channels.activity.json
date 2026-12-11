@@ -1,0 +1,29 @@
+{
+  "ok": false,
+  "date": "",
+  "available_date_range": {
+    "start_date": "",
+    "end_date": ""
+  },
+  "channels": [
+    {
+      "channel_id": "C00000000",
+      "team_id": "T00000000",
+      "message_count": 12345,
+      "member_message_count": 12345,
+      "members_who_posted_count": 12345,
+      "reaction_count": 12345,
+      "members_who_reacted_count": 12345,
+      "members_who_viewed_count": 12345,
+      "huddle_count": 12345
+    }
+  ],
+  "total_count": 12345,
+  "response_metadata": {
+    "next_cursor": ""
+  },
+  "warning": "",
+  "error": "",
+  "needed": "",
+  "provided": ""
+}

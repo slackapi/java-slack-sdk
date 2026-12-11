@@ -1,4 +1,5 @@
 {
+  "admin.analytics.channels.activity": "Tier2",
   "admin.analytics.getFile": "Tier2",
   "admin.apps.activities.list": "Tier3",
   "admin.apps.approve": "Tier2",
