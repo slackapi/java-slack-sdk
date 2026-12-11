@@ -61,6 +61,7 @@ import com.slack.api.methods.request.api.ApiTestRequest;
 import com.slack.api.methods.request.apps.AppsUninstallRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
+import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsAddRequest;
 import com.slack.api.methods.request.apps.connections.AppsConnectionsOpenRequest;
 import com.slack.api.methods.request.apps.event.authorizations.AppsEventAuthorizationsListRequest;
 import com.slack.api.methods.request.apps.icon.AppsIconSetRequest;
@@ -1341,6 +1342,13 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("external_token_id", req.getExternalTokenId(), form);
         setIfNotNull("force_refresh", req.getForceRefresh(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AppsCollaboratorsAddRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("app_id", req.getAppId(), form);
+        setIfNotNull("user_id", req.getUserId(), form);
         return form;
     }
 
