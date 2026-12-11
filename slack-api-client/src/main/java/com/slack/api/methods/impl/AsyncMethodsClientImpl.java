@@ -73,6 +73,7 @@ import com.slack.api.methods.request.apps.connections.AppsConnectionsOpenRequest
 import com.slack.api.methods.request.apps.event.authorizations.AppsEventAuthorizationsListRequest;
 import com.slack.api.methods.request.apps.icon.AppsIconSetRequest;
 import com.slack.api.methods.request.apps.managed.permissions.AppsManagedPermissionsSetRequest;
+import com.slack.api.methods.request.apps.managed.team_access.AppsManagedTeamAccessRevokeRequest;
 import com.slack.api.methods.request.apps.manifest.*;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
@@ -268,6 +269,7 @@ import com.slack.api.methods.response.apps.connections.AppsConnectionsOpenRespon
 import com.slack.api.methods.response.apps.event.authorizations.AppsEventAuthorizationsListResponse;
 import com.slack.api.methods.response.apps.icon.AppsIconSetResponse;
 import com.slack.api.methods.response.apps.managed.permissions.AppsManagedPermissionsSetResponse;
+import com.slack.api.methods.response.apps.managed.team_access.AppsManagedTeamAccessRevokeResponse;
 import com.slack.api.methods.response.apps.manifest.*;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionBulkUpdateResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionRequestAuthResponse;
@@ -1774,6 +1776,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AppsManagedPermissionsSetResponse> appsManagedPermissionsSet(RequestConfigurator<AppsManagedPermissionsSetRequest.AppsManagedPermissionsSetRequestBuilder> req) {
         return appsManagedPermissionsSet(req.configure(AppsManagedPermissionsSetRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AppsManagedTeamAccessRevokeResponse> appsManagedTeamAccessRevoke(AppsManagedTeamAccessRevokeRequest req) {
+        return executor.execute(APPS_MANAGED_TEAM_ACCESS_REVOKE, toMap(req), () -> methods.appsManagedTeamAccessRevoke(req));
+    }
+
+    @Override
+    public CompletableFuture<AppsManagedTeamAccessRevokeResponse> appsManagedTeamAccessRevoke(RequestConfigurator<AppsManagedTeamAccessRevokeRequest.AppsManagedTeamAccessRevokeRequestBuilder> req) {
+        return appsManagedTeamAccessRevoke(req.configure(AppsManagedTeamAccessRevokeRequest.builder()).build());
     }
 
     @Override

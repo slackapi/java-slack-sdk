@@ -258,6 +258,7 @@ public class MethodsRateLimits {
         setRateLimitTier(APPS_EVENT_AUTHORIZATIONS_LIST, Tier4);
         setRateLimitTier(APPS_ICON_SET, Tier2);
         setRateLimitTier(APPS_MANAGED_PERMISSIONS_SET, Tier2);
+        setRateLimitTier(APPS_MANAGED_TEAM_ACCESS_REVOKE, Tier2);
         setRateLimitTier(APPS_USER_CONNECTION_BULK_UPDATE, Tier2);
         setRateLimitTier(APPS_USER_CONNECTION_REQUEST_AUTH, Tier2);
         setRateLimitTier(APPS_USER_CONNECTION_UPDATE, Tier2);

@@ -66,6 +66,7 @@ import com.slack.api.methods.request.apps.connections.AppsConnectionsOpenRequest
 import com.slack.api.methods.request.apps.event.authorizations.AppsEventAuthorizationsListRequest;
 import com.slack.api.methods.request.apps.icon.AppsIconSetRequest;
 import com.slack.api.methods.request.apps.managed.permissions.AppsManagedPermissionsSetRequest;
+import com.slack.api.methods.request.apps.managed.team_access.AppsManagedTeamAccessRevokeRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionUpdateRequest;
@@ -274,6 +275,7 @@ import com.slack.api.methods.response.apps.connections.AppsConnectionsOpenRespon
 import com.slack.api.methods.response.apps.event.authorizations.AppsEventAuthorizationsListResponse;
 import com.slack.api.methods.response.apps.icon.AppsIconSetResponse;
 import com.slack.api.methods.response.apps.managed.permissions.AppsManagedPermissionsSetResponse;
+import com.slack.api.methods.response.apps.managed.team_access.AppsManagedTeamAccessRevokeResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionBulkUpdateResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionRequestAuthResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionUpdateResponse;
@@ -1499,6 +1501,15 @@ public interface MethodsClient {
 
     AppsManagedPermissionsSetResponse appsManagedPermissionsSet(
             RequestConfigurator<AppsManagedPermissionsSetRequest.AppsManagedPermissionsSetRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    // ------------------------------
+    // apps.managed.teamAccess
+    // ------------------------------
+
+    AppsManagedTeamAccessRevokeResponse appsManagedTeamAccessRevoke(AppsManagedTeamAccessRevokeRequest req) throws IOException, SlackApiException;
+
+    AppsManagedTeamAccessRevokeResponse appsManagedTeamAccessRevoke(RequestConfigurator<AppsManagedTeamAccessRevokeRequest.AppsManagedTeamAccessRevokeRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------

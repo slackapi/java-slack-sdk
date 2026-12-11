@@ -228,4 +228,19 @@ public class AppsTest {
                 .permissions("app_owner")).get().isOk(), is(true));
     }
 
+    @Test
+    public void appsManagedTeamAccessRevoke() throws Exception {
+        assertThat(slack.methods(ValidToken).appsManagedTeamAccessRevoke(r -> r
+                .appId("A12345678")
+                .teamIds(Arrays.asList("T00000001", "T00000002"))).isOk(), is(true));
+    }
+
+    @Test
+    public void appsManagedTeamAccessRevoke_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).appsManagedTeamAccessRevoke(r -> r
+                .appId("A12345678")
+                .teamIds(Arrays.asList("T00000001"))
+                .excludeFutureWorkspaces(true)).get().isOk(), is(true));
+    }
+
 }
