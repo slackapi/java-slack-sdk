@@ -62,6 +62,10 @@ public class AdminApiAsyncTest {
                 .date("2026-09-30")
                 .limit(100))
                 .get().isOk(), is(true));
+        assertThat(methods.adminAnalyticsChannelsMetadata(r -> r
+                .query("launch")
+                .limit(100))
+                .get().isOk(), is(true));
     }
 
     @Test

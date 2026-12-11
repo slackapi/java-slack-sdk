@@ -3,6 +3,7 @@ package test_locally.api.methods;
 import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
+import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
@@ -118,6 +119,28 @@ public class RequestFormBuilderTest {
         assertThat(form.value(4), is("Y2hhbm5lbHNfYWN0aXZpdHk6QW9JSUtqWTA="));
         assertThat(form.name(5), is("limit"));
         assertThat(form.value(5), is("100"));
+    }
+
+    @Test
+    public void adminAnalyticsChannelsMetadata() {
+        FormBody form = RequestFormBuilder.toForm(AdminAnalyticsChannelsMetadataRequest.builder()
+                .teamId("T1234567890")
+                .privacy("all")
+                .query("launch")
+                .cursor("Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA=")
+                .limit(100)
+                .build()).build();
+        assertThat(form.size(), is(5));
+        assertThat(form.name(0), is("team_id"));
+        assertThat(form.value(0), is("T1234567890"));
+        assertThat(form.name(1), is("privacy"));
+        assertThat(form.value(1), is("all"));
+        assertThat(form.name(2), is("query"));
+        assertThat(form.value(2), is("launch"));
+        assertThat(form.name(3), is("cursor"));
+        assertThat(form.value(3), is("Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA="));
+        assertThat(form.name(4), is("limit"));
+        assertThat(form.value(4), is("100"));
     }
 
     @Test

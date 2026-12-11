@@ -4,6 +4,7 @@ import com.slack.api.RequestConfigurator;
 import com.slack.api.methods.*;
 import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
+import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
 import com.slack.api.methods.request.admin.apps.*;
 import com.slack.api.methods.request.admin.apps.mcp.servers.AdminAppsMcpServersListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListRequest;
@@ -214,6 +215,7 @@ import com.slack.api.methods.request.workflows.WorkflowsStepFailedRequest;
 import com.slack.api.methods.request.workflows.WorkflowsUpdateStepRequest;
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
+import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
 import com.slack.api.methods.response.admin.apps.*;
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
@@ -496,6 +498,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public AdminAnalyticsChannelsActivityResponse adminAnalyticsChannelsActivity(RequestConfigurator<AdminAnalyticsChannelsActivityRequest.AdminAnalyticsChannelsActivityRequestBuilder> req) throws IOException, SlackApiException {
         return adminAnalyticsChannelsActivity(req.configure(AdminAnalyticsChannelsActivityRequest.builder()).build());
+    }
+
+    @Override
+    public AdminAnalyticsChannelsMetadataResponse adminAnalyticsChannelsMetadata(AdminAnalyticsChannelsMetadataRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_ANALYTICS_CHANNELS_METADATA, getToken(req), AdminAnalyticsChannelsMetadataResponse.class);
+    }
+
+    @Override
+    public AdminAnalyticsChannelsMetadataResponse adminAnalyticsChannelsMetadata(RequestConfigurator<AdminAnalyticsChannelsMetadataRequest.AdminAnalyticsChannelsMetadataRequestBuilder> req) throws IOException, SlackApiException {
+        return adminAnalyticsChannelsMetadata(req.configure(AdminAnalyticsChannelsMetadataRequest.builder()).build());
     }
 
     @Override
