@@ -2756,6 +2756,94 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseRichTextWorkObjectMention() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"work_object_mention\",\n" +
+                "              \"entity_id\": \"E123ABC456\",\n" +
+                "              \"app_id\": \"A123ABC456\",\n" +
+                "              \"text\": \"Work object\",\n" +
+                "              \"url\": \"https://example.com/work-object\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.WorkObjectMention mention = (RichTextSectionElement.WorkObjectMention) section.getElements().get(0);
+        assertThat(mention.getType(), is("work_object_mention"));
+        assertThat(mention.getAppId(), is("A123ABC456"));
+        assertThat(mention.getEntityId(), is("E123ABC456"));
+        assertThat(mention.getFullSizePreviewEnabled(), is(nullValue()));
+        assertThat(mention.getIconUrl(), is(nullValue()));
+        assertThat(mention.getProductName(), is(nullValue()));
+        assertThat(mention.getStyle(), is(nullValue()));
+        assertThat(mention.getText(), is("Work object"));
+        assertThat(mention.getUrl(), is("https://example.com/work-object"));
+    }
+
+    @Test
+    public void richTextWorkObjectMentionBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.WorkObjectMention.builder()
+                                                .appId("A123ABC456")
+                                                .entityId("E123ABC456")
+                                                .fullSizePreviewEnabled(true)
+                                                .iconUrl("https://example.com/icon.png")
+                                                .productName("Example Docs")
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .text("Work object")
+                                                .url("https://example.com/work-object")
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"type\":\"work_object_mention\""));
+        assertThat(output, containsString("\"app_id\":\"A123ABC456\""));
+        assertThat(output, containsString("\"entity_id\":\"E123ABC456\""));
+        assertThat(output, containsString("\"full_size_preview_enabled\":true"));
+        assertThat(output, containsString("\"icon_url\":\"https://example.com/icon.png\""));
+        assertThat(output, containsString("\"product_name\":\"Example Docs\""));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        assertThat(output, containsString("\"text\":\"Work object\""));
+        assertThat(output, containsString("\"url\":\"https://example.com/work-object\""));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.WorkObjectMention mention = (RichTextSectionElement.WorkObjectMention) section.getElements().get(0);
+        assertThat(mention.getAppId(), is("A123ABC456"));
+        assertThat(mention.getEntityId(), is("E123ABC456"));
+        assertThat(mention.getFullSizePreviewEnabled(), is(true));
+        assertThat(mention.getIconUrl(), is("https://example.com/icon.png"));
+        assertThat(mention.getProductName(), is("Example Docs"));
+        assertThat(mention.getStyle().isBold(), is(true));
+        assertThat(mention.getStyle().isClientHighlight(), is(true));
+        assertThat(mention.getStyle().isItalic(), is(false));
+        assertThat(mention.getText(), is("Work object"));
+        assertThat(mention.getUrl(), is("https://example.com/work-object"));
+    }
+
+    @Test
     public void parseCardBlock() {
         // https://docs.slack.dev/reference/block-kit/blocks/card-block
         String json = "{\"blocks\":[\n" +

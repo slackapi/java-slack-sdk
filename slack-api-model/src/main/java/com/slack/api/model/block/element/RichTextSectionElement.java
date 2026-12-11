@@ -332,6 +332,56 @@ public class RichTextSectionElement extends BlockElement implements RichTextElem
         private String url;
     }
 
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class WorkObjectMention implements RichTextElement {
+        public static final String TYPE = "work_object_mention";
+        private final String type = TYPE;
+
+        /**
+         * The ID of the app associated with the Work Object.
+         */
+        private String appId;
+
+        /**
+         * The ID of the Work Object entity.
+         */
+        private String entityId;
+
+        /**
+         * Whether the Work Object supports full size preview.
+         */
+        private Boolean fullSizePreviewEnabled;
+
+        /**
+         * Optional product icon URL for the Work Object.
+         */
+        private String iconUrl;
+
+        /**
+         * The product name for the Work Object. Used to determine per-product click behavior preferences.
+         */
+        private String productName;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code unlink}, and {@code underline}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * The display text for the Work Object reference.
+         */
+        private String text;
+
+        /**
+         * The URL of the Work Object.
+         */
+        private String url;
+    }
+
     // -------------------------------
 
     @Data
