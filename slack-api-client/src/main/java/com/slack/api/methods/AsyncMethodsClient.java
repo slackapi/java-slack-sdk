@@ -61,6 +61,8 @@ import com.slack.api.methods.request.apps.AppsUninstallRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
 import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsAddRequest;
+import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsListRequest;
+import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsRemoveRequest;
 import com.slack.api.methods.request.apps.connections.AppsConnectionsOpenRequest;
 import com.slack.api.methods.request.apps.event.authorizations.AppsEventAuthorizationsListRequest;
 import com.slack.api.methods.request.apps.icon.AppsIconSetRequest;
@@ -255,6 +257,8 @@ import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalDeleteResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
 import com.slack.api.methods.response.apps.collaborators.AppsCollaboratorsAddResponse;
+import com.slack.api.methods.response.apps.collaborators.AppsCollaboratorsListResponse;
+import com.slack.api.methods.response.apps.collaborators.AppsCollaboratorsRemoveResponse;
 import com.slack.api.methods.response.apps.connections.AppsConnectionsOpenResponse;
 import com.slack.api.methods.response.apps.event.authorizations.AppsEventAuthorizationsListResponse;
 import com.slack.api.methods.response.apps.icon.AppsIconSetResponse;
@@ -1039,6 +1043,14 @@ public interface AsyncMethodsClient {
     CompletableFuture<AppsCollaboratorsAddResponse> appsCollaboratorsAdd(AppsCollaboratorsAddRequest req);
 
     CompletableFuture<AppsCollaboratorsAddResponse> appsCollaboratorsAdd(RequestConfigurator<AppsCollaboratorsAddRequest.AppsCollaboratorsAddRequestBuilder> req);
+
+    CompletableFuture<AppsCollaboratorsListResponse> appsCollaboratorsList(AppsCollaboratorsListRequest req);
+
+    CompletableFuture<AppsCollaboratorsListResponse> appsCollaboratorsList(RequestConfigurator<AppsCollaboratorsListRequest.AppsCollaboratorsListRequestBuilder> req);
+
+    CompletableFuture<AppsCollaboratorsRemoveResponse> appsCollaboratorsRemove(AppsCollaboratorsRemoveRequest req);
+
+    CompletableFuture<AppsCollaboratorsRemoveResponse> appsCollaboratorsRemove(RequestConfigurator<AppsCollaboratorsRemoveRequest.AppsCollaboratorsRemoveRequestBuilder> req);
 
     // ------------------------------
     // apps.connections
