@@ -8,5 +8,6 @@
   "team_id": "",
   "api_access_tokens": {
     "bot_access_token": ""
-  }
+  },
+  "oauth_authorize_url": ""
 }

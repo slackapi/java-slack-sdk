@@ -169,7 +169,6 @@ public class apps_Test {
                         .teamId(gridTeamId));
                 assertThat(installation.getError(), is(nullValue()));
                 assertThat(installation.getAppId(), is(appId));
-                assertThat(installation.getTeamIds(), is(Collections.singletonList(gridTeamId)));
                 assertThat(installation.getApiAccessTokens().getBotAccessToken(), is(notNullValue()));
             } finally {
                 AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));

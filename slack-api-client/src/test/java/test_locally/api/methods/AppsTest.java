@@ -219,22 +219,13 @@ public class AppsTest {
         Gson gson = GsonFactory.createSnakeCase(SlackTestConfig.getInstance().getConfig());
         String json = "{\n" +
                 "  \"ok\": false,\n" +
-                "  \"error\": \"app_approval_request_pending\",\n" +
-                "  \"oauth_authorize_url\": \"https://slack.com/oauth/v2/authorize?client_id=12345.67890&scope=chat:write\",\n" +
-                "  \"request_id\": \"Ar12345678\",\n" +
-                "  \"errors\": [\n" +
-                "    {\n" +
-                "      \"code\": \"app_approval_request_pending\",\n" +
-                "      \"message\": \"An approval request is pending\",\n" +
-                "      \"pointer\": \"\"\n" +
-                "    }\n" +
-                "  ]\n" +
+                "  \"error\": \"app_approval_request_eligible\",\n" +
+                "  \"oauth_authorize_url\": \"https://slack.com/oauth/v2/authorize?client_id=12345.67890&scope=chat:write&user_scope=&team=T00000001\"\n" +
                 "}\n";
         AppsManagedInstallResponse response = gson.fromJson(json, AppsManagedInstallResponse.class);
         assertThat(response.isOk(), is(false));
-        assertThat(response.getOauthAuthorizeUrl(), is("https://slack.com/oauth/v2/authorize?client_id=12345.67890&scope=chat:write"));
-        assertThat(response.getRequestId(), is("Ar12345678"));
-        assertThat(response.getErrors().get(0).getCode(), is("app_approval_request_pending"));
+        assertThat(response.getError(), is("app_approval_request_eligible"));
+        assertThat(response.getOauthAuthorizeUrl(), is("https://slack.com/oauth/v2/authorize?client_id=12345.67890&scope=chat:write&user_scope=&team=T00000001"));
     }
 
     @Test
