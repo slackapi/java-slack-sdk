@@ -115,6 +115,17 @@ public class AppManifest {
                 EventSubscriptions eventSubscriptions, Interactivity interactivity, List<String> allowedIpAddressRanges,
                 Boolean orgDeployEnabled, Boolean socketModeEnabled, Boolean tokenRotationEnabled,
                 Boolean appLevelTokenRotationEnabled, String hermesAppType, String functionRuntime,
+                Boolean isMcpEnabled, Boolean isHosted, SiwsLinks siwsLinks) {
+            this(description, longDescription, backgroundColor, eventSubscriptions, interactivity,
+                    allowedIpAddressRanges, orgDeployEnabled, socketModeEnabled, tokenRotationEnabled,
+                    appLevelTokenRotationEnabled, hermesAppType, functionRuntime, isMcpEnabled, isHosted, siwsLinks,
+                    null);
+        }
+
+        public Settings(String description, String longDescription, String backgroundColor,
+                EventSubscriptions eventSubscriptions, Interactivity interactivity, List<String> allowedIpAddressRanges,
+                Boolean orgDeployEnabled, Boolean socketModeEnabled, Boolean tokenRotationEnabled,
+                Boolean appLevelTokenRotationEnabled, String hermesAppType, String functionRuntime,
                 Boolean isMcpEnabled) {
             this(description, longDescription, backgroundColor, eventSubscriptions, interactivity,
                     allowedIpAddressRanges, orgDeployEnabled, socketModeEnabled, tokenRotationEnabled,

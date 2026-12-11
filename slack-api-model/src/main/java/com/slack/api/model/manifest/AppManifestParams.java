@@ -104,6 +104,17 @@ public class AppManifestParams {
         public Settings(String description, String longDescription, String backgroundColor,
                 EventSubscriptions eventSubscriptions, Interactivity interactivity, List<String> allowedIpAddressRanges,
                 Boolean orgDeployEnabled, Boolean socketModeEnabled, Boolean tokenRotationEnabled,
+                Boolean appLevelTokenRotationEnabled, String functionRuntime, Boolean isMcpEnabled, Boolean isHosted,
+                SiwsLinks siwsLinks, IncomingWebhooks incomingWebhooks) {
+            this(description, longDescription, backgroundColor, eventSubscriptions, interactivity,
+                    allowedIpAddressRanges, orgDeployEnabled, socketModeEnabled, tokenRotationEnabled,
+                    appLevelTokenRotationEnabled, functionRuntime, isMcpEnabled, isHosted, siwsLinks, incomingWebhooks,
+                    null);
+        }
+
+        public Settings(String description, String longDescription, String backgroundColor,
+                EventSubscriptions eventSubscriptions, Interactivity interactivity, List<String> allowedIpAddressRanges,
+                Boolean orgDeployEnabled, Boolean socketModeEnabled, Boolean tokenRotationEnabled,
                 String functionRuntime) {
             this(description, longDescription, backgroundColor, eventSubscriptions, interactivity,
                     allowedIpAddressRanges, orgDeployEnabled, socketModeEnabled, tokenRotationEnabled, null,

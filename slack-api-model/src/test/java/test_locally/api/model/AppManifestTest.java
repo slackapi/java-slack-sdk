@@ -1199,5 +1199,21 @@ public class AppManifestTest {
                 Collections.singletonMap("sample", AppManifestParams.Function.builder().title("Sample").build()));
         assertThat(params.getDisplayInformation().getName(), is("positional"));
         assertThat(params.getFunctions().get("sample").getTitle(), is("Sample"));
+
+        AppManifest.SiwsLinks siwsLinks = AppManifest.SiwsLinks.builder().initiateUri("https://example.com/siws").build();
+        AppManifest.Settings settings = new AppManifest.Settings(null, null, null, null, null, null, null, null, null,
+                null, null, null, null, true, siwsLinks);
+        assertThat(settings.getIsHosted(), is(true));
+        assertThat(settings.getSiwsLinks(), sameInstance(siwsLinks));
+        assertThat(settings.getManagedAppSettings(), is(nullValue()));
+
+        AppManifestParams.IncomingWebhooks incomingWebhooks = AppManifestParams.IncomingWebhooks.builder()
+                .incomingWebhooksEnabled(true)
+                .build();
+        AppManifestParams.Settings paramsSettings = new AppManifestParams.Settings(null, null, null, null, null, null,
+                null, null, null, null, null, null, true, null, incomingWebhooks);
+        assertThat(paramsSettings.getIsHosted(), is(true));
+        assertThat(paramsSettings.getIncomingWebhooks(), sameInstance(incomingWebhooks));
+        assertThat(paramsSettings.getManagedAppSettings(), is(nullValue()));
     }
 }
