@@ -680,6 +680,38 @@ public class AppManifestTest {
     }
 
     @Test
+    public void managedAppSettings() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"managed\"\n" +
+                "    },\n" +
+                "    \"settings\": {\n" +
+                "        \"managed_app_settings\": {\n" +
+                "            \"external_app_management_url\": \"https://example.com/apps/A0123456789\",\n" +
+                "            \"is_install_from_slack_disabled\": true\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest.ManagedAppSettings managedAppSettings = gson.fromJson(json, AppManifest.class)
+                .getSettings().getManagedAppSettings();
+        assertThat(managedAppSettings.getExternalAppManagementUrl(), is("https://example.com/apps/A0123456789"));
+        assertThat(managedAppSettings.getIsInstallFromSlackDisabled(), is(true));
+
+        AppManifestParams params = AppManifestParams.builder()
+                .settings(AppManifestParams.Settings.builder()
+                        .managedAppSettings(AppManifestParams.ManagedAppSettings.builder()
+                                .externalAppManagementUrl("https://example.com/apps/A0123456789")
+                                .isInstallFromSlackDisabled(true)
+                                .build())
+                        .build())
+                .build();
+        assertThat(gson.toJson(params), containsString(
+                "\"settings\":{\"managed_app_settings\":{\"external_app_management_url\":\"https://example.com/apps/A0123456789\",\"is_install_from_slack_disabled\":true}}"));
+    }
+
+    @Test
     public void incomingWebhooksSettings() {
         AppManifestParams params = AppManifestParams.builder()
                 .settings(AppManifestParams.Settings.builder()
