@@ -630,6 +630,7 @@ public class SampleObjects {
             .settings(initProperties(AppManifest.Settings.builder()
                     .allowedIpAddressRanges(Arrays.asList(""))
                     .siwsLinks(initProperties(AppManifest.SiwsLinks.builder().build()))
+                    .managedAppSettings(initProperties(AppManifest.ManagedAppSettings.builder().build()))
                     .interactivity(initProperties(AppManifest.Interactivity.builder().build()))
                     .eventSubscriptions(initProperties(AppManifest.EventSubscriptions.builder()
                             .botEvents(Arrays.asList(""))
