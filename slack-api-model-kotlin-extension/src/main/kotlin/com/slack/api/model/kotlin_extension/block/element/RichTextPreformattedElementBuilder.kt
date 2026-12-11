@@ -11,6 +11,7 @@ class RichTextPreformattedElementBuilder private constructor(
     private val elementsContainer: MultiRichTextObjectContainer
 ) : Builder<RichTextPreformattedElement>, RichTextObjectDsl by elementsContainer {
     private var border: Int? = null
+    private var language: String? = null
 
     constructor() : this(MultiRichTextObjectContainer())
 
@@ -32,10 +33,20 @@ class RichTextPreformattedElementBuilder private constructor(
         this.border = border
     }
 
+    /**
+     * The language of the code block, used for syntax highlighting (e.g., `"python"`, `"javascript"`, `"json"`).
+     *
+     * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/rich-text-preformatted-element">Rich text preformatted element documentation</a>
+     */
+    fun language(language: String) {
+        this.language = language
+    }
+
     override fun build(): RichTextPreformattedElement {
         return RichTextPreformattedElement.builder()
             .elements(elementsContainer.underlying)
             .border(border)
+            .language(language)
             .build()
     }
 }

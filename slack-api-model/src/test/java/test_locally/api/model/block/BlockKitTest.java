@@ -21,7 +21,9 @@ import com.slack.api.model.view.View;
 import org.junit.Test;
 import test_locally.unit.GsonFactory;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import static com.slack.api.model.block.Blocks.*;
 import static com.slack.api.model.block.composition.BlockCompositions.actionCell;
@@ -2819,6 +2821,70 @@ public class BlockKitTest {
         assertThat(mention.getText(), is("Project kickoff"));
         assertThat(mention.getThreadTs(), is("1720710200.000100"));
         assertThat(mention.getUrl(), is("https://example.slack.com/archives/C123ABC456/p1720710212123456"));
+    }
+
+    @Test
+    public void parseRichTextPreformatted() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_preformatted\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"text\",\n" +
+                "              \"text\": \"print(\\\"Hello world\\\")\"\n" +
+                "            }\n" +
+                "          ],\n" +
+                "          \"border\": 0,\n" +
+                "          \"language\": \"python\"\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextPreformattedElement preformatted = (RichTextPreformattedElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        assertThat(preformatted.getType(), is("rich_text_preformatted"));
+        assertThat(preformatted.getBorder(), is(0));
+        assertThat(preformatted.getLanguage(), is("python"));
+        RichTextSectionElement.Text text = (RichTextSectionElement.Text) preformatted.getElements().get(0);
+        assertThat(text.getText(), is("print(\"Hello world\")"));
+    }
+
+    @Test
+    public void richTextPreformattedBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextPreformattedElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.Text.builder().text("print(\"Hello world\")").build()
+                                ))
+                                .border(0)
+                                .language("python")
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"language\":\"python\""));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextPreformattedElement preformatted = (RichTextPreformattedElement) parsed.getElements().get(0);
+        assertThat(preformatted.getBorder(), is(0));
+        assertThat(preformatted.getLanguage(), is("python"));
+    }
+
+    @Test
+    public void richTextPreformattedKeepsBorderSignatures() throws NoSuchMethodException {
+        RichTextPreformattedElement.class.getConstructor();
+        RichTextPreformattedElement.class.getConstructor(List.class, Integer.class);
+        RichTextPreformattedElement element = new RichTextPreformattedElement(new ArrayList<>(), 1);
+        assertThat(element.getBorder(), is(1));
+        assertThat(element.getLanguage(), is(nullValue()));
     }
 
     @Test
