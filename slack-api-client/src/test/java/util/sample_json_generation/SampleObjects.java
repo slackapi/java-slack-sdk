@@ -538,6 +538,16 @@ public class SampleObjects {
                         .conditions(Arrays.asList(loose))
                         .build()))
                 .build()));
+        Events.put("event__", initProperties(AppManifest.Event.builder()
+                .defaultValue(false)
+                .examples(Arrays.asList(""))
+                .requiredProperties(Arrays.asList(""))
+                .properties(properties)
+                .choices(Arrays.asList(initProperties(AppManifest.Choice.builder().value(123).build())))
+                .renderCondition(initProperties(AppManifest.RenderCondition.builder()
+                        .conditions(Arrays.asList(loose))
+                        .build()))
+                .build()));
     }
 
     public static AppManifest.ExternalAuthProviders ExternalAuthProviders;
