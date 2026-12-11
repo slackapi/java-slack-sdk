@@ -63,6 +63,10 @@
       "is_hosted": false,
       "siws_links": {
         "initiate_uri": ""
+      },
+      "managed_app_settings": {
+        "external_app_management_url": "",
+        "is_install_from_slack_disabled": false
       }
     },
     "features": {
