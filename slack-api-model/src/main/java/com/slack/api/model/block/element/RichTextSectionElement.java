@@ -266,6 +266,31 @@ public class RichTextSectionElement extends BlockElement implements RichTextElem
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    public static class CanvasMessageUnfurl implements RichTextElement {
+        public static final String TYPE = "canvas_message_unfurl";
+        private final String type = TYPE;
+
+        /**
+         * The channel the root message was posted in.
+         */
+        private String rootMessageChannel;
+
+        /**
+         * The timestamp of the root message.
+         */
+        private String rootMessageTs;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, and {@code underline}.
+         */
+        private LimitedTextStyle style;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class CanvasUserMention implements RichTextElement {
         public static final String TYPE = "canvas_user_mention";
         private final String type = TYPE;
