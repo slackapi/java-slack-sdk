@@ -12,6 +12,9 @@ import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
 import com.slack.api.methods.request.apps.AppsDisconnectManagerRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
+import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsAddRequest;
+import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsListRequest;
+import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsRemoveRequest;
 import com.slack.api.methods.request.apps.managed.team_access.AppsManagedTeamAccessRevokeRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
@@ -199,6 +202,48 @@ public class RequestFormBuilderTest {
         assertThat(form.value(0), is("Et12345ABCDE"));
         assertThat(form.name(1), is("force_refresh"));
         assertThat(form.value(1), is("1"));
+    }
+
+    @Test
+    public void appsCollaboratorsAdd() {
+        FormBody form = RequestFormBuilder.toForm(AppsCollaboratorsAddRequest.builder()
+                .appId("A12345")
+                .userId("U12345")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A12345"));
+        assertThat(form.name(1), is("user_id"));
+        assertThat(form.value(1), is("U12345"));
+    }
+
+    @Test
+    public void appsCollaboratorsList() {
+        FormBody form = RequestFormBuilder.toForm(AppsCollaboratorsListRequest.builder()
+                .appId("A12345")
+                .limit(1)
+                .cursor("dXNlcjpVMDYxTkZUVDI=")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A12345"));
+        assertThat(form.name(1), is("limit"));
+        assertThat(form.value(1), is("1"));
+        assertThat(form.name(2), is("cursor"));
+        assertThat(form.value(2), is("dXNlcjpVMDYxTkZUVDI="));
+    }
+
+    @Test
+    public void appsCollaboratorsRemove() {
+        FormBody form = RequestFormBuilder.toForm(AppsCollaboratorsRemoveRequest.builder()
+                .appId("A12345")
+                .userId("U12345")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A12345"));
+        assertThat(form.name(1), is("user_id"));
+        assertThat(form.value(1), is("U12345"));
     }
 
     @Test

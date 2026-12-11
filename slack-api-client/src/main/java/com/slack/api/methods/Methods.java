@@ -282,6 +282,14 @@ public class Methods {
     public static final String APPS_AUTH_EXTERNAL_GET = "apps.auth.external.get";
 
     // ------------------------------
+    // apps.collaborators
+    // ------------------------------
+
+    public static final String APPS_COLLABORATORS_ADD = "apps.collaborators.add";
+    public static final String APPS_COLLABORATORS_LIST = "apps.collaborators.list";
+    public static final String APPS_COLLABORATORS_REMOVE = "apps.collaborators.remove";
+
+    // ------------------------------
     // apps.connections
     // ------------------------------
 
