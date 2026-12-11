@@ -295,6 +295,7 @@ class RichTextBlockTest {
 
                 richTextPreformatted {
                     border(1)
+                    language("python")
                     text("preformatted")
                 }
             }
@@ -509,7 +510,8 @@ class RichTextBlockTest {
 							"text": "preformatted"
 						}
 					],
-					"border": 1
+					"border": 1,
+					"language": "python"
 				}
 			]
 		}
