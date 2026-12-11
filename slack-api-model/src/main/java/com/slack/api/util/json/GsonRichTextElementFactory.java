@@ -81,6 +81,8 @@ public class GsonRichTextElementFactory implements
                 return RichTextSectionElement.AttachmentMention.class;
             case RichTextSectionElement.Canvas.TYPE:
                 return RichTextSectionElement.Canvas.class;
+            case RichTextSectionElement.CanvasMessageUnfurl.TYPE:
+                return RichTextSectionElement.CanvasMessageUnfurl.class;
             case RichTextSectionElement.CanvasUserMention.TYPE:
                 return RichTextSectionElement.CanvasUserMention.class;
             case RichTextSectionElement.MessageMention.TYPE:
