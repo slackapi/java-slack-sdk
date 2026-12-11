@@ -124,6 +124,7 @@
   "apps.auth.external.get": "Tier3",
   "apps.connectManager": "Tier1",
   "apps.connections.open": "Tier1",
+  "apps.disconnectManager": "Tier1",
   "apps.event.authorizations.list": "Tier4",
   "apps.icon.set": "Tier2",
   "apps.managed.permissions.set": "Tier2",

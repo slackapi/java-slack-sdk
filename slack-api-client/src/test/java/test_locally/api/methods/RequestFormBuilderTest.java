@@ -9,6 +9,7 @@ import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPu
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
+import com.slack.api.methods.request.apps.AppsDisconnectManagerRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
@@ -202,6 +203,16 @@ public class RequestFormBuilderTest {
     @Test
     public void appsConnectManager() {
         FormBody form = RequestFormBuilder.toForm(AppsConnectManagerRequest.builder()
+                .appId("A12345678")
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A12345678"));
+    }
+
+    @Test
+    public void appsDisconnectManager() {
+        FormBody form = RequestFormBuilder.toForm(AppsDisconnectManagerRequest.builder()
                 .appId("A12345678")
                 .build()).build();
         assertThat(form.size(), is(1));
