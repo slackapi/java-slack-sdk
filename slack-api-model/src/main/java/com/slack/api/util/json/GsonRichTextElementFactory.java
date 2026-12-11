@@ -89,6 +89,8 @@ public class GsonRichTextElementFactory implements
                 return RichTextSectionElement.MessageMention.class;
             case RichTextSectionElement.WorkObjectMention.TYPE:
                 return RichTextSectionElement.WorkObjectMention.class;
+            case RichTextSectionElement.WorkflowMention.TYPE:
+                return RichTextSectionElement.WorkflowMention.class;
             default:
                 if (failOnUnknownProperties) {
                     throw new JsonParseException("Unknown RichTextSectionElement type: " + typeName);

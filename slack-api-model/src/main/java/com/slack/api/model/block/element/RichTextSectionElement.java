@@ -407,6 +407,51 @@ public class RichTextSectionElement extends BlockElement implements RichTextElem
         private String url;
     }
 
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class WorkflowMention implements RichTextElement {
+        public static final String TYPE = "workflow_mention";
+        private final String type = TYPE;
+
+        /**
+         * The encoded channel ID where this workflow mention lives.
+         */
+        private String channelId;
+
+        /**
+         * The ID of the function trigger for the workflow.
+         */
+        private String functionTriggerId;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code unlink}, and {@code underline}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * The display text for the workflow link.
+         */
+        private String text;
+
+        /**
+         * The encoded message timestamp where this workflow mention lives.
+         */
+        private String ts;
+
+        /**
+         * URL of the workflow.
+         */
+        private String url;
+
+        /**
+         * The ID of the workflow to link to.
+         */
+        private String workflowId;
+    }
+
     // -------------------------------
 
     @Data
