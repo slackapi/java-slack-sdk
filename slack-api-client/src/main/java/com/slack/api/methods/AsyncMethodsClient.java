@@ -57,6 +57,7 @@ import com.slack.api.methods.request.agents.conversations.AgentsConversationsSet
 import com.slack.api.methods.request.agents.sessions.AgentsSessionsRenameRequest;
 import com.slack.api.methods.request.agents.sessions.AgentsSessionsSetStatusRequest;
 import com.slack.api.methods.request.api.ApiTestRequest;
+import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
 import com.slack.api.methods.request.apps.AppsUninstallRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
@@ -250,6 +251,7 @@ import com.slack.api.methods.response.agents.conversations.AgentsConversationsSe
 import com.slack.api.methods.response.agents.sessions.AgentsSessionsRenameResponse;
 import com.slack.api.methods.response.agents.sessions.AgentsSessionsSetStatusResponse;
 import com.slack.api.methods.response.api.ApiTestResponse;
+import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
 import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalDeleteResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
@@ -1013,6 +1015,10 @@ public interface AsyncMethodsClient {
     // ------------------------------
     // apps
     // ------------------------------
+
+    CompletableFuture<AppsConnectManagerResponse> appsConnectManager(AppsConnectManagerRequest req);
+
+    CompletableFuture<AppsConnectManagerResponse> appsConnectManager(RequestConfigurator<AppsConnectManagerRequest.AppsConnectManagerRequestBuilder> req);
 
     CompletableFuture<AppsUninstallResponse> appsUninstall(AppsUninstallRequest req);
 

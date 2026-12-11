@@ -8,6 +8,7 @@ import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlin
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
+import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
@@ -196,6 +197,16 @@ public class RequestFormBuilderTest {
         assertThat(form.value(0), is("Et12345ABCDE"));
         assertThat(form.name(1), is("force_refresh"));
         assertThat(form.value(1), is("1"));
+    }
+
+    @Test
+    public void appsConnectManager() {
+        FormBody form = RequestFormBuilder.toForm(AppsConnectManagerRequest.builder()
+                .appId("A12345678")
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A12345678"));
     }
 
     @Test
