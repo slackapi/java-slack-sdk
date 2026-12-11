@@ -17,6 +17,5 @@ public class AppsConnectManagerResponse implements SlackApiTextResponse {
     private String provided;
     private transient Map<String, List<String>> httpResponseHeaders;
 
-    private String signingSecret;
     private ErrorResponseMetadata responseMetadata;
 }
