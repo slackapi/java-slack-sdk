@@ -81,6 +81,8 @@ public class GsonRichTextElementFactory implements
                 return RichTextSectionElement.AttachmentMention.class;
             case RichTextSectionElement.Canvas.TYPE:
                 return RichTextSectionElement.Canvas.class;
+            case RichTextSectionElement.CanvasUserMention.TYPE:
+                return RichTextSectionElement.CanvasUserMention.class;
             default:
                 if (failOnUnknownProperties) {
                     throw new JsonParseException("Unknown RichTextSectionElement type: " + typeName);

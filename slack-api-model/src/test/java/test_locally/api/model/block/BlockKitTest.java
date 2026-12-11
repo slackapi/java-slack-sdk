@@ -2609,6 +2609,71 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseRichTextCanvasUserMention() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"canvas_user_mention\",\n" +
+                "              \"user_id\": \"U123ABC456\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.CanvasUserMention mention = (RichTextSectionElement.CanvasUserMention) section.getElements().get(0);
+        assertThat(mention.getType(), is("canvas_user_mention"));
+        assertThat(mention.getUserId(), is("U123ABC456"));
+        assertThat(mention.getStyle(), is(nullValue()));
+        assertThat(mention.getThreadId(), is(nullValue()));
+    }
+
+    @Test
+    public void richTextCanvasUserMentionBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.CanvasUserMention.builder()
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .threadId("temp:C:ABC123")
+                                                .userId("U123ABC456")
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"type\":\"canvas_user_mention\""));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        assertThat(output, containsString("\"thread_id\":\"temp:C:ABC123\""));
+        assertThat(output, containsString("\"user_id\":\"U123ABC456\""));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.CanvasUserMention mention = (RichTextSectionElement.CanvasUserMention) section.getElements().get(0);
+        assertThat(mention.getStyle().isBold(), is(true));
+        assertThat(mention.getStyle().isClientHighlight(), is(true));
+        assertThat(mention.getStyle().isItalic(), is(false));
+        assertThat(mention.getThreadId(), is("temp:C:ABC123"));
+        assertThat(mention.getUserId(), is("U123ABC456"));
+    }
+
+    @Test
     public void parseCardBlock() {
         // https://docs.slack.dev/reference/block-kit/blocks/card-block
         String json = "{\"blocks\":[\n" +
