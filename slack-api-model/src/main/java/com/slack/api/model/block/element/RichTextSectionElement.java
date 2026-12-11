@@ -287,6 +287,51 @@ public class RichTextSectionElement extends BlockElement implements RichTextElem
         private String userId;
     }
 
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class MessageMention implements RichTextElement {
+        public static final String TYPE = "message_mention";
+        private final String type = TYPE;
+
+        /**
+         * ID of the author of the message.
+         */
+        private String authorId;
+
+        /**
+         * The ID of the channel containing the message.
+         */
+        private String channelId;
+
+        /**
+         * The timestamp of the message to link to.
+         */
+        private String messageTs;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code underline}, and {@code unlink}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * Text representing the message.
+         */
+        private String text;
+
+        /**
+         * Timestamp of when the message mention occurred.
+         */
+        private String threadTs;
+
+        /**
+         * URL of the message.
+         */
+        private String url;
+    }
+
     // -------------------------------
 
     @Data
