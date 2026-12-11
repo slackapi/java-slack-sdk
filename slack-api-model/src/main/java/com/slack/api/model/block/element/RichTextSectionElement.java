@@ -144,6 +144,78 @@ public class RichTextSectionElement extends BlockElement implements RichTextElem
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    public static class AttachmentMention implements RichTextElement {
+        public static final String TYPE = "attachment_mention";
+        private final String type = TYPE;
+
+        /**
+         * The app ID that produced the unfurl. Used to fetch the app's profile for use in rendering.
+         */
+        private String appId;
+
+        /**
+         * The encoded channel ID where this attachment lives.
+         */
+        private String channelId;
+
+        /**
+         * The Work Object entity ID when the attachment is a Work Object.
+         */
+        private String entityId;
+
+        /**
+         * Whether the work object supports full size preview.
+         */
+        private Boolean fullSizePreviewEnabled;
+
+        /**
+         * An optional icon name identifier for the attachment (e.g., sf-account, sf-record, sf-list for Salesforce attachments).
+         */
+        private String iconName;
+
+        /**
+         * An optional override of the icon URL. This will typically be used for adding the Work Object product icon,
+         * which can be different from the app's icon.
+         */
+        private String iconUrl;
+
+        /**
+         * The product name for the Work Object (e.g., Google Docs, Google Sheets). Used to determine per-product click
+         * behavior preferences when the attachment is not available.
+         */
+        private String productName;
+
+        /**
+         * An optional type identifier for the referenced object (e.g., list_view, record for Salesforce attachments).
+         */
+        private String referenceObjectType;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code underline}, and {@code unlink}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * Fallback text if attachment not found.
+         */
+        private String text;
+
+        /**
+         * The encoded message timestamp where this attachment lives.
+         */
+        private String ts;
+
+        /**
+         * The URL of the app attachment or entity to reference.
+         */
+        private String url;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class Canvas implements RichTextElement {
         public static final String TYPE = "canvas";
         private final String type = TYPE;
