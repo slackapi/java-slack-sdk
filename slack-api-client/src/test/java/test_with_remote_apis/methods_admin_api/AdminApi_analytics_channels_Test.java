@@ -43,8 +43,14 @@ public class AdminApi_analytics_channels_Test {
             assertThat(latest.getError(), is(nullValue()));
             assertThat(latest.getDate(), is(latest.getAvailableDateRange().getEndDate()));
             assertThat(latest.getAvailableDateRange().getStartDate(), is(notNullValue()));
-            assertThat(latest.getChannels().isEmpty(), is(false));
-            AdminAnalyticsChannelsActivityResponse.Channel channel = latest.getChannels().get(0);
+            AdminAnalyticsChannelsActivityResponse page = latest;
+            while (page.getChannels().isEmpty() && page.getResponseMetadata() != null) {
+                String cursor = page.getResponseMetadata().getNextCursor();
+                page = client.adminAnalyticsChannelsActivity(r -> r.limit(100).cursor(cursor));
+                assertThat(page.getError(), is(nullValue()));
+            }
+            assertThat(page.getChannels().isEmpty(), is(false));
+            AdminAnalyticsChannelsActivityResponse.Channel channel = page.getChannels().get(0);
             assertThat(channel.getChannelId(), is(notNullValue()));
             assertThat(channel.getTeamId(), is(notNullValue()));
             assertThat(channel.getMessageCount(), is(notNullValue()));
