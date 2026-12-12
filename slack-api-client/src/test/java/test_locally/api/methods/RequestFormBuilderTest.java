@@ -10,6 +10,7 @@ import com.slack.api.methods.request.agents.conversations.AgentsConversationsSet
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
 import com.slack.api.methods.request.apps.AppsDisconnectManagerRequest;
+import com.slack.api.methods.request.apps.AppsManagedInstallRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
 import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsAddRequest;
@@ -264,6 +265,31 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(1));
         assertThat(form.name(0), is("app_id"));
         assertThat(form.value(0), is("A12345678"));
+    }
+
+    @Test
+    public void appsManagedInstall() {
+        FormBody form = RequestFormBuilder.toForm(AppsManagedInstallRequest.builder()
+                .appId("A12345678")
+                .teamIds(Arrays.asList("T00000001", "T00000002"))
+                .botScopes(Arrays.asList("chat:write", "commands"))
+                .userScopes(Arrays.asList("search:read"))
+                .requestApproval(true)
+                .approvalRequestReason("Install the example app")
+                .build()).build();
+        assertThat(form.size(), is(6));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A12345678"));
+        assertThat(form.name(1), is("team_ids"));
+        assertThat(form.value(1), is("T00000001,T00000002"));
+        assertThat(form.name(2), is("bot_scopes"));
+        assertThat(form.value(2), is("chat:write,commands"));
+        assertThat(form.name(3), is("user_scopes"));
+        assertThat(form.value(3), is("search:read"));
+        assertThat(form.name(4), is("request_approval"));
+        assertThat(form.value(4), is("1"));
+        assertThat(form.name(5), is("approval_request_reason"));
+        assertThat(form.value(5), is("Install the example app"));
     }
 
     @Test

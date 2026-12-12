@@ -132,6 +132,7 @@
   "apps.icon.set": "Tier2",
   "apps.managed.permissions.set": "Tier2",
   "apps.managed.teamAccess.revoke": "Tier2",
+  "apps.managedInstall": "Tier2",
   "apps.manifest.create": "Tier1",
   "apps.manifest.delete": "Tier1",
   "apps.manifest.export": "Tier3",

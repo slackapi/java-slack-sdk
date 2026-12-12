@@ -60,6 +60,7 @@ import com.slack.api.methods.request.agents.sessions.AgentsSessionsSetStatusRequ
 import com.slack.api.methods.request.api.ApiTestRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
 import com.slack.api.methods.request.apps.AppsDisconnectManagerRequest;
+import com.slack.api.methods.request.apps.AppsManagedInstallRequest;
 import com.slack.api.methods.request.apps.AppsUninstallRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
@@ -272,6 +273,7 @@ import com.slack.api.methods.response.agents.sessions.AgentsSessionsSetStatusRes
 import com.slack.api.methods.response.api.ApiTestResponse;
 import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
 import com.slack.api.methods.response.apps.AppsDisconnectManagerResponse;
+import com.slack.api.methods.response.apps.AppsManagedInstallResponse;
 import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalDeleteResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
@@ -1716,6 +1718,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public AppsDisconnectManagerResponse appsDisconnectManager(RequestConfigurator<AppsDisconnectManagerRequest.AppsDisconnectManagerRequestBuilder> req) throws IOException, SlackApiException {
         return appsDisconnectManager(req.configure(AppsDisconnectManagerRequest.builder()).build());
+    }
+
+    @Override
+    public AppsManagedInstallResponse appsManagedInstall(AppsManagedInstallRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.APPS_MANAGED_INSTALL, getToken(req), AppsManagedInstallResponse.class);
+    }
+
+    @Override
+    public AppsManagedInstallResponse appsManagedInstall(RequestConfigurator<AppsManagedInstallRequest.AppsManagedInstallRequestBuilder> req) throws IOException, SlackApiException {
+        return appsManagedInstall(req.configure(AppsManagedInstallRequest.builder()).build());
     }
 
     @Override
