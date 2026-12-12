@@ -490,6 +490,13 @@ public class Actions {
         public static final String pref_mcp_link_user_trusted_hosts_enabled = "pref.mcp_link_user_trusted_hosts_enabled";
         public static final String premium_api_usage_export_started = "premium_api_usage_export_started";
         public static final String pref_slackbot_channel_connector_app_ids = "pref.slackbot_channel_connector_app_ids";
+        public static final String mcp_slack_list_workflow_runs_tool_called = "mcp_slack_list_workflow_runs_tool_called";
+        public static final String api_usage_analytics_export_started = "api_usage_analytics_export_started";
+        public static final String pref_canvas_retention_duration_changed = "pref.canvas_retention_duration_changed";
+        public static final String pref_dm_retention_duration_changed = "pref.dm_retention_duration_changed";
+        public static final String pref_file_retention_duration_changed = "pref.file_retention_duration_changed";
+        public static final String pref_private_channel_retention_duration_changed = "pref.private_channel_retention_duration_changed";
+        public static final String pref_public_channel_retention_duration_changed = "pref.public_channel_retention_duration_changed";
     }
 
     public static class User {

@@ -478,7 +478,14 @@
       "mcp_slack_search_salesforce_records_tool_called",
       "pref.mcp_link_user_trusted_hosts_enabled",
       "premium_api_usage_export_started",
-      "pref.slackbot_channel_connector_app_ids"
+      "pref.slackbot_channel_connector_app_ids",
+      "mcp_slack_list_workflow_runs_tool_called",
+      "api_usage_analytics_export_started",
+      "pref.canvas_retention_duration_changed",
+      "pref.dm_retention_duration_changed",
+      "pref.file_retention_duration_changed",
+      "pref.private_channel_retention_duration_changed",
+      "pref.public_channel_retention_duration_changed"
     ],
     "user": [
       "custom_tos_accepted",
