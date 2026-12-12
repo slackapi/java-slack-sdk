@@ -521,7 +521,9 @@
         "item_count": 123,
         "span_count": 123,
         "is_first_page": false,
-        "user_scopes_added": []
+        "user_scopes_added": [],
+        "child_app_id": "",
+        "previous_manager_app_id": ""
       }
     },
     {
