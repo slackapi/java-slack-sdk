@@ -1,10 +1,15 @@
 package test_with_remote_apis.methods;
 
 import com.slack.api.Slack;
+import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.SlackApiException;
+import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
 import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.connections.AppsConnectionsOpenResponse;
 import com.slack.api.methods.response.apps.event.authorizations.AppsEventAuthorizationsListResponse;
+import com.slack.api.methods.response.apps.manifest.AppsManifestCreateResponse;
+import com.slack.api.methods.response.apps.manifest.AppsManifestDeleteResponse;
+import com.slack.api.model.manifest.AppManifestParams;
 import config.Constants;
 import config.SlackTestConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -29,6 +34,7 @@ public class apps_Test {
     String socketModeToken = System.getenv(Constants.SLACK_SDK_TEST_SOCKET_MODE_APP_TOKEN);
     String botToken = System.getenv(Constants.SLACK_SDK_TEST_BOT_TOKEN);
     String userToken = System.getenv(Constants.SLACK_SDK_TEST_USER_TOKEN);
+    String managerAppToken = System.getenv(Constants.SLACK_SDK_TEST_GRID_ORG_ADMIN_USER_TOKEN);
 
     @BeforeClass
     public static void setUp() throws Exception {
@@ -76,6 +82,32 @@ public class apps_Test {
     public void appsConnectionsOpen() throws Exception {
         AppsConnectionsOpenResponse response = slack.methodsAsync(socketModeToken).appsConnectionsOpen(req -> req).get();
         assertThat(response.getError(), is(nullValue()));
+    }
+
+    @Test
+    public void connectManager() throws Exception {
+        if (managerAppToken != null) {
+            MethodsClient client = slack.methods(managerAppToken);
+            AppManifestParams manifest = AppManifestParams.builder()
+                    .displayInformation(AppManifestParams.DisplayInformation.builder()
+                            .name("connect-manager-test-app")
+                            .build())
+                    .build();
+            AppsManifestCreateResponse creation = client.appsManifestCreate(r -> r.manifest(manifest));
+            assertThat(creation.getError(), is(nullValue()));
+            String appId = creation.getAppId();
+            try {
+                // An app the manager app creates is already managed, so it's disconnected before it's connected again
+                AppsConnectManagerResponse disconnection = client.postFormWithTokenAndParseResponse(form -> form
+                        .add("app_id", appId), "apps.disconnectManager", managerAppToken, AppsConnectManagerResponse.class);
+                assertThat(disconnection.getError(), is(nullValue()));
+                AppsConnectManagerResponse connection = client.appsConnectManager(r -> r.appId(appId));
+                assertThat(connection.getError(), is(nullValue()));
+            } finally {
+                AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));
+                assertThat(deletion.getError(), is(nullValue()));
+            }
+        }
     }
 
 }

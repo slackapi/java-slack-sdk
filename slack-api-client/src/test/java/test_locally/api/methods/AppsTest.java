@@ -166,6 +166,18 @@ public class AppsTest {
     }
 
     @Test
+    public void appsConnectManager() throws Exception {
+        assertThat(slack.methods(ValidToken).appsConnectManager(r -> r
+                .appId("A12345678")).isOk(), is(true));
+    }
+
+    @Test
+    public void appsConnectManager_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).appsConnectManager(r -> r
+                .appId("A12345678")).get().isOk(), is(true));
+    }
+
+    @Test
     public void appsUserConnectionUpdate() throws Exception {
         assertThat(slack.methods(ValidToken).appsUserConnectionUpdate(r -> r
                 .userId("U12345678").status("connected")).isOk(), is(true));
