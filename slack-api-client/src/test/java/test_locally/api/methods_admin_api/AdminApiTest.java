@@ -156,14 +156,14 @@ public class AdminApiTest {
         assertThat(response.getChannels().get(0).getName(), is("launch-planning"));
         assertThat(response.getChannels().get(0).getTopic(), is("Launch on Oct 15"));
         assertThat(response.getChannels().get(0).getPurpose(), is("Coordinating the fall launch"));
-        assertThat(response.getChannels().get(0).getDateCreated(), is(1693526400));
+        assertThat(response.getChannels().get(0).getDateCreated(), is(1693526400L));
         assertThat(response.getChannels().get(0).getIsPrivate(), is(false));
         assertThat(response.getChannels().get(0).getIsExtShared(), is(false));
         assertThat(response.getChannels().get(0).getIsOrgShared(), is(false));
         assertThat(response.getChannels().get(0).getTotalMemberCount(), is(120));
         assertThat(response.getChannels().get(0).getFullMemberCount(), is(110));
         assertThat(response.getChannels().get(0).getGuestMemberCount(), is(10));
-        assertThat(response.getChannels().get(0).getDateLastMessagePosted(), is(1790798400));
+        assertThat(response.getChannels().get(0).getDateLastMessagePosted(), is(1790798400L));
         assertThat(response.getTotalCount(), is(3));
         assertThat(response.getResponseMetadata().getNextCursor(), is("Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA="));
     }

@@ -29,13 +29,13 @@ public class AdminAnalyticsChannelsMetadataResponse implements SlackApiTextRespo
         private String name;
         private String topic;
         private String purpose;
-        private Integer dateCreated;
+        private Long dateCreated;
         private Boolean isPrivate;
         private Boolean isExtShared;
         private Boolean isOrgShared;
         private Integer totalMemberCount;
         private Integer fullMemberCount;
         private Integer guestMemberCount;
-        private Integer dateLastMessagePosted;
+        private Long dateLastMessagePosted;
     }
 }
