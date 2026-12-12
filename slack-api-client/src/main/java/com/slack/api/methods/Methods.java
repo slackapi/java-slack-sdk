@@ -17,6 +17,7 @@ public class Methods {
     // ------------------------------
 
     public static final String ADMIN_ANALYTICS_CHANNELS_ACTIVITY = "admin.analytics.channels.activity";
+    public static final String ADMIN_ANALYTICS_CHANNELS_METADATA = "admin.analytics.channels.metadata";
 
     // ------------------------------
     // admin.apps

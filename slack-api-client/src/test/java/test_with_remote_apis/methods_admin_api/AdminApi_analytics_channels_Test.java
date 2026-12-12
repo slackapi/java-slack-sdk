@@ -3,6 +3,7 @@ package test_with_remote_apis.methods_admin_api;
 import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
+import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
 import config.Constants;
 import config.SlackTestConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -10,7 +11,9 @@ import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
@@ -72,6 +75,52 @@ public class AdminApi_analytics_channels_Test {
             assertThat(selected.getTotalCount(), is(1));
             assertThat(selected.getChannels().size(), is(1));
             assertThat(selected.getChannels().get(0).getChannelId(), is(channel.getChannelId()));
+        }
+    }
+
+    @Test
+    public void metadata() throws Exception {
+        if (orgAdminUserToken != null) {
+            MethodsClient client = slack.methods(orgAdminUserToken);
+            AdminAnalyticsChannelsMetadataResponse latest = client.adminAnalyticsChannelsMetadata(r -> r.limit(100));
+            assertThat(latest.getError(), is(nullValue()));
+            assertThat(latest.getDate(), is(notNullValue()));
+            AdminAnalyticsChannelsMetadataResponse page = latest;
+            while (page.getChannels().isEmpty() && page.getResponseMetadata() != null) {
+                String cursor = page.getResponseMetadata().getNextCursor();
+                page = client.adminAnalyticsChannelsMetadata(r -> r.limit(100).cursor(cursor));
+                assertThat(page.getError(), is(nullValue()));
+            }
+            assertThat(page.getChannels().isEmpty(), is(false));
+            AdminAnalyticsChannelsMetadataResponse.Channel channel = page.getChannels().get(0);
+            assertThat(channel.getChannelId(), is(notNullValue()));
+            assertThat(channel.getTeamId(), is(notNullValue()));
+            assertThat(channel.getName(), is(notNullValue()));
+            assertThat(channel.getDateCreated(), is(notNullValue()));
+            assertThat(channel.getIsPrivate(), is(false));
+            if (latest.getResponseMetadata() != null) {
+                AdminAnalyticsChannelsMetadataResponse next = client.adminAnalyticsChannelsMetadata(r -> r
+                        .limit(100)
+                        .cursor(latest.getResponseMetadata().getNextCursor()));
+                assertThat(next.getError(), is(nullValue()));
+                assertThat(next.getDate(), is(latest.getDate()));
+            }
+            List<String> channelIds = new ArrayList<>();
+            String nextCursor = null;
+            do {
+                String cursor = nextCursor;
+                AdminAnalyticsChannelsMetadataResponse search = slack.methodsAsync(orgAdminUserToken).adminAnalyticsChannelsMetadata(r -> r
+                        .privacy("public")
+                        .query(channel.getName())
+                        .limit(500)
+                        .cursor(cursor)).get();
+                assertThat(search.getError(), is(nullValue()));
+                for (AdminAnalyticsChannelsMetadataResponse.Channel found : search.getChannels()) {
+                    channelIds.add(found.getChannelId());
+                }
+                nextCursor = search.getResponseMetadata() != null ? search.getResponseMetadata().getNextCursor() : null;
+            } while (!channelIds.contains(channel.getChannelId()) && nextCursor != null);
+            assertThat(channelIds.contains(channel.getChannelId()), is(true));
         }
     }
 }
