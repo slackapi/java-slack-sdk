@@ -485,7 +485,8 @@
       "pref.dm_retention_duration_changed",
       "pref.file_retention_duration_changed",
       "pref.private_channel_retention_duration_changed",
-      "pref.public_channel_retention_duration_changed"
+      "pref.public_channel_retention_duration_changed",
+      "mcp_slack_create_surface_tool_called"
     ],
     "user": [
       "custom_tos_accepted",

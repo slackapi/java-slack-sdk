@@ -497,6 +497,7 @@ public class Actions {
         public static final String pref_file_retention_duration_changed = "pref.file_retention_duration_changed";
         public static final String pref_private_channel_retention_duration_changed = "pref.private_channel_retention_duration_changed";
         public static final String pref_public_channel_retention_duration_changed = "pref.public_channel_retention_duration_changed";
+        public static final String mcp_slack_create_surface_tool_called = "mcp_slack_create_surface_tool_called";
     }
 
     public static class User {
