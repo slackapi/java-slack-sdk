@@ -494,6 +494,7 @@ public class LogsResponse implements AuditApiResponse {
         private Boolean isFirstPage; // slackbot_feedback_listed etc.
         private List<String> userScopesAdded; // app_manifest_updated
         private String childAppId;
+        private String previousManagerAppId;
     }
 
     @Data
