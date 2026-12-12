@@ -1,5 +1,17 @@
 # java-slack-sdk
 
+## 1.60.0
+
+### Minor Changes
+
+- db5dd00: Adds the [`admin.analytics.channels.activity`](https://docs.slack.dev/reference/methods/admin.analytics.channels.activity) method.
+- b90b614: Adds the [`admin.analytics.channels.metadata`](https://docs.slack.dev/reference/methods/admin.analytics.channels.metadata) method.
+- 72f0665: Adds the [`apps.collaborators.add`](https://docs.slack.dev/reference/methods/apps.collaborators.add) method.
+- 0ad8d71: Adds the [`apps.collaborators.list`](https://docs.slack.dev/reference/methods/apps.collaborators.list) method.
+- d1e45ef: Adds the [`apps.collaborators.remove`](https://docs.slack.dev/reference/methods/apps.collaborators.remove) method.
+- 8ffd016: The Audit Logs API `Actions` constants add the `premium_api_usage_export_started` and `pref.slackbot_channel_connector_app_ids` [actions](https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference#actions).
+- 277e3e2: The `AppManifest` and `AppManifestParams` [app manifest](https://docs.slack.dev/reference/app-manifest) settings add `managed_app_settings`.
+
 ## 1.59.0
 
 ### Minor Changes
