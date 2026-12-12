@@ -13,6 +13,12 @@ public class Methods {
     public static final String ADMIN_ANALYTICS_GET_FILE = "admin.analytics.getFile";
 
     // ------------------------------
+    // admin.analytics.channels
+    // ------------------------------
+
+    public static final String ADMIN_ANALYTICS_CHANNELS_ACTIVITY = "admin.analytics.channels.activity";
+
+    // ------------------------------
     // admin.apps
     // ------------------------------
 

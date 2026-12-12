@@ -2,6 +2,7 @@ package test_locally.api.methods;
 
 import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
+import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
@@ -93,6 +94,31 @@ import static org.junit.Assert.assertTrue;
 public class RequestFormBuilderTest {
 
     private static final Gson GSON = GsonFactory.createSnakeCase();
+
+    @Test
+    public void adminAnalyticsChannelsActivity() {
+        FormBody form = RequestFormBuilder.toForm(AdminAnalyticsChannelsActivityRequest.builder()
+                .date("2026-09-30")
+                .teamId("T1234567890")
+                .privacy("all")
+                .channelIds(Arrays.asList("C0123ABCD", "C0456EFGH"))
+                .cursor("Y2hhbm5lbHNfYWN0aXZpdHk6QW9JSUtqWTA=")
+                .limit(100)
+                .build()).build();
+        assertThat(form.size(), is(6));
+        assertThat(form.name(0), is("date"));
+        assertThat(form.value(0), is("2026-09-30"));
+        assertThat(form.name(1), is("team_id"));
+        assertThat(form.value(1), is("T1234567890"));
+        assertThat(form.name(2), is("privacy"));
+        assertThat(form.value(2), is("all"));
+        assertThat(form.name(3), is("channel_ids"));
+        assertThat(form.value(3), is("C0123ABCD,C0456EFGH"));
+        assertThat(form.name(4), is("cursor"));
+        assertThat(form.value(4), is("Y2hhbm5lbHNfYWN0aXZpdHk6QW9JSUtqWTA="));
+        assertThat(form.name(5), is("limit"));
+        assertThat(form.value(5), is("100"));
+    }
 
     @Test
     public void adminConversationsCreateForObjects() {
