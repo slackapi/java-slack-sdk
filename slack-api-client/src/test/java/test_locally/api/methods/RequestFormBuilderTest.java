@@ -15,6 +15,7 @@ import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetReque
 import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsAddRequest;
 import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsListRequest;
 import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsRemoveRequest;
+import com.slack.api.methods.request.apps.managed.team_access.AppsManagedTeamAccessRevokeRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.assistant.search.AssistantSearchContextRequest;
@@ -263,6 +264,22 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(1));
         assertThat(form.name(0), is("app_id"));
         assertThat(form.value(0), is("A12345678"));
+    }
+
+    @Test
+    public void appsManagedTeamAccessRevoke() {
+        FormBody form = RequestFormBuilder.toForm(AppsManagedTeamAccessRevokeRequest.builder()
+                .appId("A12345678")
+                .teamIds(Arrays.asList("T00000001", "T00000002"))
+                .excludeFutureWorkspaces(true)
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A12345678"));
+        assertThat(form.name(1), is("team_ids"));
+        assertThat(form.value(1), is("T00000001,T00000002"));
+        assertThat(form.name(2), is("exclude_future_workspaces"));
+        assertThat(form.value(2), is("1"));
     }
 
     @Test
