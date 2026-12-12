@@ -59,6 +59,7 @@ import com.slack.api.methods.request.agents.sessions.AgentsSessionsRenameRequest
 import com.slack.api.methods.request.agents.sessions.AgentsSessionsSetStatusRequest;
 import com.slack.api.methods.request.api.ApiTestRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
+import com.slack.api.methods.request.apps.AppsDisconnectManagerRequest;
 import com.slack.api.methods.request.apps.AppsUninstallRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
@@ -269,6 +270,7 @@ import com.slack.api.methods.response.agents.sessions.AgentsSessionsRenameRespon
 import com.slack.api.methods.response.agents.sessions.AgentsSessionsSetStatusResponse;
 import com.slack.api.methods.response.api.ApiTestResponse;
 import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
+import com.slack.api.methods.response.apps.AppsDisconnectManagerResponse;
 import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalDeleteResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
@@ -1702,6 +1704,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public AppsConnectManagerResponse appsConnectManager(RequestConfigurator<AppsConnectManagerRequest.AppsConnectManagerRequestBuilder> req) throws IOException, SlackApiException {
         return appsConnectManager(req.configure(AppsConnectManagerRequest.builder()).build());
+    }
+
+    @Override
+    public AppsDisconnectManagerResponse appsDisconnectManager(AppsDisconnectManagerRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.APPS_DISCONNECT_MANAGER, getToken(req), AppsDisconnectManagerResponse.class);
+    }
+
+    @Override
+    public AppsDisconnectManagerResponse appsDisconnectManager(RequestConfigurator<AppsDisconnectManagerRequest.AppsDisconnectManagerRequestBuilder> req) throws IOException, SlackApiException {
+        return appsDisconnectManager(req.configure(AppsDisconnectManagerRequest.builder()).build());
     }
 
     @Override

@@ -256,6 +256,7 @@ public class MethodsRateLimits {
         setRateLimitTier(APPS_COLLABORATORS_REMOVE, Tier1);
         setRateLimitTier(APPS_CONNECT_MANAGER, Tier1);
         setRateLimitTier(APPS_CONNECTIONS_OPEN, Tier1);
+        setRateLimitTier(APPS_DISCONNECT_MANAGER, Tier1);
         setRateLimitTier(APPS_UNINSTALL, Tier1);
         setRateLimitTier(APPS_EVENT_AUTHORIZATIONS_LIST, Tier4);
         setRateLimitTier(APPS_ICON_SET, Tier2);
