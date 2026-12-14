@@ -2895,6 +2895,80 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseRichTextFile() {
+        // https://docs.slack.dev/reference/block-kit/block-elements/file-element
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"file\",\n" +
+                "              \"file_id\": \"F123ABC456\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.File file = (RichTextSectionElement.File) section.getElements().get(0);
+        assertThat(file.getType(), is("file"));
+        assertThat(file.getFileId(), is("F123ABC456"));
+        assertThat(file.getIsSkillInvocation(), is(nullValue()));
+        assertThat(file.getStyle(), is(nullValue()));
+        assertThat(file.getText(), is(nullValue()));
+        assertThat(file.getUrl(), is(nullValue()));
+    }
+
+    @Test
+    public void richTextFileBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.File.builder()
+                                                .fileId("F123ABC456")
+                                                .isSkillInvocation(true)
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .text("Quarterly report")
+                                                .url("https://example.slack.com/files/U123ABC456/F123ABC456/report.pdf")
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"type\":\"file\""));
+        assertThat(output, containsString("\"file_id\":\"F123ABC456\""));
+        assertThat(output, containsString("\"is_skill_invocation\":true"));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        assertThat(output, containsString("\"text\":\"Quarterly report\""));
+        assertThat(output, containsString("\"url\":\"https://example.slack.com/files/U123ABC456/F123ABC456/report.pdf\""));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.File file = (RichTextSectionElement.File) section.getElements().get(0);
+        assertThat(file.getFileId(), is("F123ABC456"));
+        assertThat(file.getIsSkillInvocation(), is(true));
+        assertThat(file.getStyle().isBold(), is(true));
+        assertThat(file.getStyle().isClientHighlight(), is(true));
+        assertThat(file.getStyle().isItalic(), is(false));
+        assertThat(file.getText(), is("Quarterly report"));
+        assertThat(file.getUrl(), is("https://example.slack.com/files/U123ABC456/F123ABC456/report.pdf"));
+    }
+
+    @Test
     public void parseRichTextMessageMention() {
         String json = "{\n" +
                 "  \"blocks\": [\n" +
