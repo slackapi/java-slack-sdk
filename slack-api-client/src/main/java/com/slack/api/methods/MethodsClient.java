@@ -128,6 +128,7 @@ import com.slack.api.methods.request.files.remote.*;
 import com.slack.api.methods.request.functions.FunctionsCompleteErrorRequest;
 import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
+import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.groups.*;
 import com.slack.api.methods.request.im.*;
 import com.slack.api.methods.request.migration.MigrationExchangeRequest;
@@ -337,6 +338,7 @@ import com.slack.api.methods.response.files.remote.*;
 import com.slack.api.methods.response.functions.FunctionsCompleteErrorResponse;
 import com.slack.api.methods.response.functions.FunctionsCompleteSuccessResponse;
 import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
+import com.slack.api.methods.response.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportResponse;
 import com.slack.api.methods.response.groups.*;
 import com.slack.api.methods.response.im.*;
 import com.slack.api.methods.response.migration.MigrationExchangeResponse;
@@ -2503,6 +2505,11 @@ public interface MethodsClient {
     FunctionsWorkflowsStepsListResponse functionsWorkflowsStepsList(FunctionsWorkflowsStepsListRequest req) throws IOException, SlackApiException;
 
     FunctionsWorkflowsStepsListResponse functionsWorkflowsStepsList(RequestConfigurator<FunctionsWorkflowsStepsListRequest.FunctionsWorkflowsStepsListRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    FunctionsWorkflowsStepsResponsesExportResponse functionsWorkflowsStepsResponsesExport(FunctionsWorkflowsStepsResponsesExportRequest req) throws IOException, SlackApiException;
+
+    FunctionsWorkflowsStepsResponsesExportResponse functionsWorkflowsStepsResponsesExport(RequestConfigurator<FunctionsWorkflowsStepsResponsesExportRequest.FunctionsWorkflowsStepsResponsesExportRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------

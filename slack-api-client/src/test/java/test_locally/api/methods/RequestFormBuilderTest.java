@@ -29,6 +29,7 @@ import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionReques
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
+import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.oauth.OAuthV2BeginShortTokenRotationRequest;
 import com.slack.api.methods.request.oauth.OAuthV2CompleteShortTokenRotationRequest;
 import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
@@ -409,6 +410,25 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(4));
         assertThat(form.name(0), is("function_id"));
         assertThat(form.value(0), is("Fn010N"));
+        assertThat(form.name(1), is("workflow_id"));
+        assertThat(form.value(1), is("WfABC123"));
+        assertThat(form.name(2), is("workflow"));
+        assertThat(form.value(2), is("#/workflows/my_workflow_callback_id"));
+        assertThat(form.name(3), is("workflow_app_id"));
+        assertThat(form.value(3), is("AABC123"));
+    }
+
+    @Test
+    public void functionsWorkflowsStepsResponsesExport() {
+        FormBody form = RequestFormBuilder.toForm(FunctionsWorkflowsStepsResponsesExportRequest.builder()
+                .stepId("0")
+                .workflowId("WfABC123")
+                .workflow("#/workflows/my_workflow_callback_id")
+                .workflowAppId("AABC123")
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("step_id"));
+        assertThat(form.value(0), is("0"));
         assertThat(form.name(1), is("workflow_id"));
         assertThat(form.value(1), is("WfABC123"));
         assertThat(form.name(2), is("workflow"));

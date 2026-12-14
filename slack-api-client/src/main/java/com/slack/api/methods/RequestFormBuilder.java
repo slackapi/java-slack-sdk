@@ -130,6 +130,7 @@ import com.slack.api.methods.request.files.remote.*;
 import com.slack.api.methods.request.functions.FunctionsCompleteErrorRequest;
 import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
+import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.groups.*;
 import com.slack.api.methods.request.im.*;
 import com.slack.api.methods.request.migration.MigrationExchangeRequest;
@@ -2879,6 +2880,15 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(FunctionsWorkflowsStepsListRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("function_id", req.getFunctionId(), form);
+        setIfNotNull("workflow_id", req.getWorkflowId(), form);
+        setIfNotNull("workflow", req.getWorkflow(), form);
+        setIfNotNull("workflow_app_id", req.getWorkflowAppId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(FunctionsWorkflowsStepsResponsesExportRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("step_id", req.getStepId(), form);
         setIfNotNull("workflow_id", req.getWorkflowId(), form);
         setIfNotNull("workflow", req.getWorkflow(), form);
         setIfNotNull("workflow_app_id", req.getWorkflowAppId(), form);

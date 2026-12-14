@@ -621,6 +621,7 @@ public class Methods {
     // ------------------------------
 
     public static final String FUNCTIONS_WORKFLOWS_STEPS_LIST = "functions.workflows.steps.list";
+    public static final String FUNCTIONS_WORKFLOWS_STEPS_RESPONSES_EXPORT = "functions.workflows.steps.responses.export";
 
     // ------------------------------
     // groups

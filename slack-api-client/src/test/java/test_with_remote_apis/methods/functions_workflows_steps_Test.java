@@ -4,6 +4,7 @@ import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.response.admin.workflows.AdminWorkflowsSearchResponse;
 import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
+import com.slack.api.methods.response.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportResponse;
 import com.slack.api.model.admin.AppWorkflow;
 import config.Constants;
 import config.SlackTestConfig;
@@ -75,6 +76,38 @@ public class functions_workflows_steps_Test {
                     .workflow(reference)).get();
             assertThat(byReference.getError(), is(nullValue()));
             assertThat(byReference.getStepsVersions().get(0).getStepId(), is(stepVersion.getStepId()));
+        }
+    }
+
+    @Test
+    public void responsesExport() throws Exception {
+        if (orgAdminUserToken != null) {
+            MethodsClient client = slack.methods(orgAdminUserToken);
+            AdminWorkflowsSearchResponse search = Slack.getInstance().methods(orgAdminUserToken).adminWorkflowsSearch(r -> r.limit(50));
+            assertThat(search.getError(), is(nullValue()));
+            AppWorkflow workflow = null;
+            FunctionsWorkflowsStepsListResponse steps = null;
+            for (AppWorkflow candidate : search.getWorkflows()) {
+                if (candidate.getSteps() == null || candidate.getSteps().isEmpty()) {
+                    continue;
+                }
+                FunctionsWorkflowsStepsListResponse response = client.functionsWorkflowsStepsList(r -> r
+                        .functionId(candidate.getSteps().get(0).getFunctionId())
+                        .workflowId(candidate.getId()));
+                if (response.isOk() && !response.getStepsVersions().isEmpty()) {
+                    workflow = candidate;
+                    steps = response;
+                    break;
+                }
+            }
+            assertThat(steps, is(notNullValue()));
+            String workflowId = workflow.getId();
+            String stepId = steps.getStepsVersions().get(0).getStepId();
+            FunctionsWorkflowsStepsResponsesExportResponse export = client.functionsWorkflowsStepsResponsesExport(r -> r
+                    .stepId(stepId)
+                    .workflowId(workflowId));
+            assertThat(export.getError(), is(nullValue()));
+            assertThat(export.isOk(), is(true));
         }
     }
 }
