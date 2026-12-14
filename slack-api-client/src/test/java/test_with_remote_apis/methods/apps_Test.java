@@ -85,7 +85,7 @@ public class apps_Test {
     }
 
     @Test
-    public void connectManager() throws Exception {
+    public void connectManager_reconnectsAnAppTheManagerCreated() throws Exception {
         if (managerAppToken != null) {
             MethodsClient client = slack.methods(managerAppToken);
             AppManifestParams manifest = AppManifestParams.builder()
@@ -97,7 +97,6 @@ public class apps_Test {
             assertThat(creation.getError(), is(nullValue()));
             String appId = creation.getAppId();
             try {
-                // An app the manager app creates is already managed, so it's disconnected before it's connected again
                 AppsConnectManagerResponse disconnection = client.postFormWithTokenAndParseResponse(form -> form
                         .add("app_id", appId), "apps.disconnectManager", managerAppToken, AppsConnectManagerResponse.class);
                 assertThat(disconnection.getError(), is(nullValue()));
