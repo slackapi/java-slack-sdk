@@ -5,6 +5,8 @@ import com.slack.api.Slack;
 import com.slack.api.SlackConfig;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
+import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
+import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
@@ -47,6 +49,123 @@ public class AdminApiTest {
         AdminAnalyticsGetFileResponse response = methods.adminAnalyticsGetFile(r -> r.date("2020-10-20").type("member"));
         assertThat(response.isOk(), is(true));
         assertThat(response.getFileStream(), is(nullValue()));
+    }
+
+    @Test
+    public void adminAnalyticsChannels() throws Exception {
+        MethodsClient methods = slack.methods(ValidToken);
+
+        assertThat(methods.adminAnalyticsChannelsActivity(r -> r
+                .date("2026-09-30")
+                .teamId("T1234567890")
+                .privacy("all")
+                .channelIds(Arrays.asList("C0123ABCD", "C0456EFGH"))
+                .cursor("Y2hhbm5lbHNfYWN0aXZpdHk6QW9JSUtqWTA=")
+                .limit(100)).isOk(), is(true));
+        assertThat(methods.adminAnalyticsChannelsMetadata(r -> r
+                .teamId("T1234567890")
+                .privacy("all")
+                .query("launch")
+                .cursor("Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA=")
+                .limit(100)).isOk(), is(true));
+    }
+
+    @Test
+    public void adminAnalyticsChannelsActivityResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"date\": \"2026-09-30\",\n" +
+                "  \"available_date_range\": {\n" +
+                "    \"start_date\": \"2025-11-01\",\n" +
+                "    \"end_date\": \"2026-09-30\"\n" +
+                "  },\n" +
+                "  \"channels\": [\n" +
+                "    {\n" +
+                "      \"channel_id\": \"C0123ABCD\",\n" +
+                "      \"team_id\": \"T0123ABCD\",\n" +
+                "      \"message_count\": 42,\n" +
+                "      \"member_message_count\": 40,\n" +
+                "      \"members_who_posted_count\": 15,\n" +
+                "      \"reaction_count\": 30,\n" +
+                "      \"members_who_reacted_count\": 12,\n" +
+                "      \"members_who_viewed_count\": 80,\n" +
+                "      \"huddle_count\": 2\n" +
+                "    }\n" +
+                "  ],\n" +
+                "  \"total_count\": 860,\n" +
+                "  \"response_metadata\": {\n" +
+                "    \"next_cursor\": \"Y2hhbm5lbHNfYWN0aXZpdHk6QW9JSUtqWTA=\"\n" +
+                "  }\n" +
+                "}\n";
+        AdminAnalyticsChannelsActivityResponse response = gson.fromJson(json, AdminAnalyticsChannelsActivityResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getDate(), is("2026-09-30"));
+        assertThat(response.getAvailableDateRange().getStartDate(), is("2025-11-01"));
+        assertThat(response.getAvailableDateRange().getEndDate(), is("2026-09-30"));
+        assertThat(response.getChannels().get(0).getChannelId(), is("C0123ABCD"));
+        assertThat(response.getChannels().get(0).getTeamId(), is("T0123ABCD"));
+        assertThat(response.getChannels().get(0).getMessageCount(), is(42));
+        assertThat(response.getChannels().get(0).getMemberMessageCount(), is(40));
+        assertThat(response.getChannels().get(0).getMembersWhoPostedCount(), is(15));
+        assertThat(response.getChannels().get(0).getReactionCount(), is(30));
+        assertThat(response.getChannels().get(0).getMembersWhoReactedCount(), is(12));
+        assertThat(response.getChannels().get(0).getMembersWhoViewedCount(), is(80));
+        assertThat(response.getChannels().get(0).getHuddleCount(), is(2));
+        assertThat(response.getTotalCount(), is(860));
+        assertThat(response.getResponseMetadata().getNextCursor(), is("Y2hhbm5lbHNfYWN0aXZpdHk6QW9JSUtqWTA="));
+    }
+
+    @Test
+    public void adminAnalyticsChannelsMetadataResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"date\": \"2026-09-30\",\n" +
+                "  \"channels\": [\n" +
+                "    {\n" +
+                "      \"channel_id\": \"C0123ABCD\",\n" +
+                "      \"team_id\": \"T0123ABCD\",\n" +
+                "      \"name\": \"launch-planning\",\n" +
+                "      \"topic\": \"Launch on Oct 15\",\n" +
+                "      \"purpose\": \"Coordinating the fall launch\",\n" +
+                "      \"date_created\": 1693526400,\n" +
+                "      \"is_private\": false,\n" +
+                "      \"is_ext_shared\": false,\n" +
+                "      \"is_org_shared\": false,\n" +
+                "      \"total_member_count\": 120,\n" +
+                "      \"full_member_count\": 110,\n" +
+                "      \"guest_member_count\": 10,\n" +
+                "      \"date_last_message_posted\": 1790798400\n" +
+                "    }\n" +
+                "  ],\n" +
+                "  \"total_count\": 3,\n" +
+                "  \"response_metadata\": {\n" +
+                "    \"next_cursor\": \"Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA=\"\n" +
+                "  }\n" +
+                "}\n";
+        AdminAnalyticsChannelsMetadataResponse response = gson.fromJson(json, AdminAnalyticsChannelsMetadataResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getDate(), is("2026-09-30"));
+        assertThat(response.getChannels().get(0).getChannelId(), is("C0123ABCD"));
+        assertThat(response.getChannels().get(0).getTeamId(), is("T0123ABCD"));
+        assertThat(response.getChannels().get(0).getName(), is("launch-planning"));
+        assertThat(response.getChannels().get(0).getTopic(), is("Launch on Oct 15"));
+        assertThat(response.getChannels().get(0).getPurpose(), is("Coordinating the fall launch"));
+        assertThat(response.getChannels().get(0).getDateCreated(), is(1693526400L));
+        assertThat(response.getChannels().get(0).getIsPrivate(), is(false));
+        assertThat(response.getChannels().get(0).getIsExtShared(), is(false));
+        assertThat(response.getChannels().get(0).getIsOrgShared(), is(false));
+        assertThat(response.getChannels().get(0).getTotalMemberCount(), is(120));
+        assertThat(response.getChannels().get(0).getFullMemberCount(), is(110));
+        assertThat(response.getChannels().get(0).getGuestMemberCount(), is(10));
+        assertThat(response.getChannels().get(0).getDateLastMessagePosted(), is(1790798400L));
+        assertThat(response.getTotalCount(), is(3));
+        assertThat(response.getResponseMetadata().getNextCursor(), is("Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA="));
     }
 
     @Test
