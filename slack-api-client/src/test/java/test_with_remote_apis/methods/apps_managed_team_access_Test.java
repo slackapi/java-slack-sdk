@@ -1,10 +1,9 @@
 package test_with_remote_apis.methods;
 
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.response.admin.apps.AdminAppsApproveResponse;
+import com.slack.api.methods.response.apps.AppsManagedInstallResponse;
 import com.slack.api.methods.response.apps.managed.team_access.AppsManagedTeamAccessRevokeResponse;
 import com.slack.api.methods.response.apps.manifest.AppsManifestCreateResponse;
 import com.slack.api.methods.response.apps.manifest.AppsManifestDeleteResponse;
@@ -13,8 +12,6 @@ import com.slack.api.model.manifest.AppManifestParams;
 import config.Constants;
 import config.SlackTestConfig;
 import lombok.extern.slf4j.Slf4j;
-import okhttp3.FormBody;
-import okhttp3.Response;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -98,13 +95,10 @@ public class apps_managed_team_access_Test {
                 .appId(appId)
                 .enterpriseId(enterpriseId));
         assertThat(approval.getError(), is(nullValue()));
-        FormBody.Builder installForm = new FormBody.Builder()
-                .add("app_id", appId)
-                .add("team_id", teamId);
-        try (Response installation = client.runPostFormWithToken(installForm, "apps.managedInstall", managerAppToken)) {
-            JsonObject body = JsonParser.parseString(installation.body().string()).getAsJsonObject();
-            assertThat(body.get("ok").getAsBoolean(), is(true));
-            return body.getAsJsonObject("api_access_tokens").get("bot_access_token").getAsString();
-        }
+        AppsManagedInstallResponse installation = client.appsManagedInstall(r -> r
+                .appId(appId)
+                .teamId(teamId));
+        assertThat(installation.getError(), is(nullValue()));
+        return installation.getApiAccessTokens().getBotAccessToken();
     }
 }
