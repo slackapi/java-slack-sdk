@@ -278,6 +278,8 @@ public class Methods {
     // ------------------------------
 
     public static final String APPS_CONNECT_MANAGER = "apps.connectManager";
+    public static final String APPS_DISCONNECT_MANAGER = "apps.disconnectManager";
+    public static final String APPS_MANAGED_INSTALL = "apps.managedInstall";
     public static final String APPS_UNINSTALL = "apps.uninstall";
 
     // ------------------------------
@@ -320,6 +322,12 @@ public class Methods {
     // ------------------------------
 
     public static final String APPS_MANAGED_PERMISSIONS_SET = "apps.managed.permissions.set";
+
+    // ------------------------------
+    // apps.managed.teamAccess
+    // ------------------------------
+
+    public static final String APPS_MANAGED_TEAM_ACCESS_REVOKE = "apps.managed.teamAccess.revoke";
 
     // ------------------------------
     // apps.manifest

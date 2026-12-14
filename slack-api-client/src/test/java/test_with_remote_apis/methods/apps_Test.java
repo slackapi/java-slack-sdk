@@ -3,7 +3,10 @@ package test_with_remote_apis.methods;
 import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.SlackApiException;
+import com.slack.api.methods.response.admin.apps.AdminAppsApproveResponse;
 import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
+import com.slack.api.methods.response.apps.AppsDisconnectManagerResponse;
+import com.slack.api.methods.response.apps.AppsManagedInstallResponse;
 import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.connections.AppsConnectionsOpenResponse;
 import com.slack.api.methods.response.apps.event.authorizations.AppsEventAuthorizationsListResponse;
@@ -19,10 +22,12 @@ import org.junit.Ignore;
 import org.junit.Test;
 
 import java.io.IOException;
+import java.util.Collections;
 import java.util.concurrent.ExecutionException;
 
 import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.isEmptyOrNullString;
 
 @Slf4j
 public class apps_Test {
@@ -35,6 +40,7 @@ public class apps_Test {
     String botToken = System.getenv(Constants.SLACK_SDK_TEST_BOT_TOKEN);
     String userToken = System.getenv(Constants.SLACK_SDK_TEST_USER_TOKEN);
     String managerAppToken = System.getenv(Constants.SLACK_SDK_TEST_GRID_ORG_ADMIN_USER_TOKEN);
+    String gridTeamId = System.getenv(Constants.SLACK_SDK_TEST_GRID_TEAM_ID);
 
     @BeforeClass
     public static void setUp() throws Exception {
@@ -97,8 +103,7 @@ public class apps_Test {
             assertThat(creation.getError(), is(nullValue()));
             String appId = creation.getAppId();
             try {
-                AppsConnectManagerResponse disconnection = client.postFormWithTokenAndParseResponse(form -> form
-                        .add("app_id", appId), "apps.disconnectManager", managerAppToken, AppsConnectManagerResponse.class);
+                AppsDisconnectManagerResponse disconnection = client.appsDisconnectManager(r -> r.appId(appId));
                 assertThat(disconnection.getError(), is(nullValue()));
                 AppsConnectManagerResponse connection = client.appsConnectManager(r -> r.appId(appId));
                 assertThat(connection.getError(), is(nullValue()));
@@ -107,6 +112,81 @@ public class apps_Test {
                 assertThat(deletion.getError(), is(nullValue()));
             }
         }
+    }
+
+    @Test
+    public void disconnectManager() throws Exception {
+        if (managerAppToken != null) {
+            MethodsClient client = slack.methods(managerAppToken);
+            AppManifestParams manifest = AppManifestParams.builder()
+                    .displayInformation(AppManifestParams.DisplayInformation.builder()
+                            .name("disconnect-manager-test-app")
+                            .build())
+                    .build();
+            AppsManifestCreateResponse creation = client.appsManifestCreate(r -> r.manifest(manifest));
+            assertThat(creation.getError(), is(nullValue()));
+            String appId = creation.getAppId();
+            try {
+                AppsDisconnectManagerResponse disconnection = client.appsDisconnectManager(r -> r.appId(appId));
+                assertThat(disconnection.getError(), is(nullValue()));
+            } finally {
+                reconnectSoTheManagerCanDelete(client, appId);
+                AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));
+                assertThat(deletion.getError(), is(nullValue()));
+            }
+        }
+    }
+
+    @Test
+    public void managedInstall() throws Exception {
+        if (managerAppToken != null && gridTeamId != null) {
+            MethodsClient client = slack.methods(managerAppToken);
+            AppManifestParams manifest = AppManifestParams.builder()
+                    .displayInformation(AppManifestParams.DisplayInformation.builder()
+                            .name("managed-install-test-app")
+                            .build())
+                    .features(AppManifestParams.Features.builder()
+                            .botUser(AppManifestParams.BotUser.builder()
+                                    .displayName("managed-install-test-app")
+                                    .build())
+                            .build())
+                    .oauthConfig(AppManifestParams.OAuthConfig.builder()
+                            .scopes(AppManifestParams.Scopes.builder()
+                                    .bot(Collections.singletonList("chat:write"))
+                                    .build())
+                            .build())
+                    .settings(AppManifestParams.Settings.builder()
+                            .orgDeployEnabled(true)
+                            .build())
+                    .build();
+            AppsManifestCreateResponse creation = client.appsManifestCreate(r -> r.manifest(manifest));
+            assertThat(creation.getError(), is(nullValue()));
+            String appId = creation.getAppId();
+            try {
+                approveSoTheOrgAllowsInstall(client, appId);
+                AppsManagedInstallResponse installation = client.appsManagedInstall(r -> r
+                        .appId(appId)
+                        .teamId(gridTeamId));
+                assertThat(installation.getError(), is(nullValue()));
+                assertThat(installation.getAppId(), is(appId));
+                assertThat(installation.getApiAccessTokens().getBotAccessToken(), not(isEmptyOrNullString()));
+            } finally {
+                AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));
+                assertThat(deletion.getError(), is(nullValue()));
+            }
+        }
+    }
+
+    private static void approveSoTheOrgAllowsInstall(MethodsClient client, String appId) throws Exception {
+        String enterpriseId = client.authTest(r -> r).getEnterpriseId();
+        AdminAppsApproveResponse approval = client.adminAppsApprove(r -> r
+                .appId(appId)
+                .enterpriseId(enterpriseId));
+        assertThat(approval.getError(), is(nullValue()));
+    }
+
+    private static void reconnectSoTheManagerCanDelete(MethodsClient client, String appId) throws Exception {
+        client.appsConnectManager(r -> r.appId(appId));
     }
 
 }
