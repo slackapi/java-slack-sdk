@@ -3193,6 +3193,80 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseRichTextSalesforceDataField() {
+        // https://docs.slack.dev/reference/block-kit/block-elements/salesforce-data-field-element
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"salesforce_data_field\",\n" +
+                "              \"salesforce_record_id\": \"001ABC456DEF789\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.SalesforceDataField field = (RichTextSectionElement.SalesforceDataField) section.getElements().get(0);
+        assertThat(field.getType(), is("salesforce_data_field"));
+        assertThat(field.getSalesforceFieldApiName(), is(nullValue()));
+        assertThat(field.getSalesforceFieldLabel(), is(nullValue()));
+        assertThat(field.getSalesforceIncludeFieldLabel(), is(nullValue()));
+        assertThat(field.getSalesforceRecordId(), is("001ABC456DEF789"));
+        assertThat(field.getStyle(), is(nullValue()));
+    }
+
+    @Test
+    public void richTextSalesforceDataFieldBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.SalesforceDataField.builder()
+                                                .salesforceFieldApiName("AnnualRevenue")
+                                                .salesforceFieldLabel("Annual Revenue")
+                                                .salesforceIncludeFieldLabel(true)
+                                                .salesforceRecordId("001ABC456DEF789")
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"type\":\"salesforce_data_field\""));
+        assertThat(output, containsString("\"salesforce_field_api_name\":\"AnnualRevenue\""));
+        assertThat(output, containsString("\"salesforce_field_label\":\"Annual Revenue\""));
+        assertThat(output, containsString("\"salesforce_include_field_label\":true"));
+        assertThat(output, containsString("\"salesforce_record_id\":\"001ABC456DEF789\""));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.SalesforceDataField field = (RichTextSectionElement.SalesforceDataField) section.getElements().get(0);
+        assertThat(field.getSalesforceFieldApiName(), is("AnnualRevenue"));
+        assertThat(field.getSalesforceFieldLabel(), is("Annual Revenue"));
+        assertThat(field.getSalesforceIncludeFieldLabel(), is(true));
+        assertThat(field.getSalesforceRecordId(), is("001ABC456DEF789"));
+        assertThat(field.getStyle().isBold(), is(true));
+        assertThat(field.getStyle().isClientHighlight(), is(true));
+        assertThat(field.getStyle().isItalic(), is(false));
+    }
+
+    @Test
     public void parseRichTextWorkObjectMention() {
         String json = "{\n" +
                 "  \"blocks\": [\n" +
