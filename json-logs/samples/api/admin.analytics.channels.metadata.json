@@ -1,0 +1,29 @@
+{
+  "ok": false,
+  "date": "",
+  "channels": [
+    {
+      "channel_id": "C00000000",
+      "team_id": "T00000000",
+      "name": "",
+      "topic": "",
+      "purpose": "",
+      "date_created": 12345,
+      "is_private": false,
+      "is_ext_shared": false,
+      "is_org_shared": false,
+      "total_member_count": 12345,
+      "full_member_count": 12345,
+      "guest_member_count": 12345,
+      "date_last_message_posted": 12345
+    }
+  ],
+  "total_count": 12345,
+  "response_metadata": {
+    "next_cursor": ""
+  },
+  "warning": "",
+  "error": "",
+  "needed": "",
+  "provided": ""
+}
