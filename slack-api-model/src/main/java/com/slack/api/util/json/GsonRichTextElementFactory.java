@@ -95,6 +95,8 @@ public class GsonRichTextElementFactory implements
                 return RichTextSectionElement.MessageMention.class;
             case RichTextSectionElement.SalesforceDataField.TYPE:
                 return RichTextSectionElement.SalesforceDataField.class;
+            case RichTextSectionElement.Tag.TYPE:
+                return RichTextSectionElement.Tag.class;
             case RichTextSectionElement.WorkObjectMention.TYPE:
                 return RichTextSectionElement.WorkObjectMention.class;
             case RichTextSectionElement.WorkflowMention.TYPE:

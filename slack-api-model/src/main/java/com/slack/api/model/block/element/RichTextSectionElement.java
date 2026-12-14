@@ -572,6 +572,32 @@ public class RichTextSectionElement extends BlockElement implements RichTextElem
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    public static class Tag implements RichTextElement {
+        public static final String TYPE = "tag";
+        private final String type = TYPE;
+
+        /**
+         * The color of the tag. The options for this value are: "gray", "brown", "purple", "indigo", "blue",
+         * "green", "yellow", "orange", "red".
+         */
+        private String color;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code underline}, and {@code unlink}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * The text displayed in the tag.
+         */
+        private String text;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class WorkObjectMention implements RichTextElement {
         public static final String TYPE = "work_object_mention";
         private final String type = TYPE;
