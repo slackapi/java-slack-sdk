@@ -625,6 +625,20 @@ public class JsonDataRecorder {
                     functionInputs.add("0000000000_", credentialInput);
                 }
             }
+            if (name != null && name.equals("inputs") && path.equals("/api/functions.workflows.steps.list")) {
+                JsonObject inputs = element.getAsJsonObject();
+                List<String> oldKeys = new ArrayList<>(inputs.keySet());
+                for (String key : oldKeys) {
+                    inputs.remove(key);
+                }
+                JsonObject input = new JsonObject();
+                input.add("value", new JsonPrimitive(""));
+                input.add("hidden", new JsonPrimitive(false));
+                input.add("locked", new JsonPrimitive(false));
+                inputs.add("0000000000", input);
+                inputs.add("0000000000_", input);
+                return;
+            }
             if (name != null && name.equals("bookmark")) {
                 if (path.startsWith("/audit/v1/schemas") || path.startsWith("/audit/v1/actions")) {
                     return;

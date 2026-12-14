@@ -81,7 +81,9 @@ public class FunctionsTest {
                 "      \"workflow_version_created\": \"1677282339978193\",\n" +
                 "      \"inputs\": {\n" +
                 "        \"title\": {\n" +
-                "          \"value\": \"Send a greeting\"\n" +
+                "          \"value\": \"Send a greeting\",\n" +
+                "          \"hidden\": false,\n" +
+                "          \"locked\": false\n" +
                 "        }\n" +
                 "      }\n" +
                 "    }\n" +

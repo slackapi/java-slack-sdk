@@ -6,7 +6,19 @@
       "workflow_id": "",
       "step_id": "",
       "is_deleted": false,
-      "workflow_version_created": ""
+      "workflow_version_created": "",
+      "inputs": {
+        "0000000000": {
+          "value": "",
+          "hidden": false,
+          "locked": false
+        },
+        "0000000000_": {
+          "value": "",
+          "hidden": false,
+          "locked": false
+        }
+      }
     }
   ],
   "warning": "",

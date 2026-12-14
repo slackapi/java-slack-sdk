@@ -2,7 +2,9 @@ package test_with_remote_apis.methods;
 
 import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
+import com.slack.api.methods.response.admin.workflows.AdminWorkflowsSearchResponse;
 import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
+import com.slack.api.model.admin.AppWorkflow;
 import config.Constants;
 import config.SlackTestConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -11,6 +13,8 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.notNullValue;
+import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 @Slf4j
@@ -29,23 +33,48 @@ public class functions_workflows_steps_Test {
         SlackTestConfig.awaitCompletion(testConfig);
     }
 
-    static String userToken = System.getenv(Constants.SLACK_SDK_TEST_USER_TOKEN);
+    static String orgAdminUserToken = System.getenv(Constants.SLACK_SDK_TEST_GRID_ORG_ADMIN_USER_TOKEN);
 
     @Test
     public void list() throws Exception {
-        if (userToken != null) {
-            MethodsClient client = slack.methods(userToken);
-            FunctionsWorkflowsStepsListResponse byWorkflowId = client.functionsWorkflowsStepsList(r -> r
-                    .functionId("Fn010N")
-                    .workflowId("WfABC123"));
-            assertThat(byWorkflowId.isOk(), is(false));
-            assertThat(byWorkflowId.getError(), is("unknown_workflow_id"));
-            FunctionsWorkflowsStepsListResponse byReference = slack.methodsAsync(userToken).functionsWorkflowsStepsList(r -> r
-                    .functionId("Fn010N")
-                    .workflowAppId("AABC123")
-                    .workflow("#/workflows/my_workflow_callback_id")).get();
-            assertThat(byReference.isOk(), is(false));
-            assertThat(byReference.getError(), is("unknown_workflow_id"));
+        if (orgAdminUserToken != null) {
+            MethodsClient client = slack.methods(orgAdminUserToken);
+            AdminWorkflowsSearchResponse search = Slack.getInstance().methods(orgAdminUserToken).adminWorkflowsSearch(r -> r.limit(50));
+            assertThat(search.getError(), is(nullValue()));
+            AppWorkflow workflow = null;
+            String functionId = null;
+            FunctionsWorkflowsStepsListResponse byWorkflowId = null;
+            for (AppWorkflow candidate : search.getWorkflows()) {
+                if (candidate.getSteps() == null || candidate.getSteps().isEmpty()) {
+                    continue;
+                }
+                String candidateFunctionId = candidate.getSteps().get(0).getFunctionId();
+                FunctionsWorkflowsStepsListResponse response = client.functionsWorkflowsStepsList(r -> r
+                        .functionId(candidateFunctionId)
+                        .workflowId(candidate.getId()));
+                if (response.isOk()) {
+                    workflow = candidate;
+                    functionId = candidateFunctionId;
+                    byWorkflowId = response;
+                    break;
+                }
+            }
+            assertThat(byWorkflowId, is(notNullValue()));
+            assertThat(byWorkflowId.getStepsVersions().isEmpty(), is(false));
+            FunctionsWorkflowsStepsListResponse.StepVersion stepVersion = byWorkflowId.getStepsVersions().get(0);
+            assertThat(stepVersion.getWorkflowId(), is(workflow.getId()));
+            assertThat(stepVersion.getStepId(), is(notNullValue()));
+            assertThat(stepVersion.getIsDeleted(), is(notNullValue()));
+            assertThat(stepVersion.getWorkflowVersionCreated(), is(notNullValue()));
+            String appId = workflow.getAppId();
+            String reference = "#/workflows/" + workflow.getCallbackId();
+            String referencedFunctionId = functionId;
+            FunctionsWorkflowsStepsListResponse byReference = slack.methodsAsync(orgAdminUserToken).functionsWorkflowsStepsList(r -> r
+                    .functionId(referencedFunctionId)
+                    .workflowAppId(appId)
+                    .workflow(reference)).get();
+            assertThat(byReference.getError(), is(nullValue()));
+            assertThat(byReference.getStepsVersions().get(0).getStepId(), is(stepVersion.getStepId()));
         }
     }
 }
