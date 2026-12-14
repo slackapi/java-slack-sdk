@@ -2522,6 +2522,159 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseRichTextCitation() {
+        // https://docs.slack.dev/reference/block-kit/block-elements/citation-element
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"citation\",\n" +
+                "              \"url\": \"https://example.com/source\",\n" +
+                "              \"text\": \"Source title\",\n" +
+                "              \"index\": 1,\n" +
+                "              \"details\": {\n" +
+                "                \"citation_type\": \"file\",\n" +
+                "                \"descriptor\": \"Team canvas\",\n" +
+                "                \"file_id\": \"F0ABCDEFG12\"\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.Citation citation = (RichTextSectionElement.Citation) section.getElements().get(0);
+        assertThat(citation.getType(), is("citation"));
+        assertThat(citation.getDetails().getCitationType(), is("file"));
+        assertThat(citation.getDetails().getDescriptor(), is("Team canvas"));
+        assertThat(citation.getDetails().getFileId(), is("F0ABCDEFG12"));
+        assertThat(citation.getFromLlm(), is(nullValue()));
+        assertThat(citation.getIndex(), is(1));
+        assertThat(citation.getIsSlackUrl(), is(nullValue()));
+        assertThat(citation.getText(), is("Source title"));
+        assertThat(citation.getUrl(), is("https://example.com/source"));
+    }
+
+    @Test
+    public void parseRichTextCitationDetails() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"citation\",\n" +
+                "              \"url\": \"https://example.com/app\",\n" +
+                "              \"text\": \"Example app\",\n" +
+                "              \"details\": {\n" +
+                "                \"citation_type\": \"external\",\n" +
+                "                \"app_name\": \"Example app\",\n" +
+                "                \"app_icon_url\": \"https://example.com/icon.png\"\n" +
+                "              }\n" +
+                "            },\n" +
+                "            {\n" +
+                "              \"type\": \"citation\",\n" +
+                "              \"url\": \"https://example.com/article\",\n" +
+                "              \"text\": \"Example article\",\n" +
+                "              \"details\": {\n" +
+                "                \"citation_type\": \"web\",\n" +
+                "                \"display_name\": \"example.com\",\n" +
+                "                \"title\": \"Example article\",\n" +
+                "                \"snippet\": \"An example snippet.\"\n" +
+                "              }\n" +
+                "            },\n" +
+                "            {\n" +
+                "              \"type\": \"citation\",\n" +
+                "              \"url\": \"https://example.com/memory\",\n" +
+                "              \"text\": \"Example memory\",\n" +
+                "              \"details\": {\n" +
+                "                \"citation_type\": \"memory\",\n" +
+                "                \"memory_id\": \"M0123456789\"\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        assertThat(section.getElements().size(), is(3));
+        RichTextSectionElement.Citation.Details external = ((RichTextSectionElement.Citation) section.getElements().get(0)).getDetails();
+        assertThat(external.getCitationType(), is("external"));
+        assertThat(external.getAppName(), is("Example app"));
+        assertThat(external.getAppIconUrl(), is("https://example.com/icon.png"));
+        RichTextSectionElement.Citation.Details web = ((RichTextSectionElement.Citation) section.getElements().get(1)).getDetails();
+        assertThat(web.getCitationType(), is("web"));
+        assertThat(web.getDisplayName(), is("example.com"));
+        assertThat(web.getTitle(), is("Example article"));
+        assertThat(web.getSnippet(), is("An example snippet."));
+        RichTextSectionElement.Citation.Details memory = ((RichTextSectionElement.Citation) section.getElements().get(2)).getDetails();
+        assertThat(memory.getCitationType(), is("memory"));
+        assertThat(memory.getMemoryId(), is("M0123456789"));
+    }
+
+    @Test
+    public void richTextCitationBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.Citation.builder()
+                                                .details(RichTextSectionElement.Citation.Details.builder()
+                                                        .channel("C0123456789")
+                                                        .citationType("message")
+                                                        .messageTs("1234567890.123456")
+                                                        .build())
+                                                .fromLlm(true)
+                                                .index(2)
+                                                .isSlackUrl(true)
+                                                .text("Planning thread")
+                                                .url("https://example.slack.com/archives/C0123456789/p1234567890123456")
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"type\":\"citation\""));
+        assertThat(output, containsString("\"channel\":\"C0123456789\""));
+        assertThat(output, containsString("\"citation_type\":\"message\""));
+        assertThat(output, containsString("\"message_ts\":\"1234567890.123456\""));
+        assertThat(output, containsString("\"from_llm\":true"));
+        assertThat(output, containsString("\"index\":2"));
+        assertThat(output, containsString("\"is_slack_url\":true"));
+        assertThat(output, containsString("\"text\":\"Planning thread\""));
+        assertThat(output, containsString("\"url\":\"https://example.slack.com/archives/C0123456789/p1234567890123456\""));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.Citation citation = (RichTextSectionElement.Citation) section.getElements().get(0);
+        assertThat(citation.getDetails().getChannel(), is("C0123456789"));
+        assertThat(citation.getDetails().getCitationType(), is("message"));
+        assertThat(citation.getDetails().getMessageTs(), is("1234567890.123456"));
+        assertThat(citation.getFromLlm(), is(true));
+        assertThat(citation.getIndex(), is(2));
+        assertThat(citation.getIsSlackUrl(), is(true));
+        assertThat(citation.getText(), is("Planning thread"));
+        assertThat(citation.getUrl(), is("https://example.slack.com/archives/C0123456789/p1234567890123456"));
+    }
+
+    @Test
     public void parseRichTextCanvas() {
         String json = "{\n" +
                 "  \"blocks\": [\n" +
@@ -2739,6 +2892,158 @@ public class BlockKitTest {
         assertThat(mention.getStyle().isItalic(), is(false));
         assertThat(mention.getThreadId(), is("temp:C:ABC123"));
         assertThat(mention.getUserId(), is("U123ABC456"));
+    }
+
+    @Test
+    public void parseRichTextFile() {
+        // https://docs.slack.dev/reference/block-kit/block-elements/file-element
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"file\",\n" +
+                "              \"file_id\": \"F123ABC456\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.File file = (RichTextSectionElement.File) section.getElements().get(0);
+        assertThat(file.getType(), is("file"));
+        assertThat(file.getFileId(), is("F123ABC456"));
+        assertThat(file.getIsSkillInvocation(), is(nullValue()));
+        assertThat(file.getStyle(), is(nullValue()));
+        assertThat(file.getText(), is(nullValue()));
+        assertThat(file.getUrl(), is(nullValue()));
+    }
+
+    @Test
+    public void richTextFileBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.File.builder()
+                                                .fileId("F123ABC456")
+                                                .isSkillInvocation(true)
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .text("Quarterly report")
+                                                .url("https://example.slack.com/files/U123ABC456/F123ABC456/report.pdf")
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"type\":\"file\""));
+        assertThat(output, containsString("\"file_id\":\"F123ABC456\""));
+        assertThat(output, containsString("\"is_skill_invocation\":true"));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        assertThat(output, containsString("\"text\":\"Quarterly report\""));
+        assertThat(output, containsString("\"url\":\"https://example.slack.com/files/U123ABC456/F123ABC456/report.pdf\""));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.File file = (RichTextSectionElement.File) section.getElements().get(0);
+        assertThat(file.getFileId(), is("F123ABC456"));
+        assertThat(file.getIsSkillInvocation(), is(true));
+        assertThat(file.getStyle().isBold(), is(true));
+        assertThat(file.getStyle().isClientHighlight(), is(true));
+        assertThat(file.getStyle().isItalic(), is(false));
+        assertThat(file.getText(), is("Quarterly report"));
+        assertThat(file.getUrl(), is("https://example.slack.com/files/U123ABC456/F123ABC456/report.pdf"));
+    }
+
+    @Test
+    public void parseRichTextListRecord() {
+        // https://docs.slack.dev/reference/block-kit/block-elements/list-record-element
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"list_record\",\n" +
+                "              \"file_id\": \"F123ABC456\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.ListRecord listRecord = (RichTextSectionElement.ListRecord) section.getElements().get(0);
+        assertThat(listRecord.getType(), is("list_record"));
+        assertThat(listRecord.getFileId(), is("F123ABC456"));
+        assertThat(listRecord.getRecordId(), is(nullValue()));
+        assertThat(listRecord.getStyle(), is(nullValue()));
+        assertThat(listRecord.getText(), is(nullValue()));
+        assertThat(listRecord.getUrl(), is(nullValue()));
+        assertThat(listRecord.getViewId(), is(nullValue()));
+    }
+
+    @Test
+    public void richTextListRecordBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.ListRecord.builder()
+                                                .fileId("F123ABC456")
+                                                .recordId("Rec123ABC456")
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .text("Launch checklist")
+                                                .url("https://example.slack.com/lists/T123ABC456/F123ABC456")
+                                                .viewId("View123ABC456")
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"type\":\"list_record\""));
+        assertThat(output, containsString("\"file_id\":\"F123ABC456\""));
+        assertThat(output, containsString("\"record_id\":\"Rec123ABC456\""));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        assertThat(output, containsString("\"text\":\"Launch checklist\""));
+        assertThat(output, containsString("\"url\":\"https://example.slack.com/lists/T123ABC456/F123ABC456\""));
+        assertThat(output, containsString("\"view_id\":\"View123ABC456\""));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.ListRecord listRecord = (RichTextSectionElement.ListRecord) section.getElements().get(0);
+        assertThat(listRecord.getFileId(), is("F123ABC456"));
+        assertThat(listRecord.getRecordId(), is("Rec123ABC456"));
+        assertThat(listRecord.getStyle().isBold(), is(true));
+        assertThat(listRecord.getStyle().isClientHighlight(), is(true));
+        assertThat(listRecord.getStyle().isItalic(), is(false));
+        assertThat(listRecord.getText(), is("Launch checklist"));
+        assertThat(listRecord.getUrl(), is("https://example.slack.com/lists/T123ABC456/F123ABC456"));
+        assertThat(listRecord.getViewId(), is("View123ABC456"));
     }
 
     @Test
