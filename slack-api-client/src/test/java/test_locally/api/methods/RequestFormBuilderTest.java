@@ -342,6 +342,22 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void appsManagedInstall_org() {
+        FormBody form = RequestFormBuilder.toForm(AppsManagedInstallRequest.builder()
+                .appId("A12345678")
+                .teamId("E00000001")
+                .excludeFutureWorkspaces(true)
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A12345678"));
+        assertThat(form.name(1), is("team_id"));
+        assertThat(form.value(1), is("E00000001"));
+        assertThat(form.name(2), is("exclude_future_workspaces"));
+        assertThat(form.value(2), is("1"));
+    }
+
+    @Test
     public void appsManagedTeamAccessRevoke() {
         FormBody form = RequestFormBuilder.toForm(AppsManagedTeamAccessRevokeRequest.builder()
                 .appId("A12345678")

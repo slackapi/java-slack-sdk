@@ -314,6 +314,31 @@ public class AppsTest {
     }
 
     @Test
+    public void appsManagedInstallResponse_approvalRequestPending() {
+        Gson gson = GsonFactory.createSnakeCase(SlackTestConfig.getInstance().getConfig());
+        String json = "{\n" +
+                "  \"ok\": false,\n" +
+                "  \"error\": \"app_approval_request_pending\",\n" +
+                "  \"request_id\": \"Ar00000001\",\n" +
+                "  \"errors\": [\n" +
+                "    {\n" +
+                "      \"code\": \"app_approval_request_pending\",\n" +
+                "      \"message\": \"This actor's admin approval request is in pending state.\",\n" +
+                "      \"pointer\": \"\"\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}\n";
+        AppsManagedInstallResponse response = gson.fromJson(json, AppsManagedInstallResponse.class);
+        assertThat(response.isOk(), is(false));
+        assertThat(response.getError(), is("app_approval_request_pending"));
+        assertThat(response.getRequestId(), is("Ar00000001"));
+        assertThat(response.getErrors().size(), is(1));
+        assertThat(response.getErrors().get(0).getCode(), is("app_approval_request_pending"));
+        assertThat(response.getErrors().get(0).getMessage(), is("This actor's admin approval request is in pending state."));
+        assertThat(response.getErrors().get(0).getPointer(), is(""));
+    }
+
+    @Test
     public void appsManagedPermissionsSet() throws Exception {
         AppsManagedPermissionsSetResponse response = slack.methods(ValidToken).appsManagedPermissionsSet(r -> r
                 .appId("A12345678")

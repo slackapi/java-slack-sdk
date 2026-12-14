@@ -27,6 +27,7 @@ import java.util.concurrent.ExecutionException;
 
 import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.isEmptyOrNullString;
 
 @Slf4j
 public class apps_Test {
@@ -168,7 +169,7 @@ public class apps_Test {
                         .teamId(gridTeamId));
                 assertThat(installation.getError(), is(nullValue()));
                 assertThat(installation.getAppId(), is(appId));
-                assertThat(installation.getApiAccessTokens().getBotAccessToken(), is(notNullValue()));
+                assertThat(installation.getApiAccessTokens().getBotAccessToken(), not(isEmptyOrNullString()));
             } finally {
                 AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));
                 assertThat(deletion.getError(), is(nullValue()));
