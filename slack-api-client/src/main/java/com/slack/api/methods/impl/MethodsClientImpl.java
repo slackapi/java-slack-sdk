@@ -128,6 +128,7 @@ import com.slack.api.methods.request.files.comments.FilesCommentsEditRequest;
 import com.slack.api.methods.request.files.remote.*;
 import com.slack.api.methods.request.functions.FunctionsCompleteErrorRequest;
 import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
+import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
 import com.slack.api.methods.request.groups.*;
 import com.slack.api.methods.request.im.*;
 import com.slack.api.methods.request.migration.MigrationExchangeRequest;
@@ -339,6 +340,7 @@ import com.slack.api.methods.response.files.comments.FilesCommentsEditResponse;
 import com.slack.api.methods.response.files.remote.*;
 import com.slack.api.methods.response.functions.FunctionsCompleteErrorResponse;
 import com.slack.api.methods.response.functions.FunctionsCompleteSuccessResponse;
+import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
 import com.slack.api.methods.response.groups.*;
 import com.slack.api.methods.response.im.*;
 import com.slack.api.methods.response.migration.MigrationExchangeResponse;
@@ -3156,6 +3158,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public FunctionsCompleteErrorResponse functionsCompleteError(RequestConfigurator<FunctionsCompleteErrorRequest.FunctionsCompleteErrorRequestBuilder> req) throws IOException, SlackApiException {
         return functionsCompleteError(req.configure(FunctionsCompleteErrorRequest.builder()).build());
+    }
+
+    @Override
+    public FunctionsWorkflowsStepsListResponse functionsWorkflowsStepsList(FunctionsWorkflowsStepsListRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.FUNCTIONS_WORKFLOWS_STEPS_LIST, getToken(req), FunctionsWorkflowsStepsListResponse.class);
+    }
+
+    @Override
+    public FunctionsWorkflowsStepsListResponse functionsWorkflowsStepsList(RequestConfigurator<FunctionsWorkflowsStepsListRequest.FunctionsWorkflowsStepsListRequestBuilder> req) throws IOException, SlackApiException {
+        return functionsWorkflowsStepsList(req.configure(FunctionsWorkflowsStepsListRequest.builder()).build());
     }
 
     @Override
