@@ -2969,6 +2969,84 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseRichTextListRecord() {
+        // https://docs.slack.dev/reference/block-kit/block-elements/list-record-element
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"list_record\",\n" +
+                "              \"file_id\": \"F123ABC456\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.ListRecord listRecord = (RichTextSectionElement.ListRecord) section.getElements().get(0);
+        assertThat(listRecord.getType(), is("list_record"));
+        assertThat(listRecord.getFileId(), is("F123ABC456"));
+        assertThat(listRecord.getRecordId(), is(nullValue()));
+        assertThat(listRecord.getStyle(), is(nullValue()));
+        assertThat(listRecord.getText(), is(nullValue()));
+        assertThat(listRecord.getUrl(), is(nullValue()));
+        assertThat(listRecord.getViewId(), is(nullValue()));
+    }
+
+    @Test
+    public void richTextListRecordBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.ListRecord.builder()
+                                                .fileId("F123ABC456")
+                                                .recordId("Rec123ABC456")
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .text("Launch checklist")
+                                                .url("https://example.slack.com/lists/T123ABC456/F123ABC456")
+                                                .viewId("View123ABC456")
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"type\":\"list_record\""));
+        assertThat(output, containsString("\"file_id\":\"F123ABC456\""));
+        assertThat(output, containsString("\"record_id\":\"Rec123ABC456\""));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        assertThat(output, containsString("\"text\":\"Launch checklist\""));
+        assertThat(output, containsString("\"url\":\"https://example.slack.com/lists/T123ABC456/F123ABC456\""));
+        assertThat(output, containsString("\"view_id\":\"View123ABC456\""));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.ListRecord listRecord = (RichTextSectionElement.ListRecord) section.getElements().get(0);
+        assertThat(listRecord.getFileId(), is("F123ABC456"));
+        assertThat(listRecord.getRecordId(), is("Rec123ABC456"));
+        assertThat(listRecord.getStyle().isBold(), is(true));
+        assertThat(listRecord.getStyle().isClientHighlight(), is(true));
+        assertThat(listRecord.getStyle().isItalic(), is(false));
+        assertThat(listRecord.getText(), is("Launch checklist"));
+        assertThat(listRecord.getUrl(), is("https://example.slack.com/lists/T123ABC456/F123ABC456"));
+        assertThat(listRecord.getViewId(), is("View123ABC456"));
+    }
+
+    @Test
     public void parseRichTextMessageMention() {
         String json = "{\n" +
                 "  \"blocks\": [\n" +
