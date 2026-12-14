@@ -497,6 +497,41 @@ public class RichTextSectionElement extends BlockElement implements RichTextElem
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    public static class SalesforceDataField implements RichTextElement {
+        public static final String TYPE = "salesforce_data_field";
+        private final String type = TYPE;
+
+        /**
+         * The Salesforce field API name.
+         */
+        private String salesforceFieldApiName;
+
+        /**
+         * The Salesforce field label.
+         */
+        private String salesforceFieldLabel;
+
+        /**
+         * When true, display the field label before the field value.
+         */
+        private Boolean salesforceIncludeFieldLabel;
+
+        /**
+         * The ID of the Salesforce record to reference.
+         */
+        private String salesforceRecordId;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code underline}, and {@code unlink}.
+         */
+        private LimitedTextStyle style;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class WorkObjectMention implements RichTextElement {
         public static final String TYPE = "work_object_mention";
         private final String type = TYPE;
