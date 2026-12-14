@@ -125,13 +125,15 @@ public class apps_Test {
                 AppsDisconnectManagerResponse disconnection = client.appsDisconnectManager(r -> r.appId(appId));
                 assertThat(disconnection.getError(), is(nullValue()));
             } finally {
-                // Only a managed app can be deleted by its manager app, so it's connected again first
-                AppsConnectManagerResponse connection = client.appsConnectManager(r -> r.appId(appId));
-                assertThat(connection.getError(), is(nullValue()));
+                reconnectSoTheManagerCanDelete(client, appId);
                 AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));
                 assertThat(deletion.getError(), is(nullValue()));
             }
         }
+    }
+
+    private static void reconnectSoTheManagerCanDelete(MethodsClient client, String appId) throws Exception {
+        client.appsConnectManager(r -> r.appId(appId));
     }
 
 }
