@@ -2566,6 +2566,69 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseRichTextCitationDetails() {
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"citation\",\n" +
+                "              \"url\": \"https://example.com/app\",\n" +
+                "              \"text\": \"Example app\",\n" +
+                "              \"details\": {\n" +
+                "                \"citation_type\": \"external\",\n" +
+                "                \"app_name\": \"Example app\",\n" +
+                "                \"app_icon_url\": \"https://example.com/icon.png\"\n" +
+                "              }\n" +
+                "            },\n" +
+                "            {\n" +
+                "              \"type\": \"citation\",\n" +
+                "              \"url\": \"https://example.com/article\",\n" +
+                "              \"text\": \"Example article\",\n" +
+                "              \"details\": {\n" +
+                "                \"citation_type\": \"web\",\n" +
+                "                \"display_name\": \"example.com\",\n" +
+                "                \"title\": \"Example article\",\n" +
+                "                \"snippet\": \"An example snippet.\"\n" +
+                "              }\n" +
+                "            },\n" +
+                "            {\n" +
+                "              \"type\": \"citation\",\n" +
+                "              \"url\": \"https://example.com/memory\",\n" +
+                "              \"text\": \"Example memory\",\n" +
+                "              \"details\": {\n" +
+                "                \"citation_type\": \"memory\",\n" +
+                "                \"memory_id\": \"M0123456789\"\n" +
+                "              }\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        assertThat(section.getElements().size(), is(3));
+        RichTextSectionElement.Citation.Details external = ((RichTextSectionElement.Citation) section.getElements().get(0)).getDetails();
+        assertThat(external.getCitationType(), is("external"));
+        assertThat(external.getAppName(), is("Example app"));
+        assertThat(external.getAppIconUrl(), is("https://example.com/icon.png"));
+        RichTextSectionElement.Citation.Details web = ((RichTextSectionElement.Citation) section.getElements().get(1)).getDetails();
+        assertThat(web.getCitationType(), is("web"));
+        assertThat(web.getDisplayName(), is("example.com"));
+        assertThat(web.getTitle(), is("Example article"));
+        assertThat(web.getSnippet(), is("An example snippet."));
+        RichTextSectionElement.Citation.Details memory = ((RichTextSectionElement.Citation) section.getElements().get(2)).getDetails();
+        assertThat(memory.getCitationType(), is("memory"));
+        assertThat(memory.getMemoryId(), is("M0123456789"));
+    }
+
+    @Test
     public void richTextCitationBuilderRoundTrip() {
         RichTextBlock block = richText(r -> r
                 .elements(Arrays.asList(
