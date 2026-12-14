@@ -615,6 +615,8 @@ public class Actions {
         public static final String calendar_event_deleted = "calendar_event_deleted";
         public static final String calendar_event_rsvp_updated = "calendar_event_rsvp_updated";
         public static final String calendar_delegated_calendar_accessed = "calendar_delegated_calendar_accessed";
+        public static final String slack_ai_skill_set_auto_enabled = "slack_ai_skill_set_auto_enabled";
+        public static final String slack_ai_skill_set_auto_disabled = "slack_ai_skill_set_auto_disabled";
     }
 
     public static class File {

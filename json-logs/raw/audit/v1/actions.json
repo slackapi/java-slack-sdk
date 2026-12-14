@@ -599,7 +599,9 @@
       "calendar_event_updated",
       "calendar_event_deleted",
       "calendar_event_rsvp_updated",
-      "calendar_delegated_calendar_accessed"
+      "calendar_delegated_calendar_accessed",
+      "slack_ai_skill_set_auto_enabled",
+      "slack_ai_skill_set_auto_disabled"
     ],
     "file": [
       "file_downloaded",
