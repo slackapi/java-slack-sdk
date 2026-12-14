@@ -3,6 +3,7 @@ package test_with_remote_apis.methods;
 import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.SlackApiException;
+import com.slack.api.methods.response.admin.apps.AdminAppsApproveResponse;
 import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
 import com.slack.api.methods.response.apps.AppsDisconnectManagerResponse;
 import com.slack.api.methods.response.apps.AppsManagedInstallResponse;
@@ -161,6 +162,7 @@ public class apps_Test {
             assertThat(creation.getError(), is(nullValue()));
             String appId = creation.getAppId();
             try {
+                approveSoTheOrgAllowsInstall(client, appId);
                 AppsManagedInstallResponse installation = client.appsManagedInstall(r -> r
                         .appId(appId)
                         .teamId(gridTeamId));
@@ -172,6 +174,14 @@ public class apps_Test {
                 assertThat(deletion.getError(), is(nullValue()));
             }
         }
+    }
+
+    private static void approveSoTheOrgAllowsInstall(MethodsClient client, String appId) throws Exception {
+        String enterpriseId = client.authTest(r -> r).getEnterpriseId();
+        AdminAppsApproveResponse approval = client.adminAppsApprove(r -> r
+                .appId(appId)
+                .enterpriseId(enterpriseId));
+        assertThat(approval.getError(), is(nullValue()));
     }
 
     private static void reconnectSoTheManagerCanDelete(MethodsClient client, String appId) throws Exception {
