@@ -6,6 +6,7 @@ import com.slack.api.methods.response.apps.AppsManagedInstallResponse;
 import com.slack.api.methods.response.apps.managed.team_access.AppsManagedTeamAccessRevokeResponse;
 import com.slack.api.methods.response.apps.manifest.AppsManifestCreateResponse;
 import com.slack.api.methods.response.apps.manifest.AppsManifestDeleteResponse;
+import com.slack.api.methods.response.auth.teams.AuthTeamsListResponse;
 import com.slack.api.model.manifest.AppManifestParams;
 import config.Constants;
 import config.SlackTestConfig;
@@ -15,8 +16,12 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
 
+import static org.hamcrest.CoreMatchers.hasItem;
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 
@@ -65,19 +70,29 @@ public class apps_managed_team_access_Test {
             assertThat(creation.getError(), is(nullValue()));
             String appId = creation.getAppId();
             try {
-                // Workspace access is revoked from an app the manager app installed on the org and granted on a workspace
-                AppsManagedInstallResponse installation = client.appsManagedInstall(r -> r
-                        .appId(appId)
-                        .teamId(teamId));
-                assertThat(installation.getError(), is(nullValue()));
+                String botToken = installOnWorkspace(client, appId, teamId);
                 AppsManagedTeamAccessRevokeResponse revocation = client.appsManagedTeamAccessRevoke(r -> r
                         .appId(appId)
                         .teamIds(Collections.singletonList(teamId)));
                 assertThat(revocation.getError(), is(nullValue()));
+                assertThat(revocation.isOk(), is(true));
+                AuthTeamsListResponse grants = slack.methods(botToken).authTeamsList(r -> r);
+                List<String> grantedTeamIds = grants.getTeams() == null
+                        ? Collections.emptyList()
+                        : grants.getTeams().stream().map(AuthTeamsListResponse.Team::getId).collect(Collectors.toList());
+                assertThat(grantedTeamIds, not(hasItem(teamId)));
             } finally {
                 AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));
                 assertThat(deletion.getError(), is(nullValue()));
             }
         }
+    }
+
+    private static String installOnWorkspace(MethodsClient client, String appId, String teamId) throws Exception {
+        AppsManagedInstallResponse installation = client.appsManagedInstall(r -> r
+                .appId(appId)
+                .teamId(teamId));
+        assertThat(installation.getError(), is(nullValue()));
+        return installation.getApiAccessTokens().getBotAccessToken();
     }
 }
