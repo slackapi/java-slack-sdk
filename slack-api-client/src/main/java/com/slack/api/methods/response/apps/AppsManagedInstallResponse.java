@@ -19,12 +19,23 @@ public class AppsManagedInstallResponse implements SlackApiTextResponse {
 
     private String appId;
     private String teamId;
+    private List<String> teamIds;
     private ApiAccessTokens apiAccessTokens;
     private String oauthAuthorizeUrl;
+    private String requestId;
+    private List<Error> errors;
     private ErrorResponseMetadata responseMetadata;
 
     @Data
     public static class ApiAccessTokens {
+        private String appLevelToken;
         private String botAccessToken;
+    }
+
+    @Data
+    public static class Error {
+        private String code;
+        private String message;
+        private String pointer;
     }
 }

@@ -6,8 +6,25 @@
   "provided": "",
   "app_id": "",
   "team_id": "",
+  "team_ids": [
+    ""
+  ],
   "api_access_tokens": {
+    "app_level_token": "",
     "bot_access_token": ""
   },
-  "oauth_authorize_url": ""
+  "oauth_authorize_url": "",
+  "request_id": "",
+  "errors": [
+    {
+      "code": "",
+      "message": "",
+      "pointer": ""
+    }
+  ],
+  "response_metadata": {
+    "messages": [
+      ""
+    ]
+  }
 }

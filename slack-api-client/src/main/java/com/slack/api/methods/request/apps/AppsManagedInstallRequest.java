@@ -18,6 +18,9 @@ public class AppsManagedInstallRequest implements SlackApiRequest {
      */
     private String token;
 
+    /**
+     * The ID of the app.
+     */
     private String appId;
 
     /**
