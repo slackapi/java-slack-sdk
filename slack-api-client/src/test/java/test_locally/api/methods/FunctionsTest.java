@@ -12,6 +12,7 @@ import org.junit.Test;
 import util.MockSlackApiServer;
 
 import java.util.HashMap;
+import java.util.Map;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -96,6 +97,7 @@ public class FunctionsTest {
         assertThat(response.getStepsVersions().get(0).getStepId(), is("0"));
         assertThat(response.getStepsVersions().get(0).getIsDeleted(), is(false));
         assertThat(response.getStepsVersions().get(0).getWorkflowVersionCreated(), is("1677282339978193"));
-        assertThat(response.getStepsVersions().get(0).getInputs().containsKey("title"), is(true));
+        Map<?, ?> title = (Map<?, ?>) response.getStepsVersions().get(0).getInputs().get("title");
+        assertThat(title.get("value"), is("Send a greeting"));
     }
 }
