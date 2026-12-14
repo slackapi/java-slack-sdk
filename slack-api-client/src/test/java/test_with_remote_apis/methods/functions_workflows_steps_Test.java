@@ -80,22 +80,19 @@ public class functions_workflows_steps_Test {
             AdminWorkflowsSearchResponse search = Slack.getInstance().methods(orgAdminUserToken).adminWorkflowsSearch(r -> r.limit(50));
             assertThat(search.getError(), is(nullValue()));
             AppWorkflow workflow = null;
-            FunctionsWorkflowsStepsListResponse steps = null;
             for (AppWorkflow candidate : search.getWorkflows()) {
-                if (candidate.getSteps() == null || candidate.getSteps().isEmpty()) {
-                    continue;
-                }
-                FunctionsWorkflowsStepsListResponse response = client.functionsWorkflowsStepsList(r -> r
-                        .functionId(candidate.getSteps().get(0).getFunctionId())
-                        .workflowId(candidate.getId()));
-                if (response.isOk() && !response.getStepsVersions().isEmpty()) {
+                if (candidate.getSteps() != null && candidate.getSteps().stream().anyMatch(step -> "Fn010N".equals(step.getFunctionId()))) {
                     workflow = candidate;
-                    steps = response;
                     break;
                 }
             }
-            assertThat(steps, is(notNullValue()));
+            assertThat(workflow, is(notNullValue()));
             String workflowId = workflow.getId();
+            FunctionsWorkflowsStepsListResponse steps = client.functionsWorkflowsStepsList(r -> r
+                    .functionId("Fn010N")
+                    .workflowId(workflowId));
+            assertThat(steps.getError(), is(nullValue()));
+            assertThat(steps.getStepsVersions().isEmpty(), is(false));
             String stepId = steps.getStepsVersions().get(0).getStepId();
             FunctionsWorkflowsStepsResponsesExportResponse export = client.functionsWorkflowsStepsResponsesExport(r -> r
                     .stepId(stepId)
