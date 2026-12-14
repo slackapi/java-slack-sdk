@@ -316,6 +316,41 @@ public class RichTextSectionElement extends BlockElement implements RichTextElem
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    public static class File implements RichTextElement {
+        public static final String TYPE = "file";
+        private final String type = TYPE;
+
+        /**
+         * The ID of the file to link to.
+         */
+        private String fileId;
+
+        /**
+         * Indicates whether this file element was inserted as a skill invocation.
+         */
+        private Boolean isSkillInvocation;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code underline}, and {@code unlink}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * Title of the file.
+         */
+        private String text;
+
+        /**
+         * URL of the file.
+         */
+        private String url;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class MessageMention implements RichTextElement {
         public static final String TYPE = "message_mention";
         private final String type = TYPE;
