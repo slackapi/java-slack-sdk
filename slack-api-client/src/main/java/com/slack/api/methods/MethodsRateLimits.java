@@ -256,11 +256,15 @@ public class MethodsRateLimits {
         setRateLimitTier(APPS_COLLABORATORS_ADD, Tier2);
         setRateLimitTier(APPS_COLLABORATORS_LIST, Tier2);
         setRateLimitTier(APPS_COLLABORATORS_REMOVE, Tier1);
+        setRateLimitTier(APPS_CONNECT_MANAGER, Tier1);
         setRateLimitTier(APPS_CONNECTIONS_OPEN, Tier1);
+        setRateLimitTier(APPS_DISCONNECT_MANAGER, Tier1);
         setRateLimitTier(APPS_UNINSTALL, Tier1);
         setRateLimitTier(APPS_EVENT_AUTHORIZATIONS_LIST, Tier4);
         setRateLimitTier(APPS_ICON_SET, Tier2);
         setRateLimitTier(APPS_MANAGED_PERMISSIONS_SET, Tier2);
+        setRateLimitTier(APPS_MANAGED_TEAM_ACCESS_REVOKE, Tier2);
+        setRateLimitTier(APPS_MANAGED_INSTALL, Tier2);
         setRateLimitTier(APPS_USER_CONNECTION_BULK_UPDATE, Tier2);
         setRateLimitTier(APPS_USER_CONNECTION_REQUEST_AUTH, Tier2);
         setRateLimitTier(APPS_USER_CONNECTION_UPDATE, Tier2);

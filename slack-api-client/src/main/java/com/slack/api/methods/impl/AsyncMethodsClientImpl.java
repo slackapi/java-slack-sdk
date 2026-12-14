@@ -66,6 +66,9 @@ import com.slack.api.methods.request.agents.conversations.AgentsConversationsSet
 import com.slack.api.methods.request.agents.sessions.AgentsSessionsRenameRequest;
 import com.slack.api.methods.request.agents.sessions.AgentsSessionsSetStatusRequest;
 import com.slack.api.methods.request.api.ApiTestRequest;
+import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
+import com.slack.api.methods.request.apps.AppsDisconnectManagerRequest;
+import com.slack.api.methods.request.apps.AppsManagedInstallRequest;
 import com.slack.api.methods.request.apps.AppsUninstallRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
@@ -76,6 +79,7 @@ import com.slack.api.methods.request.apps.connections.AppsConnectionsOpenRequest
 import com.slack.api.methods.request.apps.event.authorizations.AppsEventAuthorizationsListRequest;
 import com.slack.api.methods.request.apps.icon.AppsIconSetRequest;
 import com.slack.api.methods.request.apps.managed.permissions.AppsManagedPermissionsSetRequest;
+import com.slack.api.methods.request.apps.managed.team_access.AppsManagedTeamAccessRevokeRequest;
 import com.slack.api.methods.request.apps.manifest.*;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
@@ -265,6 +269,9 @@ import com.slack.api.methods.response.agents.conversations.AgentsConversationsSe
 import com.slack.api.methods.response.agents.sessions.AgentsSessionsRenameResponse;
 import com.slack.api.methods.response.agents.sessions.AgentsSessionsSetStatusResponse;
 import com.slack.api.methods.response.api.ApiTestResponse;
+import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
+import com.slack.api.methods.response.apps.AppsDisconnectManagerResponse;
+import com.slack.api.methods.response.apps.AppsManagedInstallResponse;
 import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalDeleteResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
@@ -275,6 +282,7 @@ import com.slack.api.methods.response.apps.connections.AppsConnectionsOpenRespon
 import com.slack.api.methods.response.apps.event.authorizations.AppsEventAuthorizationsListResponse;
 import com.slack.api.methods.response.apps.icon.AppsIconSetResponse;
 import com.slack.api.methods.response.apps.managed.permissions.AppsManagedPermissionsSetResponse;
+import com.slack.api.methods.response.apps.managed.team_access.AppsManagedTeamAccessRevokeResponse;
 import com.slack.api.methods.response.apps.manifest.*;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionBulkUpdateResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionRequestAuthResponse;
@@ -1685,6 +1693,36 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    public CompletableFuture<AppsConnectManagerResponse> appsConnectManager(AppsConnectManagerRequest req) {
+        return executor.execute(APPS_CONNECT_MANAGER, toMap(req), () -> methods.appsConnectManager(req));
+    }
+
+    @Override
+    public CompletableFuture<AppsConnectManagerResponse> appsConnectManager(RequestConfigurator<AppsConnectManagerRequest.AppsConnectManagerRequestBuilder> req) {
+        return appsConnectManager(req.configure(AppsConnectManagerRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AppsDisconnectManagerResponse> appsDisconnectManager(AppsDisconnectManagerRequest req) {
+        return executor.execute(APPS_DISCONNECT_MANAGER, toMap(req), () -> methods.appsDisconnectManager(req));
+    }
+
+    @Override
+    public CompletableFuture<AppsDisconnectManagerResponse> appsDisconnectManager(RequestConfigurator<AppsDisconnectManagerRequest.AppsDisconnectManagerRequestBuilder> req) {
+        return appsDisconnectManager(req.configure(AppsDisconnectManagerRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AppsManagedInstallResponse> appsManagedInstall(AppsManagedInstallRequest req) {
+        return executor.execute(APPS_MANAGED_INSTALL, toMap(req), () -> methods.appsManagedInstall(req));
+    }
+
+    @Override
+    public CompletableFuture<AppsManagedInstallResponse> appsManagedInstall(RequestConfigurator<AppsManagedInstallRequest.AppsManagedInstallRequestBuilder> req) {
+        return appsManagedInstall(req.configure(AppsManagedInstallRequest.builder()).build());
+    }
+
+    @Override
     public CompletableFuture<AppsUninstallResponse> appsUninstall(AppsUninstallRequest req) {
         return executor.execute(APPS_UNINSTALL, toMap(req), () -> methods.appsUninstall(req));
     }
@@ -1812,6 +1850,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AppsManagedPermissionsSetResponse> appsManagedPermissionsSet(RequestConfigurator<AppsManagedPermissionsSetRequest.AppsManagedPermissionsSetRequestBuilder> req) {
         return appsManagedPermissionsSet(req.configure(AppsManagedPermissionsSetRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AppsManagedTeamAccessRevokeResponse> appsManagedTeamAccessRevoke(AppsManagedTeamAccessRevokeRequest req) {
+        return executor.execute(APPS_MANAGED_TEAM_ACCESS_REVOKE, toMap(req), () -> methods.appsManagedTeamAccessRevoke(req));
+    }
+
+    @Override
+    public CompletableFuture<AppsManagedTeamAccessRevokeResponse> appsManagedTeamAccessRevoke(RequestConfigurator<AppsManagedTeamAccessRevokeRequest.AppsManagedTeamAccessRevokeRequestBuilder> req) {
+        return appsManagedTeamAccessRevoke(req.configure(AppsManagedTeamAccessRevokeRequest.builder()).build());
     }
 
     @Override

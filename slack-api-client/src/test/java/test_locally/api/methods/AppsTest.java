@@ -5,6 +5,7 @@ import com.slack.api.Slack;
 import com.slack.api.SlackConfig;
 import com.slack.api.methods.metrics.MemoryMetricsDatastore;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
+import com.slack.api.methods.response.apps.AppsManagedInstallResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
 import com.slack.api.methods.response.apps.collaborators.AppsCollaboratorsListResponse;
 import com.slack.api.methods.response.apps.collaborators.AppsCollaboratorsRemoveResponse;
@@ -166,6 +167,30 @@ public class AppsTest {
     }
 
     @Test
+    public void appsConnectManager() throws Exception {
+        assertThat(slack.methods(ValidToken).appsConnectManager(r -> r
+                .appId("A12345678")).isOk(), is(true));
+    }
+
+    @Test
+    public void appsConnectManager_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).appsConnectManager(r -> r
+                .appId("A12345678")).get().isOk(), is(true));
+    }
+
+    @Test
+    public void appsDisconnectManager() throws Exception {
+        assertThat(slack.methods(ValidToken).appsDisconnectManager(r -> r
+                .appId("A12345678")).isOk(), is(true));
+    }
+
+    @Test
+    public void appsDisconnectManager_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).appsDisconnectManager(r -> r
+                .appId("A12345678")).get().isOk(), is(true));
+    }
+
+    @Test
     public void appsUserConnectionUpdate() throws Exception {
         assertThat(slack.methods(ValidToken).appsUserConnectionUpdate(r -> r
                 .userId("U12345678").status("connected")).isOk(), is(true));
@@ -259,6 +284,61 @@ public class AppsTest {
     }
 
     @Test
+    public void appsManagedInstall() throws Exception {
+        assertThat(slack.methods(ValidToken).appsManagedInstall(r -> r
+                .appId("A12345678")
+                .teamIds(Arrays.asList("T00000001", "T00000002"))
+                .botScopes(Arrays.asList("chat:write"))).isOk(), is(true));
+    }
+
+    @Test
+    public void appsManagedInstall_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).appsManagedInstall(r -> r
+                .appId("A12345678")
+                .requestApproval(true)
+                .approvalRequestReason("Install the example app")).get().isOk(), is(true));
+    }
+
+    @Test
+    public void appsManagedInstallResponse() {
+        Gson gson = GsonFactory.createSnakeCase(SlackTestConfig.getInstance().getConfig());
+        String json = "{\n" +
+                "  \"ok\": false,\n" +
+                "  \"error\": \"app_approval_request_eligible\",\n" +
+                "  \"oauth_authorize_url\": \"https://slack.com/oauth/v2/authorize?client_id=12345.67890&scope=chat:write&user_scope=&team=T00000001\"\n" +
+                "}\n";
+        AppsManagedInstallResponse response = gson.fromJson(json, AppsManagedInstallResponse.class);
+        assertThat(response.isOk(), is(false));
+        assertThat(response.getError(), is("app_approval_request_eligible"));
+        assertThat(response.getOauthAuthorizeUrl(), is("https://slack.com/oauth/v2/authorize?client_id=12345.67890&scope=chat:write&user_scope=&team=T00000001"));
+    }
+
+    @Test
+    public void appsManagedInstallResponse_approvalRequestPending() {
+        Gson gson = GsonFactory.createSnakeCase(SlackTestConfig.getInstance().getConfig());
+        String json = "{\n" +
+                "  \"ok\": false,\n" +
+                "  \"error\": \"app_approval_request_pending\",\n" +
+                "  \"request_id\": \"Ar00000001\",\n" +
+                "  \"errors\": [\n" +
+                "    {\n" +
+                "      \"code\": \"app_approval_request_pending\",\n" +
+                "      \"message\": \"This actor's admin approval request is in pending state.\",\n" +
+                "      \"pointer\": \"\"\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}\n";
+        AppsManagedInstallResponse response = gson.fromJson(json, AppsManagedInstallResponse.class);
+        assertThat(response.isOk(), is(false));
+        assertThat(response.getError(), is("app_approval_request_pending"));
+        assertThat(response.getRequestId(), is("Ar00000001"));
+        assertThat(response.getErrors().size(), is(1));
+        assertThat(response.getErrors().get(0).getCode(), is("app_approval_request_pending"));
+        assertThat(response.getErrors().get(0).getMessage(), is("This actor's admin approval request is in pending state."));
+        assertThat(response.getErrors().get(0).getPointer(), is(""));
+    }
+
+    @Test
     public void appsManagedPermissionsSet() throws Exception {
         AppsManagedPermissionsSetResponse response = slack.methods(ValidToken).appsManagedPermissionsSet(r -> r
                 .appId("A12345678")
@@ -274,6 +354,21 @@ public class AppsTest {
         assertThat(slack.methodsAsync(ValidToken).appsManagedPermissionsSet(r -> r
                 .appId("A12345678")
                 .permissions("app_owner")).get().isOk(), is(true));
+    }
+
+    @Test
+    public void appsManagedTeamAccessRevoke() throws Exception {
+        assertThat(slack.methods(ValidToken).appsManagedTeamAccessRevoke(r -> r
+                .appId("A12345678")
+                .teamIds(Arrays.asList("T00000001", "T00000002"))).isOk(), is(true));
+    }
+
+    @Test
+    public void appsManagedTeamAccessRevoke_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).appsManagedTeamAccessRevoke(r -> r
+                .appId("A12345678")
+                .teamIds(Arrays.asList("T00000001"))
+                .excludeFutureWorkspaces(true)).get().isOk(), is(true));
     }
 
 }
