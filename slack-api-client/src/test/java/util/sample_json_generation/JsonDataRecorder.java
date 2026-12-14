@@ -627,17 +627,24 @@ public class JsonDataRecorder {
             }
             if (name != null && name.equals("inputs") && path.equals("/api/functions.workflows.steps.list")) {
                 JsonObject inputs = element.getAsJsonObject();
-                List<String> oldKeys = new ArrayList<>(inputs.keySet());
-                for (String key : oldKeys) {
-                    inputs.remove(key);
+                List<Map.Entry<String, JsonElement>> entries = new ArrayList<>(inputs.entrySet());
+                JsonElement stringInput = null;
+                JsonElement objectInput = null;
+                for (Map.Entry<String, JsonElement> entry : entries) {
+                    inputs.remove(entry.getKey());
+                    JsonElement value = entry.getValue().isJsonObject() ? entry.getValue().getAsJsonObject().get("value") : null;
+                    if (value != null && value.isJsonObject()) {
+                        objectInput = objectInput == null ? entry.getValue() : objectInput;
+                    } else if (value != null && value.isJsonPrimitive()) {
+                        stringInput = stringInput == null ? entry.getValue() : stringInput;
+                    }
                 }
-                JsonObject input = new JsonObject();
-                input.add("value", new JsonPrimitive(""));
-                input.add("hidden", new JsonPrimitive(false));
-                input.add("locked", new JsonPrimitive(false));
-                inputs.add("0000000000", input);
-                inputs.add("0000000000_", input);
-                return;
+                if (stringInput != null) {
+                    inputs.add("0000000000", stringInput);
+                }
+                if (objectInput != null) {
+                    inputs.add("0000000000_", objectInput);
+                }
             }
             if (name != null && name.equals("bookmark")) {
                 if (path.startsWith("/audit/v1/schemas") || path.startsWith("/audit/v1/actions")) {
