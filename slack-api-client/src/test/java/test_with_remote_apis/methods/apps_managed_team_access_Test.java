@@ -2,6 +2,7 @@ package test_with_remote_apis.methods;
 
 import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
+import com.slack.api.methods.response.admin.apps.AdminAppsApproveResponse;
 import com.slack.api.methods.response.apps.AppsManagedInstallResponse;
 import com.slack.api.methods.response.apps.managed.team_access.AppsManagedTeamAccessRevokeResponse;
 import com.slack.api.methods.response.apps.manifest.AppsManifestCreateResponse;
@@ -89,6 +90,11 @@ public class apps_managed_team_access_Test {
     }
 
     private static String installOnWorkspace(MethodsClient client, String appId, String teamId) throws Exception {
+        String enterpriseId = client.authTest(r -> r).getEnterpriseId();
+        AdminAppsApproveResponse approval = client.adminAppsApprove(r -> r
+                .appId(appId)
+                .enterpriseId(enterpriseId));
+        assertThat(approval.getError(), is(nullValue()));
         AppsManagedInstallResponse installation = client.appsManagedInstall(r -> r
                 .appId(appId)
                 .teamId(teamId));
