@@ -3193,6 +3193,72 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseRichTextTag() {
+        // https://docs.slack.dev/reference/block-kit/block-elements/tag-element
+        String json = "{\n" +
+                "  \"blocks\": [\n" +
+                "    {\n" +
+                "      \"type\": \"rich_text\",\n" +
+                "      \"elements\": [\n" +
+                "        {\n" +
+                "          \"type\": \"rich_text_section\",\n" +
+                "          \"elements\": [\n" +
+                "            {\n" +
+                "              \"type\": \"tag\",\n" +
+                "              \"text\": \"In progress\"\n" +
+                "            }\n" +
+                "          ]\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        Message message = GsonFactory.createSnakeCase().fromJson(json, Message.class);
+        assertThat(message, is(notNullValue()));
+        assertThat(message.getBlocks().size(), is(1));
+        RichTextSectionElement section = (RichTextSectionElement) ((RichTextBlock) message.getBlocks().get(0)).getElements().get(0);
+        RichTextSectionElement.Tag tag = (RichTextSectionElement.Tag) section.getElements().get(0);
+        assertThat(tag.getType(), is("tag"));
+        assertThat(tag.getColor(), is(nullValue()));
+        assertThat(tag.getStyle(), is(nullValue()));
+        assertThat(tag.getText(), is("In progress"));
+    }
+
+    @Test
+    public void richTextTagBuilderRoundTrip() {
+        RichTextBlock block = richText(r -> r
+                .elements(Arrays.asList(
+                        RichTextSectionElement.builder()
+                                .elements(Arrays.asList(
+                                        RichTextSectionElement.Tag.builder()
+                                                .color("blue")
+                                                .style(RichTextSectionElement.LimitedTextStyle.builder()
+                                                        .bold(true)
+                                                        .clientHighlight(true)
+                                                        .build())
+                                                .text("In progress")
+                                                .build()
+                                ))
+                                .build()
+                )));
+
+        Gson gson = GsonFactory.createSnakeCase();
+        String output = gson.toJson(block);
+        assertThat(output, containsString("\"type\":\"tag\""));
+        assertThat(output, containsString("\"color\":\"blue\""));
+        assertThat(output, containsString("\"client_highlight\":true"));
+        assertThat(output, containsString("\"text\":\"In progress\""));
+        RichTextBlock parsed = (RichTextBlock) gson.fromJson(output, LayoutBlock.class);
+        RichTextSectionElement section = (RichTextSectionElement) parsed.getElements().get(0);
+        RichTextSectionElement.Tag tag = (RichTextSectionElement.Tag) section.getElements().get(0);
+        assertThat(tag.getColor(), is("blue"));
+        assertThat(tag.getStyle().isBold(), is(true));
+        assertThat(tag.getStyle().isClientHighlight(), is(true));
+        assertThat(tag.getStyle().isItalic(), is(false));
+        assertThat(tag.getText(), is("In progress"));
+    }
+
+    @Test
     public void parseRichTextWorkObjectMention() {
         String json = "{\n" +
                 "  \"blocks\": [\n" +
