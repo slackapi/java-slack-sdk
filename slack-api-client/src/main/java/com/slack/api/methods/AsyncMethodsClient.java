@@ -60,6 +60,7 @@ import com.slack.api.methods.request.agents.sessions.AgentsSessionsRenameRequest
 import com.slack.api.methods.request.agents.sessions.AgentsSessionsSetStatusRequest;
 import com.slack.api.methods.request.api.ApiTestRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
+import com.slack.api.methods.request.apps.AppsDisconnectManagerRequest;
 import com.slack.api.methods.request.apps.AppsUninstallRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
@@ -70,6 +71,7 @@ import com.slack.api.methods.request.apps.connections.AppsConnectionsOpenRequest
 import com.slack.api.methods.request.apps.event.authorizations.AppsEventAuthorizationsListRequest;
 import com.slack.api.methods.request.apps.icon.AppsIconSetRequest;
 import com.slack.api.methods.request.apps.managed.permissions.AppsManagedPermissionsSetRequest;
+import com.slack.api.methods.request.apps.managed.team_access.AppsManagedTeamAccessRevokeRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionUpdateRequest;
@@ -259,6 +261,7 @@ import com.slack.api.methods.response.agents.sessions.AgentsSessionsRenameRespon
 import com.slack.api.methods.response.agents.sessions.AgentsSessionsSetStatusResponse;
 import com.slack.api.methods.response.api.ApiTestResponse;
 import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
+import com.slack.api.methods.response.apps.AppsDisconnectManagerResponse;
 import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalDeleteResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
@@ -269,6 +272,7 @@ import com.slack.api.methods.response.apps.connections.AppsConnectionsOpenRespon
 import com.slack.api.methods.response.apps.event.authorizations.AppsEventAuthorizationsListResponse;
 import com.slack.api.methods.response.apps.icon.AppsIconSetResponse;
 import com.slack.api.methods.response.apps.managed.permissions.AppsManagedPermissionsSetResponse;
+import com.slack.api.methods.response.apps.managed.team_access.AppsManagedTeamAccessRevokeResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionBulkUpdateResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionRequestAuthResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionUpdateResponse;
@@ -1042,6 +1046,10 @@ public interface AsyncMethodsClient {
 
     CompletableFuture<AppsConnectManagerResponse> appsConnectManager(RequestConfigurator<AppsConnectManagerRequest.AppsConnectManagerRequestBuilder> req);
 
+    CompletableFuture<AppsDisconnectManagerResponse> appsDisconnectManager(AppsDisconnectManagerRequest req);
+
+    CompletableFuture<AppsDisconnectManagerResponse> appsDisconnectManager(RequestConfigurator<AppsDisconnectManagerRequest.AppsDisconnectManagerRequestBuilder> req);
+
     CompletableFuture<AppsUninstallResponse> appsUninstall(AppsUninstallRequest req);
 
     CompletableFuture<AppsUninstallResponse> appsUninstall(RequestConfigurator<AppsUninstallRequest.AppsUninstallRequestBuilder> req);
@@ -1121,6 +1129,14 @@ public interface AsyncMethodsClient {
     CompletableFuture<AppsManagedPermissionsSetResponse> appsManagedPermissionsSet(AppsManagedPermissionsSetRequest req);
 
     CompletableFuture<AppsManagedPermissionsSetResponse> appsManagedPermissionsSet(RequestConfigurator<AppsManagedPermissionsSetRequest.AppsManagedPermissionsSetRequestBuilder> req);
+
+    // ------------------------------
+    // apps.managed.teamAccess
+    // ------------------------------
+
+    CompletableFuture<AppsManagedTeamAccessRevokeResponse> appsManagedTeamAccessRevoke(AppsManagedTeamAccessRevokeRequest req);
+
+    CompletableFuture<AppsManagedTeamAccessRevokeResponse> appsManagedTeamAccessRevoke(RequestConfigurator<AppsManagedTeamAccessRevokeRequest.AppsManagedTeamAccessRevokeRequestBuilder> req);
 
     // ------------------------------
     // apps.manifest

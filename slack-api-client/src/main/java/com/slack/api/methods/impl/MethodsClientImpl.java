@@ -61,6 +61,7 @@ import com.slack.api.methods.request.agents.sessions.AgentsSessionsRenameRequest
 import com.slack.api.methods.request.agents.sessions.AgentsSessionsSetStatusRequest;
 import com.slack.api.methods.request.api.ApiTestRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
+import com.slack.api.methods.request.apps.AppsDisconnectManagerRequest;
 import com.slack.api.methods.request.apps.AppsUninstallRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalDeleteRequest;
 import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetRequest;
@@ -71,6 +72,7 @@ import com.slack.api.methods.request.apps.connections.AppsConnectionsOpenRequest
 import com.slack.api.methods.request.apps.event.authorizations.AppsEventAuthorizationsListRequest;
 import com.slack.api.methods.request.apps.icon.AppsIconSetRequest;
 import com.slack.api.methods.request.apps.managed.permissions.AppsManagedPermissionsSetRequest;
+import com.slack.api.methods.request.apps.managed.team_access.AppsManagedTeamAccessRevokeRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionUpdateRequest;
@@ -273,6 +275,7 @@ import com.slack.api.methods.response.agents.sessions.AgentsSessionsRenameRespon
 import com.slack.api.methods.response.agents.sessions.AgentsSessionsSetStatusResponse;
 import com.slack.api.methods.response.api.ApiTestResponse;
 import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
+import com.slack.api.methods.response.apps.AppsDisconnectManagerResponse;
 import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalDeleteResponse;
 import com.slack.api.methods.response.apps.auth.external.AppsAuthExternalGetResponse;
@@ -283,6 +286,7 @@ import com.slack.api.methods.response.apps.connections.AppsConnectionsOpenRespon
 import com.slack.api.methods.response.apps.event.authorizations.AppsEventAuthorizationsListResponse;
 import com.slack.api.methods.response.apps.icon.AppsIconSetResponse;
 import com.slack.api.methods.response.apps.managed.permissions.AppsManagedPermissionsSetResponse;
+import com.slack.api.methods.response.apps.managed.team_access.AppsManagedTeamAccessRevokeResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionBulkUpdateResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionRequestAuthResponse;
 import com.slack.api.methods.response.apps.user.connection.AppsUserConnectionUpdateResponse;
@@ -1729,6 +1733,16 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
+    public AppsDisconnectManagerResponse appsDisconnectManager(AppsDisconnectManagerRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.APPS_DISCONNECT_MANAGER, getToken(req), AppsDisconnectManagerResponse.class);
+    }
+
+    @Override
+    public AppsDisconnectManagerResponse appsDisconnectManager(RequestConfigurator<AppsDisconnectManagerRequest.AppsDisconnectManagerRequestBuilder> req) throws IOException, SlackApiException {
+        return appsDisconnectManager(req.configure(AppsDisconnectManagerRequest.builder()).build());
+    }
+
+    @Override
     public AppsUninstallResponse appsUninstall(AppsUninstallRequest req) throws IOException, SlackApiException {
         return postFormWithTokenAndParseResponse(toForm(req), Methods.APPS_UNINSTALL, getToken(req), AppsUninstallResponse.class);
     }
@@ -1856,6 +1870,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public AppsManagedPermissionsSetResponse appsManagedPermissionsSet(RequestConfigurator<AppsManagedPermissionsSetRequest.AppsManagedPermissionsSetRequestBuilder> req) throws IOException, SlackApiException {
         return appsManagedPermissionsSet(req.configure(AppsManagedPermissionsSetRequest.builder()).build());
+    }
+
+    @Override
+    public AppsManagedTeamAccessRevokeResponse appsManagedTeamAccessRevoke(AppsManagedTeamAccessRevokeRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.APPS_MANAGED_TEAM_ACCESS_REVOKE, getToken(req), AppsManagedTeamAccessRevokeResponse.class);
+    }
+
+    @Override
+    public AppsManagedTeamAccessRevokeResponse appsManagedTeamAccessRevoke(RequestConfigurator<AppsManagedTeamAccessRevokeRequest.AppsManagedTeamAccessRevokeRequestBuilder> req) throws IOException, SlackApiException {
+        return appsManagedTeamAccessRevoke(req.configure(AppsManagedTeamAccessRevokeRequest.builder()).build());
     }
 
     @Override

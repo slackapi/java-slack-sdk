@@ -178,6 +178,18 @@ public class AppsTest {
     }
 
     @Test
+    public void appsDisconnectManager() throws Exception {
+        assertThat(slack.methods(ValidToken).appsDisconnectManager(r -> r
+                .appId("A12345678")).isOk(), is(true));
+    }
+
+    @Test
+    public void appsDisconnectManager_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).appsDisconnectManager(r -> r
+                .appId("A12345678")).get().isOk(), is(true));
+    }
+
+    @Test
     public void appsUserConnectionUpdate() throws Exception {
         assertThat(slack.methods(ValidToken).appsUserConnectionUpdate(r -> r
                 .userId("U12345678").status("connected")).isOk(), is(true));
@@ -286,6 +298,21 @@ public class AppsTest {
         assertThat(slack.methodsAsync(ValidToken).appsManagedPermissionsSet(r -> r
                 .appId("A12345678")
                 .permissions("app_owner")).get().isOk(), is(true));
+    }
+
+    @Test
+    public void appsManagedTeamAccessRevoke() throws Exception {
+        assertThat(slack.methods(ValidToken).appsManagedTeamAccessRevoke(r -> r
+                .appId("A12345678")
+                .teamIds(Arrays.asList("T00000001", "T00000002"))).isOk(), is(true));
+    }
+
+    @Test
+    public void appsManagedTeamAccessRevoke_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).appsManagedTeamAccessRevoke(r -> r
+                .appId("A12345678")
+                .teamIds(Arrays.asList("T00000001"))
+                .excludeFutureWorkspaces(true)).get().isOk(), is(true));
     }
 
 }
