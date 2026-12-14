@@ -4,6 +4,7 @@ import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.SlackApiException;
 import com.slack.api.methods.response.apps.AppsConnectManagerResponse;
+import com.slack.api.methods.response.apps.AppsDisconnectManagerResponse;
 import com.slack.api.methods.response.apps.AppsUninstallResponse;
 import com.slack.api.methods.response.apps.connections.AppsConnectionsOpenResponse;
 import com.slack.api.methods.response.apps.event.authorizations.AppsEventAuthorizationsListResponse;
@@ -97,8 +98,7 @@ public class apps_Test {
             assertThat(creation.getError(), is(nullValue()));
             String appId = creation.getAppId();
             try {
-                AppsConnectManagerResponse disconnection = client.postFormWithTokenAndParseResponse(form -> form
-                        .add("app_id", appId), "apps.disconnectManager", managerAppToken, AppsConnectManagerResponse.class);
+                AppsDisconnectManagerResponse disconnection = client.appsDisconnectManager(r -> r.appId(appId));
                 assertThat(disconnection.getError(), is(nullValue()));
                 AppsConnectManagerResponse connection = client.appsConnectManager(r -> r.appId(appId));
                 assertThat(connection.getError(), is(nullValue()));
@@ -107,6 +107,33 @@ public class apps_Test {
                 assertThat(deletion.getError(), is(nullValue()));
             }
         }
+    }
+
+    @Test
+    public void disconnectManager() throws Exception {
+        if (managerAppToken != null) {
+            MethodsClient client = slack.methods(managerAppToken);
+            AppManifestParams manifest = AppManifestParams.builder()
+                    .displayInformation(AppManifestParams.DisplayInformation.builder()
+                            .name("disconnect-manager-test-app")
+                            .build())
+                    .build();
+            AppsManifestCreateResponse creation = client.appsManifestCreate(r -> r.manifest(manifest));
+            assertThat(creation.getError(), is(nullValue()));
+            String appId = creation.getAppId();
+            try {
+                AppsDisconnectManagerResponse disconnection = client.appsDisconnectManager(r -> r.appId(appId));
+                assertThat(disconnection.getError(), is(nullValue()));
+            } finally {
+                reconnectSoTheManagerCanDelete(client, appId);
+                AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));
+                assertThat(deletion.getError(), is(nullValue()));
+            }
+        }
+    }
+
+    private static void reconnectSoTheManagerCanDelete(MethodsClient client, String appId) throws Exception {
+        client.appsConnectManager(r -> r.appId(appId));
     }
 
 }
