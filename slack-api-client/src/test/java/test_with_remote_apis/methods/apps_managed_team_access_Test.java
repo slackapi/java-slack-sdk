@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
+import com.slack.api.methods.response.admin.apps.AdminAppsApproveResponse;
 import com.slack.api.methods.response.apps.managed.team_access.AppsManagedTeamAccessRevokeResponse;
 import com.slack.api.methods.response.apps.manifest.AppsManifestCreateResponse;
 import com.slack.api.methods.response.apps.manifest.AppsManifestDeleteResponse;
@@ -92,6 +93,11 @@ public class apps_managed_team_access_Test {
     }
 
     private static String installOnWorkspace(MethodsClient client, String appId, String teamId) throws Exception {
+        String enterpriseId = client.authTest(r -> r).getEnterpriseId();
+        AdminAppsApproveResponse approval = client.adminAppsApprove(r -> r
+                .appId(appId)
+                .enterpriseId(enterpriseId));
+        assertThat(approval.getError(), is(nullValue()));
         FormBody.Builder installForm = new FormBody.Builder()
                 .add("app_id", appId)
                 .add("team_id", teamId);
