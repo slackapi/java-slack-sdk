@@ -452,6 +452,46 @@ public class RichTextSectionElement extends BlockElement implements RichTextElem
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    public static class ListRecord implements RichTextElement {
+        public static final String TYPE = "list_record";
+        private final String type = TYPE;
+
+        /**
+         * The ID of the Slack list record to link to.
+         */
+        private String fileId;
+
+        /**
+         * The record ID.
+         */
+        private String recordId;
+
+        /**
+         * An object of optional boolean properties that dictate style: {@code bold}, {@code italic},
+         * {@code strike}, {@code highlight}, {@code client_highlight}, {@code underline}, and {@code unlink}.
+         */
+        private LimitedTextStyle style;
+
+        /**
+         * Title of the list record.
+         */
+        private String text;
+
+        /**
+         * URL of the list record.
+         */
+        private String url;
+
+        /**
+         * View ID of the list record.
+         */
+        private String viewId;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
     public static class MessageMention implements RichTextElement {
         public static final String TYPE = "message_mention";
         private final String type = TYPE;
