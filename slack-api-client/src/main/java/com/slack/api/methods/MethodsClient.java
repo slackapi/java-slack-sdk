@@ -133,6 +133,7 @@ import com.slack.api.methods.request.functions.FunctionsCompleteErrorRequest;
 import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsListRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
 import com.slack.api.methods.request.groups.*;
 import com.slack.api.methods.request.im.*;
@@ -348,6 +349,7 @@ import com.slack.api.methods.response.functions.FunctionsCompleteErrorResponse;
 import com.slack.api.methods.response.functions.FunctionsCompleteSuccessResponse;
 import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsAddResponse;
 import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsListResponse;
+import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveResponse;
 import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
 import com.slack.api.methods.response.groups.*;
 import com.slack.api.methods.response.im.*;
@@ -2544,6 +2546,11 @@ public interface MethodsClient {
     FunctionsDistributionsPermissionsListResponse functionsDistributionsPermissionsList(FunctionsDistributionsPermissionsListRequest req) throws IOException, SlackApiException;
 
     FunctionsDistributionsPermissionsListResponse functionsDistributionsPermissionsList(RequestConfigurator<FunctionsDistributionsPermissionsListRequest.FunctionsDistributionsPermissionsListRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    FunctionsDistributionsPermissionsRemoveResponse functionsDistributionsPermissionsRemove(FunctionsDistributionsPermissionsRemoveRequest req) throws IOException, SlackApiException;
+
+    FunctionsDistributionsPermissionsRemoveResponse functionsDistributionsPermissionsRemove(RequestConfigurator<FunctionsDistributionsPermissionsRemoveRequest.FunctionsDistributionsPermissionsRemoveRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------
