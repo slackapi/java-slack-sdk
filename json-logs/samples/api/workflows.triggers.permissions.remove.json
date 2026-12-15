@@ -1,0 +1,14 @@
+{
+  "ok": false,
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": "",
+  "permission_type": "",
+  "user_ids": [
+    "U00000000"
+  ],
+  "channel_ids": [
+    "C00000000"
+  ]
+}

@@ -393,5 +393,6 @@
   "workflows.stepFailed": "Tier2",
   "workflows.triggers.permissions.add": "Tier3",
   "workflows.triggers.permissions.list": "Tier3",
+  "workflows.triggers.permissions.remove": "Tier3",
   "workflows.updateStep": "Tier2"
 }
