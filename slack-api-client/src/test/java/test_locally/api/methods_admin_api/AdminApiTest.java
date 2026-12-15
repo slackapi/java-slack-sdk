@@ -7,6 +7,7 @@ import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
+import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
@@ -166,6 +167,66 @@ public class AdminApiTest {
         assertThat(response.getChannels().get(0).getDateLastMessagePosted(), is(1790798400L));
         assertThat(response.getTotalCount(), is(3));
         assertThat(response.getResponseMetadata().getNextCursor(), is("Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA="));
+    }
+
+    @Test
+    public void adminAnalyticsSlackbot() throws Exception {
+        MethodsClient methods = slack.methods(ValidToken);
+
+        assertThat(methods.adminAnalyticsSlackbotSkills(r -> r
+                .date("2026-09-13")
+                .cursor("rINXW545qlMoCHsOvVoSbLyn")
+                .limit(500)).isOk(), is(true));
+    }
+
+    @Test
+    public void adminAnalyticsSlackbotSkillsResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"date\": \"2026-09-13\",\n" +
+                "  \"available_date_range\": {\n" +
+                "    \"start_date\": \"2025-09-14\",\n" +
+                "    \"end_date\": \"2026-09-13\"\n" +
+                "  },\n" +
+                "  \"skill_usage\": [\n" +
+                "    {\n" +
+                "      \"date\": \"2026-09-13\",\n" +
+                "      \"enterprise_id\": \"E123ABC456\",\n" +
+                "      \"user_id\": \"W111AAA111\",\n" +
+                "      \"email_address\": \"person@acme.com\",\n" +
+                "      \"skills\": [\n" +
+                "        {\n" +
+                "          \"id\": \"F111AAA111\",\n" +
+                "          \"name\": \"Summarize Channel\",\n" +
+                "          \"use_count\": 5,\n" +
+                "          \"added_count\": 2,\n" +
+                "          \"shared_count\": 1\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ],\n" +
+                "  \"response_metadata\": {\n" +
+                "    \"next_cursor\": \"rINXW545qlMoCHsOvVoSbLyn\"\n" +
+                "  }\n" +
+                "}\n";
+        AdminAnalyticsSlackbotSkillsResponse response = gson.fromJson(json, AdminAnalyticsSlackbotSkillsResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getDate(), is("2026-09-13"));
+        assertThat(response.getAvailableDateRange().getStartDate(), is("2025-09-14"));
+        assertThat(response.getAvailableDateRange().getEndDate(), is("2026-09-13"));
+        assertThat(response.getSkillUsage().get(0).getDate(), is("2026-09-13"));
+        assertThat(response.getSkillUsage().get(0).getEnterpriseId(), is("E123ABC456"));
+        assertThat(response.getSkillUsage().get(0).getUserId(), is("W111AAA111"));
+        assertThat(response.getSkillUsage().get(0).getEmailAddress(), is("person@acme.com"));
+        assertThat(response.getSkillUsage().get(0).getSkills().get(0).getId(), is("F111AAA111"));
+        assertThat(response.getSkillUsage().get(0).getSkills().get(0).getName(), is("Summarize Channel"));
+        assertThat(response.getSkillUsage().get(0).getSkills().get(0).getUseCount(), is(5));
+        assertThat(response.getSkillUsage().get(0).getSkills().get(0).getAddedCount(), is(2));
+        assertThat(response.getSkillUsage().get(0).getSkills().get(0).getSharedCount(), is(1));
+        assertThat(response.getResponseMetadata().getNextCursor(), is("rINXW545qlMoCHsOvVoSbLyn"));
     }
 
     @Test
