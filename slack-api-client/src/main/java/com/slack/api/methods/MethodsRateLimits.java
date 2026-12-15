@@ -579,6 +579,7 @@ public class MethodsRateLimits {
         setRateLimitTier(WORKFLOWS_STEP_FAILED, Tier2);
         setRateLimitTier(WORKFLOWS_TRIGGERS_PERMISSIONS_ADD, Tier3);
         setRateLimitTier(WORKFLOWS_TRIGGERS_PERMISSIONS_LIST, Tier3);
+        setRateLimitTier(WORKFLOWS_TRIGGERS_PERMISSIONS_REMOVE, Tier3);
         setRateLimitTier(WORKFLOWS_UPDATE_STEP, Tier2);
     }
 

@@ -11,6 +11,7 @@ import com.slack.api.methods.response.auth.AuthTestResponse;
 import com.slack.api.methods.response.conversations.ConversationsListResponse;
 import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddResponse;
 import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsListResponse;
+import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsRemoveResponse;
 import com.slack.api.model.ConversationType;
 import com.slack.api.model.manifest.AppManifestParams;
 import config.Constants;
@@ -255,6 +256,114 @@ public class workflows_triggers_permissions_Test {
                 assertThat(named.getChannelIds(), is(Collections.singletonList(channelId)));
                 assertThat(named.getTeamIds(), is(Collections.singletonList(gridTeamId)));
                 assertThat(named.getOrgIds(), is(Collections.singletonList(enterpriseId)));
+            } finally {
+                AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));
+                if (deletion.getError() != null) {
+                    log.error("Failed to delete the test app {}: {}", appId, deletion.getError());
+                }
+            }
+        }
+    }
+
+    @Test
+    public void remove() throws Exception {
+        if (managerAppToken != null && gridTeamId != null && namedUserId != null) {
+            MethodsClient client = slack.methods(managerAppToken);
+            AppManifestParams manifest = AppManifestParams.builder()
+                    .displayInformation(AppManifestParams.DisplayInformation.builder()
+                            .name("trigger-permissions-test-app")
+                            .build())
+                    .features(AppManifestParams.Features.builder()
+                            .botUser(AppManifestParams.BotUser.builder()
+                                    .displayName("trigger-permissions-test-app")
+                                    .build())
+                            .build())
+                    .oauthConfig(AppManifestParams.OAuthConfig.builder()
+                            .scopes(AppManifestParams.Scopes.builder()
+                                    .bot(Arrays.asList("triggers:read", "triggers:write"))
+                                    .build())
+                            .build())
+                    .settings(AppManifestParams.Settings.builder()
+                            .orgDeployEnabled(true)
+                            .functionRuntime("remote")
+                            .build())
+                    .workflows(Collections.singletonMap("delay_workflow", AppManifestParams.Workflow.builder()
+                            .title("Delay")
+                            .description("Waits a minute")
+                            .steps(Collections.singletonList(AppManifestParams.WorkflowStep.builder()
+                                    .id("0")
+                                    .functionId("slack#/functions/delay")
+                                    .inputs(Collections.singletonMap("minutes_to_delay", 1))
+                                    .build()))
+                            .build()))
+                    .build();
+            AppsManifestCreateResponse creation = client.appsManifestCreate(r -> r.manifest(manifest));
+            assertThat(creation.getError(), is(nullValue()));
+            String appId = creation.getAppId();
+            try {
+                AuthTestResponse auth = client.authTest(r -> r);
+                String userId = auth.getUserId();
+                String enterpriseId = auth.getEnterpriseId();
+                AdminAppsApproveResponse approval = client.adminAppsApprove(r -> r
+                        .appId(appId)
+                        .enterpriseId(enterpriseId));
+                assertThat(approval.getError(), is(nullValue()));
+                AppsManagedInstallResponse installation = client.appsManagedInstall(r -> r
+                        .appId(appId)
+                        .teamId(gridTeamId));
+                assertThat(installation.getError(), is(nullValue()));
+                String botToken = installation.getApiAccessTokens().getBotAccessToken();
+                WorkflowsTriggersCreateResponse trigger = Slack.getInstance().methods().postFormWithTokenAndParseResponse(f -> f
+                                .add("type", "shortcut")
+                                .add("name", "Delay")
+                                .add("workflow", "#/workflows/delay_workflow"),
+                        "workflows.triggers.create",
+                        botToken,
+                        WorkflowsTriggersCreateResponse.class);
+                assertThat(trigger.getError(), is(nullValue()));
+                String triggerId = trigger.getTrigger().getId();
+                WorkflowsTriggersPermissionsAddResponse namedEntities = Slack.getInstance().methods().postFormWithTokenAndParseResponse(f -> f
+                                .add("trigger_id", triggerId)
+                                .add("permission_type", "named_entities")
+                                .add("user_ids", namedUserId),
+                        "workflows.triggers.permissions.set",
+                        botToken,
+                        WorkflowsTriggersPermissionsAddResponse.class);
+                assertThat(namedEntities.getError(), is(nullValue()));
+                ConversationsListResponse channels = client.conversationsList(r -> r
+                        .teamId(gridTeamId)
+                        .types(Collections.singletonList(ConversationType.PUBLIC_CHANNEL))
+                        .excludeArchived(true)
+                        .limit(1));
+                assertThat(channels.getError(), is(nullValue()));
+                String channelId = channels.getChannels().get(0).getId();
+                WorkflowsTriggersPermissionsAddResponse addition = slack.methods(botToken).workflowsTriggersPermissionsAdd(r -> r
+                        .triggerId(triggerId)
+                        .userIds(Collections.singletonList(userId))
+                        .channelIds(Collections.singletonList(channelId))
+                        .teamIds(Collections.singletonList(gridTeamId))
+                        .orgIds(Collections.singletonList(enterpriseId)));
+                assertThat(addition.getError(), is(nullValue()));
+                WorkflowsTriggersPermissionsRemoveResponse removal = slack.methods(botToken).workflowsTriggersPermissionsRemove(r -> r
+                        .triggerId(triggerId)
+                        .userIds(Collections.singletonList(userId))
+                        .channelIds(Collections.singletonList(channelId))
+                        .teamIds(Collections.singletonList(gridTeamId))
+                        .orgIds(Collections.singletonList(enterpriseId)));
+                assertThat(removal.getError(), is(nullValue()));
+                assertThat(removal.isOk(), is(true));
+                assertThat(removal.getPermissionType(), is("named_entities"));
+                assertThat(removal.getUserIds(), is(Collections.singletonList(namedUserId)));
+                assertThat(removal.getChannelIds(), is(nullValue()));
+                assertThat(removal.getTeamIds(), is(nullValue()));
+                assertThat(removal.getOrgIds(), is(nullValue()));
+                WorkflowsTriggersPermissionsListResponse remaining = slack.methods(botToken).workflowsTriggersPermissionsList(r -> r
+                        .triggerId(triggerId));
+                assertThat(remaining.getError(), is(nullValue()));
+                assertThat(remaining.getUserIds(), is(Collections.singletonList(namedUserId)));
+                assertThat(remaining.getChannelIds(), is(nullValue()));
+                assertThat(remaining.getTeamIds(), is(nullValue()));
+                assertThat(remaining.getOrgIds(), is(nullValue()));
             } finally {
                 AppsManifestDeleteResponse deletion = client.appsManifestDelete(r -> r.appId(appId));
                 if (deletion.getError() != null) {
