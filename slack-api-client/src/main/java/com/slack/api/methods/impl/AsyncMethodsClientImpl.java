@@ -126,6 +126,7 @@ import com.slack.api.methods.request.files.remote.*;
 import com.slack.api.methods.request.functions.FunctionsCompleteErrorRequest;
 import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsListRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
 import com.slack.api.methods.request.migration.MigrationExchangeRequest;
 import com.slack.api.methods.request.oauth.OAuthAccessRequest;
@@ -330,6 +331,7 @@ import com.slack.api.methods.response.files.remote.*;
 import com.slack.api.methods.response.functions.FunctionsCompleteErrorResponse;
 import com.slack.api.methods.response.functions.FunctionsCompleteSuccessResponse;
 import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsAddResponse;
+import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsListResponse;
 import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
 import com.slack.api.methods.response.migration.MigrationExchangeResponse;
 import com.slack.api.methods.response.oauth.OAuthAccessResponse;
@@ -2885,6 +2887,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<FunctionsDistributionsPermissionsAddResponse> functionsDistributionsPermissionsAdd(RequestConfigurator<FunctionsDistributionsPermissionsAddRequest.FunctionsDistributionsPermissionsAddRequestBuilder> req) {
         return functionsDistributionsPermissionsAdd(req.configure(FunctionsDistributionsPermissionsAddRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<FunctionsDistributionsPermissionsListResponse> functionsDistributionsPermissionsList(FunctionsDistributionsPermissionsListRequest req) {
+        return executor.execute(FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_LIST, toMap(req), () -> methods.functionsDistributionsPermissionsList(req));
+    }
+
+    @Override
+    public CompletableFuture<FunctionsDistributionsPermissionsListResponse> functionsDistributionsPermissionsList(RequestConfigurator<FunctionsDistributionsPermissionsListRequest.FunctionsDistributionsPermissionsListRequestBuilder> req) {
+        return functionsDistributionsPermissionsList(req.configure(FunctionsDistributionsPermissionsListRequest.builder()).build());
     }
 
     @Override
