@@ -126,6 +126,7 @@ import com.slack.api.methods.request.files.remote.*;
 import com.slack.api.methods.request.functions.FunctionsCompleteErrorRequest;
 import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
+import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.migration.MigrationExchangeRequest;
 import com.slack.api.methods.request.oauth.OAuthAccessRequest;
 import com.slack.api.methods.request.oauth.OAuthTokenRequest;
@@ -329,6 +330,7 @@ import com.slack.api.methods.response.files.remote.*;
 import com.slack.api.methods.response.functions.FunctionsCompleteErrorResponse;
 import com.slack.api.methods.response.functions.FunctionsCompleteSuccessResponse;
 import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
+import com.slack.api.methods.response.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportResponse;
 import com.slack.api.methods.response.migration.MigrationExchangeResponse;
 import com.slack.api.methods.response.oauth.OAuthAccessResponse;
 import com.slack.api.methods.response.oauth.OAuthTokenResponse;
@@ -2883,6 +2885,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<FunctionsWorkflowsStepsListResponse> functionsWorkflowsStepsList(RequestConfigurator<FunctionsWorkflowsStepsListRequest.FunctionsWorkflowsStepsListRequestBuilder> req) {
         return functionsWorkflowsStepsList(req.configure(FunctionsWorkflowsStepsListRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<FunctionsWorkflowsStepsResponsesExportResponse> functionsWorkflowsStepsResponsesExport(FunctionsWorkflowsStepsResponsesExportRequest req) {
+        return executor.execute(FUNCTIONS_WORKFLOWS_STEPS_RESPONSES_EXPORT, toMap(req), () -> methods.functionsWorkflowsStepsResponsesExport(req));
+    }
+
+    @Override
+    public CompletableFuture<FunctionsWorkflowsStepsResponsesExportResponse> functionsWorkflowsStepsResponsesExport(RequestConfigurator<FunctionsWorkflowsStepsResponsesExportRequest.FunctionsWorkflowsStepsResponsesExportRequestBuilder> req) {
+        return functionsWorkflowsStepsResponsesExport(req.configure(FunctionsWorkflowsStepsResponsesExportRequest.builder()).build());
     }
 
     @Override

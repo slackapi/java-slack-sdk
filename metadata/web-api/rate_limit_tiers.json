@@ -261,6 +261,7 @@
   "functions.completeError": "Tier3",
   "functions.completeSuccess": "Tier3",
   "functions.workflows.steps.list": "Tier3",
+  "functions.workflows.steps.responses.export": "Tier3",
   "groups.archive": "Tier2",
   "groups.create": "Tier2",
   "groups.createChild": "Tier2",
