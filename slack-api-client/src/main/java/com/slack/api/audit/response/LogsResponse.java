@@ -502,6 +502,8 @@ public class LogsResponse implements AuditApiResponse {
         private String installMethod; // child_app_auto_installed
         private Boolean isReinstall; // child_app_auto_installed
         private String tokenType; // child_app_auto_installed
+        private List<String> orgIds; // workflow_trigger_permission_added etc.
+        private List<String> teamIds; // workflow_trigger_permission_added etc.
     }
 
     @Data
