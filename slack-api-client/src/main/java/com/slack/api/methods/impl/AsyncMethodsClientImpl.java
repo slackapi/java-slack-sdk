@@ -218,6 +218,7 @@ import com.slack.api.methods.request.workflows.WorkflowsUpdateStepRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsListRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsRemoveRequest;
+import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsSetRequest;
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
@@ -431,6 +432,7 @@ import com.slack.api.methods.response.workflows.WorkflowsUpdateStepResponse;
 import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddResponse;
 import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsListResponse;
 import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsRemoveResponse;
+import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsSetResponse;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.HashMap;
@@ -4048,6 +4050,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<WorkflowsTriggersPermissionsRemoveResponse> workflowsTriggersPermissionsRemove(RequestConfigurator<WorkflowsTriggersPermissionsRemoveRequest.WorkflowsTriggersPermissionsRemoveRequestBuilder> req) {
         return workflowsTriggersPermissionsRemove(req.configure(WorkflowsTriggersPermissionsRemoveRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<WorkflowsTriggersPermissionsSetResponse> workflowsTriggersPermissionsSet(WorkflowsTriggersPermissionsSetRequest req) {
+        return executor.execute(WORKFLOWS_TRIGGERS_PERMISSIONS_SET, toMap(req), () -> methods.workflowsTriggersPermissionsSet(req));
+    }
+
+    @Override
+    public CompletableFuture<WorkflowsTriggersPermissionsSetResponse> workflowsTriggersPermissionsSet(RequestConfigurator<WorkflowsTriggersPermissionsSetRequest.WorkflowsTriggersPermissionsSetRequestBuilder> req) {
+        return workflowsTriggersPermissionsSet(req.configure(WorkflowsTriggersPermissionsSetRequest.builder()).build());
     }
 
     @Override

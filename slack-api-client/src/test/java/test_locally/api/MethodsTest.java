@@ -48,7 +48,6 @@ public class MethodsTest {
                 "apps.datastore.bulkGet",
                 "apps.datastore.bulkPut",
                 "apps.datastore.count",
-                "workflows.triggers.permissions.set",
                 "admin.workflows.triggers.types.permissions.lookup",
                 "admin.workflows.triggers.types.permissions.set",
                 // TODO: admin.audit.anomaly.allow.*
