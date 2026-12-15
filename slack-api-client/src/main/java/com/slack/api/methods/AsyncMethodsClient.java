@@ -204,6 +204,7 @@ import com.slack.api.methods.request.workflows.WorkflowsStepCompletedRequest;
 import com.slack.api.methods.request.workflows.WorkflowsStepFailedRequest;
 import com.slack.api.methods.request.workflows.WorkflowsUpdateStepRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddRequest;
+import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsListRequest;
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
@@ -407,6 +408,7 @@ import com.slack.api.methods.response.workflows.WorkflowsStepCompletedResponse;
 import com.slack.api.methods.response.workflows.WorkflowsStepFailedResponse;
 import com.slack.api.methods.response.workflows.WorkflowsUpdateStepResponse;
 import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddResponse;
+import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsListResponse;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -2214,6 +2216,10 @@ public interface AsyncMethodsClient {
     CompletableFuture<WorkflowsTriggersPermissionsAddResponse> workflowsTriggersPermissionsAdd(WorkflowsTriggersPermissionsAddRequest req);
 
     CompletableFuture<WorkflowsTriggersPermissionsAddResponse> workflowsTriggersPermissionsAdd(RequestConfigurator<WorkflowsTriggersPermissionsAddRequest.WorkflowsTriggersPermissionsAddRequestBuilder> req);
+
+    CompletableFuture<WorkflowsTriggersPermissionsListResponse> workflowsTriggersPermissionsList(WorkflowsTriggersPermissionsListRequest req);
+
+    CompletableFuture<WorkflowsTriggersPermissionsListResponse> workflowsTriggersPermissionsList(RequestConfigurator<WorkflowsTriggersPermissionsListRequest.WorkflowsTriggersPermissionsListRequestBuilder> req);
 
     /**
      * @deprecated Steps from Apps retired in September 2024: https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back

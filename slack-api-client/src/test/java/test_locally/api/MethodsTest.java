@@ -54,7 +54,6 @@ public class MethodsTest {
                 "functions.distributions.permissions.list",
                 "functions.distributions.permissions.remove",
                 "functions.distributions.permissions.set",
-                "workflows.triggers.permissions.list",
                 "workflows.triggers.permissions.remove",
                 "workflows.triggers.permissions.set",
                 "admin.workflows.triggers.types.permissions.lookup",
