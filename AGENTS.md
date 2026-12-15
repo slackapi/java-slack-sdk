@@ -525,7 +525,7 @@ Remote tests call the real API with tokens from environment variables named in `
 
 File: `slack-api-client/src/test/java/test_locally/api/MethodsTest.java`
 
-This test validates that every known Slack API method has a corresponding constant in `Methods.java` and rate limit entry in `metadata/web-api/rate_limit_tiers.json`. Update the `methods` string and the endpoint count and date in the comment to include the new method names. If the method names are not already in the list, add them in the correct alphabetical position.
+This test validates that every known Slack API method has a corresponding constant in `Methods.java` and rate limit entry in `metadata/web-api/rate_limit_tiers.json`. Add each new method name to `allMethodNames` on its own line, in sorted order within its namespace, and don't re-sort existing lines.
 
 ### 14. Add imports to all modified files
 
@@ -587,11 +587,11 @@ Exercise the sync and async clients, each argument, pagination through `next_cur
 - **Arguments the SDK fills in.** `oauth.v2.access` and its siblings send `client_id` and `client_secret` as an HTTP Basic `Authorization` header through `postFormWithAuthorizationHeaderAndParseResponse`, so their Javadoc leaves out the docs sentence about it.
 - **Tokens other than a bot token.** Every request has a `token` field. A method that takes a configuration token or an app-level token uses the same field, and its remote test reads that token instead.
 - **Deprecated and retired methods.** Keep the method, and mark both overloads in `MethodsClient` and `AsyncMethodsClient` with `@Deprecated` and a `@deprecated` Javadoc tag that names the replacement, like `assistantThreadsSetStatus`. Removing a method is a breaking change that waits for a major version.
-- **A method added before its docs page.** Add it to `MethodsTest` as usual, and name it in the count comment's note about methods listed ahead of their docs.slack.dev page.
+- **A method added before its docs page.** Add it to `MethodsTest` as usual, and say in the pull request that its docs.slack.dev page isn't up yet.
 
 ### Pull requests for new methods
 
-Open one pull request per method, titled `feat: add <method> method`, using `.github/PULL_REQUEST_TEMPLATE.md` with **slack-api-client** ticked under Category. The Node SDK's response type for the method is generated from this pull request's sample, so link the Node pull request when there is one. When several methods are added together, stack their pull requests in sorted method order, each based on the one before, since they edit the same lines (the `MethodsTest` list and count, and adjacent inserts).
+Open one pull request per method, titled `feat: add <method> method`, using `.github/PULL_REQUEST_TEMPLATE.md` with **slack-api-client** ticked under Category. The Node SDK's response type for the method is generated from this pull request's sample, so link the Node pull request when there is one. When several methods are added together, stack their pull requests in sorted method order, each based on the one before, since they edit the same spots (adjacent inserts in each method list).
 
 ### Summary checklist
 
@@ -611,7 +611,7 @@ When adding a new Slack API method, make sure you have:
 - [ ] Created the method's first JSON sample in `json-logs/samples/api/{method.name}.json` (and left existing samples to the recorder)
 - [ ] Added sync and async tests in `slack-api-client/src/test/java/test_locally/api/methods/{Category}Test.java` (or `methods_admin_api` for `admin.*`)
 - [ ] Added a remote test in `slack-api-client/src/test/java/test_with_remote_apis/`
-- [ ] Updated the endpoint list and count in `slack-api-client/src/test/java/test_locally/api/MethodsTest.java`
+- [ ] Added the method to the endpoint list in `slack-api-client/src/test/java/test_locally/api/MethodsTest.java`
 - [ ] Added import statements for the new Request/Response classes in all modified files
 - [ ] Added a changeset in `.changeset/` (e.g., `"java-slack-sdk": minor` and "Adds the [`{method.name}`](https://docs.slack.dev/reference/methods/{method.name}) method.")
 - [ ] Verified tests pass: `./mvnw test -pl slack-api-client '-Dtest=test_locally.api.methods.{Category}Test,test_locally.api.MethodsTest'`
