@@ -603,7 +603,9 @@
       "calendar_event_rsvp_updated",
       "calendar_delegated_calendar_accessed",
       "slack_ai_skill_set_auto_enabled",
-      "slack_ai_skill_set_auto_disabled"
+      "slack_ai_skill_set_auto_disabled",
+      "slack_ai_skill_set_verified",
+      "slack_ai_skill_set_unverified"
     ],
     "file": [
       "file_downloaded",

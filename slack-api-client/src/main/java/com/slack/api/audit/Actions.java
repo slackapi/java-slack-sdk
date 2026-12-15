@@ -619,6 +619,8 @@ public class Actions {
         public static final String calendar_delegated_calendar_accessed = "calendar_delegated_calendar_accessed";
         public static final String slack_ai_skill_set_auto_enabled = "slack_ai_skill_set_auto_enabled";
         public static final String slack_ai_skill_set_auto_disabled = "slack_ai_skill_set_auto_disabled";
+        public static final String slack_ai_skill_set_verified = "slack_ai_skill_set_verified";
+        public static final String slack_ai_skill_set_unverified = "slack_ai_skill_set_unverified";
     }
 
     public static class File {
