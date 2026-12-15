@@ -54,7 +54,6 @@ public class MethodsTest {
                 "functions.distributions.permissions.list",
                 "functions.distributions.permissions.remove",
                 "functions.distributions.permissions.set",
-                "workflows.triggers.permissions.set",
                 "admin.workflows.triggers.types.permissions.lookup",
                 "admin.workflows.triggers.types.permissions.set",
                 // TODO: admin.audit.anomaly.allow.*

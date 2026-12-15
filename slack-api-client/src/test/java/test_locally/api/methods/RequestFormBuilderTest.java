@@ -48,6 +48,7 @@ import com.slack.api.methods.request.users.profile.UsersProfileSetRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsListRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsRemoveRequest;
+import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsSetRequest;
 import com.slack.api.model.Attachment;
 import com.slack.api.model.CallParticipant;
 import com.slack.api.model.EntityComment;
@@ -647,6 +648,31 @@ public class RequestFormBuilderTest {
         assertThat(form.value(3), is("T0000000001,T0000000002"));
         assertThat(form.name(4), is("org_ids"));
         assertThat(form.value(4), is("E00000001,E00000002"));
+    }
+
+    @Test
+    public void workflowsTriggersPermissionsSet() {
+        FormBody form = RequestFormBuilder.toForm(WorkflowsTriggersPermissionsSetRequest.builder()
+                .triggerId("Ft0000000001")
+                .permissionType("named_entities")
+                .userIds(Arrays.asList("U0000000001", "U0000000002"))
+                .channelIds(Arrays.asList("C0000000001", "C0000000002"))
+                .teamIds(Arrays.asList("T0000000001", "T0000000002"))
+                .orgIds(Arrays.asList("E00000001", "E00000002"))
+                .build()).build();
+        assertThat(form.size(), is(6));
+        assertThat(form.name(0), is("trigger_id"));
+        assertThat(form.value(0), is("Ft0000000001"));
+        assertThat(form.name(1), is("permission_type"));
+        assertThat(form.value(1), is("named_entities"));
+        assertThat(form.name(2), is("user_ids"));
+        assertThat(form.value(2), is("U0000000001,U0000000002"));
+        assertThat(form.name(3), is("channel_ids"));
+        assertThat(form.value(3), is("C0000000001,C0000000002"));
+        assertThat(form.name(4), is("team_ids"));
+        assertThat(form.value(4), is("T0000000001,T0000000002"));
+        assertThat(form.name(5), is("org_ids"));
+        assertThat(form.value(5), is("E00000001,E00000002"));
     }
 
     @Test
