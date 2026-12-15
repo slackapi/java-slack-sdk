@@ -630,6 +630,7 @@ public class JsonDataRecorder {
                 List<Map.Entry<String, JsonElement>> entries = new ArrayList<>(inputs.entrySet());
                 JsonElement stringInput = null;
                 JsonElement objectInput = null;
+                // Inputs whose value is an array or null (like a multi-select default) are dropped from the sample
                 for (Map.Entry<String, JsonElement> entry : entries) {
                     inputs.remove(entry.getKey());
                     JsonElement value = entry.getValue().isJsonObject() ? entry.getValue().getAsJsonObject().get("value") : null;

@@ -79,14 +79,24 @@ public class GsonRichTextElementFactory implements
                 return RichTextSectionElement.Color.class;
             case RichTextSectionElement.AttachmentMention.TYPE:
                 return RichTextSectionElement.AttachmentMention.class;
+            case RichTextSectionElement.Citation.TYPE:
+                return RichTextSectionElement.Citation.class;
             case RichTextSectionElement.Canvas.TYPE:
                 return RichTextSectionElement.Canvas.class;
             case RichTextSectionElement.CanvasMessageUnfurl.TYPE:
                 return RichTextSectionElement.CanvasMessageUnfurl.class;
             case RichTextSectionElement.CanvasUserMention.TYPE:
                 return RichTextSectionElement.CanvasUserMention.class;
+            case RichTextSectionElement.File.TYPE:
+                return RichTextSectionElement.File.class;
+            case RichTextSectionElement.ListRecord.TYPE:
+                return RichTextSectionElement.ListRecord.class;
             case RichTextSectionElement.MessageMention.TYPE:
                 return RichTextSectionElement.MessageMention.class;
+            case RichTextSectionElement.SalesforceDataField.TYPE:
+                return RichTextSectionElement.SalesforceDataField.class;
+            case RichTextSectionElement.Tag.TYPE:
+                return RichTextSectionElement.Tag.class;
             case RichTextSectionElement.WorkObjectMention.TYPE:
                 return RichTextSectionElement.WorkObjectMention.class;
             case RichTextSectionElement.WorkflowMention.TYPE:

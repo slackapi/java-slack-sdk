@@ -69,6 +69,7 @@ public class functions_workflows_steps_Test {
                     .workflowAppId(appId)
                     .workflow(reference)).get();
             assertThat(byReference.getError(), is(nullValue()));
+            assertThat(byReference.getStepsVersions().isEmpty(), is(false));
             assertThat(byReference.getStepsVersions().get(0).getStepId(), is(stepVersion.getStepId()));
         }
     }
