@@ -121,6 +121,7 @@ import com.slack.api.methods.request.files.*;
 import com.slack.api.methods.request.files.remote.*;
 import com.slack.api.methods.request.functions.FunctionsCompleteErrorRequest;
 import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
 import com.slack.api.methods.request.migration.MigrationExchangeRequest;
 import com.slack.api.methods.request.oauth.OAuthAccessRequest;
@@ -324,6 +325,7 @@ import com.slack.api.methods.response.files.*;
 import com.slack.api.methods.response.files.remote.*;
 import com.slack.api.methods.response.functions.FunctionsCompleteErrorResponse;
 import com.slack.api.methods.response.functions.FunctionsCompleteSuccessResponse;
+import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsAddResponse;
 import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
 import com.slack.api.methods.response.migration.MigrationExchangeResponse;
 import com.slack.api.methods.response.oauth.OAuthAccessResponse;
@@ -1654,6 +1656,14 @@ public interface AsyncMethodsClient {
     CompletableFuture<FunctionsCompleteErrorResponse> functionsCompleteError(FunctionsCompleteErrorRequest req);
 
     CompletableFuture<FunctionsCompleteErrorResponse> functionsCompleteError(RequestConfigurator<FunctionsCompleteErrorRequest.FunctionsCompleteErrorRequestBuilder> req);
+
+    // ------------------------------
+    // functions.distributions.permissions
+    // ------------------------------
+
+    CompletableFuture<FunctionsDistributionsPermissionsAddResponse> functionsDistributionsPermissionsAdd(FunctionsDistributionsPermissionsAddRequest req);
+
+    CompletableFuture<FunctionsDistributionsPermissionsAddResponse> functionsDistributionsPermissionsAdd(RequestConfigurator<FunctionsDistributionsPermissionsAddRequest.FunctionsDistributionsPermissionsAddRequestBuilder> req);
 
     // ------------------------------
     // functions.workflows.steps

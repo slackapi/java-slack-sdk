@@ -626,6 +626,12 @@ public class Methods {
     public static final String FUNCTIONS_COMPLETE_ERROR = "functions.completeError";
 
     // ------------------------------
+    // functions.distributions.permissions
+    // ------------------------------
+
+    public static final String FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_ADD = "functions.distributions.permissions.add";
+
+    // ------------------------------
     // functions.workflows.steps
     // ------------------------------
 
