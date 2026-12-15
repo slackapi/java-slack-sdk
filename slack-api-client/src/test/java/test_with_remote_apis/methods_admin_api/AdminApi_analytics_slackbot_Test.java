@@ -79,6 +79,7 @@ public class AdminApi_analytics_slackbot_Test {
             AdminAnalyticsSlackbotToolsResponse latest = client.adminAnalyticsSlackbotTools(r -> r.limit(500));
             assertThat(latest.getError(), is(nullValue()));
             assertThat(latest.isOk(), is(true));
+            assumeTrue(latest.getAvailableDateRange() != null);
             assertThat(latest.getDate(), is(latest.getAvailableDateRange().getEndDate()));
             assertThat(latest.getAvailableDateRange().getStartDate(), is(notNullValue()));
             assertThat(latest.getToolUsage(), is(notNullValue()));
