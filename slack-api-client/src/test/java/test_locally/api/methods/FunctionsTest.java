@@ -108,6 +108,23 @@ public class FunctionsTest {
     }
 
     @Test
+    public void functionsDistributionsPermissionsRemove() throws Exception {
+        assertThat(slack.methods(ValidToken).functionsDistributionsPermissionsRemove(r -> r
+                .functionAppId("A12345")
+                .functionCallbackId("my_function")
+                .userIds(Arrays.asList("U1234", "U2345")))
+                .isOk(), is(true));
+    }
+
+    @Test
+    public void functionsDistributionsPermissionsRemove_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).functionsDistributionsPermissionsRemove(r -> r
+                .functionId("Fn12345")
+                .userIds(Arrays.asList("U1234", "U2345")))
+                .get().isOk(), is(true));
+    }
+
+    @Test
     public void functionsWorkflowsStepsList() throws Exception {
         assertThat(slack.methods(ValidToken).functionsWorkflowsStepsList(r -> r
                 .functionId("Fn010N")

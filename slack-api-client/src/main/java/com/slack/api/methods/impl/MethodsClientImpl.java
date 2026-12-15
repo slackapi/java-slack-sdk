@@ -136,6 +136,7 @@ import com.slack.api.methods.request.functions.FunctionsCompleteErrorRequest;
 import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsListRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
 import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.groups.*;
@@ -357,6 +358,7 @@ import com.slack.api.methods.response.functions.FunctionsCompleteErrorResponse;
 import com.slack.api.methods.response.functions.FunctionsCompleteSuccessResponse;
 import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsAddResponse;
 import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsListResponse;
+import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveResponse;
 import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
 import com.slack.api.methods.response.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportResponse;
 import com.slack.api.methods.response.groups.*;
@@ -3256,6 +3258,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public FunctionsDistributionsPermissionsListResponse functionsDistributionsPermissionsList(RequestConfigurator<FunctionsDistributionsPermissionsListRequest.FunctionsDistributionsPermissionsListRequestBuilder> req) throws IOException, SlackApiException {
         return functionsDistributionsPermissionsList(req.configure(FunctionsDistributionsPermissionsListRequest.builder()).build());
+    }
+
+    @Override
+    public FunctionsDistributionsPermissionsRemoveResponse functionsDistributionsPermissionsRemove(FunctionsDistributionsPermissionsRemoveRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_REMOVE, getToken(req), FunctionsDistributionsPermissionsRemoveResponse.class);
+    }
+
+    @Override
+    public FunctionsDistributionsPermissionsRemoveResponse functionsDistributionsPermissionsRemove(RequestConfigurator<FunctionsDistributionsPermissionsRemoveRequest.FunctionsDistributionsPermissionsRemoveRequestBuilder> req) throws IOException, SlackApiException {
+        return functionsDistributionsPermissionsRemove(req.configure(FunctionsDistributionsPermissionsRemoveRequest.builder()).build());
     }
 
     @Override

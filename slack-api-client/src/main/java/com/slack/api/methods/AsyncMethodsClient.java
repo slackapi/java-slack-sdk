@@ -125,6 +125,7 @@ import com.slack.api.methods.request.functions.FunctionsCompleteErrorRequest;
 import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsListRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
 import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.migration.MigrationExchangeRequest;
@@ -333,6 +334,7 @@ import com.slack.api.methods.response.functions.FunctionsCompleteErrorResponse;
 import com.slack.api.methods.response.functions.FunctionsCompleteSuccessResponse;
 import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsAddResponse;
 import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsListResponse;
+import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveResponse;
 import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
 import com.slack.api.methods.response.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportResponse;
 import com.slack.api.methods.response.migration.MigrationExchangeResponse;
@@ -1688,6 +1690,10 @@ public interface AsyncMethodsClient {
     CompletableFuture<FunctionsDistributionsPermissionsListResponse> functionsDistributionsPermissionsList(FunctionsDistributionsPermissionsListRequest req);
 
     CompletableFuture<FunctionsDistributionsPermissionsListResponse> functionsDistributionsPermissionsList(RequestConfigurator<FunctionsDistributionsPermissionsListRequest.FunctionsDistributionsPermissionsListRequestBuilder> req);
+
+    CompletableFuture<FunctionsDistributionsPermissionsRemoveResponse> functionsDistributionsPermissionsRemove(FunctionsDistributionsPermissionsRemoveRequest req);
+
+    CompletableFuture<FunctionsDistributionsPermissionsRemoveResponse> functionsDistributionsPermissionsRemove(RequestConfigurator<FunctionsDistributionsPermissionsRemoveRequest.FunctionsDistributionsPermissionsRemoveRequestBuilder> req);
 
     // ------------------------------
     // functions.workflows.steps
