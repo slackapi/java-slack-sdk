@@ -158,4 +158,21 @@ public class FunctionsTest {
         Map<?, ?> title = (Map<?, ?>) response.getStepsVersions().get(0).getInputs().get("title");
         assertThat(title.get("value"), is("Send a greeting"));
     }
+
+    @Test
+    public void functionsWorkflowsStepsResponsesExport() throws Exception {
+        assertThat(slack.methods(ValidToken).functionsWorkflowsStepsResponsesExport(r -> r
+                .stepId("0")
+                .workflowId("WfABC123"))
+                .isOk(), is(true));
+    }
+
+    @Test
+    public void functionsWorkflowsStepsResponsesExport_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).functionsWorkflowsStepsResponsesExport(r -> r
+                .stepId("0")
+                .workflowAppId("AABC123")
+                .workflow("#/workflows/my_workflow_callback_id"))
+                .get().isOk(), is(true));
+    }
 }
