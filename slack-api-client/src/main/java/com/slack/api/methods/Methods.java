@@ -20,6 +20,13 @@ public class Methods {
     public static final String ADMIN_ANALYTICS_CHANNELS_METADATA = "admin.analytics.channels.metadata";
 
     // ------------------------------
+    // admin.analytics.slackbot
+    // ------------------------------
+
+    public static final String ADMIN_ANALYTICS_SLACKBOT_SKILLS = "admin.analytics.slackbot.skills";
+    public static final String ADMIN_ANALYTICS_SLACKBOT_TOOLS = "admin.analytics.slackbot.tools";
+
+    // ------------------------------
     // admin.apps
     // ------------------------------
 
@@ -624,6 +631,22 @@ public class Methods {
 
     public static final String FUNCTIONS_COMPLETE_SUCCESS = "functions.completeSuccess";
     public static final String FUNCTIONS_COMPLETE_ERROR = "functions.completeError";
+
+    // ------------------------------
+    // functions.distributions.permissions
+    // ------------------------------
+
+    public static final String FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_ADD = "functions.distributions.permissions.add";
+    public static final String FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_LIST = "functions.distributions.permissions.list";
+    public static final String FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_REMOVE = "functions.distributions.permissions.remove";
+    public static final String FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_SET = "functions.distributions.permissions.set";
+
+    // ------------------------------
+    // functions.workflows.steps
+    // ------------------------------
+
+    public static final String FUNCTIONS_WORKFLOWS_STEPS_LIST = "functions.workflows.steps.list";
+    public static final String FUNCTIONS_WORKFLOWS_STEPS_RESPONSES_EXPORT = "functions.workflows.steps.responses.export";
 
     // ------------------------------
     // groups
