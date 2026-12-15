@@ -136,6 +136,7 @@ import com.slack.api.methods.request.files.remote.*;
 import com.slack.api.methods.request.functions.FunctionsCompleteErrorRequest;
 import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsListRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
 import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.groups.*;
@@ -2949,6 +2950,14 @@ public class RequestFormBuilder {
         if (req.getUserIds() != null) {
             setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
         }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(FunctionsDistributionsPermissionsListRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("function_id", req.getFunctionId(), form);
+        setIfNotNull("function_callback_id", req.getFunctionCallbackId(), form);
+        setIfNotNull("function_app_id", req.getFunctionAppId(), form);
         return form;
     }
 

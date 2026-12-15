@@ -93,6 +93,21 @@ public class FunctionsTest {
     }
 
     @Test
+    public void functionsDistributionsPermissionsList() throws Exception {
+        assertThat(slack.methods(ValidToken).functionsDistributionsPermissionsList(r -> r
+                .functionAppId("A12345")
+                .functionCallbackId("my_function"))
+                .isOk(), is(true));
+    }
+
+    @Test
+    public void functionsDistributionsPermissionsList_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).functionsDistributionsPermissionsList(r -> r
+                .functionId("Fn12345"))
+                .get().isOk(), is(true));
+    }
+
+    @Test
     public void functionsWorkflowsStepsList() throws Exception {
         assertThat(slack.methods(ValidToken).functionsWorkflowsStepsList(r -> r
                 .functionId("Fn010N")
