@@ -76,6 +76,10 @@ public class AdminApiAsyncTest {
                 .date("2026-09-13")
                 .limit(500))
                 .get().isOk(), is(true));
+        assertThat(methods.adminAnalyticsSlackbotTools(r -> r
+                .date("2026-09-13")
+                .limit(500))
+                .get().isOk(), is(true));
     }
 
     @Test

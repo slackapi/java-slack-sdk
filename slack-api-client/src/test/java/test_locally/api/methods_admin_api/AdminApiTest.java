@@ -8,6 +8,7 @@ import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileRespo
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
+import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
@@ -177,6 +178,10 @@ public class AdminApiTest {
                 .date("2026-09-13")
                 .cursor("rINXW545qlMoCHsOvVoSbLyn")
                 .limit(500)).isOk(), is(true));
+        assertThat(methods.adminAnalyticsSlackbotTools(r -> r
+                .date("2026-09-13")
+                .cursor("rINXW545qlMoCHsOvVoSbLyn")
+                .limit(500)).isOk(), is(true));
     }
 
     @Test
@@ -226,6 +231,50 @@ public class AdminApiTest {
         assertThat(response.getSkillUsage().get(0).getSkills().get(0).getUseCount(), is(5));
         assertThat(response.getSkillUsage().get(0).getSkills().get(0).getAddedCount(), is(2));
         assertThat(response.getSkillUsage().get(0).getSkills().get(0).getSharedCount(), is(1));
+        assertThat(response.getResponseMetadata().getNextCursor(), is("rINXW545qlMoCHsOvVoSbLyn"));
+    }
+
+    @Test
+    public void adminAnalyticsSlackbotToolsResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"date\": \"2026-09-13\",\n" +
+                "  \"available_date_range\": {\n" +
+                "    \"start_date\": \"2025-09-14\",\n" +
+                "    \"end_date\": \"2026-09-13\"\n" +
+                "  },\n" +
+                "  \"tool_usage\": [\n" +
+                "    {\n" +
+                "      \"date\": \"2026-09-13\",\n" +
+                "      \"enterprise_id\": \"E123ABC456\",\n" +
+                "      \"user_id\": \"W111AAA111\",\n" +
+                "      \"email_address\": \"person@acme.com\",\n" +
+                "      \"tools\": [\n" +
+                "        {\n" +
+                "          \"name\": \"Web Search\",\n" +
+                "          \"use_count\": 5\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ],\n" +
+                "  \"response_metadata\": {\n" +
+                "    \"next_cursor\": \"rINXW545qlMoCHsOvVoSbLyn\"\n" +
+                "  }\n" +
+                "}\n";
+        AdminAnalyticsSlackbotToolsResponse response = gson.fromJson(json, AdminAnalyticsSlackbotToolsResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getDate(), is("2026-09-13"));
+        assertThat(response.getAvailableDateRange().getStartDate(), is("2025-09-14"));
+        assertThat(response.getAvailableDateRange().getEndDate(), is("2026-09-13"));
+        assertThat(response.getToolUsage().get(0).getDate(), is("2026-09-13"));
+        assertThat(response.getToolUsage().get(0).getEnterpriseId(), is("E123ABC456"));
+        assertThat(response.getToolUsage().get(0).getUserId(), is("W111AAA111"));
+        assertThat(response.getToolUsage().get(0).getEmailAddress(), is("person@acme.com"));
+        assertThat(response.getToolUsage().get(0).getTools().get(0).getName(), is("Web Search"));
+        assertThat(response.getToolUsage().get(0).getTools().get(0).getUseCount(), is(5));
         assertThat(response.getResponseMetadata().getNextCursor(), is("rINXW545qlMoCHsOvVoSbLyn"));
     }
 

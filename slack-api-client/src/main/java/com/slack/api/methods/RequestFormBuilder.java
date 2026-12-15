@@ -6,6 +6,7 @@ import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileReques
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
+import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.*;
 import com.slack.api.methods.request.admin.apps.mcp.servers.AdminAppsMcpServersListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListRequest;
@@ -278,6 +279,14 @@ public class RequestFormBuilder {
     }
 
     public static FormBody.Builder toForm(AdminAnalyticsSlackbotSkillsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("date", req.getDate(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminAnalyticsSlackbotToolsRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("date", req.getDate(), form);
         setIfNotNull("cursor", req.getCursor(), form);

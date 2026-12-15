@@ -5,6 +5,7 @@ import com.slack.api.methods.RequestFormBuilder;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
+import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
@@ -151,6 +152,22 @@ public class RequestFormBuilderTest {
     @Test
     public void adminAnalyticsSlackbotSkills() {
         FormBody form = RequestFormBuilder.toForm(AdminAnalyticsSlackbotSkillsRequest.builder()
+                .date("2026-09-13")
+                .cursor("rINXW545qlMoCHsOvVoSbLyn")
+                .limit(500)
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("date"));
+        assertThat(form.value(0), is("2026-09-13"));
+        assertThat(form.name(1), is("cursor"));
+        assertThat(form.value(1), is("rINXW545qlMoCHsOvVoSbLyn"));
+        assertThat(form.name(2), is("limit"));
+        assertThat(form.value(2), is("500"));
+    }
+
+    @Test
+    public void adminAnalyticsSlackbotTools() {
+        FormBody form = RequestFormBuilder.toForm(AdminAnalyticsSlackbotToolsRequest.builder()
                 .date("2026-09-13")
                 .cursor("rINXW545qlMoCHsOvVoSbLyn")
                 .limit(500)
