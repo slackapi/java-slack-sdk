@@ -446,6 +446,9 @@ public class MethodsRateLimits {
         setRateLimitTier(FUNCTIONS_COMPLETE_SUCCESS, Tier3);
         setRateLimitTier(FUNCTIONS_COMPLETE_ERROR, Tier3);
 
+        setRateLimitTier(FUNCTIONS_WORKFLOWS_STEPS_LIST, Tier3);
+        setRateLimitTier(FUNCTIONS_WORKFLOWS_STEPS_RESPONSES_EXPORT, Tier3);
+
         setRateLimitTier(MIGRATION_EXCHANGE, Tier2);
 
         setRateLimitTier(OAUTH_ACCESS, Tier4);
