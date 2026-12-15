@@ -1,0 +1,27 @@
+{
+  "ok": false,
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": "",
+  "permission_type": "",
+  "users": [
+    {
+      "user_id": "U00000000",
+      "username": "",
+      "email": ""
+    }
+  ],
+  "response_metadata": {
+    "messages": [
+      ""
+    ]
+  },
+  "distribution_type": "",
+  "team_ids": [
+    "T00000000"
+  ],
+  "org_ids": [
+    "E00000000"
+  ]
+}

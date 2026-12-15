@@ -1,8 +1,10 @@
 package com.slack.api.audit.response;
 
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.slack.api.audit.AuditApiResponse;
 import com.slack.api.model.ResponseMetadata;
+import com.slack.api.util.json.GsonAuditLogsDetailsScopesFactory;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -267,6 +269,7 @@ public class LogsResponse implements AuditApiResponse {
         private String type;
         private String appOwnerId; // app_collaborator_added etc.
         private List<String> scopes; // app_scopes_expanded
+        @JsonAdapter(GsonAuditLogsDetailsScopesFactory.class)
         private List<String> botScopes;
         private List<String> newScopes;
         private List<String> previousScopes;
@@ -495,6 +498,12 @@ public class LogsResponse implements AuditApiResponse {
         private List<String> userScopesAdded; // app_manifest_updated
         private String childAppId;
         private String previousManagerAppId;
+        private String denialReason; // child_app_auto_install_denied
+        private String installMethod; // child_app_auto_installed
+        private Boolean isReinstall; // child_app_auto_installed
+        private String tokenType; // child_app_auto_installed
+        private List<String> orgIds; // workflow_trigger_permission_added etc.
+        private List<String> teamIds; // workflow_trigger_permission_added etc.
     }
 
     @Data

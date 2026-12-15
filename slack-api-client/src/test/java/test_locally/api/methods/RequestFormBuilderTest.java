@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
+import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
@@ -32,6 +34,12 @@ import com.slack.api.methods.request.chat.ChatUnfurlRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsListRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsSetRequest;
+import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
+import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.oauth.OAuthV2BeginShortTokenRotationRequest;
 import com.slack.api.methods.request.oauth.OAuthV2CompleteShortTokenRotationRequest;
 import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
@@ -147,6 +155,38 @@ public class RequestFormBuilderTest {
         assertThat(form.value(3), is("Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA="));
         assertThat(form.name(4), is("limit"));
         assertThat(form.value(4), is("100"));
+    }
+
+    @Test
+    public void adminAnalyticsSlackbotSkills() {
+        FormBody form = RequestFormBuilder.toForm(AdminAnalyticsSlackbotSkillsRequest.builder()
+                .date("2026-09-13")
+                .cursor("rINXW545qlMoCHsOvVoSbLyn")
+                .limit(500)
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("date"));
+        assertThat(form.value(0), is("2026-09-13"));
+        assertThat(form.name(1), is("cursor"));
+        assertThat(form.value(1), is("rINXW545qlMoCHsOvVoSbLyn"));
+        assertThat(form.name(2), is("limit"));
+        assertThat(form.value(2), is("500"));
+    }
+
+    @Test
+    public void adminAnalyticsSlackbotTools() {
+        FormBody form = RequestFormBuilder.toForm(AdminAnalyticsSlackbotToolsRequest.builder()
+                .date("2026-09-13")
+                .cursor("rINXW545qlMoCHsOvVoSbLyn")
+                .limit(500)
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("date"));
+        assertThat(form.value(0), is("2026-09-13"));
+        assertThat(form.name(1), is("cursor"));
+        assertThat(form.value(1), is("rINXW545qlMoCHsOvVoSbLyn"));
+        assertThat(form.name(2), is("limit"));
+        assertThat(form.value(2), is("500"));
     }
 
     @Test
@@ -478,6 +518,126 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(3));
         assertThat(form.name(2), is("chunks"));
         assertThat(form.value(2), is("[{\"type\":\"task_update\",\"id\":\"unique_task_id\",\"status\":\"complete\"}]"));
+    }
+
+    @Test
+    public void functionsDistributionsPermissionsAdd() {
+        FormBody form = RequestFormBuilder.toForm(FunctionsDistributionsPermissionsAddRequest.builder()
+                .functionId("Fn12345")
+                .functionCallbackId("my_function")
+                .functionAppId("A12345")
+                .userIds(Arrays.asList("U1234", "U2345"))
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("function_id"));
+        assertThat(form.value(0), is("Fn12345"));
+        assertThat(form.name(1), is("function_callback_id"));
+        assertThat(form.value(1), is("my_function"));
+        assertThat(form.name(2), is("function_app_id"));
+        assertThat(form.value(2), is("A12345"));
+        assertThat(form.name(3), is("user_ids"));
+        assertThat(form.value(3), is("U1234,U2345"));
+    }
+
+    @Test
+    public void functionsDistributionsPermissionsList() {
+        FormBody form = RequestFormBuilder.toForm(FunctionsDistributionsPermissionsListRequest.builder()
+                .functionId("Fn12345")
+                .functionCallbackId("my_function")
+                .functionAppId("A12345")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("function_id"));
+        assertThat(form.value(0), is("Fn12345"));
+        assertThat(form.name(1), is("function_callback_id"));
+        assertThat(form.value(1), is("my_function"));
+        assertThat(form.name(2), is("function_app_id"));
+        assertThat(form.value(2), is("A12345"));
+    }
+
+    @Test
+    public void functionsDistributionsPermissionsRemove() {
+        FormBody form = RequestFormBuilder.toForm(FunctionsDistributionsPermissionsRemoveRequest.builder()
+                .functionId("Fn12345")
+                .functionCallbackId("my_function")
+                .functionAppId("A12345")
+                .userIds(Arrays.asList("U1234", "U2345"))
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("function_id"));
+        assertThat(form.value(0), is("Fn12345"));
+        assertThat(form.name(1), is("function_callback_id"));
+        assertThat(form.value(1), is("my_function"));
+        assertThat(form.name(2), is("function_app_id"));
+        assertThat(form.value(2), is("A12345"));
+        assertThat(form.name(3), is("user_ids"));
+        assertThat(form.value(3), is("U1234,U2345"));
+    }
+
+    @Test
+    public void functionsDistributionsPermissionsSet() {
+        FormBody form = RequestFormBuilder.toForm(FunctionsDistributionsPermissionsSetRequest.builder()
+                .functionId("Fn12345")
+                .functionCallbackId("my_function")
+                .functionAppId("A12345")
+                .permissionType("named_entities")
+                .userIds(Arrays.asList("U1234", "U2345"))
+                .teamIds(Arrays.asList("T00000001", "T00000002"))
+                .orgIds(Arrays.asList("E00000001", "E00000002"))
+                .build()).build();
+        assertThat(form.size(), is(7));
+        assertThat(form.name(0), is("function_id"));
+        assertThat(form.value(0), is("Fn12345"));
+        assertThat(form.name(1), is("function_callback_id"));
+        assertThat(form.value(1), is("my_function"));
+        assertThat(form.name(2), is("function_app_id"));
+        assertThat(form.value(2), is("A12345"));
+        assertThat(form.name(3), is("permission_type"));
+        assertThat(form.value(3), is("named_entities"));
+        assertThat(form.name(4), is("user_ids"));
+        assertThat(form.value(4), is("U1234,U2345"));
+        assertThat(form.name(5), is("team_ids"));
+        assertThat(form.value(5), is("T00000001,T00000002"));
+        assertThat(form.name(6), is("org_ids"));
+        assertThat(form.value(6), is("E00000001,E00000002"));
+    }
+
+    @Test
+    public void functionsWorkflowsStepsList() {
+        FormBody form = RequestFormBuilder.toForm(FunctionsWorkflowsStepsListRequest.builder()
+                .functionId("Fn010N")
+                .workflowId("WfABC123")
+                .workflow("#/workflows/my_workflow_callback_id")
+                .workflowAppId("AABC123")
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("function_id"));
+        assertThat(form.value(0), is("Fn010N"));
+        assertThat(form.name(1), is("workflow_id"));
+        assertThat(form.value(1), is("WfABC123"));
+        assertThat(form.name(2), is("workflow"));
+        assertThat(form.value(2), is("#/workflows/my_workflow_callback_id"));
+        assertThat(form.name(3), is("workflow_app_id"));
+        assertThat(form.value(3), is("AABC123"));
+    }
+
+    @Test
+    public void functionsWorkflowsStepsResponsesExport() {
+        FormBody form = RequestFormBuilder.toForm(FunctionsWorkflowsStepsResponsesExportRequest.builder()
+                .stepId("0")
+                .workflowId("WfABC123")
+                .workflow("#/workflows/my_workflow_callback_id")
+                .workflowAppId("AABC123")
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("step_id"));
+        assertThat(form.value(0), is("0"));
+        assertThat(form.name(1), is("workflow_id"));
+        assertThat(form.value(1), is("WfABC123"));
+        assertThat(form.name(2), is("workflow"));
+        assertThat(form.value(2), is("#/workflows/my_workflow_callback_id"));
+        assertThat(form.name(3), is("workflow_app_id"));
+        assertThat(form.value(3), is("AABC123"));
     }
 
     @Test
