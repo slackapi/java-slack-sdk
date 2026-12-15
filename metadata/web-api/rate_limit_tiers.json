@@ -2,6 +2,7 @@
   "admin.analytics.channels.activity": "Tier2",
   "admin.analytics.channels.metadata": "Tier2",
   "admin.analytics.getFile": "Tier2",
+  "admin.analytics.slackbot.skills": "Tier3",
   "admin.apps.activities.list": "Tier3",
   "admin.apps.approve": "Tier2",
   "admin.apps.approved.list": "Tier2",
