@@ -24,6 +24,7 @@ public class Methods {
     // ------------------------------
 
     public static final String ADMIN_ANALYTICS_SLACKBOT_SKILLS = "admin.analytics.slackbot.skills";
+    public static final String ADMIN_ANALYTICS_SLACKBOT_TOOLS = "admin.analytics.slackbot.tools";
 
     // ------------------------------
     // admin.apps

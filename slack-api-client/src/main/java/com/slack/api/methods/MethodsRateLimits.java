@@ -174,6 +174,7 @@ public class MethodsRateLimits {
         // Tier3
         final List<String> adminApiMethods_Tier3 = Arrays.asList(
                 ADMIN_ANALYTICS_SLACKBOT_SKILLS,
+                ADMIN_ANALYTICS_SLACKBOT_TOOLS,
 
                 ADMIN_APPS_MCP_SERVERS_LIST,
                 ADMIN_APPS_MCP_SERVERS_PERMISSIONS_LIST,

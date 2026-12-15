@@ -5,6 +5,7 @@ import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileReques
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
+import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.*;
 import com.slack.api.methods.request.admin.apps.mcp.servers.AdminAppsMcpServersListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListRequest;
@@ -210,6 +211,7 @@ import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileRespo
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
+import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsResponse;
 import com.slack.api.methods.response.admin.apps.*;
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
@@ -451,6 +453,10 @@ public interface AsyncMethodsClient {
     CompletableFuture<AdminAnalyticsSlackbotSkillsResponse> adminAnalyticsSlackbotSkills(AdminAnalyticsSlackbotSkillsRequest req);
 
     CompletableFuture<AdminAnalyticsSlackbotSkillsResponse> adminAnalyticsSlackbotSkills(RequestConfigurator<AdminAnalyticsSlackbotSkillsRequest.AdminAnalyticsSlackbotSkillsRequestBuilder> req);
+
+    CompletableFuture<AdminAnalyticsSlackbotToolsResponse> adminAnalyticsSlackbotTools(AdminAnalyticsSlackbotToolsRequest req);
+
+    CompletableFuture<AdminAnalyticsSlackbotToolsResponse> adminAnalyticsSlackbotTools(RequestConfigurator<AdminAnalyticsSlackbotToolsRequest.AdminAnalyticsSlackbotToolsRequestBuilder> req);
 
     // ------------------------------
     // admin.apps
