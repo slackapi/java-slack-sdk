@@ -8,6 +8,8 @@ import com.slack.api.methods.SlackApiRequest;
 import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
+import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.*;
 import com.slack.api.methods.request.admin.apps.mcp.servers.AdminAppsMcpServersListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListRequest;
@@ -125,6 +127,12 @@ import com.slack.api.methods.request.files.*;
 import com.slack.api.methods.request.files.remote.*;
 import com.slack.api.methods.request.functions.FunctionsCompleteErrorRequest;
 import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsListRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsSetRequest;
+import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
+import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.migration.MigrationExchangeRequest;
 import com.slack.api.methods.request.oauth.OAuthAccessRequest;
 import com.slack.api.methods.request.oauth.OAuthTokenRequest;
@@ -210,6 +218,8 @@ import com.slack.api.methods.request.workflows.WorkflowsUpdateStepRequest;
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
+import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
+import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsResponse;
 import com.slack.api.methods.response.admin.apps.*;
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
@@ -327,6 +337,12 @@ import com.slack.api.methods.response.files.*;
 import com.slack.api.methods.response.files.remote.*;
 import com.slack.api.methods.response.functions.FunctionsCompleteErrorResponse;
 import com.slack.api.methods.response.functions.FunctionsCompleteSuccessResponse;
+import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsAddResponse;
+import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsListResponse;
+import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveResponse;
+import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsSetResponse;
+import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
+import com.slack.api.methods.response.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportResponse;
 import com.slack.api.methods.response.migration.MigrationExchangeResponse;
 import com.slack.api.methods.response.oauth.OAuthAccessResponse;
 import com.slack.api.methods.response.oauth.OAuthTokenResponse;
@@ -488,6 +504,26 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AdminAnalyticsChannelsMetadataResponse> adminAnalyticsChannelsMetadata(RequestConfigurator<AdminAnalyticsChannelsMetadataRequest.AdminAnalyticsChannelsMetadataRequestBuilder> req) {
         return adminAnalyticsChannelsMetadata(req.configure(AdminAnalyticsChannelsMetadataRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminAnalyticsSlackbotSkillsResponse> adminAnalyticsSlackbotSkills(AdminAnalyticsSlackbotSkillsRequest req) {
+        return executor.execute(ADMIN_ANALYTICS_SLACKBOT_SKILLS, toMap(req), () -> methods.adminAnalyticsSlackbotSkills(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminAnalyticsSlackbotSkillsResponse> adminAnalyticsSlackbotSkills(RequestConfigurator<AdminAnalyticsSlackbotSkillsRequest.AdminAnalyticsSlackbotSkillsRequestBuilder> req) {
+        return adminAnalyticsSlackbotSkills(req.configure(AdminAnalyticsSlackbotSkillsRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminAnalyticsSlackbotToolsResponse> adminAnalyticsSlackbotTools(AdminAnalyticsSlackbotToolsRequest req) {
+        return executor.execute(ADMIN_ANALYTICS_SLACKBOT_TOOLS, toMap(req), () -> methods.adminAnalyticsSlackbotTools(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminAnalyticsSlackbotToolsResponse> adminAnalyticsSlackbotTools(RequestConfigurator<AdminAnalyticsSlackbotToolsRequest.AdminAnalyticsSlackbotToolsRequestBuilder> req) {
+        return adminAnalyticsSlackbotTools(req.configure(AdminAnalyticsSlackbotToolsRequest.builder()).build());
     }
 
     @Override
@@ -2871,6 +2907,66 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<FunctionsCompleteErrorResponse> functionsCompleteError(RequestConfigurator<FunctionsCompleteErrorRequest.FunctionsCompleteErrorRequestBuilder> req) {
         return functionsCompleteError(req.configure(FunctionsCompleteErrorRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<FunctionsDistributionsPermissionsAddResponse> functionsDistributionsPermissionsAdd(FunctionsDistributionsPermissionsAddRequest req) {
+        return executor.execute(FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_ADD, toMap(req), () -> methods.functionsDistributionsPermissionsAdd(req));
+    }
+
+    @Override
+    public CompletableFuture<FunctionsDistributionsPermissionsAddResponse> functionsDistributionsPermissionsAdd(RequestConfigurator<FunctionsDistributionsPermissionsAddRequest.FunctionsDistributionsPermissionsAddRequestBuilder> req) {
+        return functionsDistributionsPermissionsAdd(req.configure(FunctionsDistributionsPermissionsAddRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<FunctionsDistributionsPermissionsListResponse> functionsDistributionsPermissionsList(FunctionsDistributionsPermissionsListRequest req) {
+        return executor.execute(FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_LIST, toMap(req), () -> methods.functionsDistributionsPermissionsList(req));
+    }
+
+    @Override
+    public CompletableFuture<FunctionsDistributionsPermissionsListResponse> functionsDistributionsPermissionsList(RequestConfigurator<FunctionsDistributionsPermissionsListRequest.FunctionsDistributionsPermissionsListRequestBuilder> req) {
+        return functionsDistributionsPermissionsList(req.configure(FunctionsDistributionsPermissionsListRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<FunctionsDistributionsPermissionsRemoveResponse> functionsDistributionsPermissionsRemove(FunctionsDistributionsPermissionsRemoveRequest req) {
+        return executor.execute(FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_REMOVE, toMap(req), () -> methods.functionsDistributionsPermissionsRemove(req));
+    }
+
+    @Override
+    public CompletableFuture<FunctionsDistributionsPermissionsRemoveResponse> functionsDistributionsPermissionsRemove(RequestConfigurator<FunctionsDistributionsPermissionsRemoveRequest.FunctionsDistributionsPermissionsRemoveRequestBuilder> req) {
+        return functionsDistributionsPermissionsRemove(req.configure(FunctionsDistributionsPermissionsRemoveRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<FunctionsDistributionsPermissionsSetResponse> functionsDistributionsPermissionsSet(FunctionsDistributionsPermissionsSetRequest req) {
+        return executor.execute(FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_SET, toMap(req), () -> methods.functionsDistributionsPermissionsSet(req));
+    }
+
+    @Override
+    public CompletableFuture<FunctionsDistributionsPermissionsSetResponse> functionsDistributionsPermissionsSet(RequestConfigurator<FunctionsDistributionsPermissionsSetRequest.FunctionsDistributionsPermissionsSetRequestBuilder> req) {
+        return functionsDistributionsPermissionsSet(req.configure(FunctionsDistributionsPermissionsSetRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<FunctionsWorkflowsStepsListResponse> functionsWorkflowsStepsList(FunctionsWorkflowsStepsListRequest req) {
+        return executor.execute(FUNCTIONS_WORKFLOWS_STEPS_LIST, toMap(req), () -> methods.functionsWorkflowsStepsList(req));
+    }
+
+    @Override
+    public CompletableFuture<FunctionsWorkflowsStepsListResponse> functionsWorkflowsStepsList(RequestConfigurator<FunctionsWorkflowsStepsListRequest.FunctionsWorkflowsStepsListRequestBuilder> req) {
+        return functionsWorkflowsStepsList(req.configure(FunctionsWorkflowsStepsListRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<FunctionsWorkflowsStepsResponsesExportResponse> functionsWorkflowsStepsResponsesExport(FunctionsWorkflowsStepsResponsesExportRequest req) {
+        return executor.execute(FUNCTIONS_WORKFLOWS_STEPS_RESPONSES_EXPORT, toMap(req), () -> methods.functionsWorkflowsStepsResponsesExport(req));
+    }
+
+    @Override
+    public CompletableFuture<FunctionsWorkflowsStepsResponsesExportResponse> functionsWorkflowsStepsResponsesExport(RequestConfigurator<FunctionsWorkflowsStepsResponsesExportRequest.FunctionsWorkflowsStepsResponsesExportRequestBuilder> req) {
+        return functionsWorkflowsStepsResponsesExport(req.configure(FunctionsWorkflowsStepsResponsesExportRequest.builder()).build());
     }
 
     @Override
