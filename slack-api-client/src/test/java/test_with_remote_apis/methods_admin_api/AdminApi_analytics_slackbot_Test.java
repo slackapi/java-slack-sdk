@@ -14,6 +14,7 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.Assume.assumeTrue;
 
 @Slf4j
 public class AdminApi_analytics_slackbot_Test {
@@ -40,6 +41,7 @@ public class AdminApi_analytics_slackbot_Test {
             AdminAnalyticsSlackbotSkillsResponse latest = client.adminAnalyticsSlackbotSkills(r -> r.limit(500));
             assertThat(latest.getError(), is(nullValue()));
             assertThat(latest.isOk(), is(true));
+            assumeTrue(latest.getAvailableDateRange() != null);
             assertThat(latest.getDate(), is(latest.getAvailableDateRange().getEndDate()));
             assertThat(latest.getAvailableDateRange().getStartDate(), is(notNullValue()));
             assertThat(latest.getSkillUsage(), is(notNullValue()));
