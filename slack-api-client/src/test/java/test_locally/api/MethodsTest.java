@@ -18,7 +18,7 @@ public class MethodsTest {
     @Test
     public void verifyTheCoverage() {
         // https://docs.slack.dev/reference/methods
-        // var methodNames = [].slice.call(document.getElementsByClassName('apiReferenceFilterableList__listItemLink')).map(e => e.href.replace("https://docs.slack.dev/reference/methods/", ""));console.log(methodNames.toString());console.log(methodNames.length);
+        // var methodNames = [].slice.call(document.getElementsByClassName('apiReferenceFilterableList__listItemLink')).map(e => e.href.replace("https://docs.slack.dev/reference/methods/", ""));console.log(methodNames.map(m => JSON.stringify(m)).join(",\n"));console.log(methodNames.length);
         List<String> allMethodNames = Arrays.asList(
                 "admin.analytics.channels.activity",
                 "admin.analytics.channels.metadata",
