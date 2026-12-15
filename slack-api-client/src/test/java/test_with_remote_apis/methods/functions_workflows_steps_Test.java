@@ -40,16 +40,7 @@ public class functions_workflows_steps_Test {
     public void list() throws Exception {
         if (orgAdminUserToken != null) {
             MethodsClient client = slack.methods(orgAdminUserToken);
-            AdminWorkflowsSearchResponse search = Slack.getInstance().methods(orgAdminUserToken).adminWorkflowsSearch(r -> r.limit(50));
-            assertThat(search.getError(), is(nullValue()));
-            AppWorkflow workflow = null;
-            for (AppWorkflow candidate : search.getWorkflows()) {
-                if (candidate.getSteps() != null && candidate.getSteps().stream().anyMatch(step -> "Fn010N".equals(step.getFunctionId()))) {
-                    workflow = candidate;
-                    break;
-                }
-            }
-            assertThat(workflow, is(notNullValue()));
+            AppWorkflow workflow = findFormWorkflow();
             String workflowId = workflow.getId();
             FunctionsWorkflowsStepsListResponse byWorkflowId = client.functionsWorkflowsStepsList(r -> r
                     .functionId("Fn010N")
@@ -78,16 +69,7 @@ public class functions_workflows_steps_Test {
     public void responsesExport() throws Exception {
         if (orgAdminUserToken != null) {
             MethodsClient client = slack.methods(orgAdminUserToken);
-            AdminWorkflowsSearchResponse search = Slack.getInstance().methods(orgAdminUserToken).adminWorkflowsSearch(r -> r.limit(50));
-            assertThat(search.getError(), is(nullValue()));
-            AppWorkflow workflow = null;
-            for (AppWorkflow candidate : search.getWorkflows()) {
-                if (candidate.getSteps() != null && candidate.getSteps().stream().anyMatch(step -> "Fn010N".equals(step.getFunctionId()))) {
-                    workflow = candidate;
-                    break;
-                }
-            }
-            assertThat(workflow, is(notNullValue()));
+            AppWorkflow workflow = findFormWorkflow();
             String workflowId = workflow.getId();
             FunctionsWorkflowsStepsListResponse steps = client.functionsWorkflowsStepsList(r -> r
                     .functionId("Fn010N")
@@ -101,5 +83,16 @@ public class functions_workflows_steps_Test {
             assertThat(export.getError(), is(nullValue()));
             assertThat(export.isOk(), is(true));
         }
+    }
+
+    private static AppWorkflow findFormWorkflow() throws Exception {
+        AdminWorkflowsSearchResponse search = Slack.getInstance().methods(orgAdminUserToken).adminWorkflowsSearch(r -> r.limit(50));
+        assertThat(search.getError(), is(nullValue()));
+        AppWorkflow workflow = search.getWorkflows().stream()
+                .filter(candidate -> candidate.getSteps() != null && candidate.getSteps().stream().anyMatch(step -> "Fn010N".equals(step.getFunctionId())))
+                .findFirst()
+                .orElse(null);
+        assertThat(workflow, is(notNullValue()));
+        return workflow;
     }
 }
