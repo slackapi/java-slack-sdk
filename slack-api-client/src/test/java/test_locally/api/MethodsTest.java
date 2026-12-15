@@ -48,7 +48,6 @@ public class MethodsTest {
                 "apps.datastore.bulkGet",
                 "apps.datastore.bulkPut",
                 "apps.datastore.count",
-                "functions.workflows.steps.responses.export",
                 "workflows.triggers.permissions.list",
                 "workflows.triggers.permissions.remove",
                 "workflows.triggers.permissions.set",
