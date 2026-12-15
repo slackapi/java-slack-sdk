@@ -4,6 +4,8 @@ import com.slack.api.RequestConfigurator;
 import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
+import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.*;
 import com.slack.api.methods.request.admin.apps.mcp.servers.AdminAppsMcpServersListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListRequest;
@@ -136,6 +138,7 @@ import com.slack.api.methods.request.functions.distributions.permissions.Functio
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsSetRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
+import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.groups.*;
 import com.slack.api.methods.request.im.*;
 import com.slack.api.methods.request.migration.MigrationExchangeRequest;
@@ -224,6 +227,8 @@ import com.slack.api.methods.request.workflows.WorkflowsUpdateStepRequest;
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
+import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
+import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsResponse;
 import com.slack.api.methods.response.admin.apps.*;
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
@@ -353,6 +358,7 @@ import com.slack.api.methods.response.functions.distributions.permissions.Functi
 import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveResponse;
 import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsSetResponse;
 import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
+import com.slack.api.methods.response.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportResponse;
 import com.slack.api.methods.response.groups.*;
 import com.slack.api.methods.response.im.*;
 import com.slack.api.methods.response.migration.MigrationExchangeResponse;
@@ -527,6 +533,20 @@ public interface MethodsClient {
     AdminAnalyticsChannelsMetadataResponse adminAnalyticsChannelsMetadata(AdminAnalyticsChannelsMetadataRequest req) throws IOException, SlackApiException;
 
     AdminAnalyticsChannelsMetadataResponse adminAnalyticsChannelsMetadata(RequestConfigurator<AdminAnalyticsChannelsMetadataRequest.AdminAnalyticsChannelsMetadataRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    // ------------------------------
+    // admin.analytics.slackbot
+    // ------------------------------
+
+    AdminAnalyticsSlackbotSkillsResponse adminAnalyticsSlackbotSkills(AdminAnalyticsSlackbotSkillsRequest req) throws IOException, SlackApiException;
+
+    AdminAnalyticsSlackbotSkillsResponse adminAnalyticsSlackbotSkills(RequestConfigurator<AdminAnalyticsSlackbotSkillsRequest.AdminAnalyticsSlackbotSkillsRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AdminAnalyticsSlackbotToolsResponse adminAnalyticsSlackbotTools(AdminAnalyticsSlackbotToolsRequest req) throws IOException, SlackApiException;
+
+    AdminAnalyticsSlackbotToolsResponse adminAnalyticsSlackbotTools(RequestConfigurator<AdminAnalyticsSlackbotToolsRequest.AdminAnalyticsSlackbotToolsRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------
@@ -2567,6 +2587,11 @@ public interface MethodsClient {
     FunctionsWorkflowsStepsListResponse functionsWorkflowsStepsList(FunctionsWorkflowsStepsListRequest req) throws IOException, SlackApiException;
 
     FunctionsWorkflowsStepsListResponse functionsWorkflowsStepsList(RequestConfigurator<FunctionsWorkflowsStepsListRequest.FunctionsWorkflowsStepsListRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    FunctionsWorkflowsStepsResponsesExportResponse functionsWorkflowsStepsResponsesExport(FunctionsWorkflowsStepsResponsesExportRequest req) throws IOException, SlackApiException;
+
+    FunctionsWorkflowsStepsResponsesExportResponse functionsWorkflowsStepsResponsesExport(RequestConfigurator<FunctionsWorkflowsStepsResponsesExportRequest.FunctionsWorkflowsStepsResponsesExportRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------
