@@ -207,6 +207,7 @@ import com.slack.api.methods.request.workflows.WorkflowsFeaturedSetRequest;
 import com.slack.api.methods.request.workflows.WorkflowsStepCompletedRequest;
 import com.slack.api.methods.request.workflows.WorkflowsStepFailedRequest;
 import com.slack.api.methods.request.workflows.WorkflowsUpdateStepRequest;
+import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddRequest;
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
@@ -409,6 +410,7 @@ import com.slack.api.methods.response.workflows.WorkflowsFeaturedSetResponse;
 import com.slack.api.methods.response.workflows.WorkflowsStepCompletedResponse;
 import com.slack.api.methods.response.workflows.WorkflowsStepFailedResponse;
 import com.slack.api.methods.response.workflows.WorkflowsUpdateStepResponse;
+import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddResponse;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.HashMap;
@@ -3916,6 +3918,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Deprecated
     public CompletableFuture<WorkflowsStepFailedResponse> workflowsStepFailed(RequestConfigurator<WorkflowsStepFailedRequest.WorkflowsStepFailedRequestBuilder> req) {
         return workflowsStepFailed(req.configure(WorkflowsStepFailedRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<WorkflowsTriggersPermissionsAddResponse> workflowsTriggersPermissionsAdd(WorkflowsTriggersPermissionsAddRequest req) {
+        return executor.execute(WORKFLOWS_TRIGGERS_PERMISSIONS_ADD, toMap(req), () -> methods.workflowsTriggersPermissionsAdd(req));
+    }
+
+    @Override
+    public CompletableFuture<WorkflowsTriggersPermissionsAddResponse> workflowsTriggersPermissionsAdd(RequestConfigurator<WorkflowsTriggersPermissionsAddRequest.WorkflowsTriggersPermissionsAddRequestBuilder> req) {
+        return workflowsTriggersPermissionsAdd(req.configure(WorkflowsTriggersPermissionsAddRequest.builder()).build());
     }
 
     @Override

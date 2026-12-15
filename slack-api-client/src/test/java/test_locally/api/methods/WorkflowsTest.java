@@ -1,15 +1,20 @@
 package test_locally.api.methods;
 
+import com.google.gson.Gson;
 import com.slack.api.Slack;
 import com.slack.api.SlackConfig;
+import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddResponse;
 import com.slack.api.model.workflow.WorkflowStepInput;
 import com.slack.api.model.workflow.WorkflowStepOutput;
+import com.slack.api.util.json.GsonFactory;
+import config.SlackTestConfig;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import util.MockSlackApiServer;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -135,6 +140,44 @@ public class WorkflowsTest {
                 .workflowStepExecuteId("dummy")
                 .error(error)
         ).get().isOk(), is(true));
+    }
+
+    @Test
+    public void workflowsTriggersPermissionsAdd() throws Exception {
+        assertThat(slack.methods(ValidToken).workflowsTriggersPermissionsAdd(r -> r
+                .triggerId("Ft0000000001")
+                .userIds(Arrays.asList("U0000000001", "U0000000002"))
+                .channelIds(Arrays.asList("C0000000001", "C0000000002"))
+                .teamIds(Arrays.asList("T0000000001", "T0000000002"))
+                .orgIds(Arrays.asList("E00000001", "E00000002"))).isOk(), is(true));
+    }
+
+    @Test
+    public void workflowsTriggersPermissionsAdd_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).workflowsTriggersPermissionsAdd(r -> r
+                .triggerId("Ft0000000001")
+                .userIds(Arrays.asList("U0000000001"))).get().isOk(), is(true));
+    }
+
+    @Test
+    public void workflowsTriggersPermissionsAddResponse() {
+        Gson gson = GsonFactory.createSnakeCase(SlackTestConfig.getInstance().getConfig());
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"permission_type\": \"named_entities\",\n" +
+                "  \"user_ids\": [\n" +
+                "    \"U0000000001\",\n" +
+                "    \"U0000000002\"\n" +
+                "  ],\n" +
+                "  \"channel_ids\": [\n" +
+                "    \"C0000000001\"\n" +
+                "  ]\n" +
+                "}\n";
+        WorkflowsTriggersPermissionsAddResponse response = gson.fromJson(json, WorkflowsTriggersPermissionsAddResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getPermissionType(), is("named_entities"));
+        assertThat(response.getUserIds(), is(Arrays.asList("U0000000001", "U0000000002")));
+        assertThat(response.getChannelIds(), is(Arrays.asList("C0000000001")));
     }
 
 }
