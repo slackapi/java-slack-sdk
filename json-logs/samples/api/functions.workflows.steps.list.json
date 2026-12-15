@@ -1,0 +1,48 @@
+{
+  "ok": false,
+  "steps_versions": [
+    {
+      "title": "",
+      "workflow_id": "",
+      "step_id": "",
+      "is_deleted": false,
+      "workflow_version_created": "",
+      "inputs": {
+        "0000000000": {
+          "value": "",
+          "hidden": false,
+          "locked": false
+        },
+        "0000000000_": {
+          "value": {
+            "elements": [
+              {
+                "name": "",
+                "type": "",
+                "title": "",
+                "description": "",
+                "is_required": false
+              }
+            ],
+            "required": [
+              ""
+            ]
+          },
+          "hidden": false,
+          "locked": false
+        },
+        "0000000000__": {
+          "value": [
+            ""
+          ],
+          "hidden": false,
+          "locked": false
+        }
+      }
+    }
+  ],
+  "warning": "",
+  "error": "",
+  "needed": "",
+  "provided": ""
+}

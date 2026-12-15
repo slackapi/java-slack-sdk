@@ -260,6 +260,7 @@
   "files.upload": "Tier2",
   "functions.completeError": "Tier3",
   "functions.completeSuccess": "Tier3",
+  "functions.workflows.steps.list": "Tier3",
   "groups.archive": "Tier2",
   "groups.create": "Tier2",
   "groups.createChild": "Tier2",
