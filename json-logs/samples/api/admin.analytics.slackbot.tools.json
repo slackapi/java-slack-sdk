@@ -1,0 +1,29 @@
+{
+  "ok": false,
+  "date": "",
+  "available_date_range": {
+    "start_date": "",
+    "end_date": ""
+  },
+  "tool_usage": [
+    {
+      "date": "",
+      "enterprise_id": "E00000000",
+      "user_id": "W00000000",
+      "email_address": "",
+      "tools": [
+        {
+          "name": "",
+          "use_count": 12345
+        }
+      ]
+    }
+  ],
+  "response_metadata": {
+    "next_cursor": ""
+  },
+  "warning": "",
+  "error": "",
+  "needed": "",
+  "provided": ""
+}

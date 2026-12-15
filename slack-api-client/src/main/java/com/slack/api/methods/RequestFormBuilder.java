@@ -5,6 +5,8 @@ import com.google.gson.JsonElement;
 import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
+import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.*;
 import com.slack.api.methods.request.admin.apps.mcp.servers.AdminAppsMcpServersListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListRequest;
@@ -137,6 +139,7 @@ import com.slack.api.methods.request.functions.distributions.permissions.Functio
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsListRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
+import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.groups.*;
 import com.slack.api.methods.request.im.*;
 import com.slack.api.methods.request.migration.MigrationExchangeRequest;
@@ -275,6 +278,22 @@ public class RequestFormBuilder {
         setIfNotNull("team_id", req.getTeamId(), form);
         setIfNotNull("privacy", req.getPrivacy(), form);
         setIfNotNull("query", req.getQuery(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminAnalyticsSlackbotSkillsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("date", req.getDate(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminAnalyticsSlackbotToolsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("date", req.getDate(), form);
         setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("limit", req.getLimit(), form);
         return form;
@@ -2957,6 +2976,15 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(FunctionsWorkflowsStepsListRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("function_id", req.getFunctionId(), form);
+        setIfNotNull("workflow_id", req.getWorkflowId(), form);
+        setIfNotNull("workflow", req.getWorkflow(), form);
+        setIfNotNull("workflow_app_id", req.getWorkflowAppId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(FunctionsWorkflowsStepsResponsesExportRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("step_id", req.getStepId(), form);
         setIfNotNull("workflow_id", req.getWorkflowId(), form);
         setIfNotNull("workflow", req.getWorkflow(), form);
         setIfNotNull("workflow_app_id", req.getWorkflowAppId(), form);
