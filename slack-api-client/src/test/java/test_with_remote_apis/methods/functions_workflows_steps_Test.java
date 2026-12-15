@@ -13,6 +13,9 @@ import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
+import java.util.List;
+import java.util.Map;
+
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.CoreMatchers.nullValue;
@@ -62,6 +65,31 @@ public class functions_workflows_steps_Test {
             assertThat(byReference.getError(), is(nullValue()));
             assertThat(byReference.getStepsVersions().isEmpty(), is(false));
             assertThat(byReference.getStepsVersions().get(0).getStepId(), is(stepVersion.getStepId()));
+            AdminWorkflowsSearchResponse search = Slack.getInstance().methods(orgAdminUserToken).adminWorkflowsSearch(r -> r.limit(50));
+            assertThat(search.getError(), is(nullValue()));
+            AppWorkflow arrayWorkflow = null;
+            String arrayFunctionId = null;
+            for (AppWorkflow candidate : search.getWorkflows()) {
+                if (arrayWorkflow != null || candidate.getSteps() == null) {
+                    continue;
+                }
+                for (AppWorkflow.Step step : candidate.getSteps()) {
+                    if (step.getInputs() != null && step.getInputs().values().stream().anyMatch(input -> input.getValue() != null && input.getValue().getStringValues() != null)) {
+                        arrayWorkflow = candidate;
+                        arrayFunctionId = step.getFunctionId();
+                        break;
+                    }
+                }
+            }
+            assertThat(arrayWorkflow, is(notNullValue()));
+            String arrayWorkflowId = arrayWorkflow.getId();
+            String listedFunctionId = arrayFunctionId;
+            FunctionsWorkflowsStepsListResponse withArray = client.functionsWorkflowsStepsList(r -> r
+                    .functionId(listedFunctionId)
+                    .workflowId(arrayWorkflowId));
+            assertThat(withArray.getError(), is(nullValue()));
+            assertThat(withArray.getStepsVersions().isEmpty(), is(false));
+            assertThat(withArray.getStepsVersions().get(0).getInputs().values().stream().anyMatch(input -> ((Map<?, ?>) input).get("value") instanceof List), is(true));
         }
     }
 
