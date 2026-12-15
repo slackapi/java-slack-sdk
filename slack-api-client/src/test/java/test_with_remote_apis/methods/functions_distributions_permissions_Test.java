@@ -307,6 +307,12 @@ public class functions_distributions_permissions_Test {
                 assertThat(namedUsers.getPermissionType(), is("named_entities"));
                 assertThat(namedUsers.getUsers().get(0).getUserId(), is(userId));
                 assertThat(namedUsers.getTeamIds(), is(Collections.singletonList(teamId)));
+                FunctionsDistributionsPermissionsListResponse teamListing = client.functionsDistributionsPermissionsList(r -> r
+                        .functionAppId(appId)
+                        .functionCallbackId("distributions_test_function"));
+                assertThat(teamListing.getError(), is(nullValue()));
+                assertThat(teamListing.getUsers().get(0).getUserId(), is(userId));
+                assertThat(teamListing.getTeamIds(), is(Collections.singletonList(teamId)));
                 FunctionsDistributionsPermissionsSetResponse namedOrg = slack.methodsAsync(orgAdminUserToken).functionsDistributionsPermissionsSet(r -> r
                         .functionAppId(appId)
                         .functionCallbackId("distributions_test_function")
@@ -314,12 +320,12 @@ public class functions_distributions_permissions_Test {
                         .orgIds(Arrays.asList(orgId))).get();
                 assertThat(namedOrg.getError(), is(nullValue()));
                 assertThat(namedOrg.getOrgIds(), is(Collections.singletonList(orgId)));
-                FunctionsDistributionsPermissionsListResponse listing = client.functionsDistributionsPermissionsList(r -> r
+                FunctionsDistributionsPermissionsListResponse orgListing = client.functionsDistributionsPermissionsList(r -> r
                         .functionAppId(appId)
                         .functionCallbackId("distributions_test_function"));
-                assertThat(listing.getError(), is(nullValue()));
-                assertThat(listing.getPermissionType(), is("named_entities"));
-                assertThat(listing.getOrgIds(), is(Collections.singletonList(orgId)));
+                assertThat(orgListing.getError(), is(nullValue()));
+                assertThat(orgListing.getPermissionType(), is("named_entities"));
+                assertThat(orgListing.getOrgIds(), is(Collections.singletonList(orgId)));
                 FunctionsDistributionsPermissionsSetResponse everyone = client.functionsDistributionsPermissionsSet(r -> r
                         .functionAppId(appId)
                         .functionCallbackId("distributions_test_function")
