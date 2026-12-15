@@ -811,6 +811,19 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void workflowsTriggersPermissionsRemove_channelsOnly() {
+        FormBody form = RequestFormBuilder.toForm(WorkflowsTriggersPermissionsRemoveRequest.builder()
+                .triggerId("Ft0000000001")
+                .channelIds(Arrays.asList("C0000000001"))
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("trigger_id"));
+        assertThat(form.value(0), is("Ft0000000001"));
+        assertThat(form.name(1), is("channel_ids"));
+        assertThat(form.value(1), is("C0000000001"));
+    }
+
+    @Test
     public void workflowsTriggersPermissionsSet() {
         FormBody form = RequestFormBuilder.toForm(WorkflowsTriggersPermissionsSetRequest.builder()
                 .triggerId("Ft0000000001")
