@@ -630,12 +630,15 @@ public class JsonDataRecorder {
                 List<Map.Entry<String, JsonElement>> entries = new ArrayList<>(inputs.entrySet());
                 JsonElement stringInput = null;
                 JsonElement objectInput = null;
-                // Inputs whose value is an array or null (like a multi-select default) are dropped from the sample
+                JsonElement arrayInput = null;
+                // Inputs whose value is null are dropped from the sample
                 for (Map.Entry<String, JsonElement> entry : entries) {
                     inputs.remove(entry.getKey());
                     JsonElement value = entry.getValue().isJsonObject() ? entry.getValue().getAsJsonObject().get("value") : null;
                     if (value != null && value.isJsonObject()) {
                         objectInput = objectInput == null ? entry.getValue() : objectInput;
+                    } else if (value != null && value.isJsonArray()) {
+                        arrayInput = arrayInput == null ? entry.getValue() : arrayInput;
                     } else if (value != null && value.isJsonPrimitive()) {
                         stringInput = stringInput == null ? entry.getValue() : stringInput;
                     }
@@ -645,6 +648,9 @@ public class JsonDataRecorder {
                 }
                 if (objectInput != null) {
                     inputs.add("0000000000_", objectInput);
+                }
+                if (arrayInput != null) {
+                    inputs.add("0000000000__", arrayInput);
                 }
             }
             if (name != null && name.equals("bookmark")) {
