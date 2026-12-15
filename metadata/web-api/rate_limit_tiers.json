@@ -263,6 +263,7 @@
   "functions.distributions.permissions.add": "Tier3",
   "functions.distributions.permissions.list": "Tier3",
   "functions.distributions.permissions.remove": "Tier3",
+  "functions.distributions.permissions.set": "Tier3",
   "functions.workflows.steps.list": "Tier3",
   "groups.archive": "Tier2",
   "groups.create": "Tier2",

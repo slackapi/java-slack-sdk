@@ -35,6 +35,7 @@ import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsListRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsSetRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
 import com.slack.api.methods.request.oauth.OAuthV2BeginShortTokenRotationRequest;
 import com.slack.api.methods.request.oauth.OAuthV2CompleteShortTokenRotationRequest;
@@ -534,6 +535,34 @@ public class RequestFormBuilderTest {
         assertThat(form.value(2), is("A12345"));
         assertThat(form.name(3), is("user_ids"));
         assertThat(form.value(3), is("U1234,U2345"));
+    }
+
+    @Test
+    public void functionsDistributionsPermissionsSet() {
+        FormBody form = RequestFormBuilder.toForm(FunctionsDistributionsPermissionsSetRequest.builder()
+                .functionId("Fn12345")
+                .functionCallbackId("my_function")
+                .functionAppId("A12345")
+                .permissionType("named_entities")
+                .userIds(Arrays.asList("U1234", "U2345"))
+                .teamIds(Arrays.asList("T00000001", "T00000002"))
+                .orgIds(Arrays.asList("E00000001", "E00000002"))
+                .build()).build();
+        assertThat(form.size(), is(7));
+        assertThat(form.name(0), is("function_id"));
+        assertThat(form.value(0), is("Fn12345"));
+        assertThat(form.name(1), is("function_callback_id"));
+        assertThat(form.value(1), is("my_function"));
+        assertThat(form.name(2), is("function_app_id"));
+        assertThat(form.value(2), is("A12345"));
+        assertThat(form.name(3), is("permission_type"));
+        assertThat(form.value(3), is("named_entities"));
+        assertThat(form.name(4), is("user_ids"));
+        assertThat(form.value(4), is("U1234,U2345"));
+        assertThat(form.name(5), is("team_ids"));
+        assertThat(form.value(5), is("T00000001,T00000002"));
+        assertThat(form.name(6), is("org_ids"));
+        assertThat(form.value(6), is("E00000001,E00000002"));
     }
 
     @Test
