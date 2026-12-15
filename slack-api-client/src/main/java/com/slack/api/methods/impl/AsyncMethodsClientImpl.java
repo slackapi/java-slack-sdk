@@ -216,6 +216,7 @@ import com.slack.api.methods.request.workflows.WorkflowsStepCompletedRequest;
 import com.slack.api.methods.request.workflows.WorkflowsStepFailedRequest;
 import com.slack.api.methods.request.workflows.WorkflowsUpdateStepRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddRequest;
+import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsListRequest;
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
@@ -427,6 +428,7 @@ import com.slack.api.methods.response.workflows.WorkflowsStepCompletedResponse;
 import com.slack.api.methods.response.workflows.WorkflowsStepFailedResponse;
 import com.slack.api.methods.response.workflows.WorkflowsUpdateStepResponse;
 import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddResponse;
+import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsListResponse;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.HashMap;
@@ -4024,6 +4026,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<WorkflowsTriggersPermissionsAddResponse> workflowsTriggersPermissionsAdd(RequestConfigurator<WorkflowsTriggersPermissionsAddRequest.WorkflowsTriggersPermissionsAddRequestBuilder> req) {
         return workflowsTriggersPermissionsAdd(req.configure(WorkflowsTriggersPermissionsAddRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<WorkflowsTriggersPermissionsListResponse> workflowsTriggersPermissionsList(WorkflowsTriggersPermissionsListRequest req) {
+        return executor.execute(WORKFLOWS_TRIGGERS_PERMISSIONS_LIST, toMap(req), () -> methods.workflowsTriggersPermissionsList(req));
+    }
+
+    @Override
+    public CompletableFuture<WorkflowsTriggersPermissionsListResponse> workflowsTriggersPermissionsList(RequestConfigurator<WorkflowsTriggersPermissionsListRequest.WorkflowsTriggersPermissionsListRequestBuilder> req) {
+        return workflowsTriggersPermissionsList(req.configure(WorkflowsTriggersPermissionsListRequest.builder()).build());
     }
 
     @Override

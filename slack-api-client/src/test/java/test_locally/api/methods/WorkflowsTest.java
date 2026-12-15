@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.slack.api.Slack;
 import com.slack.api.SlackConfig;
 import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddResponse;
+import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsListResponse;
 import com.slack.api.model.workflow.WorkflowStepInput;
 import com.slack.api.model.workflow.WorkflowStepOutput;
 import com.slack.api.util.json.GsonFactory;
@@ -178,6 +179,34 @@ public class WorkflowsTest {
         assertThat(response.getPermissionType(), is("named_entities"));
         assertThat(response.getUserIds(), is(Arrays.asList("U0000000001", "U0000000002")));
         assertThat(response.getChannelIds(), is(Arrays.asList("C0000000001")));
+    }
+
+    @Test
+    public void workflowsTriggersPermissionsList() throws Exception {
+        assertThat(slack.methods(ValidToken).workflowsTriggersPermissionsList(r -> r
+                .triggerId("Ft0000000001")).isOk(), is(true));
+    }
+
+    @Test
+    public void workflowsTriggersPermissionsList_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).workflowsTriggersPermissionsList(r -> r
+                .triggerId("Ft0000000001")).get().isOk(), is(true));
+    }
+
+    @Test
+    public void workflowsTriggersPermissionsListResponse() {
+        Gson gson = GsonFactory.createSnakeCase(SlackTestConfig.getInstance().getConfig());
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"permission_type\": \"app_collaborators\",\n" +
+                "  \"user_ids\": [\n" +
+                "    \"U0000000001\"\n" +
+                "  ]\n" +
+                "}\n";
+        WorkflowsTriggersPermissionsListResponse response = gson.fromJson(json, WorkflowsTriggersPermissionsListResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getPermissionType(), is("app_collaborators"));
+        assertThat(response.getUserIds(), is(Arrays.asList("U0000000001")));
     }
 
 }

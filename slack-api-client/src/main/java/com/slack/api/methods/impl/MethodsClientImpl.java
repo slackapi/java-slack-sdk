@@ -226,6 +226,7 @@ import com.slack.api.methods.request.workflows.WorkflowsStepCompletedRequest;
 import com.slack.api.methods.request.workflows.WorkflowsStepFailedRequest;
 import com.slack.api.methods.request.workflows.WorkflowsUpdateStepRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddRequest;
+import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsListRequest;
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
@@ -451,6 +452,7 @@ import com.slack.api.methods.response.workflows.WorkflowsStepCompletedResponse;
 import com.slack.api.methods.response.workflows.WorkflowsStepFailedResponse;
 import com.slack.api.methods.response.workflows.WorkflowsUpdateStepResponse;
 import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddResponse;
+import com.slack.api.methods.response.workflows.triggers.permissions.WorkflowsTriggersPermissionsListResponse;
 import com.slack.api.rate_limits.metrics.MetricsDatastore;
 import com.slack.api.util.http.RetryAfterUtil;
 import com.slack.api.util.http.SlackHttpClient;
@@ -4719,6 +4721,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public WorkflowsTriggersPermissionsAddResponse workflowsTriggersPermissionsAdd(RequestConfigurator<WorkflowsTriggersPermissionsAddRequest.WorkflowsTriggersPermissionsAddRequestBuilder> req) throws IOException, SlackApiException {
         return workflowsTriggersPermissionsAdd(req.configure(WorkflowsTriggersPermissionsAddRequest.builder()).build());
+    }
+
+    @Override
+    public WorkflowsTriggersPermissionsListResponse workflowsTriggersPermissionsList(WorkflowsTriggersPermissionsListRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.WORKFLOWS_TRIGGERS_PERMISSIONS_LIST, getToken(req), WorkflowsTriggersPermissionsListResponse.class);
+    }
+
+    @Override
+    public WorkflowsTriggersPermissionsListResponse workflowsTriggersPermissionsList(RequestConfigurator<WorkflowsTriggersPermissionsListRequest.WorkflowsTriggersPermissionsListRequestBuilder> req) throws IOException, SlackApiException {
+        return workflowsTriggersPermissionsList(req.configure(WorkflowsTriggersPermissionsListRequest.builder()).build());
     }
 
     @Override

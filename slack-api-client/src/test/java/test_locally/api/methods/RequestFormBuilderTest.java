@@ -54,6 +54,7 @@ import com.slack.api.methods.request.todos.TodosListRequest;
 import com.slack.api.methods.request.todos.TodosUpdateRequest;
 import com.slack.api.methods.request.users.profile.UsersProfileSetRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddRequest;
+import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsListRequest;
 import com.slack.api.model.Attachment;
 import com.slack.api.model.CallParticipant;
 import com.slack.api.model.EntityComment;
@@ -773,6 +774,16 @@ public class RequestFormBuilderTest {
         assertThat(form.value(3), is("T0000000001,T0000000002"));
         assertThat(form.name(4), is("org_ids"));
         assertThat(form.value(4), is("E00000001,E00000002"));
+    }
+
+    @Test
+    public void workflowsTriggersPermissionsList() {
+        FormBody form = RequestFormBuilder.toForm(WorkflowsTriggersPermissionsListRequest.builder()
+                .triggerId("Ft0000000001")
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("trigger_id"));
+        assertThat(form.value(0), is("Ft0000000001"));
     }
 
     @Test
