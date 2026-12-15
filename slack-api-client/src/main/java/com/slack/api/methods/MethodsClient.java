@@ -133,6 +133,7 @@ import com.slack.api.methods.request.files.comments.FilesCommentsEditRequest;
 import com.slack.api.methods.request.files.remote.*;
 import com.slack.api.methods.request.functions.FunctionsCompleteErrorRequest;
 import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
 import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.groups.*;
@@ -349,6 +350,7 @@ import com.slack.api.methods.response.files.comments.FilesCommentsEditResponse;
 import com.slack.api.methods.response.files.remote.*;
 import com.slack.api.methods.response.functions.FunctionsCompleteErrorResponse;
 import com.slack.api.methods.response.functions.FunctionsCompleteSuccessResponse;
+import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsAddResponse;
 import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
 import com.slack.api.methods.response.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportResponse;
 import com.slack.api.methods.response.groups.*;
@@ -2546,6 +2548,15 @@ public interface MethodsClient {
 
     FunctionsCompleteErrorResponse functionsCompleteError(
             RequestConfigurator<FunctionsCompleteErrorRequest.FunctionsCompleteErrorRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    // ------------------------------
+    // functions.distributions.permissions
+    // ------------------------------
+
+    FunctionsDistributionsPermissionsAddResponse functionsDistributionsPermissionsAdd(FunctionsDistributionsPermissionsAddRequest req) throws IOException, SlackApiException;
+
+    FunctionsDistributionsPermissionsAddResponse functionsDistributionsPermissionsAdd(RequestConfigurator<FunctionsDistributionsPermissionsAddRequest.FunctionsDistributionsPermissionsAddRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------

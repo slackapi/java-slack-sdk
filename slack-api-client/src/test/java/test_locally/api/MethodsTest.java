@@ -48,7 +48,6 @@ public class MethodsTest {
                 "apps.datastore.bulkGet",
                 "apps.datastore.bulkPut",
                 "apps.datastore.count",
-                "functions.distributions.permissions.add",
                 "functions.distributions.permissions.list",
                 "functions.distributions.permissions.remove",
                 "functions.distributions.permissions.set",

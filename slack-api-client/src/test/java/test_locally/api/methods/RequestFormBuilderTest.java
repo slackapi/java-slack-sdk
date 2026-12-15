@@ -34,6 +34,7 @@ import com.slack.api.methods.request.chat.ChatUnfurlRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
 import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.oauth.OAuthV2BeginShortTokenRotationRequest;
@@ -512,6 +513,25 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(3));
         assertThat(form.name(2), is("chunks"));
         assertThat(form.value(2), is("[{\"type\":\"task_update\",\"id\":\"unique_task_id\",\"status\":\"complete\"}]"));
+    }
+
+    @Test
+    public void functionsDistributionsPermissionsAdd() {
+        FormBody form = RequestFormBuilder.toForm(FunctionsDistributionsPermissionsAddRequest.builder()
+                .functionId("Fn12345")
+                .functionCallbackId("my_function")
+                .functionAppId("A12345")
+                .userIds(Arrays.asList("U1234", "U2345"))
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("function_id"));
+        assertThat(form.value(0), is("Fn12345"));
+        assertThat(form.name(1), is("function_callback_id"));
+        assertThat(form.value(1), is("my_function"));
+        assertThat(form.name(2), is("function_app_id"));
+        assertThat(form.value(2), is("A12345"));
+        assertThat(form.name(3), is("user_ids"));
+        assertThat(form.value(3), is("U1234,U2345"));
     }
 
     @Test

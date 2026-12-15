@@ -447,6 +447,8 @@ public class MethodsRateLimits {
         setRateLimitTier(FUNCTIONS_COMPLETE_SUCCESS, Tier3);
         setRateLimitTier(FUNCTIONS_COMPLETE_ERROR, Tier3);
 
+        setRateLimitTier(FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_ADD, Tier3);
+
         setRateLimitTier(FUNCTIONS_WORKFLOWS_STEPS_LIST, Tier3);
         setRateLimitTier(FUNCTIONS_WORKFLOWS_STEPS_RESPONSES_EXPORT, Tier3);
 
