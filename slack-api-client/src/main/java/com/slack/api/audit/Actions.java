@@ -498,6 +498,8 @@ public class Actions {
         public static final String pref_private_channel_retention_duration_changed = "pref.private_channel_retention_duration_changed";
         public static final String pref_public_channel_retention_duration_changed = "pref.public_channel_retention_duration_changed";
         public static final String mcp_slack_create_surface_tool_called = "mcp_slack_create_surface_tool_called";
+        public static final String pref_default_group_channel_membership_mode = "pref.default_group_channel_membership_mode";
+        public static final String pref_slackbot_ai_previews_enabled_changed = "pref.slackbot_ai_previews_enabled_changed";
     }
 
     public static class User {
@@ -617,6 +619,8 @@ public class Actions {
         public static final String calendar_delegated_calendar_accessed = "calendar_delegated_calendar_accessed";
         public static final String slack_ai_skill_set_auto_enabled = "slack_ai_skill_set_auto_enabled";
         public static final String slack_ai_skill_set_auto_disabled = "slack_ai_skill_set_auto_disabled";
+        public static final String slack_ai_skill_set_verified = "slack_ai_skill_set_verified";
+        public static final String slack_ai_skill_set_unverified = "slack_ai_skill_set_unverified";
     }
 
     public static class File {

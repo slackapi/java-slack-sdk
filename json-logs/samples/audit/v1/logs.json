@@ -523,7 +523,13 @@
         "is_first_page": false,
         "user_scopes_added": [],
         "child_app_id": "",
-        "previous_manager_app_id": ""
+        "previous_manager_app_id": "",
+        "denial_reason": "",
+        "install_method": "",
+        "is_reinstall": false,
+        "token_type": "",
+        "org_ids": [],
+        "team_ids": []
       }
     },
     {
