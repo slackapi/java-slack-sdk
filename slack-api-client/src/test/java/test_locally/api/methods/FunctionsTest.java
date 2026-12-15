@@ -125,6 +125,26 @@ public class FunctionsTest {
     }
 
     @Test
+    public void functionsDistributionsPermissionsSet() throws Exception {
+        assertThat(slack.methods(ValidToken).functionsDistributionsPermissionsSet(r -> r
+                .functionAppId("A12345")
+                .functionCallbackId("my_function")
+                .permissionType("named_entities")
+                .userIds(Arrays.asList("U1234", "U2345")))
+                .isOk(), is(true));
+    }
+
+    @Test
+    public void functionsDistributionsPermissionsSet_async() throws Exception {
+        assertThat(slack.methodsAsync(ValidToken).functionsDistributionsPermissionsSet(r -> r
+                .functionId("Fn12345")
+                .permissionType("named_entities")
+                .teamIds(Arrays.asList("T00000001", "T00000002"))
+                .orgIds(Arrays.asList("E00000001", "E00000002")))
+                .get().isOk(), is(true));
+    }
+
+    @Test
     public void functionsWorkflowsStepsList() throws Exception {
         assertThat(slack.methods(ValidToken).functionsWorkflowsStepsList(r -> r
                 .functionId("Fn010N")

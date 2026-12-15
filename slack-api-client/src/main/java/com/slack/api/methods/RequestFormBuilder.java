@@ -138,6 +138,7 @@ import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsListRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsSetRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
 import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.groups.*;
@@ -2969,6 +2970,24 @@ public class RequestFormBuilder {
         setIfNotNull("function_app_id", req.getFunctionAppId(), form);
         if (req.getUserIds() != null) {
             setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(FunctionsDistributionsPermissionsSetRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("function_id", req.getFunctionId(), form);
+        setIfNotNull("function_callback_id", req.getFunctionCallbackId(), form);
+        setIfNotNull("function_app_id", req.getFunctionAppId(), form);
+        setIfNotNull("permission_type", req.getPermissionType(), form);
+        if (req.getUserIds() != null) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        if (req.getTeamIds() != null) {
+            setIfNotNull("team_ids", req.getTeamIds().stream().collect(joining(",")), form);
+        }
+        if (req.getOrgIds() != null) {
+            setIfNotNull("org_ids", req.getOrgIds().stream().collect(joining(",")), form);
         }
         return form;
     }

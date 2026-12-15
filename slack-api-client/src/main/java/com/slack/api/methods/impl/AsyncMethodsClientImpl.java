@@ -130,6 +130,7 @@ import com.slack.api.methods.request.functions.FunctionsCompleteSuccessRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsListRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveRequest;
+import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsSetRequest;
 import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflowsStepsListRequest;
 import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.migration.MigrationExchangeRequest;
@@ -339,6 +340,7 @@ import com.slack.api.methods.response.functions.FunctionsCompleteSuccessResponse
 import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsAddResponse;
 import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsListResponse;
 import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveResponse;
+import com.slack.api.methods.response.functions.distributions.permissions.FunctionsDistributionsPermissionsSetResponse;
 import com.slack.api.methods.response.functions.workflows.steps.FunctionsWorkflowsStepsListResponse;
 import com.slack.api.methods.response.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportResponse;
 import com.slack.api.methods.response.migration.MigrationExchangeResponse;
@@ -2935,6 +2937,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<FunctionsDistributionsPermissionsRemoveResponse> functionsDistributionsPermissionsRemove(RequestConfigurator<FunctionsDistributionsPermissionsRemoveRequest.FunctionsDistributionsPermissionsRemoveRequestBuilder> req) {
         return functionsDistributionsPermissionsRemove(req.configure(FunctionsDistributionsPermissionsRemoveRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<FunctionsDistributionsPermissionsSetResponse> functionsDistributionsPermissionsSet(FunctionsDistributionsPermissionsSetRequest req) {
+        return executor.execute(FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_SET, toMap(req), () -> methods.functionsDistributionsPermissionsSet(req));
+    }
+
+    @Override
+    public CompletableFuture<FunctionsDistributionsPermissionsSetResponse> functionsDistributionsPermissionsSet(RequestConfigurator<FunctionsDistributionsPermissionsSetRequest.FunctionsDistributionsPermissionsSetRequestBuilder> req) {
+        return functionsDistributionsPermissionsSet(req.configure(FunctionsDistributionsPermissionsSetRequest.builder()).build());
     }
 
     @Override

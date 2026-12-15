@@ -639,6 +639,7 @@ public class Methods {
     public static final String FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_ADD = "functions.distributions.permissions.add";
     public static final String FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_LIST = "functions.distributions.permissions.list";
     public static final String FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_REMOVE = "functions.distributions.permissions.remove";
+    public static final String FUNCTIONS_DISTRIBUTIONS_PERMISSIONS_SET = "functions.distributions.permissions.set";
 
     // ------------------------------
     // functions.workflows.steps
