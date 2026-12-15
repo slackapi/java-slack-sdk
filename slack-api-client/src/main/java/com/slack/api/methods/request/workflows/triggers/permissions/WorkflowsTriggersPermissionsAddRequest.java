@@ -1,0 +1,46 @@
+package com.slack.api.methods.request.workflows.triggers.permissions;
+
+import com.slack.api.methods.SlackApiRequest;
+import lombok.Builder;
+import lombok.Data;
+
+import java.util.List;
+
+/**
+ * https://docs.slack.dev/reference/methods/workflows.triggers.permissions.add
+ */
+@Data
+@Builder
+public class WorkflowsTriggersPermissionsAddRequest implements SlackApiRequest {
+
+    /**
+     * Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.
+     */
+    private String token;
+
+    /**
+     * Encoded ID of the trigger
+     */
+    private String triggerId;
+
+    /**
+     * List of encoded user IDs
+     */
+    private List<String> userIds;
+
+    /**
+     * List of encoded channel IDs
+     */
+    private List<String> channelIds;
+
+    /**
+     * List of encoded workspace IDs
+     */
+    private List<String> teamIds;
+
+    /**
+     * List of encoded organization IDs
+     */
+    private List<String> orgIds;
+
+}

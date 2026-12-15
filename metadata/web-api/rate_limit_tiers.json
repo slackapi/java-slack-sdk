@@ -399,5 +399,6 @@
   "workflows.featured.set": "Tier2",
   "workflows.stepCompleted": "Tier2",
   "workflows.stepFailed": "Tier2",
+  "workflows.triggers.permissions.add": "Tier3",
   "workflows.updateStep": "Tier2"
 }

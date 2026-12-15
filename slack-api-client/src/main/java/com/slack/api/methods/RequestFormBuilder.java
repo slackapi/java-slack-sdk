@@ -225,6 +225,7 @@ import com.slack.api.methods.request.workflows.WorkflowsFeaturedSetRequest;
 import com.slack.api.methods.request.workflows.WorkflowsStepCompletedRequest;
 import com.slack.api.methods.request.workflows.WorkflowsStepFailedRequest;
 import com.slack.api.methods.request.workflows.WorkflowsUpdateStepRequest;
+import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddRequest;
 import com.slack.api.model.Attachment;
 import com.slack.api.model.ConversationType;
 import com.slack.api.model.canvas.CanvasDocumentContent;
@@ -4164,6 +4165,24 @@ public class RequestFormBuilder {
         setIfNotNull("error",
                 getJsonWithGsonAnonymInnerClassHandling(req.getError()),
                 form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(WorkflowsTriggersPermissionsAddRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("trigger_id", req.getTriggerId(), form);
+        if (req.getUserIds() != null) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        if (req.getChannelIds() != null) {
+            setIfNotNull("channel_ids", req.getChannelIds().stream().collect(joining(",")), form);
+        }
+        if (req.getTeamIds() != null) {
+            setIfNotNull("team_ids", req.getTeamIds().stream().collect(joining(",")), form);
+        }
+        if (req.getOrgIds() != null) {
+            setIfNotNull("org_ids", req.getOrgIds().stream().collect(joining(",")), form);
+        }
         return form;
     }
 
