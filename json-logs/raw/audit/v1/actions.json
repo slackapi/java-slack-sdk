@@ -486,7 +486,9 @@
       "pref.file_retention_duration_changed",
       "pref.private_channel_retention_duration_changed",
       "pref.public_channel_retention_duration_changed",
-      "mcp_slack_create_surface_tool_called"
+      "mcp_slack_create_surface_tool_called",
+      "pref.default_group_channel_membership_mode",
+      "pref.slackbot_ai_previews_enabled_changed"
     ],
     "user": [
       "custom_tos_accepted",
@@ -601,7 +603,9 @@
       "calendar_event_rsvp_updated",
       "calendar_delegated_calendar_accessed",
       "slack_ai_skill_set_auto_enabled",
-      "slack_ai_skill_set_auto_disabled"
+      "slack_ai_skill_set_auto_disabled",
+      "slack_ai_skill_set_verified",
+      "slack_ai_skill_set_unverified"
     ],
     "file": [
       "file_downloaded",

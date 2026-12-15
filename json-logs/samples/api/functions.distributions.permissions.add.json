@@ -1,0 +1,21 @@
+{
+  "ok": false,
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": "",
+  "permission_type": "",
+  "users": [
+    {
+      "user_id": "U00000000",
+      "username": "",
+      "email": ""
+    }
+  ],
+  "response_metadata": {
+    "messages": [
+      ""
+    ]
+  },
+  "distribution_type": ""
+}
