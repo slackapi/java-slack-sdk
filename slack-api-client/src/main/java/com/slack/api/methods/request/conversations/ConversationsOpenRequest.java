@@ -35,4 +35,9 @@ public class ConversationsOpenRequest implements SlackApiRequest {
      */
     private List<String> users;
 
+    /**
+     * Do not create a direct message or multi-person direct message. This is used to see if there is an existing dm or mpdm.
+     */
+    private Boolean preventCreation;
+
 }
