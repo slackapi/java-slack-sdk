@@ -6,6 +6,10 @@ import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChan
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsAddRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsListRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
@@ -31,6 +35,7 @@ import com.slack.api.methods.request.chat.ChatPostMessageRequest;
 import com.slack.api.methods.request.chat.ChatStartStreamRequest;
 import com.slack.api.methods.request.chat.ChatStopStreamRequest;
 import com.slack.api.methods.request.chat.ChatUnfurlRequest;
+import com.slack.api.methods.request.conversations.ConversationsOpenRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
@@ -46,12 +51,17 @@ import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListReque
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsAddRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsRemoveRequest;
+import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsCreateRequest;
+import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsListRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
+import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryAddRequest;
+import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryRemoveRequest;
 import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.team.TeamInfoRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.todos.TodosListRequest;
 import com.slack.api.methods.request.todos.TodosUpdateRequest;
+import com.slack.api.methods.request.users.UsersConversationsRequest;
 import com.slack.api.methods.request.users.profile.UsersProfileSetRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsListRequest;
@@ -189,6 +199,79 @@ public class RequestFormBuilderTest {
         assertThat(form.value(1), is("rINXW545qlMoCHsOvVoSbLyn"));
         assertThat(form.name(2), is("limit"));
         assertThat(form.value(2), is("500"));
+    }
+
+    @Test
+    public void adminAppsPermissionsAdd() {
+        FormBody form = RequestFormBuilder.toForm(AdminAppsPermissionsAddRequest.builder()
+                .appId("A0000000001")
+                .userIds(Arrays.asList("U00000001", "U00000002"))
+                .usergroupIds(Arrays.asList("S00000001", "S00000002"))
+                .channelIds(Arrays.asList("C00000001", "C00000002"))
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A0000000001"));
+        assertThat(form.name(1), is("user_ids"));
+        assertThat(form.value(1), is("U00000001,U00000002"));
+        assertThat(form.name(2), is("usergroup_ids"));
+        assertThat(form.value(2), is("S00000001,S00000002"));
+        assertThat(form.name(3), is("channel_ids"));
+        assertThat(form.value(3), is("C00000001,C00000002"));
+    }
+
+    @Test
+    public void adminAppsPermissionsList() {
+        FormBody form = RequestFormBuilder.toForm(AdminAppsPermissionsListRequest.builder()
+                .appId("A0000000001")
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A0000000001"));
+    }
+
+    @Test
+    public void adminAppsPermissionsRemove() {
+        FormBody form = RequestFormBuilder.toForm(AdminAppsPermissionsRemoveRequest.builder()
+                .appId("A0000000001")
+                .userIds(Arrays.asList("U00000001", "U00000002"))
+                .usergroupIds(Arrays.asList("S00000001", "S00000002"))
+                .channelIds(Arrays.asList("C00000001", "C00000002"))
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A0000000001"));
+        assertThat(form.name(1), is("user_ids"));
+        assertThat(form.value(1), is("U00000001,U00000002"));
+        assertThat(form.name(2), is("usergroup_ids"));
+        assertThat(form.value(2), is("S00000001,S00000002"));
+        assertThat(form.name(3), is("channel_ids"));
+        assertThat(form.value(3), is("C00000001,C00000002"));
+    }
+
+    @Test
+    public void adminAppsPermissionsSet() {
+        FormBody form = RequestFormBuilder.toForm(AdminAppsPermissionsSetRequest.builder()
+                .appId("A0000000001")
+                .permissionType("named_entities")
+                .userIds(Arrays.asList("U00000001", "U00000002"))
+                .usergroupIds(Arrays.asList("S00000001", "S00000002"))
+                .channelRestrictionMode("specific_channels")
+                .channelIds(Arrays.asList("C00000001", "C00000002"))
+                .build()).build();
+        assertThat(form.size(), is(6));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A0000000001"));
+        assertThat(form.name(1), is("permission_type"));
+        assertThat(form.value(1), is("named_entities"));
+        assertThat(form.name(2), is("user_ids"));
+        assertThat(form.value(2), is("U00000001,U00000002"));
+        assertThat(form.name(3), is("usergroup_ids"));
+        assertThat(form.value(3), is("S00000001,S00000002"));
+        assertThat(form.name(4), is("channel_restriction_mode"));
+        assertThat(form.value(4), is("specific_channels"));
+        assertThat(form.name(5), is("channel_ids"));
+        assertThat(form.value(5), is("C00000001,C00000002"));
     }
 
     @Test
@@ -537,6 +620,17 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void conversationsOpenPreventCreation() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsOpenRequest.builder()
+                .users(Arrays.asList("U0123456789", "U9876543210"))
+                .preventCreation(true)
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("prevent_creation"));
+        assertThat(form.value(2), is("1"));
+    }
+
+    @Test
     public void functionsDistributionsPermissionsAdd() {
         FormBody form = RequestFormBuilder.toForm(FunctionsDistributionsPermissionsAddRequest.builder()
                 .functionId("Fn12345")
@@ -771,6 +865,18 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void usersConversationsExcludeMuted() {
+        FormBody form = RequestFormBuilder.toForm(UsersConversationsRequest.builder()
+                .excludeMuted(true)
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("exclude_archived"));
+        assertThat(form.value(0), is("0"));
+        assertThat(form.name(1), is("exclude_muted"));
+        assertThat(form.value(1), is("1"));
+    }
+
+    @Test
     public void workflowsTriggersPermissionsAdd() {
         FormBody form = RequestFormBuilder.toForm(WorkflowsTriggersPermissionsAddRequest.builder()
                 .triggerId("Ft0000000001")
@@ -993,6 +1099,50 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void slackbotSkillsCreateCustomCategoryId() {
+        FormBody form = RequestFormBuilder.toForm(SlackbotSkillsCreateRequest.builder()
+                .displayName("Weekly digest")
+                .customCategoryId("Cc0123ABCD")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("custom_category_id"));
+        assertThat(form.value(1), is("Cc0123ABCD"));
+    }
+
+    @Test
+    public void slackbotSkillsLibraryAppId() {
+        FormBody add = RequestFormBuilder.toForm(SlackbotSkillsLibraryAddRequest.builder()
+                .skillId("F0123ABCD")
+                .appId("A0123ABCD")
+                .build()).build();
+        assertThat(add.size(), is(2));
+        assertThat(add.name(1), is("app_id"));
+        assertThat(add.value(1), is("A0123ABCD"));
+
+        FormBody remove = RequestFormBuilder.toForm(SlackbotSkillsLibraryRemoveRequest.builder()
+                .skillId("F0123ABCD")
+                .appId("A0123ABCD")
+                .build()).build();
+        assertThat(remove.size(), is(2));
+        assertThat(remove.name(1), is("app_id"));
+        assertThat(remove.value(1), is("A0123ABCD"));
+    }
+
+    @Test
+    public void slackbotSkillsListCustomCategoryIdAndAppId() {
+        FormBody form = RequestFormBuilder.toForm(SlackbotSkillsListRequest.builder()
+                .filter("library")
+                .customCategoryId("Cc0123ABCD")
+                .appId("A0123ABCD")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(1), is("custom_category_id"));
+        assertThat(form.value(1), is("Cc0123ABCD"));
+        assertThat(form.name(2), is("app_id"));
+        assertThat(form.value(2), is("A0123ABCD"));
+    }
+
+    @Test
     public void slackbotSkillsUpdateMcpServers() {
         FormBody omitted = RequestFormBuilder.toForm(SlackbotSkillsUpdateRequest.builder()
                 .skillId("F0123ABCD").build()).build();
@@ -1015,6 +1165,17 @@ public class RequestFormBuilderTest {
                 .build()).build();
         assertThat(declared.name(1), is("mcp_servers"));
         assertThat(declared.value(1), is("[{\"service_type\":\"app\",\"app_id\":\"A0123ABCD\",\"server_id\":\"Amcp0456EFGH\"}]"));
+    }
+
+    @Test
+    public void slackbotSkillsUpdateCustomCategoryId() {
+        FormBody form = RequestFormBuilder.toForm(SlackbotSkillsUpdateRequest.builder()
+                .skillId("F0123ABCD")
+                .customCategoryId("Cc0123ABCD")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("custom_category_id"));
+        assertThat(form.value(1), is("Cc0123ABCD"));
     }
 
     @Test
