@@ -133,6 +133,9 @@ public class AdminApiAsyncTest {
                 .appId("A0000000001")
                 .userIds(Arrays.asList("U00000001", "U00000002")))
                 .get().isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsList(r -> r
+                .appId("A0000000001"))
+                .get().isOk(), is(true));
     }
 
     @Test

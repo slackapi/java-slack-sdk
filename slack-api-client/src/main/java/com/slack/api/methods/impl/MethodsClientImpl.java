@@ -12,6 +12,7 @@ import com.slack.api.methods.request.admin.apps.mcp.servers.AdminAppsMcpServersL
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsAddRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsListRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyAssignEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyGetEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyRemoveEntitiesRequest;
@@ -240,6 +241,7 @@ import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServers
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
 import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsAddResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsListResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyAssignEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyGetEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyRemoveEntitiesResponse;
@@ -692,6 +694,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public AdminAppsPermissionsAddResponse adminAppsPermissionsAdd(RequestConfigurator<AdminAppsPermissionsAddRequest.AdminAppsPermissionsAddRequestBuilder> req) throws IOException, SlackApiException {
         return adminAppsPermissionsAdd(req.configure(AdminAppsPermissionsAddRequest.builder()).build());
+    }
+
+    @Override
+    public AdminAppsPermissionsListResponse adminAppsPermissionsList(AdminAppsPermissionsListRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_APPS_PERMISSIONS_LIST, getToken(req), AdminAppsPermissionsListResponse.class);
+    }
+
+    @Override
+    public AdminAppsPermissionsListResponse adminAppsPermissionsList(RequestConfigurator<AdminAppsPermissionsListRequest.AdminAppsPermissionsListRequestBuilder> req) throws IOException, SlackApiException {
+        return adminAppsPermissionsList(req.configure(AdminAppsPermissionsListRequest.builder()).build());
     }
 
     @Override

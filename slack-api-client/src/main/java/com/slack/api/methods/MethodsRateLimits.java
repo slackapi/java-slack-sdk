@@ -180,6 +180,7 @@ public class MethodsRateLimits {
                 ADMIN_APPS_MCP_SERVERS_LIST,
                 ADMIN_APPS_MCP_SERVERS_PERMISSIONS_LIST,
                 ADMIN_APPS_MCP_SERVERS_PERMISSIONS_SET,
+                ADMIN_APPS_PERMISSIONS_LIST,
 
                 ADMIN_ROLES_LIST_ASSIGNMENTS,
 

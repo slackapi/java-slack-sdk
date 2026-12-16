@@ -53,6 +53,7 @@ public class Methods {
     // ------------------------------
 
     public static final String ADMIN_APPS_PERMISSIONS_ADD = "admin.apps.permissions.add";
+    public static final String ADMIN_APPS_PERMISSIONS_LIST = "admin.apps.permissions.list";
 
     // ------------------------------
     // admin.apps.requests
