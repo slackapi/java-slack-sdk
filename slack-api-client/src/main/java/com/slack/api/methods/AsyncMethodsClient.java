@@ -4,12 +4,17 @@ import com.slack.api.RequestConfigurator;
 import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.*;
 import com.slack.api.methods.request.admin.apps.mcp.servers.AdminAppsMcpServersListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsAddRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsListRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyAssignEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyGetEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyRemoveEntitiesRequest;
@@ -218,12 +223,17 @@ import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTri
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
+import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesActivityResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsResponse;
 import com.slack.api.methods.response.admin.apps.*;
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsAddResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsListResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsRemoveResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsSetResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyAssignEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyGetEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyRemoveEntitiesResponse;
@@ -463,6 +473,14 @@ public interface AsyncMethodsClient {
     CompletableFuture<AdminAnalyticsChannelsMetadataResponse> adminAnalyticsChannelsMetadata(RequestConfigurator<AdminAnalyticsChannelsMetadataRequest.AdminAnalyticsChannelsMetadataRequestBuilder> req);
 
     // ------------------------------
+    // admin.analytics.messages
+    // ------------------------------
+
+    CompletableFuture<AdminAnalyticsMessagesActivityResponse> adminAnalyticsMessagesActivity(AdminAnalyticsMessagesActivityRequest req);
+
+    CompletableFuture<AdminAnalyticsMessagesActivityResponse> adminAnalyticsMessagesActivity(RequestConfigurator<AdminAnalyticsMessagesActivityRequest.AdminAnalyticsMessagesActivityRequestBuilder> req);
+
+    // ------------------------------
     // admin.analytics.slackbot
     // ------------------------------
 
@@ -529,6 +547,26 @@ public interface AsyncMethodsClient {
     CompletableFuture<AdminAppsMcpServersPermissionsSetResponse> adminAppsMcpServersPermissionsSet(AdminAppsMcpServersPermissionsSetRequest req);
 
     CompletableFuture<AdminAppsMcpServersPermissionsSetResponse> adminAppsMcpServersPermissionsSet(RequestConfigurator<AdminAppsMcpServersPermissionsSetRequest.AdminAppsMcpServersPermissionsSetRequestBuilder> req);
+
+    // ------------------------------
+    // admin.apps.permissions
+    // ------------------------------
+
+    CompletableFuture<AdminAppsPermissionsAddResponse> adminAppsPermissionsAdd(AdminAppsPermissionsAddRequest req);
+
+    CompletableFuture<AdminAppsPermissionsAddResponse> adminAppsPermissionsAdd(RequestConfigurator<AdminAppsPermissionsAddRequest.AdminAppsPermissionsAddRequestBuilder> req);
+
+    CompletableFuture<AdminAppsPermissionsListResponse> adminAppsPermissionsList(AdminAppsPermissionsListRequest req);
+
+    CompletableFuture<AdminAppsPermissionsListResponse> adminAppsPermissionsList(RequestConfigurator<AdminAppsPermissionsListRequest.AdminAppsPermissionsListRequestBuilder> req);
+
+    CompletableFuture<AdminAppsPermissionsRemoveResponse> adminAppsPermissionsRemove(AdminAppsPermissionsRemoveRequest req);
+
+    CompletableFuture<AdminAppsPermissionsRemoveResponse> adminAppsPermissionsRemove(RequestConfigurator<AdminAppsPermissionsRemoveRequest.AdminAppsPermissionsRemoveRequestBuilder> req);
+
+    CompletableFuture<AdminAppsPermissionsSetResponse> adminAppsPermissionsSet(AdminAppsPermissionsSetRequest req);
+
+    CompletableFuture<AdminAppsPermissionsSetResponse> adminAppsPermissionsSet(RequestConfigurator<AdminAppsPermissionsSetRequest.AdminAppsPermissionsSetRequestBuilder> req);
 
     // ------------------------------
     // admin.apps.requests

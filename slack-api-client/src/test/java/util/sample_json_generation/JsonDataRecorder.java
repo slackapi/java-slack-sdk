@@ -2,6 +2,7 @@ package util.sample_json_generation;
 
 import com.google.gson.*;
 import com.slack.api.SlackConfig;
+import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesActivityResponse;
 import com.slack.api.methods.response.admin.conversations.AdminConversationsBulkMoveResponse;
 import com.slack.api.methods.response.admin.conversations.AdminConversationsGetConversationPrefsResponse;
 import com.slack.api.methods.response.admin.conversations.AdminConversationsSearchResponse;
@@ -452,6 +453,8 @@ public class JsonDataRecorder {
                     address.setOriginal("");
                     JsonElement elem = gson.toJsonTree(address);
                     array.add(elem);
+                } else if (path.equals("/api/admin.analytics.messages.activity") && name.equals("unique_stats_by_department")) {
+                    array.add(gson.toJsonTree(initProperties(new AdminAnalyticsMessagesActivityResponse.UniqueStatsByDepartment())));
                 } else if (path.equals("/api/admin.users.session.getSettings") && name.equals("session_settings")) {
                     array.add(gson.toJsonTree(initProperties(
                             new AdminUsersSessionGetSettingsResponse.SessionSetting())));
