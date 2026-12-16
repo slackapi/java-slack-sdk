@@ -2531,6 +2531,7 @@ public class RequestFormBuilder {
         if (req.getUsers() != null) {
             setIfNotNull("users", req.getUsers().stream().collect(joining(",")), form);
         }
+        setIfNotNull("prevent_creation", req.getPreventCreation(), form);
         return form;
     }
 
