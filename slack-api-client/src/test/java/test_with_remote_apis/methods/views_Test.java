@@ -8,6 +8,7 @@ import com.slack.api.methods.response.views.ViewsPublishResponse;
 import com.slack.api.methods.response.views.ViewsPushResponse;
 import com.slack.api.methods.response.views.ViewsUpdateResponse;
 import com.slack.api.model.view.View;
+import com.slack.api.util.thread.DaemonThreadExecutorServiceProvider;
 import config.Constants;
 import config.SlackTestConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -30,6 +31,7 @@ public class views_Test {
 
     static {
         config.setHttpClientReadTimeoutMillis(testConfig.getConfig().getHttpClientReadTimeoutMillis());
+        config.setExecutorServiceProvider(new DaemonThreadExecutorServiceProvider());
     }
 
     // we don't store the result by this API call
