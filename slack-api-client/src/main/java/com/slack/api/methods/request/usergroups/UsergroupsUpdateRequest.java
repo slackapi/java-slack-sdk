@@ -44,6 +44,11 @@ public class UsergroupsUpdateRequest implements SlackApiRequest {
     private List<String> channels;
 
     /**
+     * A comma separated string of encoded channel IDs for which the User Group can custom add usergroup members too.
+     */
+    private List<String> additionalChannels;
+
+    /**
      * Include the number of users in the User Group.
      */
     private boolean includeCount;
@@ -52,5 +57,10 @@ public class UsergroupsUpdateRequest implements SlackApiRequest {
      * encoded team id where the user group exists, required if org token is used
      */
     private String teamId;
+
+    /**
+     * Configure this user group to show as a sidebar section for all group members. Note: Only relevant if group has 1 or more default channels added.
+     */
+    private Boolean enableSection;
 
 }
