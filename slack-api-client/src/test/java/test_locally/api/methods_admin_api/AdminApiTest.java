@@ -12,6 +12,7 @@ import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSla
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsAddResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
@@ -441,6 +442,61 @@ public class AdminApiTest {
         assertThat(response.getIsInherited(), is(false));
         assertThat(response.getUserIds(), is(Arrays.asList("U0123ABCD", "U0456EFGH")));
         assertThat(response.getUsergroupIds(), is(Collections.singletonList("S0123ABCD")));
+    }
+
+    @Test
+    public void adminAppsPermissions() throws Exception {
+        MethodsClient methods = slack.methods(ValidToken);
+
+        assertThat(methods.adminAppsPermissionsAdd(r -> r
+                .appId("A0000000001")
+                .userIds(Arrays.asList("U00000001", "U00000002"))
+                .usergroupIds(Arrays.asList("S00000001"))
+                .channelIds(Arrays.asList("C00000001"))).isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsList(r -> r
+                .appId("A0000000001")).isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsRemove(r -> r
+                .appId("A0000000001")
+                .userIds(Arrays.asList("U00000001"))
+                .usergroupIds(Arrays.asList("S00000001"))
+                .channelIds(Arrays.asList("C00000001"))).isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsSet(r -> r
+                .appId("A0000000001")
+                .permissionType("named_entities")
+                .userIds(Arrays.asList("U00000001"))
+                .usergroupIds(Arrays.asList("S00000001"))
+                .channelRestrictionMode("specific_channels")
+                .channelIds(Arrays.asList("C00000001"))).isOk(), is(true));
+    }
+
+    @Test
+    public void adminAppsPermissionsAddResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"permission_type\": \"named_entities\",\n" +
+                "  \"user_ids\": [\n" +
+                "    \"U00000001\",\n" +
+                "    \"U00000002\"\n" +
+                "  ],\n" +
+                "  \"usergroup_ids\": [\n" +
+                "    \"S00000001\"\n" +
+                "  ],\n" +
+                "  \"channel_restriction_mode\": \"specific_channels\",\n" +
+                "  \"channel_ids\": [\n" +
+                "    \"C00000001\",\n" +
+                "    \"C00000002\"\n" +
+                "  ]\n" +
+                "}\n";
+        AdminAppsPermissionsAddResponse response = gson.fromJson(json, AdminAppsPermissionsAddResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getPermissionType(), is("named_entities"));
+        assertThat(response.getUserIds(), is(Arrays.asList("U00000001", "U00000002")));
+        assertThat(response.getUsergroupIds(), is(Collections.singletonList("S00000001")));
+        assertThat(response.getChannelRestrictionMode(), is("specific_channels"));
+        assertThat(response.getChannelIds(), is(Arrays.asList("C00000001", "C00000002")));
     }
 
     @Test
