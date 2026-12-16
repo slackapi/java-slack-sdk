@@ -71,12 +71,16 @@ public class MethodsRateLimits {
                 ADMIN_ANALYTICS_GET_FILE,
                 ADMIN_ANALYTICS_CHANNELS_ACTIVITY,
                 ADMIN_ANALYTICS_CHANNELS_METADATA,
+                ADMIN_ANALYTICS_MESSAGES_ACTIVITY,
 
                 ADMIN_APPS_APPROVE,
                 ADMIN_APPS_CLEAR_RESOLUTION,
                 ADMIN_APPS_RESTRICT,
                 ADMIN_APPS_APPROVED_LIST,
                 ADMIN_APPS_RESTRICTED_LIST,
+                ADMIN_APPS_PERMISSIONS_ADD,
+                ADMIN_APPS_PERMISSIONS_REMOVE,
+                ADMIN_APPS_PERMISSIONS_SET,
                 ADMIN_APPS_REQUESTS_CANCEL,
                 ADMIN_APPS_REQUESTS_LIST,
 
@@ -179,6 +183,7 @@ public class MethodsRateLimits {
                 ADMIN_APPS_MCP_SERVERS_LIST,
                 ADMIN_APPS_MCP_SERVERS_PERMISSIONS_LIST,
                 ADMIN_APPS_MCP_SERVERS_PERMISSIONS_SET,
+                ADMIN_APPS_PERMISSIONS_LIST,
 
                 ADMIN_ROLES_LIST_ASSIGNMENTS,
 

@@ -37,4 +37,14 @@ public class SlackbotSkillsListRequest implements SlackApiRequest {
      */
     private Integer limit;
 
+    /**
+     * Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with `category`.
+     */
+    private String customCategoryId;
+
+    /**
+     * Encoded ID of an agent app. Returns only the skills the caller turned on for that agent, instead of the caller's own library. `filter` must be `library` (the default). A token issued to an app can only pass that app's own ID. Seamless user tokens can't pass `app_id`.
+     */
+    private String appId;
+
 }

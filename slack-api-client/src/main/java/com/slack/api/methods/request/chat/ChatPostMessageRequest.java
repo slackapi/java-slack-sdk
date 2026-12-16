@@ -22,7 +22,6 @@ public class ChatPostMessageRequest implements SlackApiRequest {
 
     /**
      * Set your bot's user name.
-     * Must be used in conjunction with `as_user` set to false, otherwise ignored. See [authorship](#authorship) below.
      */
     private String username;
 
@@ -32,24 +31,22 @@ public class ChatPostMessageRequest implements SlackApiRequest {
     private String threadTs;
 
     /**
-     * Channel, private group, or IM channel to send message to.
-     * Can be an encoded ID, or a name. See [below](#channels) for more details.
+     * An encoded ID or channel name that represents a channel, private group, or IM channel to send the message to. See [below](#channels) for more details.
      */
     private String channel;
 
     /**
-     * Text of the message to send. See below for an explanation of [formatting](#formatting).
-     * This field is usually required, unless you're providing only `attachments` instead.
+     * How this field works and whether it is required depends on other fields you use in your API call. [See below](#text_usage) for more detail.
      */
     private String text;
 
     /**
-     * Change how messages are treated. Defaults to `none`. See [below](#formatting).
+     * Change how messages are treated. See [below](#formatting).
      */
     private String parse;
 
     /**
-     * Find and link channel names and usernames.
+     * Find and link user groups. No longer supports linking individual users; use syntax shown in [Mentioning Users](https://docs.slack.dev/messaging/formatting-message-text#mentioning-users) instead.
      */
     private boolean linkNames;
 
@@ -117,8 +114,7 @@ public class ChatPostMessageRequest implements SlackApiRequest {
     private boolean unfurlMedia;
 
     /**
-     * Pass true to post the message as the authed user, instead of as a bot.
-     * Defaults to false. See [authorship](#authorship) below.
+     * (Legacy) Pass true to post the message as the authed user instead of as a bot. Defaults to false. Can only be used by classic apps. See [legacy `as_user` parameter](#legacy_as_user) below.
      * <p>
      * NOTE: The default value is intentionally null to support workplace apps.
      */
@@ -145,13 +141,11 @@ public class ChatPostMessageRequest implements SlackApiRequest {
 
     /**
      * URL to an image to use as the icon for this message.
-     * Must be used in conjunction with `as_user` set to false, otherwise ignored. See [authorship](#authorship) below.
      */
     private String iconUrl;
 
     /**
      * Emoji to use as the icon for this message. Overrides `icon_url`.
-     * Must be used in conjunction with `as_user` set to `false`, otherwise ignored. See [authorship](#authorship) below.
      */
     private String iconEmoji;
 

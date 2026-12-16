@@ -20,6 +20,12 @@ public class Methods {
     public static final String ADMIN_ANALYTICS_CHANNELS_METADATA = "admin.analytics.channels.metadata";
 
     // ------------------------------
+    // admin.analytics.messages
+    // ------------------------------
+
+    public static final String ADMIN_ANALYTICS_MESSAGES_ACTIVITY = "admin.analytics.messages.activity";
+
+    // ------------------------------
     // admin.analytics.slackbot
     // ------------------------------
 
@@ -47,6 +53,15 @@ public class Methods {
     public static final String ADMIN_APPS_MCP_SERVERS_LIST = "admin.apps.mcp.servers.list";
     public static final String ADMIN_APPS_MCP_SERVERS_PERMISSIONS_LIST = "admin.apps.mcp.servers.permissions.list";
     public static final String ADMIN_APPS_MCP_SERVERS_PERMISSIONS_SET = "admin.apps.mcp.servers.permissions.set";
+
+    // ------------------------------
+    // admin.apps.permissions
+    // ------------------------------
+
+    public static final String ADMIN_APPS_PERMISSIONS_ADD = "admin.apps.permissions.add";
+    public static final String ADMIN_APPS_PERMISSIONS_LIST = "admin.apps.permissions.list";
+    public static final String ADMIN_APPS_PERMISSIONS_REMOVE = "admin.apps.permissions.remove";
+    public static final String ADMIN_APPS_PERMISSIONS_SET = "admin.apps.permissions.set";
 
     // ------------------------------
     // admin.apps.requests
