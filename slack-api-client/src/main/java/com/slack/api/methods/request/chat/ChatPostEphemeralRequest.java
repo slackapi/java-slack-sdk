@@ -25,9 +25,7 @@ public class ChatPostEphemeralRequest implements SlackApiRequest {
     private String channel;
 
     /**
-     * Text of the message to send.
-     * See below for an explanation of [formatting](#formatting).
-     * This field is usually required, unless you're providing only `attachments` instead.
+     * How this field works and whether it is required depends on other fields you use in your API call. [See below](#text_usage) for more detail.
      */
     private String text;
 
@@ -37,8 +35,7 @@ public class ChatPostEphemeralRequest implements SlackApiRequest {
     private String user;
 
     /**
-     * Pass true to post the message as the authed user, instead of as a bot.
-     * Defaults to false. See [authorship](#authorship) below.
+     * (Legacy) Pass true to post the message as the authed user. Defaults to true if the chat:write:bot scope is not included. Otherwise, defaults to false.
      * <p>
      * NOTE: The default value is intentionally null to support workplace apps.
      */
@@ -84,26 +81,17 @@ public class ChatPostEphemeralRequest implements SlackApiRequest {
     private String threadTs;
 
     /**
-     * Emoji to use as the icon for this message.
-     * Overrides icon_url. Must be used in conjunction with as_user set to false, otherwise ignored.
-     * See authorship below.
-     * https://docs.slack.dev/reference/methods/chat.postEphemeral#authorship
+     * Emoji to use as the icon for this message. Overrides `icon_url`.
      */
     private String iconEmoji;
 
     /**
      * URL to an image to use as the icon for this message.
-     * Must be used in conjunction with as_user set to false, otherwise ignored.
-     * See authorship below.
-     * https://docs.slack.dev/reference/methods/chat.postEphemeral#authorship
      */
     private String iconUrl;
 
     /**
      * Set your bot's user name.
-     * Must be used in conjunction with as_user set to false, otherwise ignored.
-     * See authorship below.
-     * https://docs.slack.dev/reference/methods/chat.postEphemeral#authorship
      */
     private String username;
 
