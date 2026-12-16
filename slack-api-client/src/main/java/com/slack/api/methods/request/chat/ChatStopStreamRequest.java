@@ -54,7 +54,7 @@ public class ChatStopStreamRequest implements SlackApiRequest {
     private String metadataAsString;
 
     /**
-     * A JSON-based array of structured blocks that will be rendered at the bottom of the finalized message, presented as a URL-encoded string.
+     * A list of blocks that will be rendered at the bottom of the finalized message.
      */
     private List<LayoutBlock> blocks;
 
@@ -64,7 +64,7 @@ public class ChatStopStreamRequest implements SlackApiRequest {
     private String blocksAsString;
 
     /**
-     * The session status to set after stopping the stream. Defaults to `active`.
+     * The session status to set after stopping the stream.
      */
     private String sessionStatus;
 }
