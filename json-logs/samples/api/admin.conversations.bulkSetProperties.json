@@ -1,0 +1,21 @@
+{
+  "ok": false,
+  "bulk_action_id": "",
+  "not_updated": [
+    {
+      "channel_id": "C00000000",
+      "errors": [
+        ""
+      ]
+    }
+  ],
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "response_metadata": {
+    "messages": [
+      ""
+    ]
+  },
+  "warning": ""
+}

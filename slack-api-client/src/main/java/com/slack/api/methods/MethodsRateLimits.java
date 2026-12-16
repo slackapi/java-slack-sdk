@@ -74,6 +74,7 @@ public class MethodsRateLimits {
                 ADMIN_ANALYTICS_GET_FILE,
                 ADMIN_ANALYTICS_CHANNELS_ACTIVITY,
                 ADMIN_ANALYTICS_CHANNELS_METADATA,
+                ADMIN_ANALYTICS_MESSAGES_ACTIVITY,
 
                 ADMIN_APPS_APPROVE,
                 ADMIN_APPS_CLEAR_RESOLUTION,
@@ -87,6 +88,8 @@ public class MethodsRateLimits {
                 ADMIN_APPS_REQUESTS_LIST,
 
                 ADMIN_APPS_CONFIG_LOOKUP,
+
+                ADMIN_AUDIT_ANOMALY_ALLOW_GET_ITEM,
 
                 ADMIN_BARRIERS_CREATE,
                 ADMIN_BARRIERS_DELETE,
@@ -106,6 +109,7 @@ public class MethodsRateLimits {
                 ADMIN_CONVERSATIONS_GET_CONVERSATION_PREFS,
                 ADMIN_CONVERSATIONS_GET_TEAMS,
                 ADMIN_CONVERSATIONS_INVITE,
+                ADMIN_CONVERSATIONS_KICK,
                 ADMIN_CONVERSATIONS_LINK_OBJECTS,
                 ADMIN_CONVERSATIONS_RENAME,
                 ADMIN_CONVERSATIONS_SEARCH,
@@ -120,6 +124,8 @@ public class MethodsRateLimits {
                 ADMIN_CONVERSATIONS_BULK_ARCHIVE,
                 ADMIN_CONVERSATIONS_BULK_DELETE,
                 ADMIN_CONVERSATIONS_BULK_MOVE,
+                ADMIN_CONVERSATIONS_BULK_SET_EXCLUDE_FROM_SLACK_AI,
+                ADMIN_CONVERSATIONS_BULK_SET_PROPERTIES,
                 ADMIN_CONVERSATIONS_CONVERT_TO_PUBLIC,
                 ADMIN_CONVERSATIONS_LOOKUP,
 
