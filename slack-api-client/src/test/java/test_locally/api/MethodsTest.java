@@ -420,7 +420,6 @@ public class MethodsTest {
                 "admin.workflows.triggers.types.permissions.set",
                 // TODO: admin.audit.anomaly.allow.*
                 // The endpoints requires a "session" token
-                "admin.audit.anomaly.allow.getItem",
                 "admin.audit.anomaly.allow.updateItem",
                 // TODO: Assistant's search
                 "assistant.search.context"

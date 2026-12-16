@@ -71,6 +71,12 @@ public class Methods {
     public static final String ADMIN_APPS_REQUESTS_CANCEL = "admin.apps.requests.cancel";
 
     // ------------------------------
+    // admin.audit.anomaly.allow
+    // ------------------------------
+
+    public static final String ADMIN_AUDIT_ANOMALY_ALLOW_GET_ITEM = "admin.audit.anomaly.allow.getItem";
+
+    // ------------------------------
     // admin.auth.policy
     // ------------------------------
 

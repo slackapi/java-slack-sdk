@@ -23,6 +23,7 @@
   "admin.apps.restrict": "Tier2",
   "admin.apps.restricted.list": "Tier2",
   "admin.apps.uninstall": "Tier1",
+  "admin.audit.anomaly.allow.getItem": "Tier2",
   "admin.auth.policy.assignEntities": "Tier4",
   "admin.auth.policy.getEntities": "Tier4",
   "admin.auth.policy.removeEntities": "Tier4",
