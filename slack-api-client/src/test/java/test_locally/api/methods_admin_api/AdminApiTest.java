@@ -7,12 +7,14 @@ import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
+import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesActivityResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
 import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsAddResponse;
+import com.slack.api.methods.response.admin.audit.anomaly.allow.AdminAuditAnomalyAllowGetItemResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.util.json.GsonFactory;
@@ -174,6 +176,87 @@ public class AdminApiTest {
     }
 
     @Test
+    public void adminAnalyticsMessages() throws Exception {
+        MethodsClient methods = slack.methods(ValidToken);
+
+        assertThat(methods.adminAnalyticsMessagesActivity(r -> r
+                .channel("C123ABC456")
+                .oldestTs("1234567890.123456")
+                .latestTs("1234567899.123456")
+                .cursor("cGFnZTo0")
+                .limit(100)).isOk(), is(true));
+    }
+
+    @Test
+    public void adminAnalyticsMessagesActivityResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"message_activities\": [\n" +
+                "    {\n" +
+                "      \"channel_id\": \"C123ABC456\",\n" +
+                "      \"timestamp\": \"1234567890.123456\",\n" +
+                "      \"unique_user_reactions_count\": 15,\n" +
+                "      \"unique_user_shares_count\": 8,\n" +
+                "      \"unique_user_views_count\": 142,\n" +
+                "      \"unique_user_clicks_count\": 23,\n" +
+                "      \"unique_views_client\": {\n" +
+                "        \"desktop_views_count\": 89,\n" +
+                "        \"mobile_views_count\": 42,\n" +
+                "        \"web_views_count\": 11\n" +
+                "      },\n" +
+                "      \"unique_stats_by_department\": [\n" +
+                "        {\n" +
+                "          \"department\": \"Engineering\",\n" +
+                "          \"views\": 45,\n" +
+                "          \"reactions\": 8,\n" +
+                "          \"shares\": 3,\n" +
+                "          \"clicks\": 12\n" +
+                "        }\n" +
+                "      ],\n" +
+                "      \"unique_stats_by_org\": [\n" +
+                "        {\n" +
+                "          \"team_id\": \"T123ABC456\",\n" +
+                "          \"views\": 98,\n" +
+                "          \"reactions\": 12,\n" +
+                "          \"shares\": 5,\n" +
+                "          \"clicks\": 18\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ],\n" +
+                "  \"response_metadata\": {\n" +
+                "    \"next_cursor\": \"cGFnZTo0\"\n" +
+                "  }\n" +
+                "}\n";
+        AdminAnalyticsMessagesActivityResponse response = gson.fromJson(json, AdminAnalyticsMessagesActivityResponse.class);
+        assertThat(response.isOk(), is(true));
+        AdminAnalyticsMessagesActivityResponse.MessageActivity activity = response.getMessageActivities().get(0);
+        assertThat(activity.getChannelId(), is("C123ABC456"));
+        assertThat(activity.getTimestamp(), is("1234567890.123456"));
+        assertThat(activity.getUniqueUserReactionsCount(), is(15));
+        assertThat(activity.getUniqueUserSharesCount(), is(8));
+        assertThat(activity.getUniqueUserViewsCount(), is(142));
+        assertThat(activity.getUniqueUserClicksCount(), is(23));
+        assertThat(activity.getUniqueViewsClient().getDesktopViewsCount(), is(89));
+        assertThat(activity.getUniqueViewsClient().getMobileViewsCount(), is(42));
+        assertThat(activity.getUniqueViewsClient().getWebViewsCount(), is(11));
+        assertThat(activity.getUniqueStatsByDepartment().get(0).getDepartment(), is("Engineering"));
+        assertThat(activity.getUniqueStatsByDepartment().get(0).getViews(), is(45));
+        assertThat(activity.getUniqueStatsByDepartment().get(0).getReactions(), is(8));
+        assertThat(activity.getUniqueStatsByDepartment().get(0).getShares(), is(3));
+        assertThat(activity.getUniqueStatsByDepartment().get(0).getClicks(), is(12));
+        assertThat(activity.getUniqueStatsByOrg().get(0).getTeamId(), is("T123ABC456"));
+        assertThat(activity.getUniqueStatsByOrg().get(0).getViews(), is(98));
+        assertThat(activity.getUniqueStatsByOrg().get(0).getReactions(), is(12));
+        assertThat(activity.getUniqueStatsByOrg().get(0).getShares(), is(5));
+        assertThat(activity.getUniqueStatsByOrg().get(0).getClicks(), is(18));
+        assertThat(response.getResponseMetadata().getNextCursor(), is("cGFnZTo0"));
+    }
+
+    @Test
     public void adminAnalyticsSlackbot() throws Exception {
         MethodsClient methods = slack.methods(ValidToken);
 
@@ -279,6 +362,29 @@ public class AdminApiTest {
         assertThat(response.getToolUsage().get(0).getTools().get(0).getName(), is("Web Search"));
         assertThat(response.getToolUsage().get(0).getTools().get(0).getUseCount(), is(5));
         assertThat(response.getResponseMetadata().getNextCursor(), is("rINXW545qlMoCHsOvVoSbLyn"));
+    }
+
+    @Test
+    public void adminAuditAnomalyAllow() throws Exception {
+        MethodsClient methods = slack.methods(ValidToken);
+
+        assertThat(methods.adminAuditAnomalyAllowGetItem(r -> r).isOk(), is(true));
+    }
+
+    @Test
+    public void adminAuditAnomalyAllowGetItemResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"trusted_cidr\": [\"8.8.8.8/24\", \"8.8.4.4/22\"],\n" +
+                "  \"trusted_asns\": [12345, 12344]\n" +
+                "}\n";
+        AdminAuditAnomalyAllowGetItemResponse response = gson.fromJson(json, AdminAuditAnomalyAllowGetItemResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getTrustedCidr(), is(Arrays.asList("8.8.8.8/24", "8.8.4.4/22")));
+        assertThat(response.getTrustedAsns(), is(Arrays.asList(12345L, 12344L)));
     }
 
     @Test
@@ -514,12 +620,21 @@ public class AdminApiTest {
         assertThat(methods.adminConversationsGetConversationPrefs(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsGetTeams(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsInvite(r -> r).isOk(), is(true));
+        assertThat(methods.adminConversationsKick(r -> r
+                .channelId("C12345")
+                .userIds(Arrays.asList("U12345", "U67890"))).isOk(), is(true));
         assertThat(methods.adminConversationsRename(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsSearch(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsSetConversationPrefs(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsSetTeams(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsUnarchive(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsBulkMove(r -> r).isOk(), is(true));
+        assertThat(methods.adminConversationsBulkSetExcludeFromSlackAi(r -> r
+                .channelIds(Arrays.asList("C12345", "C98765"))
+                .exclude(true)).isOk(), is(true));
+        assertThat(methods.adminConversationsBulkSetProperties(r -> r
+                .channelIds(Arrays.asList("C12345", "C98765"))
+                .property("{\"exclude_from_slack_ai\": true }")).isOk(), is(true));
         assertThat(methods.adminConversationsBulkDelete(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsBulkArchive(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsConvertToPublic(r -> r).isOk(), is(true));
@@ -780,6 +895,11 @@ public class AdminApiTest {
         SlackTestConfig testConfig = SlackTestConfig.getInstance();
         Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
 
+        assertThat(methods.adminUsergroupsCreate(r -> r.name("Marketing Team").handle("marketing-team").purpose("Marketing gurus, PR experts and product advocates.").isVisible(true))
+                .isOk(), is(true));
+
+    }
+
         String json = "{\n" +
                 "  \"ok\": true,\n" +
                 "  \"subteam\": {\n" +
@@ -821,5 +941,52 @@ public class AdminApiTest {
         assertThat(response.getSubteam().getTeams(), is(Collections.singletonList("T060RNRCZ")));
         assertThat(response.getSubteam().getUserCount(), is(2));
         assertThat(response.getSubteam().getChannelCount(), is(1));
+
+    @Test
+    public void adminUsergroupsCreateResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"subteam\": {\n" +
+                "    \"id\": \"S0604QSJC\",\n" +
+                "    \"team_id\": \"E060RNRCZ\",\n" +
+                "    \"enterprise_id\": \"E060RNRCZ\",\n" +
+                "    \"is_subteam\": true,\n" +
+                "    \"is_usergroup\": true,\n" +
+                "    \"name\": \"Marketing Team\",\n" +
+                "    \"description\": \"\",\n" +
+                "    \"handle\": \"marketing-team\",\n" +
+                "    \"is_external\": false,\n" +
+                "    \"date_create\": 1446746793,\n" +
+                "    \"date_update\": 1446746793,\n" +
+                "    \"date_delete\": 0,\n" +
+                "    \"auto_type\": null,\n" +
+                "    \"auto_provision\": false,\n" +
+                "    \"enterprise_subteam_id\": \"\",\n" +
+                "    \"created_by\": \"U060R4BJ4\",\n" +
+                "    \"updated_by\": \"U060R4BJ4\",\n" +
+                "    \"deleted_by\": null,\n" +
+                "    \"is_section\": false,\n" +
+                "    \"is_editing_restricted\": true,\n" +
+                "    \"is_membership_locked\": true,\n" +
+                "    \"is_idp_group\": false,\n" +
+                "    \"is_visible\": true,\n" +
+                "    \"is_org_level\": true,\n" +
+                "    \"user_count\": 0,\n" +
+                "    \"channel_count\": 0\n" +
+                "  }\n" +
+                "}\n";
+        AdminUsergroupsCreateResponse response = gson.fromJson(json, AdminUsergroupsCreateResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getSubteam().getId(), is("S0604QSJC"));
+        assertThat(response.getSubteam().getTeamId(), is("E060RNRCZ"));
+        assertThat(response.getSubteam().getEnterpriseId(), is("E060RNRCZ"));
+        assertThat(response.getSubteam().getName(), is("Marketing Team"));
+        assertThat(response.getSubteam().getHandle(), is("marketing-team"));
+        assertThat(response.getSubteam().isVisible(), is(true));
+        assertThat(response.getSubteam().isOrgLevel(), is(true));
+        assertThat(response.getSubteam().getUserCount(), is(0));
     }
 }
