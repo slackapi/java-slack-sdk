@@ -9,6 +9,7 @@ import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlac
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsAddRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsListRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
@@ -240,6 +241,31 @@ public class RequestFormBuilderTest {
         assertThat(form.value(2), is("S00000001,S00000002"));
         assertThat(form.name(3), is("channel_ids"));
         assertThat(form.value(3), is("C00000001,C00000002"));
+    }
+
+    @Test
+    public void adminAppsPermissionsSet() {
+        FormBody form = RequestFormBuilder.toForm(AdminAppsPermissionsSetRequest.builder()
+                .appId("A0000000001")
+                .permissionType("named_entities")
+                .userIds(Arrays.asList("U00000001", "U00000002"))
+                .usergroupIds(Arrays.asList("S00000001", "S00000002"))
+                .channelRestrictionMode("specific_channels")
+                .channelIds(Arrays.asList("C00000001", "C00000002"))
+                .build()).build();
+        assertThat(form.size(), is(6));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A0000000001"));
+        assertThat(form.name(1), is("permission_type"));
+        assertThat(form.value(1), is("named_entities"));
+        assertThat(form.name(2), is("user_ids"));
+        assertThat(form.value(2), is("U00000001,U00000002"));
+        assertThat(form.name(3), is("usergroup_ids"));
+        assertThat(form.value(3), is("S00000001,S00000002"));
+        assertThat(form.name(4), is("channel_restriction_mode"));
+        assertThat(form.value(4), is("specific_channels"));
+        assertThat(form.name(5), is("channel_ids"));
+        assertThat(form.value(5), is("C00000001,C00000002"));
     }
 
     @Test

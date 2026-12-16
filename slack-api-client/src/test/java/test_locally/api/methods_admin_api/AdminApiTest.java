@@ -457,6 +457,13 @@ public class AdminApiTest {
                 .userIds(Arrays.asList("U00000001"))
                 .usergroupIds(Arrays.asList("S00000001"))
                 .channelIds(Arrays.asList("C00000001"))).isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsSet(r -> r
+                .appId("A0000000001")
+                .permissionType("named_entities")
+                .userIds(Arrays.asList("U00000001"))
+                .usergroupIds(Arrays.asList("S00000001"))
+                .channelRestrictionMode("specific_channels")
+                .channelIds(Arrays.asList("C00000001"))).isOk(), is(true));
     }
 
     @Test

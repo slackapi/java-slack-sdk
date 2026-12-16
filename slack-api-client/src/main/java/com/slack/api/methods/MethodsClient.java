@@ -13,6 +13,7 @@ import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminApp
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsAddRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsListRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyAssignEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyGetEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyRemoveEntitiesRequest;
@@ -243,6 +244,7 @@ import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAp
 import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsAddResponse;
 import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsRemoveResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsSetResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyAssignEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyGetEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyRemoveEntitiesResponse;
@@ -662,6 +664,11 @@ public interface MethodsClient {
     AdminAppsPermissionsRemoveResponse adminAppsPermissionsRemove(AdminAppsPermissionsRemoveRequest req) throws IOException, SlackApiException;
 
     AdminAppsPermissionsRemoveResponse adminAppsPermissionsRemove(RequestConfigurator<AdminAppsPermissionsRemoveRequest.AdminAppsPermissionsRemoveRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AdminAppsPermissionsSetResponse adminAppsPermissionsSet(AdminAppsPermissionsSetRequest req) throws IOException, SlackApiException;
+
+    AdminAppsPermissionsSetResponse adminAppsPermissionsSet(RequestConfigurator<AdminAppsPermissionsSetRequest.AdminAppsPermissionsSetRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------

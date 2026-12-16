@@ -39,6 +39,7 @@ public class MethodsTest {
                 "admin.apps.permissions.add",
                 "admin.apps.permissions.list",
                 "admin.apps.permissions.remove",
+                "admin.apps.permissions.set",
                 "admin.apps.requests.cancel",
                 "admin.apps.requests.list",
                 "admin.apps.restricted.list",
