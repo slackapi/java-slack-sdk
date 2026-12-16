@@ -3609,6 +3609,10 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("list_id", req.getListId(), form);
         setIfNotNull("job_id", req.getJobId(), form);
+        setIfNotNull("format", req.getFormat(), form);
+        setIfNotNull("include_threads", req.getIncludeThreads(), form);
+        setIfNotNull("include_attachments", req.getIncludeAttachments(), form);
+        setIfNotNull("include_archived", req.getIncludeArchived(), form);
         return form;
     }
 
@@ -3616,6 +3620,9 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("list_id", req.getListId(), form);
         setIfNotNull("include_archived", req.getIncludeArchived(), form);
+        setIfNotNull("format", req.getFormat(), form);
+        setIfNotNull("include_threads", req.getIncludeThreads(), form);
+        setIfNotNull("include_attachments", req.getIncludeAttachments(), form);
         return form;
     }
 
@@ -3662,6 +3669,7 @@ public class RequestFormBuilder {
         setIfNotNull("limit", req.getLimit(), form);
         setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("archived", req.getArchived(), form);
+        setIfNotNull("view_id", req.getViewId(), form);
         return form;
     }
 
