@@ -101,6 +101,7 @@ public class Methods {
     public static final String ADMIN_CONVERSATIONS_GET_CONVERSATION_PREFS = "admin.conversations.getConversationPrefs";
     public static final String ADMIN_CONVERSATIONS_GET_TEAMS = "admin.conversations.getTeams";
     public static final String ADMIN_CONVERSATIONS_INVITE = "admin.conversations.invite";
+    public static final String ADMIN_CONVERSATIONS_KICK = "admin.conversations.kick";
     public static final String ADMIN_CONVERSATIONS_LINK_OBJECTS = "admin.conversations.linkObjects";
     public static final String ADMIN_CONVERSATIONS_RENAME = "admin.conversations.rename";
     public static final String ADMIN_CONVERSATIONS_SEARCH = "admin.conversations.search";

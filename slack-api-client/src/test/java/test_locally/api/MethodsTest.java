@@ -69,6 +69,7 @@ public class MethodsTest {
                 "admin.conversations.getCustomRetention",
                 "admin.conversations.getTeams",
                 "admin.conversations.invite",
+                "admin.conversations.kick",
                 "admin.conversations.linkObjects",
                 "admin.conversations.lookup",
                 "admin.conversations.removeCustomRetention",

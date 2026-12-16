@@ -830,6 +830,13 @@ public interface MethodsClient {
             RequestConfigurator<AdminConversationsInviteRequest.AdminConversationsInviteRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    AdminConversationsKickResponse adminConversationsKick(AdminConversationsKickRequest req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsKickResponse adminConversationsKick(
+            RequestConfigurator<AdminConversationsKickRequest.AdminConversationsKickRequestBuilder> req)
+            throws IOException, SlackApiException;
+
     AdminConversationsLinkObjectsResponse adminConversationsLinkObjects(AdminConversationsLinkObjectsRequest req)
             throws IOException, SlackApiException;
 

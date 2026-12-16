@@ -933,6 +933,16 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
+    public AdminConversationsKickResponse adminConversationsKick(AdminConversationsKickRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_CONVERSATIONS_KICK, getToken(req), AdminConversationsKickResponse.class);
+    }
+
+    @Override
+    public AdminConversationsKickResponse adminConversationsKick(RequestConfigurator<AdminConversationsKickRequest.AdminConversationsKickRequestBuilder> req) throws IOException, SlackApiException {
+        return adminConversationsKick(req.configure(AdminConversationsKickRequest.builder()).build());
+    }
+
+    @Override
     public AdminConversationsLinkObjectsResponse adminConversationsLinkObjects(AdminConversationsLinkObjectsRequest req) throws IOException, SlackApiException {
         return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_CONVERSATIONS_LINK_OBJECTS, getToken(req), AdminConversationsLinkObjectsResponse.class);
     }

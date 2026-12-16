@@ -594,6 +594,9 @@ public class AdminApiTest {
         assertThat(methods.adminConversationsGetConversationPrefs(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsGetTeams(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsInvite(r -> r).isOk(), is(true));
+        assertThat(methods.adminConversationsKick(r -> r
+                .channelId("C12345")
+                .userIds(Arrays.asList("U12345", "U67890"))).isOk(), is(true));
         assertThat(methods.adminConversationsRename(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsSearch(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsSetConversationPrefs(r -> r).isOk(), is(true));
