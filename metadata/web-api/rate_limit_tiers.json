@@ -93,6 +93,7 @@
   "admin.usergroups.fetch": "Tier1",
   "admin.usergroups.listChannels": "Tier2",
   "admin.usergroups.removeChannels": "Tier2",
+  "admin.usergroups.removeTeams": "Tier2",
   "admin.usergroups.update": "Tier1",
   "admin.users.assign": "Tier2",
   "admin.users.getExpiration": "Tier4",
