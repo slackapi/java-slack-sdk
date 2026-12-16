@@ -723,18 +723,6 @@ public interface MethodsClient {
             throws IOException, SlackApiException;
 
     // ------------------------------
-
-    // admin.audit.anomaly.allow
-    // ------------------------------
-
-    AdminAuditAnomalyAllowGetItemResponse adminAuditAnomalyAllowGetItem(AdminAuditAnomalyAllowGetItemRequest req)
-            throws IOException, SlackApiException;
-
-    AdminAuditAnomalyAllowGetItemResponse adminAuditAnomalyAllowGetItem(
-            RequestConfigurator<AdminAuditAnomalyAllowGetItemRequest.AdminAuditAnomalyAllowGetItemRequestBuilder> req)
-            throws IOException, SlackApiException;
-
-    // ------------------------------
     // admin.auth.policy
     // ------------------------------
 

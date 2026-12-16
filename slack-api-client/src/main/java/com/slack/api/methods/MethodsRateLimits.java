@@ -89,8 +89,6 @@ public class MethodsRateLimits {
                 ADMIN_AUDIT_ANOMALY_ALLOW_GET_ITEM,
                 ADMIN_AUDIT_ANOMALY_ALLOW_UPDATE_ITEM,
 
-                ADMIN_AUDIT_ANOMALY_ALLOW_GET_ITEM,
-
                 ADMIN_BARRIERS_CREATE,
                 ADMIN_BARRIERS_DELETE,
                 ADMIN_BARRIERS_LIST,

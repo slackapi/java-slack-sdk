@@ -78,13 +78,6 @@ public class Methods {
     public static final String ADMIN_AUDIT_ANOMALY_ALLOW_UPDATE_ITEM = "admin.audit.anomaly.allow.updateItem";
 
     // ------------------------------
-
-    // admin.audit.anomaly.allow
-    // ------------------------------
-
-    public static final String ADMIN_AUDIT_ANOMALY_ALLOW_GET_ITEM = "admin.audit.anomaly.allow.getItem";
-
-    // ------------------------------
     // admin.auth.policy
     // ------------------------------
 

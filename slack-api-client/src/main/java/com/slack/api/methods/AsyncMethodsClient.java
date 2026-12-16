@@ -597,15 +597,6 @@ public interface AsyncMethodsClient {
     CompletableFuture<AdminAuditAnomalyAllowUpdateItemResponse> adminAuditAnomalyAllowUpdateItem(RequestConfigurator<AdminAuditAnomalyAllowUpdateItemRequest.AdminAuditAnomalyAllowUpdateItemRequestBuilder> req);
 
     // ------------------------------
-
-    // admin.audit.anomaly.allow
-    // ------------------------------
-
-    CompletableFuture<AdminAuditAnomalyAllowGetItemResponse> adminAuditAnomalyAllowGetItem(AdminAuditAnomalyAllowGetItemRequest req);
-
-    CompletableFuture<AdminAuditAnomalyAllowGetItemResponse> adminAuditAnomalyAllowGetItem(RequestConfigurator<AdminAuditAnomalyAllowGetItemRequest.AdminAuditAnomalyAllowGetItemRequestBuilder> req);
-
-    // ------------------------------
     // admin.auth.policy
     // ------------------------------
 

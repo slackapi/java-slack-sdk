@@ -389,30 +389,6 @@ public class AdminApiTest {
     }
 
     @Test
-
-    public void adminAuditAnomalyAllow() throws Exception {
-        MethodsClient methods = slack.methods(ValidToken);
-
-        assertThat(methods.adminAuditAnomalyAllowGetItem(r -> r).isOk(), is(true));
-    }
-
-    @Test
-    public void adminAuditAnomalyAllowGetItemResponse() {
-        SlackTestConfig testConfig = SlackTestConfig.getInstance();
-        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
-
-        String json = "{\n" +
-                "  \"ok\": true,\n" +
-                "  \"trusted_cidr\": [\"8.8.8.8/24\", \"8.8.4.4/22\"],\n" +
-                "  \"trusted_asns\": [12345, 12344]\n" +
-                "}\n";
-        AdminAuditAnomalyAllowGetItemResponse response = gson.fromJson(json, AdminAuditAnomalyAllowGetItemResponse.class);
-        assertThat(response.isOk(), is(true));
-        assertThat(response.getTrustedCidr(), is(Arrays.asList("8.8.8.8/24", "8.8.4.4/22")));
-        assertThat(response.getTrustedAsns(), is(Arrays.asList(12345L, 12344L)));
-    }
-
-    @Test
     public void adminAuthPolicy() throws Exception {
         MethodsClient methods = slack.methods(ValidToken);
 
