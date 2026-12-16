@@ -31,6 +31,7 @@ import com.slack.api.methods.request.chat.ChatPostMessageRequest;
 import com.slack.api.methods.request.chat.ChatStartStreamRequest;
 import com.slack.api.methods.request.chat.ChatStopStreamRequest;
 import com.slack.api.methods.request.chat.ChatUnfurlRequest;
+import com.slack.api.methods.request.conversations.ConversationsOpenRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
@@ -520,6 +521,17 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(3));
         assertThat(form.name(2), is("chunks"));
         assertThat(form.value(2), is("[{\"type\":\"task_update\",\"id\":\"unique_task_id\",\"status\":\"complete\"}]"));
+    }
+
+    @Test
+    public void conversationsOpenPreventCreation() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsOpenRequest.builder()
+                .users(Arrays.asList("U0123456789", "U9876543210"))
+                .preventCreation(true)
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(2), is("prevent_creation"));
+        assertThat(form.value(2), is("1"));
     }
 
     @Test
