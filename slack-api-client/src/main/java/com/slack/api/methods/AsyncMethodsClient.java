@@ -56,6 +56,7 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchReques
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
 import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
@@ -281,6 +282,7 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchRespo
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
 import com.slack.api.methods.response.admin.users.*;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
@@ -997,6 +999,10 @@ public interface AsyncMethodsClient {
     CompletableFuture<AdminUsergroupsRemoveTeamsResponse> adminUsergroupsRemoveTeams(AdminUsergroupsRemoveTeamsRequest req);
 
     CompletableFuture<AdminUsergroupsRemoveTeamsResponse> adminUsergroupsRemoveTeams(RequestConfigurator<AdminUsergroupsRemoveTeamsRequest.AdminUsergroupsRemoveTeamsRequestBuilder> req);
+
+    CompletableFuture<AdminUsergroupsRemoveUsersResponse> adminUsergroupsRemoveUsers(AdminUsergroupsRemoveUsersRequest req);
+
+    CompletableFuture<AdminUsergroupsRemoveUsersResponse> adminUsergroupsRemoveUsers(RequestConfigurator<AdminUsergroupsRemoveUsersRequest.AdminUsergroupsRemoveUsersRequestBuilder> req);
 
     CompletableFuture<AdminUsergroupsUpdateResponse> adminUsergroupsUpdate(AdminUsergroupsUpdateRequest req);
 

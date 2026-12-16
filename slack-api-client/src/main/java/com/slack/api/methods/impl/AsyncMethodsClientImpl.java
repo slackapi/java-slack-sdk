@@ -63,6 +63,7 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchReques
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
 import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
@@ -288,6 +289,7 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchRespo
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
 import com.slack.api.methods.response.admin.users.*;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
@@ -1544,6 +1546,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AdminUsergroupsRemoveTeamsResponse> adminUsergroupsRemoveTeams(RequestConfigurator<AdminUsergroupsRemoveTeamsRequest.AdminUsergroupsRemoveTeamsRequestBuilder> req) {
         return adminUsergroupsRemoveTeams(req.configure(AdminUsergroupsRemoveTeamsRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminUsergroupsRemoveUsersResponse> adminUsergroupsRemoveUsers(AdminUsergroupsRemoveUsersRequest req) {
+        return executor.execute(ADMIN_USERGROUPS_REMOVE_USERS, toMap(req), () -> methods.adminUsergroupsRemoveUsers(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminUsergroupsRemoveUsersResponse> adminUsergroupsRemoveUsers(RequestConfigurator<AdminUsergroupsRemoveUsersRequest.AdminUsergroupsRemoveUsersRequestBuilder> req) {
+        return adminUsergroupsRemoveUsers(req.configure(AdminUsergroupsRemoveUsersRequest.builder()).build());
     }
 
     @Override

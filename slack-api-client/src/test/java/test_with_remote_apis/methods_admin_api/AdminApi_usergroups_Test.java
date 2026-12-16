@@ -10,6 +10,7 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchRespo
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
 import com.slack.api.methods.response.usergroups.UsergroupsDisableResponse;
 import config.Constants;
@@ -182,6 +183,39 @@ public class AdminApi_usergroups_Test {
                     .usergroup(usergroupId)
                     .teamId(teamId));
             assertThat(disabled.getError(), is(nullValue()));
+        }
+    }
+
+    @Test
+    public void removeUsers() throws Exception {
+        if (orgAdminUserToken != null && memberUserId != null) {
+            String name = "java-slack-sdk-" + System.currentTimeMillis();
+            AdminUsergroupsCreateResponse created = slack.methods(orgAdminUserToken).adminUsergroupsCreate(r -> r
+                    .name(name)
+                    .handle(name));
+            assertThat(created.getError(), is(nullValue()));
+            String usergroupId = created.getSubteam().getId();
+
+            AdminUsergroupsAddUsersResponse added = slack.methods(orgAdminUserToken).adminUsergroupsAddUsers(r -> r
+                    .id(usergroupId)
+                    .users(Collections.singletonList(memberUserId)));
+            assertThat(added.getError(), is(nullValue()));
+
+            AdminUsergroupsRemoveUsersResponse removed = slack.methods(orgAdminUserToken).adminUsergroupsRemoveUsers(r -> r
+                    .id(usergroupId)
+                    .users(Collections.singletonList(memberUserId)));
+            assertThat(removed.getError(), is(nullValue()));
+
+            AdminUsergroupsRemoveUsersResponse unknown = slack.methodsAsync(orgAdminUserToken).adminUsergroupsRemoveUsers(r -> r
+                    .id("S00000000")
+                    .users(Collections.singletonList(memberUserId))).get();
+            assertThat(unknown.getError(), is("invalid_usergroup"));
+
+            UsergroupsDisableResponse disabled = slack.methods(orgAdminUserToken).usergroupsDisable(r -> r
+                    .usergroup(usergroupId)
+                    .teamId(teamId));
+            assertThat(disabled.getError(), is(nullValue()));
+            assertThat(disabled.getUsergroup().getUsers(), is(Collections.emptyList()));
         }
     }
 

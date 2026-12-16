@@ -122,6 +122,7 @@ public class MethodsTest {
                 "admin.usergroups.listChannels",
                 "admin.usergroups.removeChannels",
                 "admin.usergroups.removeTeams",
+                "admin.usergroups.removeUsers",
                 "admin.usergroups.update",
                 "admin.users.assign",
                 "admin.users.getExpiration",

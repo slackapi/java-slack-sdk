@@ -56,6 +56,7 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchReques
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
 import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
@@ -294,6 +295,7 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchRespo
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
 import com.slack.api.methods.response.admin.users.*;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
@@ -1324,6 +1326,13 @@ public interface MethodsClient {
 
     AdminUsergroupsRemoveTeamsResponse adminUsergroupsRemoveTeams(
             RequestConfigurator<AdminUsergroupsRemoveTeamsRequest.AdminUsergroupsRemoveTeamsRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AdminUsergroupsRemoveUsersResponse adminUsergroupsRemoveUsers(AdminUsergroupsRemoveUsersRequest req)
+            throws IOException, SlackApiException;
+
+    AdminUsergroupsRemoveUsersResponse adminUsergroupsRemoveUsers(
+            RequestConfigurator<AdminUsergroupsRemoveUsersRequest.AdminUsergroupsRemoveUsersRequestBuilder> req)
             throws IOException, SlackApiException;
 
     AdminUsergroupsUpdateResponse adminUsergroupsUpdate(AdminUsergroupsUpdateRequest req)
