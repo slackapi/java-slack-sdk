@@ -1,0 +1,18 @@
+{
+  "ok": false,
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": "",
+  "permission_type": "",
+  "channel_restriction_mode": "",
+  "user_ids": [
+    "U00000000"
+  ],
+  "usergroup_ids": [
+    "S00000000"
+  ],
+  "channel_ids": [
+    "C00000000"
+  ]
+}
