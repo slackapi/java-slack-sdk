@@ -42,8 +42,9 @@ public class views_Test {
     }
 
     @AfterClass
-    public static void tearDown() throws InterruptedException {
+    public static void tearDown() throws Exception {
         SlackTestConfig.awaitCompletion(testConfig);
+        slack.close();
     }
 
     String botToken = System.getenv(Constants.SLACK_SDK_TEST_BOT_TOKEN);
