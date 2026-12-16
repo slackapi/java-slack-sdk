@@ -8,6 +8,7 @@ import com.slack.api.methods.SlackApiRequest;
 import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.*;
@@ -227,6 +228,7 @@ import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTri
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
+import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesActivityResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsResponse;
 import com.slack.api.methods.response.admin.apps.*;
@@ -522,6 +524,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AdminAnalyticsChannelsMetadataResponse> adminAnalyticsChannelsMetadata(RequestConfigurator<AdminAnalyticsChannelsMetadataRequest.AdminAnalyticsChannelsMetadataRequestBuilder> req) {
         return adminAnalyticsChannelsMetadata(req.configure(AdminAnalyticsChannelsMetadataRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminAnalyticsMessagesActivityResponse> adminAnalyticsMessagesActivity(AdminAnalyticsMessagesActivityRequest req) {
+        return executor.execute(ADMIN_ANALYTICS_MESSAGES_ACTIVITY, toMap(req), () -> methods.adminAnalyticsMessagesActivity(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminAnalyticsMessagesActivityResponse> adminAnalyticsMessagesActivity(RequestConfigurator<AdminAnalyticsMessagesActivityRequest.AdminAnalyticsMessagesActivityRequestBuilder> req) {
+        return adminAnalyticsMessagesActivity(req.configure(AdminAnalyticsMessagesActivityRequest.builder()).build());
     }
 
     @Override
@@ -935,6 +947,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    public CompletableFuture<AdminConversationsKickResponse> adminConversationsKick(AdminConversationsKickRequest req) {
+        return executor.execute(ADMIN_CONVERSATIONS_KICK, toMap(req), () -> methods.adminConversationsKick(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminConversationsKickResponse> adminConversationsKick(RequestConfigurator<AdminConversationsKickRequest.AdminConversationsKickRequestBuilder> req) {
+        return adminConversationsKick(req.configure(AdminConversationsKickRequest.builder()).build());
+    }
+
+    @Override
     public CompletableFuture<AdminConversationsLinkObjectsResponse> adminConversationsLinkObjects(AdminConversationsLinkObjectsRequest req) {
         return executor.execute(ADMIN_CONVERSATIONS_LINK_OBJECTS, toMap(req), () -> methods.adminConversationsLinkObjects(req));
     }
@@ -1052,6 +1074,26 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AdminConversationsBulkMoveResponse> adminConversationsBulkMove(RequestConfigurator<AdminConversationsBulkMoveRequest.AdminConversationsBulkMoveRequestBuilder> req) {
         return adminConversationsBulkMove(req.configure(AdminConversationsBulkMoveRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminConversationsBulkSetExcludeFromSlackAiResponse> adminConversationsBulkSetExcludeFromSlackAi(AdminConversationsBulkSetExcludeFromSlackAiRequest req) {
+        return executor.execute(ADMIN_CONVERSATIONS_BULK_SET_EXCLUDE_FROM_SLACK_AI, toMap(req), () -> methods.adminConversationsBulkSetExcludeFromSlackAi(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminConversationsBulkSetExcludeFromSlackAiResponse> adminConversationsBulkSetExcludeFromSlackAi(RequestConfigurator<AdminConversationsBulkSetExcludeFromSlackAiRequest.AdminConversationsBulkSetExcludeFromSlackAiRequestBuilder> req) {
+        return adminConversationsBulkSetExcludeFromSlackAi(req.configure(AdminConversationsBulkSetExcludeFromSlackAiRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminConversationsBulkSetPropertiesResponse> adminConversationsBulkSetProperties(AdminConversationsBulkSetPropertiesRequest req) {
+        return executor.execute(ADMIN_CONVERSATIONS_BULK_SET_PROPERTIES, toMap(req), () -> methods.adminConversationsBulkSetProperties(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminConversationsBulkSetPropertiesResponse> adminConversationsBulkSetProperties(RequestConfigurator<AdminConversationsBulkSetPropertiesRequest.AdminConversationsBulkSetPropertiesRequestBuilder> req) {
+        return adminConversationsBulkSetProperties(req.configure(AdminConversationsBulkSetPropertiesRequest.builder()).build());
     }
 
     @Override

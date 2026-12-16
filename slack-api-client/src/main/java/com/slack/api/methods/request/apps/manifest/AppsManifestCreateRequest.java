@@ -13,4 +13,9 @@ public class AppsManifestCreateRequest implements SlackApiRequest {
 
     private AppManifestParams manifest;
     private String manifestAsString;
+
+    /**
+     * When called with an org token, which specific team to create app on
+     */
+    private String teamId;
 }

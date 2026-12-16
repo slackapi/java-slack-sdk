@@ -20,6 +20,12 @@ public class Methods {
     public static final String ADMIN_ANALYTICS_CHANNELS_METADATA = "admin.analytics.channels.metadata";
 
     // ------------------------------
+    // admin.analytics.messages
+    // ------------------------------
+
+    public static final String ADMIN_ANALYTICS_MESSAGES_ACTIVITY = "admin.analytics.messages.activity";
+
+    // ------------------------------
     // admin.analytics.slackbot
     // ------------------------------
 
@@ -101,6 +107,7 @@ public class Methods {
     public static final String ADMIN_CONVERSATIONS_GET_CONVERSATION_PREFS = "admin.conversations.getConversationPrefs";
     public static final String ADMIN_CONVERSATIONS_GET_TEAMS = "admin.conversations.getTeams";
     public static final String ADMIN_CONVERSATIONS_INVITE = "admin.conversations.invite";
+    public static final String ADMIN_CONVERSATIONS_KICK = "admin.conversations.kick";
     public static final String ADMIN_CONVERSATIONS_LINK_OBJECTS = "admin.conversations.linkObjects";
     public static final String ADMIN_CONVERSATIONS_RENAME = "admin.conversations.rename";
     public static final String ADMIN_CONVERSATIONS_SEARCH = "admin.conversations.search";
@@ -114,6 +121,8 @@ public class Methods {
     public static final String ADMIN_CONVERSATIONS_BULK_ARCHIVE = "admin.conversations.bulkArchive";
     public static final String ADMIN_CONVERSATIONS_BULK_DELETE = "admin.conversations.bulkDelete";
     public static final String ADMIN_CONVERSATIONS_BULK_MOVE = "admin.conversations.bulkMove";
+    public static final String ADMIN_CONVERSATIONS_BULK_SET_EXCLUDE_FROM_SLACK_AI = "admin.conversations.bulkSetExcludeFromSlackAi";
+    public static final String ADMIN_CONVERSATIONS_BULK_SET_PROPERTIES = "admin.conversations.bulkSetProperties";
     public static final String ADMIN_CONVERSATIONS_CONVERT_TO_PUBLIC = "admin.conversations.convertToPublic";
     public static final String ADMIN_CONVERSATIONS_LOOKUP = "admin.conversations.lookup";
 

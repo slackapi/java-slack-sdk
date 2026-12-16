@@ -63,4 +63,9 @@ public class AdminSlackbotSkillsListRequest implements SlackApiRequest {
      */
     private String sortDir;
 
+    /**
+     * Only return skills in this custom category from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with `category`.
+     */
+    private String customCategoryId;
+
 }

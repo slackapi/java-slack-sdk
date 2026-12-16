@@ -4,6 +4,7 @@ import com.slack.api.RequestConfigurator;
 import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.*;
@@ -236,6 +237,7 @@ import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTri
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
+import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesActivityResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsResponse;
 import com.slack.api.methods.response.admin.apps.*;
@@ -554,6 +556,15 @@ public interface MethodsClient {
             throws IOException, SlackApiException;
 
     // ------------------------------
+    // admin.analytics.messages
+    // ------------------------------
+
+    AdminAnalyticsMessagesActivityResponse adminAnalyticsMessagesActivity(AdminAnalyticsMessagesActivityRequest req) throws IOException, SlackApiException;
+
+    AdminAnalyticsMessagesActivityResponse adminAnalyticsMessagesActivity(RequestConfigurator<AdminAnalyticsMessagesActivityRequest.AdminAnalyticsMessagesActivityRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    // ------------------------------
     // admin.analytics.slackbot
     // ------------------------------
 
@@ -832,6 +843,13 @@ public interface MethodsClient {
             RequestConfigurator<AdminConversationsInviteRequest.AdminConversationsInviteRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    AdminConversationsKickResponse adminConversationsKick(AdminConversationsKickRequest req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsKickResponse adminConversationsKick(
+            RequestConfigurator<AdminConversationsKickRequest.AdminConversationsKickRequestBuilder> req)
+            throws IOException, SlackApiException;
+
     AdminConversationsLinkObjectsResponse adminConversationsLinkObjects(AdminConversationsLinkObjectsRequest req)
             throws IOException, SlackApiException;
 
@@ -914,6 +932,20 @@ public interface MethodsClient {
 
     AdminConversationsBulkMoveResponse adminConversationsBulkMove(
             RequestConfigurator<AdminConversationsBulkMoveRequest.AdminConversationsBulkMoveRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsBulkSetExcludeFromSlackAiResponse adminConversationsBulkSetExcludeFromSlackAi(AdminConversationsBulkSetExcludeFromSlackAiRequest req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsBulkSetExcludeFromSlackAiResponse adminConversationsBulkSetExcludeFromSlackAi(
+            RequestConfigurator<AdminConversationsBulkSetExcludeFromSlackAiRequest.AdminConversationsBulkSetExcludeFromSlackAiRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsBulkSetPropertiesResponse adminConversationsBulkSetProperties(AdminConversationsBulkSetPropertiesRequest req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsBulkSetPropertiesResponse adminConversationsBulkSetProperties(
+            RequestConfigurator<AdminConversationsBulkSetPropertiesRequest.AdminConversationsBulkSetPropertiesRequestBuilder> req)
             throws IOException, SlackApiException;
 
     AdminConversationsConvertToPublicResponse adminConversationsConvertToPublic(
