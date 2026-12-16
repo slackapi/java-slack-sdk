@@ -26,13 +26,7 @@ public class ChatDeleteRequest implements SlackApiRequest {
     private String channel;
 
     /**
-     * Pass true to delete the message as the authed user with `chat:write:user` scope.
-     * [Bot users](/bot-users) in this context are considered authed users.
-     * If unused or false, the message will be deleted with `chat:write:bot` scope.
-     */
-    /**
-     * Pass true to post the message as the authed user, instead of as a bot.
-     * Defaults to false. See [authorship](#authorship) below.
+     * (Legacy) Pass true to delete the message as the authed user with `chat:write:user` scope. Bot users in this context are considered authed users. See [legacy `as_user` parameter](#legacy_as_user) below.
      * <p>
      * NOTE: The default value is intentionally null to support workplace apps.
      */

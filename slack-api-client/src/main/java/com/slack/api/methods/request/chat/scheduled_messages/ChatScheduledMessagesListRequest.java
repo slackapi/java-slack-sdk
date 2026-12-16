@@ -40,7 +40,7 @@ public class ChatScheduledMessagesListRequest implements SlackApiRequest {
     private String oldest;
 
     /**
-     * Required for org-wide apps.
+     * encoded team id to list channels in, required if org token is used
      */
     private String teamId;
 
