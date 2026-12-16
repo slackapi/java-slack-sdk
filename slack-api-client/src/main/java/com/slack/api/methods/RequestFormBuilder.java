@@ -1491,6 +1491,12 @@ public class RequestFormBuilder {
         if (req.getUserIds() != null) {
             setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
         }
+        if (req.getTeamIds() != null) {
+            setIfNotNull("team_ids", req.getTeamIds().stream().collect(joining(",")), form);
+        }
+        if (req.getOrgIds() != null) {
+            setIfNotNull("org_ids", req.getOrgIds().stream().collect(joining(",")), form);
+        }
         if (req.getPermissions() != null) {
             setIfNotNull("permissions", GSON.toJson(req.getPermissions()), form);
         }

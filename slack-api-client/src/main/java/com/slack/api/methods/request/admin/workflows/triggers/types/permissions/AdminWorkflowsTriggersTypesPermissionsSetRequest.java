@@ -17,7 +17,7 @@ import java.util.Map;
 public class AdminWorkflowsTriggersTypesPermissionsSetRequest implements SlackApiRequest {
 
     /**
-     * Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.
+     * Authentication token bearing required scopes.
      */
     private String token;
 
@@ -36,6 +36,16 @@ public class AdminWorkflowsTriggersTypesPermissionsSetRequest implements SlackAp
      */
     private List<String> userIds;
 
+    /**
+     * List of workspace IDs to allow access (max 50 items)
+     */
+    private List<String> teamIds;
+
+    /**
+     * List of enterprise IDs to allow access
+     */
+    private List<String> orgIds;
+
     private Permissions permissions;
 
     @Data
@@ -53,6 +63,8 @@ public class AdminWorkflowsTriggersTypesPermissionsSetRequest implements SlackAp
     public static class Permission {
         private String visibility;
         private List<String> userIds;
+        private List<String> teamIds;
+        private List<String> orgIds;
     }
 
 }

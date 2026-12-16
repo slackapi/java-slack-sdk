@@ -663,22 +663,29 @@ public class RequestFormBuilderTest {
                 .id("FTT01")
                 .visibility("named_entities")
                 .userIds(Arrays.asList("U00000001", "U00000002"))
+                .teamIds(Arrays.asList("T00000001", "T00000002"))
+                .orgIds(Arrays.asList("E00000001"))
                 .permissions(AdminWorkflowsTriggersTypesPermissionsSetRequest.Permissions.builder()
                         .permissions(Collections.singletonMap("trigger_type", AdminWorkflowsTriggersTypesPermissionsSetRequest.Permission.builder()
                                 .visibility("named_entities")
                                 .userIds(Arrays.asList("U00000001", "U00000002"))
+                                .teamIds(Arrays.asList("T00000001"))
                                 .build()))
                         .build())
                 .build()).build();
-        assertThat(form.size(), is(4));
+        assertThat(form.size(), is(6));
         assertThat(form.name(0), is("id"));
         assertThat(form.value(0), is("FTT01"));
         assertThat(form.name(1), is("visibility"));
         assertThat(form.value(1), is("named_entities"));
         assertThat(form.name(2), is("user_ids"));
         assertThat(form.value(2), is("U00000001,U00000002"));
-        assertThat(form.name(3), is("permissions"));
-        assertThat(form.value(3), is("{\"permissions\":{\"trigger_type\":{\"visibility\":\"named_entities\",\"user_ids\":[\"U00000001\",\"U00000002\"]}}}"));
+        assertThat(form.name(3), is("team_ids"));
+        assertThat(form.value(3), is("T00000001,T00000002"));
+        assertThat(form.name(4), is("org_ids"));
+        assertThat(form.value(4), is("E00000001"));
+        assertThat(form.name(5), is("permissions"));
+        assertThat(form.value(5), is("{\"permissions\":{\"trigger_type\":{\"visibility\":\"named_entities\",\"user_ids\":[\"U00000001\",\"U00000002\"],\"team_ids\":[\"T00000001\"]}}}"));
     }
 
     @Test
