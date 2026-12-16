@@ -3958,6 +3958,7 @@ public class RequestFormBuilder {
         setIfNotNull("user", req.getUser(), form);
         setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("exclude_archived", req.isExcludeArchived(), form);
+        setIfNotNull("exclude_muted", req.getExcludeMuted(), form);
         setIfNotNull("limit", req.getLimit(), form);
 
         if (req.getTypes() != null) {

@@ -52,6 +52,7 @@ import com.slack.api.methods.request.team.TeamInfoRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.todos.TodosListRequest;
 import com.slack.api.methods.request.todos.TodosUpdateRequest;
+import com.slack.api.methods.request.users.UsersConversationsRequest;
 import com.slack.api.methods.request.users.profile.UsersProfileSetRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsListRequest;
@@ -754,6 +755,18 @@ public class RequestFormBuilderTest {
         assertThat(snoozed.value(2), is("Book travel for the offsite"));
         assertThat(snoozed.name(3), is("date_snoozed_until"));
         assertThat(snoozed.value(3), is("4294967295"));
+    }
+
+    @Test
+    public void usersConversationsExcludeMuted() {
+        FormBody form = RequestFormBuilder.toForm(UsersConversationsRequest.builder()
+                .excludeMuted(true)
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("exclude_archived"));
+        assertThat(form.value(0), is("0"));
+        assertThat(form.name(1), is("exclude_muted"));
+        assertThat(form.value(1), is("1"));
     }
 
     @Test
