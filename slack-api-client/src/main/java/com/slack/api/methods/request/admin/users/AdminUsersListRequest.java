@@ -45,4 +45,19 @@ public class AdminUsersListRequest implements SlackApiRequest {
      */
     private Integer limit;
 
+    /**
+     * If true, returns only guests and their expiration dates that belong to the team_id.
+     */
+    private Boolean onlyGuests;
+
+    /**
+     * If true, only admin users will be returned (excludes owners). Returns all admins and owners when combined with `include_owners`. Cannot be used together with `only_guests`.
+     */
+    private Boolean includeAdmins;
+
+    /**
+     * If true, only owner users will be returned. Cannot be used together with `only_guests`.
+     */
+    private Boolean includeOwners;
+
 }

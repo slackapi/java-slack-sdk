@@ -1,0 +1,5 @@
+---
+"java-slack-sdk": minor
+---
+
+Adds missing arguments to the [`admin.apps.approve`](https://docs.slack.dev/reference/methods/admin.apps.approve), [`admin.apps.config.lookup`](https://docs.slack.dev/reference/methods/admin.apps.config.lookup), [`admin.apps.config.set`](https://docs.slack.dev/reference/methods/admin.apps.config.set), [`admin.apps.requests.list`](https://docs.slack.dev/reference/methods/admin.apps.requests.list), [`admin.conversations.convertToPrivate`](https://docs.slack.dev/reference/methods/admin.conversations.convertToPrivate), [`admin.conversations.search`](https://docs.slack.dev/reference/methods/admin.conversations.search), [`admin.functions.list`](https://docs.slack.dev/reference/methods/admin.functions.list), [`admin.slackbot.skills.list`](https://docs.slack.dev/reference/methods/admin.slackbot.skills.list), [`admin.users.list`](https://docs.slack.dev/reference/methods/admin.users.list), [`admin.users.session.invalidate`](https://docs.slack.dev/reference/methods/admin.users.session.invalidate) and [`admin.workflows.search`](https://docs.slack.dev/reference/methods/admin.workflows.search) methods.

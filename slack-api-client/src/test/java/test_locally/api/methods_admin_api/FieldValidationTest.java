@@ -186,6 +186,10 @@ public class FieldValidationTest {
                 "getWarning",
                 "getResponseMetadata"
         );
+        verifyIfAllGettersReturnNonNull(parse("admin.conversations.kick", AdminConversationsKickResponse.class),
+                "getWarning",
+                "getResponseMetadata"
+        );
         verifyIfAllGettersReturnNonNull(parse("admin.conversations.linkObjects", AdminConversationsLinkObjectsResponse.class),
                 "getWarning",
                 "getResponseMetadata"
@@ -223,6 +227,14 @@ public class FieldValidationTest {
                 "getResponseMetadata"
         );
         verifyIfAllGettersReturnNonNull(parse("admin.conversations.bulkMove", AdminConversationsBulkMoveResponse.class),
+                "getWarning",
+                "getResponseMetadata"
+        );
+        verifyIfAllGettersReturnNonNull(parse("admin.conversations.bulkSetExcludeFromSlackAi", AdminConversationsBulkSetExcludeFromSlackAiResponse.class),
+                "getWarning",
+                "getResponseMetadata"
+        );
+        verifyIfAllGettersReturnNonNull(parse("admin.conversations.bulkSetProperties", AdminConversationsBulkSetPropertiesResponse.class),
                 "getWarning",
                 "getResponseMetadata"
         );

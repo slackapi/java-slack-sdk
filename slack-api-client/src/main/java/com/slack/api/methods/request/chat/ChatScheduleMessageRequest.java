@@ -26,19 +26,17 @@ public class ChatScheduleMessageRequest implements SlackApiRequest {
     private String channel;
 
     /**
-     * Unix EPOCH timestamp of time in future to send the message.
+     * Unix timestamp representing the future time the message should post to Slack.
      */
     private Integer postAt;
 
     /**
-     * Text of the message to send. See below for an explanation of formatting.
-     * This field is usually required, unless you're providing only attachments instead.
-     * Provide no more than 40,000 characters or risk truncation.
+     * How this field works and whether it is required depends on other fields you use in your API call. [See below](#text_usage) for more detail.
      */
     private String text;
 
     /**
-     * Pass true to post the message as the authed user, instead of as a bot. Defaults to false. See authorship below.
+     * Set to `true` to post the message as the authed user, instead of as a bot. Defaults to false. Cannot be used by [new Slack apps](https://docs.slack.dev/quickstart). See [chat.postMessage](https://docs.slack.dev/reference/methods/chat.postMessage#authorship).
      */
     @Getter(AccessLevel.NONE)
     @Setter(AccessLevel.NONE)
@@ -87,7 +85,7 @@ public class ChatScheduleMessageRequest implements SlackApiRequest {
     private String blocksAsString;
 
     /**
-     * Find and link channel names and usernames.
+     * Find and link user groups. No longer supports linking individual users; use syntax shown in [Mentioning Users](https://docs.slack.dev/messaging/formatting-message-text#mentioning-users) instead.
      */
     private boolean linkNames;
 
@@ -97,7 +95,7 @@ public class ChatScheduleMessageRequest implements SlackApiRequest {
     private String markdownText;
 
     /**
-     * Change how messages are treated. Defaults to none. See below.
+     * Change how messages are treated. See [chat.postMessage](https://docs.slack.dev/reference/methods/chat.postMessage#formatting).
      */
     private String parse;
 
