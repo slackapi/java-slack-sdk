@@ -672,6 +672,10 @@ public class AdminApiTest {
 
         assertThat(methods.adminWorkflowsTriggersTypesPermissionsLookup(r -> r
                 .triggerTypeIds(Arrays.asList("FTT01", "FTT02", "FTT03"))).isOk(), is(true));
+        assertThat(methods.adminWorkflowsTriggersTypesPermissionsSet(r -> r
+                .id("FTT01")
+                .visibility("named_entities")
+                .userIds(Arrays.asList("U00000001", "U00000002"))).isOk(), is(true));
     }
 
     @Test

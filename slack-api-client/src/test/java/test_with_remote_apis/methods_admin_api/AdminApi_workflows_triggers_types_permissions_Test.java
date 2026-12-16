@@ -2,6 +2,7 @@ package test_with_remote_apis.methods_admin_api;
 
 import com.slack.api.Slack;
 import com.slack.api.methods.response.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupResponse;
+import com.slack.api.methods.response.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsSetResponse;
 import config.Constants;
 import config.SlackTestConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -37,6 +38,17 @@ public class AdminApi_workflows_triggers_types_permissions_Test {
         if (orgAdminUserToken != null) {
             AdminWorkflowsTriggersTypesPermissionsLookupResponse response = slack.methods(orgAdminUserToken).adminWorkflowsTriggersTypesPermissionsLookup(r -> r
                     .triggerTypeIds(Collections.singletonList("Ftt0000000001")));
+            assertThat(response.isOk(), is(false));
+            assertThat(response.getError(), is("not_allowed_token_type"));
+        }
+    }
+
+    @Test
+    public void set() throws Exception {
+        if (orgAdminUserToken != null) {
+            AdminWorkflowsTriggersTypesPermissionsSetResponse response = slack.methods(orgAdminUserToken).adminWorkflowsTriggersTypesPermissionsSet(r -> r
+                    .id("Ftt0000000001")
+                    .visibility("everyone"));
             assertThat(response.isOk(), is(false));
             assertThat(response.getError(), is("not_allowed_token_type"));
         }

@@ -400,5 +400,9 @@ public class AdminApiAsyncTest {
         assertThat(methods.adminWorkflowsTriggersTypesPermissionsLookup(r -> r
                 .triggerTypeIds(Arrays.asList("FTT01", "FTT02", "FTT03")))
                 .get().isOk(), is(true));
+        assertThat(methods.adminWorkflowsTriggersTypesPermissionsSet(r -> r
+                .id("FTT01")
+                .visibility("everyone"))
+                .get().isOk(), is(true));
     }
 }

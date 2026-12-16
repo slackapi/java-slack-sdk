@@ -194,7 +194,8 @@ public class MethodsRateLimits {
                 ADMIN_APPS_ACTIVITIES_LIST,
                 ADMIN_APPS_CONFIG_SET,
                 ADMIN_FUNCTIONS_PERMISSIONS_LOOKUP,
-                ADMIN_FUNCTIONS_PERMISSIONS_SET
+                ADMIN_FUNCTIONS_PERMISSIONS_SET,
+                ADMIN_WORKFLOWS_TRIGGERS_TYPES_PERMISSIONS_SET
         );
         for (String methods : adminApiMethods_Tier3) {
             setRateLimitTier(methods, Tier3);

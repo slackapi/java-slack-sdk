@@ -57,6 +57,7 @@ import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
 import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupRequest;
+import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsSetRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsArchiveRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsCreateRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsGetCanvasRequest;
@@ -272,6 +273,7 @@ import com.slack.api.methods.response.admin.users.*;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
 import com.slack.api.methods.response.admin.workflows.*;
 import com.slack.api.methods.response.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupResponse;
+import com.slack.api.methods.response.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsSetResponse;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsArchiveResponse;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsCreateResponse;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsGetCanvasResponse;
@@ -1624,6 +1626,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AdminWorkflowsTriggersTypesPermissionsLookupResponse> adminWorkflowsTriggersTypesPermissionsLookup(RequestConfigurator<AdminWorkflowsTriggersTypesPermissionsLookupRequest.AdminWorkflowsTriggersTypesPermissionsLookupRequestBuilder> req) {
         return adminWorkflowsTriggersTypesPermissionsLookup(req.configure(AdminWorkflowsTriggersTypesPermissionsLookupRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminWorkflowsTriggersTypesPermissionsSetResponse> adminWorkflowsTriggersTypesPermissionsSet(AdminWorkflowsTriggersTypesPermissionsSetRequest req) {
+        return executor.execute(ADMIN_WORKFLOWS_TRIGGERS_TYPES_PERMISSIONS_SET, toMap(req), () -> methods.adminWorkflowsTriggersTypesPermissionsSet(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminWorkflowsTriggersTypesPermissionsSetResponse> adminWorkflowsTriggersTypesPermissionsSet(RequestConfigurator<AdminWorkflowsTriggersTypesPermissionsSetRequest.AdminWorkflowsTriggersTypesPermissionsSetRequestBuilder> req) {
+        return adminWorkflowsTriggersTypesPermissionsSet(req.configure(AdminWorkflowsTriggersTypesPermissionsSetRequest.builder()).build());
     }
 
     @Override
