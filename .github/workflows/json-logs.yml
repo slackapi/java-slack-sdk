@@ -7,6 +7,8 @@ on:
     paths:
       - json-logs/samples/api/**
 
+concurrency: ${{ github.workflow }}
+
 jobs:
   dispatch:
     name: Dispatch
