@@ -2224,11 +2224,13 @@ public class RequestFormBuilder {
         }
         setIfNotNull("unfurl_links", req.isUnfurlLinks(), form);
         setIfNotNull("unfurl_media", req.isUnfurlMedia(), form);
+        setIfNotNull("unfurl_app_links", req.getUnfurlAppLinks(), form);
         setIfNotNull("username", req.getUsername(), form);
         setIfNotNull("as_user", req.isAsUser(), form);
         setIfNotNull("icon_url", req.getIconUrl(), form);
         setIfNotNull("icon_emoji", req.getIconEmoji(), form);
         setIfNotNull("reply_broadcast", req.isReplyBroadcast(), form);
+        setIfNotNull("current_draft_last_updated_ts", req.getCurrentDraftLastUpdatedTs(), form);
         return form;
     }
 

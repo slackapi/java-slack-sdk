@@ -446,6 +446,28 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void chatPostMessageUnfurlAppLinksAndCurrentDraftLastUpdatedTs() {
+        List<String> omitted = new ArrayList<>();
+        FormBody defaults = RequestFormBuilder.toForm(ChatPostMessageRequest.builder().build()).build();
+        for (int i = 0; i < defaults.size(); i++) {
+            omitted.add(defaults.name(i));
+        }
+        assertThat(omitted.contains("unfurl_app_links"), is(false));
+        assertThat(omitted.contains("current_draft_last_updated_ts"), is(false));
+
+        FormBody form = RequestFormBuilder.toForm(ChatPostMessageRequest.builder()
+                .unfurlAppLinks(false)
+                .currentDraftLastUpdatedTs("1524523204.000192")
+                .build()).build();
+        List<String> fieldNames = new ArrayList<>();
+        for (int i = 0; i < form.size(); i++) {
+            fieldNames.add(form.name(i));
+        }
+        assertThat(form.value(fieldNames.indexOf("unfurl_app_links")), is("0"));
+        assertThat(form.value(fieldNames.indexOf("current_draft_last_updated_ts")), is("1524523204.000192"));
+    }
+
+    @Test
     public void chatStartStreamChunks() {
         FormBody form = RequestFormBuilder.toForm(ChatStartStreamRequest.builder()
                 .channel("C0123456789")
