@@ -97,6 +97,7 @@
   "admin.teams.settings.setName": "Tier3",
   "admin.usergroups.addChannels": "Tier1",
   "admin.usergroups.addTeams": "Tier2",
+  "admin.usergroups.addUsers": "Tier2",
   "admin.usergroups.create": "Tier1",
   "admin.usergroups.fetch": "Tier1",
   "admin.usergroups.listChannels": "Tier2",

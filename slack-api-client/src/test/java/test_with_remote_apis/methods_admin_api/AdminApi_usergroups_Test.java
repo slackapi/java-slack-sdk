@@ -4,6 +4,7 @@ import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
@@ -16,6 +17,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.AfterClass;
 import org.junit.Test;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -39,6 +42,35 @@ public class AdminApi_usergroups_Test {
     static String orgAdminUserToken = System.getenv(Constants.SLACK_SDK_TEST_GRID_ORG_ADMIN_USER_TOKEN);
     static String teamId = System.getenv(Constants.SLACK_SDK_TEST_GRID_TEAM_ID);
     static String idpUsergroupId = System.getenv(Constants.SLACK_SDK_TEST_GRID_IDP_USERGROUP_ID);
+    static String memberUserId = System.getenv(Constants.SLACK_SDK_TEST_GRID_USER_ID_ADMIN_AUTH);
+
+    @Test
+    public void addUsers() throws Exception {
+        if (orgAdminUserToken != null && memberUserId != null) {
+            String name = "java-slack-sdk-" + System.currentTimeMillis();
+            AdminUsergroupsCreateResponse created = slack.methods(orgAdminUserToken).adminUsergroupsCreate(r -> r
+                    .name(name)
+                    .handle(name));
+            assertThat(created.getError(), is(nullValue()));
+            String usergroupId = created.getSubteam().getId();
+
+            AdminUsergroupsAddUsersResponse added = slack.methods(orgAdminUserToken).adminUsergroupsAddUsers(r -> r
+                    .id(usergroupId)
+                    .users(Collections.singletonList(memberUserId)));
+            assertThat(added.getError(), is(nullValue()));
+            assertThat(added.getInvalidUsers(), is(nullValue()));
+
+            AdminUsergroupsAddUsersResponse unknown = slack.methodsAsync(orgAdminUserToken).adminUsergroupsAddUsers(r -> r
+                    .id(usergroupId)
+                    .users(Arrays.asList(memberUserId, "W00000000"))).get();
+            assertThat(unknown.getError(), is("user_not_found"));
+
+            UsergroupsDisableResponse disabled = slack.methods(orgAdminUserToken).usergroupsDisable(r -> r
+                    .usergroup(usergroupId)
+                    .teamId(teamId));
+            assertThat(disabled.getError(), is(nullValue()));
+        }
+    }
 
     @Test
     public void channels() throws Exception {

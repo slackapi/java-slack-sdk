@@ -51,6 +51,7 @@ import com.slack.api.methods.request.admin.teams.owners.AdminTeamsOwnersListRequ
 import com.slack.api.methods.request.admin.teams.settings.*;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsCreateRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
@@ -1213,6 +1214,15 @@ public class RequestFormBuilder {
         setIfNotNull("team_ids", req.getTeamIds().stream().collect(joining(",")), form);
         setIfNotNull("usergroup_id", req.getUsergroupId(), form);
         setIfNotNull("auto_provision", req.getAutoProvision(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsAddUsersRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        if (req.getUsers() != null) {
+            setIfNotNull("users", req.getUsers().stream().collect(joining(",")), form);
+        }
         return form;
     }
 

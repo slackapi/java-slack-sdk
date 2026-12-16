@@ -26,6 +26,7 @@ import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlin
 import com.slack.api.methods.request.admin.functions.AdminFunctionsListRequest;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsListRequest;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersRequest;
 import com.slack.api.methods.request.admin.users.AdminUsersListRequest;
 import com.slack.api.methods.request.admin.users.AdminUsersSessionInvalidateRequest;
 import com.slack.api.methods.request.admin.workflows.AdminWorkflowsSearchRequest;
@@ -551,6 +552,20 @@ public class RequestFormBuilderTest {
         assertThat(form.value(2), is("published"));
         assertThat(form.name(3), is("step_function_ids"));
         assertThat(form.value(3), is("Fn0123ABCD,Fn0456EFGH"));
+    }
+
+    @Test
+
+    public void adminUsergroupsAddUsers() {
+        FormBody form = RequestFormBuilder.toForm(AdminUsergroupsAddUsersRequest.builder()
+                .id("S0123ABC456")
+                .users(Arrays.asList("U1111AAA111", "U222BBB222"))
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("id"));
+        assertThat(form.value(0), is("S0123ABC456"));
+        assertThat(form.name(1), is("users"));
+        assertThat(form.value(1), is("U1111AAA111,U222BBB222"));
     }
 
     @Test
