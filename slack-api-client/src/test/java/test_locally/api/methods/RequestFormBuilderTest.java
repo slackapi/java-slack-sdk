@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.AdminAppsApproveRequest;
@@ -58,6 +59,9 @@ import com.slack.api.methods.request.functions.workflows.steps.FunctionsWorkflow
 import com.slack.api.methods.request.functions.workflows.steps.responses.FunctionsWorkflowsStepsResponsesExportRequest;
 import com.slack.api.methods.request.oauth.OAuthV2BeginShortTokenRotationRequest;
 import com.slack.api.methods.request.oauth.OAuthV2CompleteShortTokenRotationRequest;
+import com.slack.api.methods.request.slack_lists.SlackListsDownloadGetRequest;
+import com.slack.api.methods.request.slack_lists.SlackListsDownloadStartRequest;
+import com.slack.api.methods.request.slack_lists.SlackListsItemsListRequest;
 import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsAddRequest;
@@ -176,6 +180,28 @@ public class RequestFormBuilderTest {
         assertThat(form.value(2), is("launch"));
         assertThat(form.name(3), is("cursor"));
         assertThat(form.value(3), is("Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA="));
+        assertThat(form.name(4), is("limit"));
+        assertThat(form.value(4), is("100"));
+    }
+
+    @Test
+    public void adminAnalyticsMessagesActivity() {
+        FormBody form = RequestFormBuilder.toForm(AdminAnalyticsMessagesActivityRequest.builder()
+                .channel("C123ABC456")
+                .oldestTs("1234567890.123456")
+                .latestTs("1234567899.123456")
+                .cursor("cGFnZTo0")
+                .limit(100)
+                .build()).build();
+        assertThat(form.size(), is(5));
+        assertThat(form.name(0), is("channel"));
+        assertThat(form.value(0), is("C123ABC456"));
+        assertThat(form.name(1), is("oldest_ts"));
+        assertThat(form.value(1), is("1234567890.123456"));
+        assertThat(form.name(2), is("latest_ts"));
+        assertThat(form.value(2), is("1234567899.123456"));
+        assertThat(form.name(3), is("cursor"));
+        assertThat(form.value(3), is("cGFnZTo0"));
         assertThat(form.name(4), is("limit"));
         assertThat(form.value(4), is("100"));
     }
@@ -934,6 +960,55 @@ public class RequestFormBuilderTest {
         assertThat(form.value(1), is("e1b9e11dfcd19c1982d5de12921e17e8c"));
         assertThat(form.name(2), is("new_token"));
         assertThat(form.value(2), is("xoxp-12345-67890-1928471-qemwiiwglagjacakvqbvbfkmvbsvsuzn"));
+    }
+
+    @Test
+    public void slackListsDownloadGetJsonOptions() {
+        FormBody form = RequestFormBuilder.toForm(SlackListsDownloadGetRequest.builder()
+                .listId("F1234ABCD")
+                .jobId("LeF1234ABCD")
+                .format("json")
+                .includeThreads(true)
+                .includeAttachments(false)
+                .includeArchived(true)
+                .build()).build();
+        assertThat(form.size(), is(6));
+        assertThat(form.name(2), is("format"));
+        assertThat(form.value(2), is("json"));
+        assertThat(form.name(3), is("include_threads"));
+        assertThat(form.value(3), is("1"));
+        assertThat(form.name(4), is("include_attachments"));
+        assertThat(form.value(4), is("0"));
+        assertThat(form.name(5), is("include_archived"));
+        assertThat(form.value(5), is("1"));
+    }
+
+    @Test
+    public void slackListsDownloadStartJsonOptions() {
+        FormBody form = RequestFormBuilder.toForm(SlackListsDownloadStartRequest.builder()
+                .listId("F1234ABCD")
+                .format("json")
+                .includeThreads(true)
+                .includeAttachments(true)
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(1), is("format"));
+        assertThat(form.value(1), is("json"));
+        assertThat(form.name(2), is("include_threads"));
+        assertThat(form.value(2), is("1"));
+        assertThat(form.name(3), is("include_attachments"));
+        assertThat(form.value(3), is("1"));
+    }
+
+    @Test
+    public void slackListsItemsListViewId() {
+        FormBody form = RequestFormBuilder.toForm(SlackListsItemsListRequest.builder()
+                .listId("F1234ABCD")
+                .viewId("View0123ABCD")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("view_id"));
+        assertThat(form.value(1), is("View0123ABCD"));
     }
 
     @Test

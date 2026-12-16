@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.*;
@@ -287,6 +288,16 @@ public class RequestFormBuilder {
         setIfNotNull("team_id", req.getTeamId(), form);
         setIfNotNull("privacy", req.getPrivacy(), form);
         setIfNotNull("query", req.getQuery(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminAnalyticsMessagesActivityRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("channel", req.getChannel(), form);
+        setIfNotNull("oldest_ts", req.getOldestTs(), form);
+        setIfNotNull("latest_ts", req.getLatestTs(), form);
         setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("limit", req.getLimit(), form);
         return form;
@@ -3623,6 +3634,10 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("list_id", req.getListId(), form);
         setIfNotNull("job_id", req.getJobId(), form);
+        setIfNotNull("format", req.getFormat(), form);
+        setIfNotNull("include_threads", req.getIncludeThreads(), form);
+        setIfNotNull("include_attachments", req.getIncludeAttachments(), form);
+        setIfNotNull("include_archived", req.getIncludeArchived(), form);
         return form;
     }
 
@@ -3630,6 +3645,9 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("list_id", req.getListId(), form);
         setIfNotNull("include_archived", req.getIncludeArchived(), form);
+        setIfNotNull("format", req.getFormat(), form);
+        setIfNotNull("include_threads", req.getIncludeThreads(), form);
+        setIfNotNull("include_attachments", req.getIncludeAttachments(), form);
         return form;
     }
 
@@ -3676,6 +3694,7 @@ public class RequestFormBuilder {
         setIfNotNull("limit", req.getLimit(), form);
         setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("archived", req.getArchived(), form);
+        setIfNotNull("view_id", req.getViewId(), form);
         return form;
     }
 
