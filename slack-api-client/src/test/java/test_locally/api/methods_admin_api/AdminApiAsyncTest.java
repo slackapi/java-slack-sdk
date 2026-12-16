@@ -392,4 +392,13 @@ public class AdminApiAsyncTest {
         assertThat(methods.adminWorkflowsPermissionsLookup(r -> r.workflowIds(Arrays.asList(""))).get().isOk(), is(true));
         assertThat(methods.adminWorkflowsUnpublish(r -> r.workflowIds(Arrays.asList(""))).get().isOk(), is(true));
     }
+
+    @Test
+    public void adminWorkflowsTriggersTypesPermissions() throws Exception {
+        AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
+
+        assertThat(methods.adminWorkflowsTriggersTypesPermissionsLookup(r -> r
+                .triggerTypeIds(Arrays.asList("FTT01", "FTT02", "FTT03")))
+                .get().isOk(), is(true));
+    }
 }

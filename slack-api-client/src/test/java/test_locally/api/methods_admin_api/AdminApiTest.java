@@ -12,6 +12,7 @@ import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSla
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
+import com.slack.api.methods.response.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupResponse;
 import com.slack.api.util.json.GsonFactory;
 import config.SlackTestConfig;
 import org.junit.After;
@@ -663,5 +664,59 @@ public class AdminApiTest {
         assertThat(methods.adminUsergroupsAddTeams(r -> r.usergroupId("S123").teamIds(Arrays.asList("T123", "T234")))
                 .isOk(), is(true));
 
+    }
+
+    @Test
+    public void adminWorkflowsTriggersTypesPermissions() throws Exception {
+        MethodsClient methods = slack.methods(ValidToken);
+
+        assertThat(methods.adminWorkflowsTriggersTypesPermissionsLookup(r -> r
+                .triggerTypeIds(Arrays.asList("FTT01", "FTT02", "FTT03"))).isOk(), is(true));
+    }
+
+    @Test
+    public void adminWorkflowsTriggersTypesPermissionsLookupResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"permissions\": {\n" +
+                "    \"Ftt01\": {\n" +
+                "      \"permission\": \"named_entities\",\n" +
+                "      \"user_ids\": [\"U00000001\", \"U00000002\"],\n" +
+                "      \"team_ids\": [\"T00000001\"]\n" +
+                "    },\n" +
+                "    \"Ftt02\": {\n" +
+                "      \"permissions\": {\n" +
+                "        \"trigger_type\": {\n" +
+                "          \"permission\": \"everyone\"\n" +
+                "        },\n" +
+                "        \"private_channel_access\": {\n" +
+                "          \"permission\": \"named_entities\",\n" +
+                "          \"team_ids\": [\"T00000001\"]\n" +
+                "        }\n" +
+                "      }\n" +
+                "    }\n" +
+                "  },\n" +
+                "  \"metadata\": {\n" +
+                "    \"Ftt01\": {\n" +
+                "      \"date_released\": 1700000000,\n" +
+                "      \"workflows_using\": 3,\n" +
+                "      \"available_in_workflow_builder\": true\n" +
+                "    }\n" +
+                "  }\n" +
+                "}\n";
+        AdminWorkflowsTriggersTypesPermissionsLookupResponse response = gson.fromJson(json, AdminWorkflowsTriggersTypesPermissionsLookupResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getPermissions().get("Ftt01").getPermission(), is("named_entities"));
+        assertThat(response.getPermissions().get("Ftt01").getUserIds(), is(Arrays.asList("U00000001", "U00000002")));
+        assertThat(response.getPermissions().get("Ftt01").getTeamIds(), is(Collections.singletonList("T00000001")));
+        assertThat(response.getPermissions().get("Ftt02").getPermissions().get("trigger_type").getPermission(), is("everyone"));
+        assertThat(response.getPermissions().get("Ftt02").getPermissions().get("private_channel_access").getPermission(), is("named_entities"));
+        assertThat(response.getPermissions().get("Ftt02").getPermissions().get("private_channel_access").getTeamIds(), is(Collections.singletonList("T00000001")));
+        assertThat(response.getMetadata().get("Ftt01").getDateReleased(), is(1700000000));
+        assertThat(response.getMetadata().get("Ftt01").getWorkflowsUsing(), is(3));
+        assertThat(response.getMetadata().get("Ftt01").getAvailableInWorkflowBuilder(), is(true));
     }
 }

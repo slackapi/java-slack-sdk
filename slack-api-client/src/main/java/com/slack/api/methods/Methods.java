@@ -254,6 +254,12 @@ public class Methods {
     public static final String ADMIN_WORKFLOWS_UNPUBLISH = "admin.workflows.unpublish";
 
     // ------------------------------
+    // admin.workflows.triggers.types.permissions
+    // ------------------------------
+
+    public static final String ADMIN_WORKFLOWS_TRIGGERS_TYPES_PERMISSIONS_LOOKUP = "admin.workflows.triggers.types.permissions.lookup";
+
+    // ------------------------------
     // agents.conversations
     // ------------------------------
 

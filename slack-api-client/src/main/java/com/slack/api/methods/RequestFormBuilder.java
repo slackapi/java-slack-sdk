@@ -50,6 +50,7 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChann
 import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
+import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsArchiveRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsCreateRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsGetCanvasRequest;
@@ -1250,6 +1251,14 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         if (req.getWorkflowIds() != null && req.getWorkflowIds().size() > 0) {
             setIfNotNull("workflow_ids", req.getWorkflowIds().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminWorkflowsTriggersTypesPermissionsLookupRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        if (req.getTriggerTypeIds() != null) {
+            setIfNotNull("trigger_type_ids", req.getTriggerTypeIds().stream().collect(joining(",")), form);
         }
         return form;
     }

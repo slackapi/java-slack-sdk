@@ -831,7 +831,7 @@ public class JsonDataRecorder {
                     inputs.add("0000000000", p);
                     inputs.add("0000000000_", p);
                 }
-                if (name != null && name.equals("permissions")) {
+                if (name != null && name.equals("permissions") && !path.startsWith("/api/admin.workflows.triggers.types.permissions.")) {
                     JsonObject inputs = element.getAsJsonObject();
                     try {
                         // To avoid concurrent modification of the underlying objects

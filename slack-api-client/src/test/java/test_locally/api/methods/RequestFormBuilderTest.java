@@ -10,6 +10,7 @@ import com.slack.api.methods.request.admin.conversations.AdminConversationsCreat
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
+import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
@@ -234,6 +235,16 @@ public class RequestFormBuilderTest {
         assertThat(form.value(0), is("C0123456789"));
         assertThat(form.name(1), is("new_name"));
         assertThat(form.value(1), is("example-unlinked"));
+    }
+
+    @Test
+    public void adminWorkflowsTriggersTypesPermissionsLookup() {
+        FormBody form = RequestFormBuilder.toForm(AdminWorkflowsTriggersTypesPermissionsLookupRequest.builder()
+                .triggerTypeIds(Arrays.asList("FTT01", "FTT02", "FTT03"))
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("trigger_type_ids"));
+        assertThat(form.value(0), is("FTT01,FTT02,FTT03"));
     }
 
     @Test
