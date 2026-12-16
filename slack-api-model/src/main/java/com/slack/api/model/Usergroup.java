@@ -19,6 +19,7 @@ public class Usergroup {
 
     private String id;
     private String teamId;
+    private String enterpriseId;
     private String enterpriseSubteamId;
     @SerializedName("is_usergroup")
     private boolean usergroup;
@@ -43,6 +44,7 @@ public class Usergroup {
     private String deletedBy;
     private Prefs prefs;
     private List<String> users;
+    private List<String> teams;
     private Integer userCount;
     private Integer channelCount;
     @SerializedName("is_visible")

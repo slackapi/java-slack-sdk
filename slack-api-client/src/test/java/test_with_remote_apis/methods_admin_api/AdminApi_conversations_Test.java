@@ -471,6 +471,74 @@ public class AdminApi_conversations_Test {
     }
 
     @Test
+    public void bulkSetExcludeFromSlackAi() throws Exception {
+        if (orgAdminUserToken != null) {
+            AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);
+            AdminConversationsCreateResponse creation = orgAdminClient.adminConversationsCreate(r -> r
+                    .name("test-channel-" + System.currentTimeMillis())
+                    .teamId(teamId)
+                    .isPrivate(false)
+            ).get();
+            assertThat(creation.getError(), is(nullValue()));
+            try {
+                AdminConversationsBulkSetExcludeFromSlackAiResponse exclusion = null;
+                while (exclusion == null || "action_already_in_progress".equals(exclusion.getError())) {
+                    if (exclusion != null) {
+                        Thread.sleep(3_000L);
+                    }
+                    exclusion = orgAdminClient.adminConversationsBulkSetExcludeFromSlackAi(r -> r
+                            .channelIds(Arrays.asList(creation.getChannelId(), "C00000000"))
+                            .exclude(true)
+                    ).get();
+                }
+                assertThat(exclusion.getError(), is(nullValue()));
+                assertThat(exclusion.getBulkActionId(), is(notNullValue()));
+                assertThat(exclusion.getNotAdded().size(), is(1));
+                assertThat(exclusion.getNotAdded().get(0).getChannelId(), is("C00000000"));
+            } finally {
+                AdminConversationsDeleteResponse deletion = orgAdminClient.adminConversationsDelete(r -> r
+                        .channelId(creation.getChannelId())
+                ).get();
+                assertThat(deletion.getError(), is(nullValue()));
+            }
+        }
+    }
+
+    @Test
+    public void bulkSetProperties() throws Exception {
+        if (orgAdminUserToken != null) {
+            AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);
+            AdminConversationsCreateResponse creation = orgAdminClient.adminConversationsCreate(r -> r
+                    .name("test-channel-" + System.currentTimeMillis())
+                    .teamId(teamId)
+                    .isPrivate(false)
+            ).get();
+            assertThat(creation.getError(), is(nullValue()));
+            try {
+                AdminConversationsBulkSetPropertiesResponse update = null;
+                while (update == null || "action_already_in_progress".equals(update.getError())) {
+                    if (update != null) {
+                        Thread.sleep(3_000L);
+                    }
+                    update = orgAdminClient.adminConversationsBulkSetProperties(r -> r
+                            .channelIds(Arrays.asList(creation.getChannelId(), "C00000000"))
+                            .property("{\"exclude_from_slack_ai\": true}")
+                    ).get();
+                }
+                assertThat(update.getError(), is(nullValue()));
+                assertThat(update.getBulkActionId(), is(notNullValue()));
+                assertThat(update.getNotUpdated().size(), is(1));
+                assertThat(update.getNotUpdated().get(0).getChannelId(), is("C00000000"));
+            } finally {
+                AdminConversationsDeleteResponse deletion = orgAdminClient.adminConversationsDelete(r -> r
+                        .channelId(creation.getChannelId())
+                ).get();
+                assertThat(deletion.getError(), is(nullValue()));
+            }
+        }
+    }
+
+    @Test
     public void createForObjects() throws Exception {
         if (orgAdminUserToken != null) {
             AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);
@@ -479,6 +547,50 @@ public class AdminApi_conversations_Test {
                     .salesforceOrgId("00DGC00000024hsuWY")
             ).get();
             assertThat(creation.getError(), is("record_not_found"));
+        }
+    }
+
+    @Test
+    public void kick() throws Exception {
+        if (teamAdminUserToken != null && orgAdminUserToken != null) {
+            AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);
+            AdminConversationsCreateResponse creation = orgAdminClient.adminConversationsCreate(r -> r
+                    .name("test-channel-" + System.currentTimeMillis())
+                    .teamId(teamId)
+                    .isPrivate(false)
+            ).get();
+            assertThat(creation.getError(), is(nullValue()));
+            try {
+                String memberId = findUserId(Arrays.asList("USLACKBOT"));
+                String nonMemberId = orgAdminClient.authTest(r -> r).get().getUserId();
+                AdminConversationsInviteResponse invitation = orgAdminClient.adminConversationsInvite(r -> r
+                        .channelId(creation.getChannelId())
+                        .userIds(Arrays.asList(memberId))
+                ).get();
+                assertThat(invitation.getError(), is(nullValue()));
+
+                AdminConversationsKickResponse removal = orgAdminClient.adminConversationsKick(r -> r
+                        .channelId(creation.getChannelId())
+                        .userIds(Arrays.asList(memberId, nonMemberId))
+                ).get();
+                assertThat(removal.getError(), is(nullValue()));
+                assertThat(removal.getWarning(), is("failed_for_some_users"));
+                assertThat(removal.getRemovedUserIds(), is(Arrays.asList(memberId)));
+                assertThat(removal.getFailedUserIds().size(), is(1));
+                assertThat(removal.getFailedUserIds().get(0).getUserId(), is(nonMemberId));
+
+                removal = orgAdminClient.adminConversationsKick(r -> r
+                        .channelId(creation.getChannelId())
+                        .userIds(Arrays.asList(memberId))
+                ).get();
+                assertThat(removal.getError(), is("failed_for_all_users"));
+                assertThat(removal.getFailedUserIds().get(0).getUserId(), is(memberId));
+            } finally {
+                AdminConversationsDeleteResponse deletion = orgAdminClient.adminConversationsDelete(r -> r
+                        .channelId(creation.getChannelId())
+                ).get();
+                assertThat(deletion.getError(), is(nullValue()));
+            }
         }
     }
 

@@ -21,7 +21,7 @@ public class ChatUpdateRequest implements SlackApiRequest {
     private String token;
 
     /**
-     * Channel, private group, or IM channel to send message to. Can be an encoded ID, or a name.
+     * Channel containing the message to be updated. For direct messages, ensure that this value is a DM ID (starts with `D`) instead of a User ID (starts with either `U` or `W`).
      */
     private String channel;
 
@@ -31,9 +31,7 @@ public class ChatUpdateRequest implements SlackApiRequest {
     private String ts;
 
     /**
-     * Text of the message to send.
-     * See below for an explanation of [formatting](#formatting).
-     * This field is usually required, unless you're providing only `attachments` instead.
+     * How this field works and whether it is required depends on other fields you use in your API call. [See below](#text_usage) for more detail.
      */
     private String text;
 
@@ -60,8 +58,7 @@ public class ChatUpdateRequest implements SlackApiRequest {
     }
 
     /**
-     * Pass true to post the message as the authed user, instead of as a bot.
-     * Defaults to false. See [authorship](#authorship) below.
+     * Pass true to update the message as the authed user. Bot users in this context are considered authed users.
      */
     @Getter(AccessLevel.NONE)
     @Setter(AccessLevel.NONE)
@@ -83,14 +80,12 @@ public class ChatUpdateRequest implements SlackApiRequest {
     private String markdownText;
 
     /**
-     * JSON object with event_type and event_payload fields, presented as a URL-encoded string.
-     * Metadata you post to Slack is accessible to any app or user who is a member of that workspace.
+     * JSON object with event_type and event_payload fields, presented as a URL-encoded string. If you don't include this field, the message's previous `metadata` will be retained. To remove previous `metadata`, include an empty object for this field. Metadata you post to Slack is accessible to any app or user who is a member of that workspace.
      */
     private Message.Metadata metadata;
 
     /**
-     * JSON object with event_type and event_payload fields, presented as a URL-encoded string.
-     * Metadata you post to Slack is accessible to any app or user who is a member of that workspace.
+     * JSON object with event_type and event_payload fields, presented as a URL-encoded string. If you don't include this field, the message's previous `metadata` will be retained. To remove previous `metadata`, include an empty object for this field. Metadata you post to Slack is accessible to any app or user who is a member of that workspace.
      */
     private String metadataAsString;
 
@@ -125,7 +120,7 @@ public class ChatUpdateRequest implements SlackApiRequest {
     private boolean linkNames;
 
     /**
-     * Change how messages are treated. Defaults to `none`. See [below](#formatting).
+     * Change how messages are treated. Defaults to `client`, unlike `chat.postMessage`. Accepts either `none` or `full`. If you do not specify a value for this field, the original value set for the message will be overwritten with the default, `client`.
      */
     private String parse;
 
