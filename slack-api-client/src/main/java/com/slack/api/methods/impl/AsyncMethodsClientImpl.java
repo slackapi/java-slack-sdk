@@ -1005,6 +1005,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    public CompletableFuture<AdminConversationsBulkSetPropertiesResponse> adminConversationsBulkSetProperties(AdminConversationsBulkSetPropertiesRequest req) {
+        return executor.execute(ADMIN_CONVERSATIONS_BULK_SET_PROPERTIES, toMap(req), () -> methods.adminConversationsBulkSetProperties(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminConversationsBulkSetPropertiesResponse> adminConversationsBulkSetProperties(RequestConfigurator<AdminConversationsBulkSetPropertiesRequest.AdminConversationsBulkSetPropertiesRequestBuilder> req) {
+        return adminConversationsBulkSetProperties(req.configure(AdminConversationsBulkSetPropertiesRequest.builder()).build());
+    }
+
+    @Override
     public CompletableFuture<AdminConversationsConvertToPublicResponse> adminConversationsConvertToPublic(AdminConversationsConvertToPublicRequest req) {
         return executor.execute(ADMIN_CONVERSATIONS_CONVERT_TO_PUBLIC, toMap(req), () -> methods.adminConversationsConvertToPublic(req));
     }
