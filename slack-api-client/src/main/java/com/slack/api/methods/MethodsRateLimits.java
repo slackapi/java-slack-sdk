@@ -77,6 +77,7 @@ public class MethodsRateLimits {
                 ADMIN_APPS_RESTRICT,
                 ADMIN_APPS_APPROVED_LIST,
                 ADMIN_APPS_RESTRICTED_LIST,
+                ADMIN_APPS_PERMISSIONS_ADD,
                 ADMIN_APPS_REQUESTS_CANCEL,
                 ADMIN_APPS_REQUESTS_LIST,
 

@@ -126,6 +126,16 @@ public class AdminApiAsyncTest {
     }
 
     @Test
+    public void adminAppsPermissions() throws Exception {
+        AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
+
+        assertThat(methods.adminAppsPermissionsAdd(r -> r
+                .appId("A0000000001")
+                .userIds(Arrays.asList("U00000001", "U00000002")))
+                .get().isOk(), is(true));
+    }
+
+    @Test
     public void adminAuthPolicy() throws Exception {
         AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
 
