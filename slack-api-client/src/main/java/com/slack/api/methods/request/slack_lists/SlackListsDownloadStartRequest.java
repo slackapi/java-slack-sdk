@@ -25,4 +25,19 @@ public class SlackListsDownloadStartRequest implements SlackApiRequest {
      * Include archived rows. (Optional)
      */
     private Boolean includeArchived;
+
+    /**
+     * Format of the export. Defaults to `csv` for backward compatibility. Use `json` for a complete, hierarchical export.
+     */
+    private String format;
+
+    /**
+     * Include each item's conversation thread in the export. Only applies when `format` is `json`.
+     */
+    private Boolean includeThreads;
+
+    /**
+     * Include file attachment metadata and access paths in the export. Only applies when `format` is `json`.
+     */
+    private Boolean includeAttachments;
 }
