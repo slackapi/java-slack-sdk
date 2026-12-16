@@ -52,6 +52,9 @@ import com.slack.api.methods.request.team.TeamInfoRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.todos.TodosListRequest;
 import com.slack.api.methods.request.todos.TodosUpdateRequest;
+import com.slack.api.methods.request.usergroups.UsergroupsCreateRequest;
+import com.slack.api.methods.request.usergroups.UsergroupsUpdateRequest;
+import com.slack.api.methods.request.usergroups.users.UsergroupsUsersUpdateRequest;
 import com.slack.api.methods.request.users.profile.UsersProfileSetRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsAddRequest;
 import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTriggersPermissionsListRequest;
@@ -754,6 +757,49 @@ public class RequestFormBuilderTest {
         assertThat(snoozed.value(2), is("Book travel for the offsite"));
         assertThat(snoozed.name(3), is("date_snoozed_until"));
         assertThat(snoozed.value(3), is("4294967295"));
+    }
+
+    @Test
+    public void usergroupsCreateAdditionalChannelsAndEnableSection() {
+        FormBody form = RequestFormBuilder.toForm(UsergroupsCreateRequest.builder()
+                .name("My Test Team")
+                .additionalChannels(Arrays.asList("C0123456789", "C0234567890"))
+                .enableSection(true)
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(1), is("additional_channels"));
+        assertThat(form.value(1), is("C0123456789,C0234567890"));
+        assertThat(form.name(3), is("enable_section"));
+        assertThat(form.value(3), is("1"));
+    }
+
+    @Test
+    public void usergroupsUpdateAdditionalChannelsAndEnableSection() {
+        FormBody form = RequestFormBuilder.toForm(UsergroupsUpdateRequest.builder()
+                .usergroup("S0614TZR7")
+                .additionalChannels(Arrays.asList("C0123456789", "C0234567890"))
+                .enableSection(false)
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(1), is("additional_channels"));
+        assertThat(form.value(1), is("C0123456789,C0234567890"));
+        assertThat(form.name(3), is("enable_section"));
+        assertThat(form.value(3), is("0"));
+    }
+
+    @Test
+    public void usergroupsUsersUpdateAdditionalChannelsAndIsShared() {
+        FormBody form = RequestFormBuilder.toForm(UsergroupsUsersUpdateRequest.builder()
+                .usergroup("S0614TZR7")
+                .users(Arrays.asList("U060R4BJ4", "U060RNRCZ"))
+                .additionalChannels(Arrays.asList("C0123456789"))
+                .isShared(true)
+                .build()).build();
+        assertThat(form.size(), is(5));
+        assertThat(form.name(3), is("additional_channels"));
+        assertThat(form.value(3), is("C0123456789"));
+        assertThat(form.name(4), is("is_shared"));
+        assertThat(form.value(4), is("1"));
     }
 
     @Test

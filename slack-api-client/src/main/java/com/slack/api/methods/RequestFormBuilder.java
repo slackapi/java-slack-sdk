@@ -3885,8 +3885,12 @@ public class RequestFormBuilder {
         if (req.getChannels() != null) {
             setIfNotNull("channels", req.getChannels().stream().collect(joining(",")), form);
         }
+        if (req.getAdditionalChannels() != null) {
+            setIfNotNull("additional_channels", req.getAdditionalChannels().stream().collect(joining(",")), form);
+        }
         setIfNotNull("include_count", req.isIncludeCount(), form);
         setIfNotNull("team_id", req.getTeamId(), form);
+        setIfNotNull("enable_section", req.getEnableSection(), form);
         return form;
     }
 
@@ -3924,8 +3928,12 @@ public class RequestFormBuilder {
         if (req.getChannels() != null) {
             setIfNotNull("channels", req.getChannels().stream().collect(joining(",")), form);
         }
+        if (req.getAdditionalChannels() != null) {
+            setIfNotNull("additional_channels", req.getAdditionalChannels().stream().collect(joining(",")), form);
+        }
         setIfNotNull("include_count", req.isIncludeCount(), form);
         setIfNotNull("team_id", req.getTeamId(), form);
+        setIfNotNull("enable_section", req.getEnableSection(), form);
         return form;
     }
 
@@ -3950,6 +3958,10 @@ public class RequestFormBuilder {
         }
         setIfNotNull("include_count", req.isIncludeCount(), form);
         setIfNotNull("team_id", req.getTeamId(), form);
+        if (req.getAdditionalChannels() != null) {
+            setIfNotNull("additional_channels", req.getAdditionalChannels().stream().collect(joining(",")), form);
+        }
+        setIfNotNull("is_shared", req.getIsShared(), form);
         return form;
     }
 
