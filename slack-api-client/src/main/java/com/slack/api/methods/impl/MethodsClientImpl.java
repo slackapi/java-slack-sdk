@@ -993,6 +993,16 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
+    public AdminConversationsBulkSetExcludeFromSlackAiResponse adminConversationsBulkSetExcludeFromSlackAi(AdminConversationsBulkSetExcludeFromSlackAiRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_CONVERSATIONS_BULK_SET_EXCLUDE_FROM_SLACK_AI, getToken(req), AdminConversationsBulkSetExcludeFromSlackAiResponse.class);
+    }
+
+    @Override
+    public AdminConversationsBulkSetExcludeFromSlackAiResponse adminConversationsBulkSetExcludeFromSlackAi(RequestConfigurator<AdminConversationsBulkSetExcludeFromSlackAiRequest.AdminConversationsBulkSetExcludeFromSlackAiRequestBuilder> req) throws IOException, SlackApiException {
+        return adminConversationsBulkSetExcludeFromSlackAi(req.configure(AdminConversationsBulkSetExcludeFromSlackAiRequest.builder()).build());
+    }
+
+    @Override
     public AdminConversationsConvertToPublicResponse adminConversationsConvertToPublic(AdminConversationsConvertToPublicRequest req) throws IOException, SlackApiException {
         return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_CONVERSATIONS_CONVERT_TO_PUBLIC, getToken(req), AdminConversationsConvertToPublicResponse.class);
     }

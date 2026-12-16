@@ -471,6 +471,40 @@ public class AdminApi_conversations_Test {
     }
 
     @Test
+    public void bulkSetExcludeFromSlackAi() throws Exception {
+        if (orgAdminUserToken != null) {
+            AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);
+            AdminConversationsCreateResponse creation = orgAdminClient.adminConversationsCreate(r -> r
+                    .name("test-channel-" + System.currentTimeMillis())
+                    .teamId(teamId)
+                    .isPrivate(false)
+            ).get();
+            assertThat(creation.getError(), is(nullValue()));
+            try {
+                AdminConversationsBulkSetExcludeFromSlackAiResponse exclusion = null;
+                while (exclusion == null || "action_already_in_progress".equals(exclusion.getError())) {
+                    if (exclusion != null) {
+                        Thread.sleep(3_000L);
+                    }
+                    exclusion = orgAdminClient.adminConversationsBulkSetExcludeFromSlackAi(r -> r
+                            .channelIds(Arrays.asList(creation.getChannelId(), "C00000000"))
+                            .exclude(true)
+                    ).get();
+                }
+                assertThat(exclusion.getError(), is(nullValue()));
+                assertThat(exclusion.getBulkActionId(), is(notNullValue()));
+                assertThat(exclusion.getNotAdded().size(), is(1));
+                assertThat(exclusion.getNotAdded().get(0).getChannelId(), is("C00000000"));
+            } finally {
+                AdminConversationsDeleteResponse deletion = orgAdminClient.adminConversationsDelete(r -> r
+                        .channelId(creation.getChannelId())
+                ).get();
+                assertThat(deletion.getError(), is(nullValue()));
+            }
+        }
+    }
+
+    @Test
     public void createForObjects() throws Exception {
         if (orgAdminUserToken != null) {
             AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);

@@ -995,6 +995,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    public CompletableFuture<AdminConversationsBulkSetExcludeFromSlackAiResponse> adminConversationsBulkSetExcludeFromSlackAi(AdminConversationsBulkSetExcludeFromSlackAiRequest req) {
+        return executor.execute(ADMIN_CONVERSATIONS_BULK_SET_EXCLUDE_FROM_SLACK_AI, toMap(req), () -> methods.adminConversationsBulkSetExcludeFromSlackAi(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminConversationsBulkSetExcludeFromSlackAiResponse> adminConversationsBulkSetExcludeFromSlackAi(RequestConfigurator<AdminConversationsBulkSetExcludeFromSlackAiRequest.AdminConversationsBulkSetExcludeFromSlackAiRequestBuilder> req) {
+        return adminConversationsBulkSetExcludeFromSlackAi(req.configure(AdminConversationsBulkSetExcludeFromSlackAiRequest.builder()).build());
+    }
+
+    @Override
     public CompletableFuture<AdminConversationsConvertToPublicResponse> adminConversationsConvertToPublic(AdminConversationsConvertToPublicRequest req) {
         return executor.execute(ADMIN_CONVERSATIONS_CONVERT_TO_PUBLIC, toMap(req), () -> methods.adminConversationsConvertToPublic(req));
     }

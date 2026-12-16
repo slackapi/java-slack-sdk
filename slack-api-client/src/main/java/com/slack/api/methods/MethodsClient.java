@@ -871,6 +871,13 @@ public interface MethodsClient {
             RequestConfigurator<AdminConversationsBulkMoveRequest.AdminConversationsBulkMoveRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    AdminConversationsBulkSetExcludeFromSlackAiResponse adminConversationsBulkSetExcludeFromSlackAi(AdminConversationsBulkSetExcludeFromSlackAiRequest req)
+            throws IOException, SlackApiException;
+
+    AdminConversationsBulkSetExcludeFromSlackAiResponse adminConversationsBulkSetExcludeFromSlackAi(
+            RequestConfigurator<AdminConversationsBulkSetExcludeFromSlackAiRequest.AdminConversationsBulkSetExcludeFromSlackAiRequestBuilder> req)
+            throws IOException, SlackApiException;
+
     AdminConversationsConvertToPublicResponse adminConversationsConvertToPublic(
             AdminConversationsConvertToPublicRequest req) throws IOException, SlackApiException;
 

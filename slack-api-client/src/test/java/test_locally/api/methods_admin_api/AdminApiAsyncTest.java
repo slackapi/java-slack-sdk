@@ -167,6 +167,9 @@ public class AdminApiAsyncTest {
         assertThat(methods.adminConversationsSetTeams(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsUnarchive(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsBulkMove(r -> r).get().isOk(), is(true));
+        assertThat(methods.adminConversationsBulkSetExcludeFromSlackAi(r -> r
+                .channelIds(Arrays.asList("C12345", "C98765"))
+                .exclude(true)).get().isOk(), is(true));
         assertThat(methods.adminConversationsBulkDelete(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsBulkArchive(r -> r).get().isOk(), is(true));
     }

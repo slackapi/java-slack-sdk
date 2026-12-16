@@ -6,6 +6,7 @@ import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChan
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
+import com.slack.api.methods.request.admin.conversations.AdminConversationsBulkSetExcludeFromSlackAiRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
@@ -189,6 +190,19 @@ public class RequestFormBuilderTest {
         assertThat(form.value(1), is("rINXW545qlMoCHsOvVoSbLyn"));
         assertThat(form.name(2), is("limit"));
         assertThat(form.value(2), is("500"));
+    }
+
+    @Test
+    public void adminConversationsBulkSetExcludeFromSlackAi() {
+        FormBody form = RequestFormBuilder.toForm(AdminConversationsBulkSetExcludeFromSlackAiRequest.builder()
+                .channelIds(Arrays.asList("C12345", "C98765"))
+                .exclude(true)
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("channel_ids"));
+        assertThat(form.value(0), is("C12345,C98765"));
+        assertThat(form.name(1), is("exclude"));
+        assertThat(form.value(1), is("1"));
     }
 
     @Test

@@ -52,6 +52,7 @@ public class MethodsTest {
                 "admin.conversations.bulkArchive",
                 "admin.conversations.bulkDelete",
                 "admin.conversations.bulkMove",
+                "admin.conversations.bulkSetExcludeFromSlackAi",
                 "admin.conversations.convertToPrivate",
                 "admin.conversations.convertToPublic",
                 "admin.conversations.create",
