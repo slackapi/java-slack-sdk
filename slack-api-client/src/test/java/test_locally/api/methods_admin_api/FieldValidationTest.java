@@ -181,6 +181,10 @@ public class FieldValidationTest {
                 "getWarning",
                 "getResponseMetadata"
         );
+        verifyIfAllGettersReturnNonNull(parse("admin.conversations.kick", AdminConversationsKickResponse.class),
+                "getWarning",
+                "getResponseMetadata"
+        );
         verifyIfAllGettersReturnNonNull(parse("admin.conversations.linkObjects", AdminConversationsLinkObjectsResponse.class),
                 "getWarning",
                 "getResponseMetadata"

@@ -9,6 +9,7 @@ import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlac
 import com.slack.api.methods.request.admin.conversations.AdminConversationsBulkSetExcludeFromSlackAiRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsBulkSetPropertiesRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
+import com.slack.api.methods.request.admin.conversations.AdminConversationsKickRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
@@ -233,6 +234,19 @@ public class RequestFormBuilderTest {
         assertThat(form.value(1), is("00DGC00000024hsuWY"));
         assertThat(form.name(2), is("invite_object_team"));
         assertThat(form.value(2), is("1"));
+    }
+
+    @Test
+    public void adminConversationsKick() {
+        FormBody form = RequestFormBuilder.toForm(AdminConversationsKickRequest.builder()
+                .channelId("C12345")
+                .userIds(Arrays.asList("U12345", "U67890"))
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("channel_id"));
+        assertThat(form.value(0), is("C12345"));
+        assertThat(form.name(1), is("user_ids"));
+        assertThat(form.value(1), is("U12345,U67890"));
     }
 
     @Test

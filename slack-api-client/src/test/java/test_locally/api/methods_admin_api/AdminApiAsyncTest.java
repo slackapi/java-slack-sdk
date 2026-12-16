@@ -161,6 +161,9 @@ public class AdminApiAsyncTest {
         assertThat(methods.adminConversationsGetConversationPrefs(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsGetTeams(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsInvite(r -> r).get().isOk(), is(true));
+        assertThat(methods.adminConversationsKick(r -> r
+                .channelId("C12345")
+                .userIds(Arrays.asList("U12345", "U67890"))).get().isOk(), is(true));
         assertThat(methods.adminConversationsRename(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsSearch(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsSetConversationPrefs(r -> r).get().isOk(), is(true));

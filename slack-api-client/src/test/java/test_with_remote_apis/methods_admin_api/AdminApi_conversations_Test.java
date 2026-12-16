@@ -551,6 +551,50 @@ public class AdminApi_conversations_Test {
     }
 
     @Test
+    public void kick() throws Exception {
+        if (teamAdminUserToken != null && orgAdminUserToken != null) {
+            AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);
+            AdminConversationsCreateResponse creation = orgAdminClient.adminConversationsCreate(r -> r
+                    .name("test-channel-" + System.currentTimeMillis())
+                    .teamId(teamId)
+                    .isPrivate(false)
+            ).get();
+            assertThat(creation.getError(), is(nullValue()));
+            try {
+                String memberId = findUserId(Arrays.asList("USLACKBOT"));
+                String nonMemberId = orgAdminClient.authTest(r -> r).get().getUserId();
+                AdminConversationsInviteResponse invitation = orgAdminClient.adminConversationsInvite(r -> r
+                        .channelId(creation.getChannelId())
+                        .userIds(Arrays.asList(memberId))
+                ).get();
+                assertThat(invitation.getError(), is(nullValue()));
+
+                AdminConversationsKickResponse removal = orgAdminClient.adminConversationsKick(r -> r
+                        .channelId(creation.getChannelId())
+                        .userIds(Arrays.asList(memberId, nonMemberId))
+                ).get();
+                assertThat(removal.getError(), is(nullValue()));
+                assertThat(removal.getWarning(), is("failed_for_some_users"));
+                assertThat(removal.getRemovedUserIds(), is(Arrays.asList(memberId)));
+                assertThat(removal.getFailedUserIds().size(), is(1));
+                assertThat(removal.getFailedUserIds().get(0).getUserId(), is(nonMemberId));
+
+                removal = orgAdminClient.adminConversationsKick(r -> r
+                        .channelId(creation.getChannelId())
+                        .userIds(Arrays.asList(memberId))
+                ).get();
+                assertThat(removal.getError(), is("failed_for_all_users"));
+                assertThat(removal.getFailedUserIds().get(0).getUserId(), is(memberId));
+            } finally {
+                AdminConversationsDeleteResponse deletion = orgAdminClient.adminConversationsDelete(r -> r
+                        .channelId(creation.getChannelId())
+                ).get();
+                assertThat(deletion.getError(), is(nullValue()));
+            }
+        }
+    }
+
+    @Test
     public void linkObjects() throws Exception {
         if (orgAdminUserToken != null) {
             AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);
