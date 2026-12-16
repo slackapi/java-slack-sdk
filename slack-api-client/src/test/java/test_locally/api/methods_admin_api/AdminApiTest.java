@@ -15,6 +15,9 @@ import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServers
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
 import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsAddResponse;
+import com.slack.api.methods.response.admin.audit.anomaly.allow.AdminAuditAnomalyAllowGetItemResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.util.json.GsonFactory;
 import config.SlackTestConfig;
 import org.junit.After;
@@ -425,6 +428,29 @@ public class AdminApiTest {
     }
 
     @Test
+    public void adminAuditAnomalyAllow() throws Exception {
+        MethodsClient methods = slack.methods(ValidToken);
+
+        assertThat(methods.adminAuditAnomalyAllowGetItem(r -> r).isOk(), is(true));
+    }
+
+    @Test
+    public void adminAuditAnomalyAllowGetItemResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"trusted_cidr\": [\"8.8.8.8/24\", \"8.8.4.4/22\"],\n" +
+                "  \"trusted_asns\": [12345, 12344]\n" +
+                "}\n";
+        AdminAuditAnomalyAllowGetItemResponse response = gson.fromJson(json, AdminAuditAnomalyAllowGetItemResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getTrustedCidr(), is(Arrays.asList("8.8.8.8/24", "8.8.4.4/22")));
+        assertThat(response.getTrustedAsns(), is(Arrays.asList(12345L, 12344L)));
+    }
+
+    @Test
     public void adminAuthPolicy() throws Exception {
         MethodsClient methods = slack.methods(ValidToken);
 
@@ -657,12 +683,21 @@ public class AdminApiTest {
         assertThat(methods.adminConversationsGetConversationPrefs(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsGetTeams(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsInvite(r -> r).isOk(), is(true));
+        assertThat(methods.adminConversationsKick(r -> r
+                .channelId("C12345")
+                .userIds(Arrays.asList("U12345", "U67890"))).isOk(), is(true));
         assertThat(methods.adminConversationsRename(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsSearch(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsSetConversationPrefs(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsSetTeams(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsUnarchive(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsBulkMove(r -> r).isOk(), is(true));
+        assertThat(methods.adminConversationsBulkSetExcludeFromSlackAi(r -> r
+                .channelIds(Arrays.asList("C12345", "C98765"))
+                .exclude(true)).isOk(), is(true));
+        assertThat(methods.adminConversationsBulkSetProperties(r -> r
+                .channelIds(Arrays.asList("C12345", "C98765"))
+                .property("{\"exclude_from_slack_ai\": true }")).isOk(), is(true));
         assertThat(methods.adminConversationsBulkDelete(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsBulkArchive(r -> r).isOk(), is(true));
         assertThat(methods.adminConversationsConvertToPublic(r -> r).isOk(), is(true));
@@ -861,8 +896,110 @@ public class AdminApiTest {
                 .isOk(), is(true));
         assertThat(methods.adminUsergroupsRemoveChannels(r -> r.usergroupId("S123").channelIds(Arrays.asList("C123", "C234")))
                 .isOk(), is(true));
+        assertThat(methods.adminUsergroupsUpdate(r -> r.id("S0604QSJC").name("Marketing Team").handle("marketing-team").description("Marketing gurus, PR experts and product advocates.").isVisible(true))
+                .isOk(), is(true));
         assertThat(methods.adminUsergroupsAddTeams(r -> r.usergroupId("S123").teamIds(Arrays.asList("T123", "T234")))
                 .isOk(), is(true));
+        assertThat(methods.adminUsergroupsCreate(r -> r.name("Marketing Team").handle("marketing-team").purpose("Marketing gurus, PR experts and product advocates.").isVisible(true))
+                .isOk(), is(true));
+        assertThat(methods.adminUsergroupsFetch(r -> r.id("S0604QSJC"))
+                .isOk(), is(true));
 
+    }
+
+    @Test
+    public void adminUsergroupsCreateResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"subteam\": {\n" +
+                "    \"id\": \"S0604QSJC\",\n" +
+                "    \"team_id\": \"E060RNRCZ\",\n" +
+                "    \"enterprise_id\": \"E060RNRCZ\",\n" +
+                "    \"is_subteam\": true,\n" +
+                "    \"is_usergroup\": true,\n" +
+                "    \"name\": \"Marketing Team\",\n" +
+                "    \"description\": \"\",\n" +
+                "    \"handle\": \"marketing-team\",\n" +
+                "    \"is_external\": false,\n" +
+                "    \"date_create\": 1446746793,\n" +
+                "    \"date_update\": 1446746793,\n" +
+                "    \"date_delete\": 0,\n" +
+                "    \"auto_type\": null,\n" +
+                "    \"auto_provision\": false,\n" +
+                "    \"enterprise_subteam_id\": \"\",\n" +
+                "    \"created_by\": \"U060R4BJ4\",\n" +
+                "    \"updated_by\": \"U060R4BJ4\",\n" +
+                "    \"deleted_by\": null,\n" +
+                "    \"is_section\": false,\n" +
+                "    \"is_editing_restricted\": true,\n" +
+                "    \"is_membership_locked\": true,\n" +
+                "    \"is_idp_group\": false,\n" +
+                "    \"is_visible\": true,\n" +
+                "    \"is_org_level\": true,\n" +
+                "    \"user_count\": 0,\n" +
+                "    \"channel_count\": 0\n" +
+                "  }\n" +
+                "}\n";
+        AdminUsergroupsCreateResponse response = gson.fromJson(json, AdminUsergroupsCreateResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getSubteam().getId(), is("S0604QSJC"));
+        assertThat(response.getSubteam().getTeamId(), is("E060RNRCZ"));
+        assertThat(response.getSubteam().getEnterpriseId(), is("E060RNRCZ"));
+        assertThat(response.getSubteam().getName(), is("Marketing Team"));
+        assertThat(response.getSubteam().getHandle(), is("marketing-team"));
+        assertThat(response.getSubteam().isVisible(), is(true));
+        assertThat(response.getSubteam().isOrgLevel(), is(true));
+        assertThat(response.getSubteam().getUserCount(), is(0));
+    }
+
+    @Test
+    public void adminUsergroupsFetchResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"subteam\": {\n" +
+                "    \"id\": \"S0604QSJC\",\n" +
+                "    \"team_id\": \"E060RNRCZ\",\n" +
+                "    \"enterprise_id\": \"E060RNRCZ\",\n" +
+                "    \"is_subteam\": true,\n" +
+                "    \"is_usergroup\": true,\n" +
+                "    \"name\": \"Marketing Team\",\n" +
+                "    \"description\": \"Marketing gurus, PR experts and product advocates.\",\n" +
+                "    \"handle\": \"marketing-team\",\n" +
+                "    \"is_external\": false,\n" +
+                "    \"date_create\": 1446746793,\n" +
+                "    \"date_update\": 1446746793,\n" +
+                "    \"date_delete\": 0,\n" +
+                "    \"auto_type\": null,\n" +
+                "    \"auto_provision\": false,\n" +
+                "    \"enterprise_subteam_id\": \"\",\n" +
+                "    \"created_by\": \"U060R4BJ4\",\n" +
+                "    \"updated_by\": \"U060R4BJ4\",\n" +
+                "    \"deleted_by\": null,\n" +
+                "    \"is_section\": false,\n" +
+                "    \"is_editing_restricted\": true,\n" +
+                "    \"is_membership_locked\": true,\n" +
+                "    \"is_idp_group\": false,\n" +
+                "    \"is_visible\": true,\n" +
+                "    \"is_org_level\": true,\n" +
+                "    \"teams\": [\n" +
+                "      \"T060RNRCZ\"\n" +
+                "    ],\n" +
+                "    \"user_count\": 2,\n" +
+                "    \"channel_count\": 1\n" +
+                "  }\n" +
+                "}\n";
+        AdminUsergroupsFetchResponse response = gson.fromJson(json, AdminUsergroupsFetchResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getSubteam().getId(), is("S0604QSJC"));
+        assertThat(response.getSubteam().getEnterpriseId(), is("E060RNRCZ"));
+        assertThat(response.getSubteam().getTeams(), is(Collections.singletonList("T060RNRCZ")));
+        assertThat(response.getSubteam().getUserCount(), is(2));
+        assertThat(response.getSubteam().getChannelCount(), is(1));
     }
 }

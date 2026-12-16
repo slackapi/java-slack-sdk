@@ -34,7 +34,8 @@
     "is_visible": false,
     "is_editing_restricted": false,
     "is_membership_locked": false,
-    "is_org_level": false
+    "is_org_level": false,
+    "enterprise_id": "E00000000"
   },
   "error": "",
   "needed": "",
