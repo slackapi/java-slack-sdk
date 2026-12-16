@@ -11,6 +11,10 @@ import com.slack.api.methods.request.admin.apps.*;
 import com.slack.api.methods.request.admin.apps.mcp.servers.AdminAppsMcpServersListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsAddRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsListRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
 import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowGetItemRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyAssignEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyGetEntitiesRequest;
@@ -239,6 +243,10 @@ import com.slack.api.methods.response.admin.apps.*;
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsAddResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsListResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsRemoveResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsSetResponse;
 import com.slack.api.methods.response.admin.audit.anomaly.allow.AdminAuditAnomalyAllowGetItemResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyAssignEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyGetEntitiesResponse;
@@ -682,6 +690,46 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public AdminAppsMcpServersPermissionsSetResponse adminAppsMcpServersPermissionsSet(RequestConfigurator<AdminAppsMcpServersPermissionsSetRequest.AdminAppsMcpServersPermissionsSetRequestBuilder> req) throws IOException, SlackApiException {
         return adminAppsMcpServersPermissionsSet(req.configure(AdminAppsMcpServersPermissionsSetRequest.builder()).build());
+    }
+
+    @Override
+    public AdminAppsPermissionsAddResponse adminAppsPermissionsAdd(AdminAppsPermissionsAddRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_APPS_PERMISSIONS_ADD, getToken(req), AdminAppsPermissionsAddResponse.class);
+    }
+
+    @Override
+    public AdminAppsPermissionsAddResponse adminAppsPermissionsAdd(RequestConfigurator<AdminAppsPermissionsAddRequest.AdminAppsPermissionsAddRequestBuilder> req) throws IOException, SlackApiException {
+        return adminAppsPermissionsAdd(req.configure(AdminAppsPermissionsAddRequest.builder()).build());
+    }
+
+    @Override
+    public AdminAppsPermissionsListResponse adminAppsPermissionsList(AdminAppsPermissionsListRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_APPS_PERMISSIONS_LIST, getToken(req), AdminAppsPermissionsListResponse.class);
+    }
+
+    @Override
+    public AdminAppsPermissionsListResponse adminAppsPermissionsList(RequestConfigurator<AdminAppsPermissionsListRequest.AdminAppsPermissionsListRequestBuilder> req) throws IOException, SlackApiException {
+        return adminAppsPermissionsList(req.configure(AdminAppsPermissionsListRequest.builder()).build());
+    }
+
+    @Override
+    public AdminAppsPermissionsRemoveResponse adminAppsPermissionsRemove(AdminAppsPermissionsRemoveRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_APPS_PERMISSIONS_REMOVE, getToken(req), AdminAppsPermissionsRemoveResponse.class);
+    }
+
+    @Override
+    public AdminAppsPermissionsRemoveResponse adminAppsPermissionsRemove(RequestConfigurator<AdminAppsPermissionsRemoveRequest.AdminAppsPermissionsRemoveRequestBuilder> req) throws IOException, SlackApiException {
+        return adminAppsPermissionsRemove(req.configure(AdminAppsPermissionsRemoveRequest.builder()).build());
+    }
+
+    @Override
+    public AdminAppsPermissionsSetResponse adminAppsPermissionsSet(AdminAppsPermissionsSetRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_APPS_PERMISSIONS_SET, getToken(req), AdminAppsPermissionsSetResponse.class);
+    }
+
+    @Override
+    public AdminAppsPermissionsSetResponse adminAppsPermissionsSet(RequestConfigurator<AdminAppsPermissionsSetRequest.AdminAppsPermissionsSetRequestBuilder> req) throws IOException, SlackApiException {
+        return adminAppsPermissionsSet(req.configure(AdminAppsPermissionsSetRequest.builder()).build());
     }
 
     @Override
