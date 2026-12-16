@@ -1527,6 +1527,16 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
+    public AdminUsersDeactivateResponse adminUsersDeactivate(AdminUsersDeactivateRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_USERS_DEACTIVATE, getToken(req), AdminUsersDeactivateResponse.class);
+    }
+
+    @Override
+    public AdminUsersDeactivateResponse adminUsersDeactivate(RequestConfigurator<AdminUsersDeactivateRequest.AdminUsersDeactivateRequestBuilder> req) throws IOException, SlackApiException {
+        return adminUsersDeactivate(req.configure(AdminUsersDeactivateRequest.builder()).build());
+    }
+
+    @Override
     public AdminUsersGetExpirationResponse adminUsersGetExpiration(RequestConfigurator<AdminUsersGetExpirationRequest.AdminUsersGetExpirationRequestBuilder> req) throws IOException, SlackApiException {
         return adminUsersGetExpiration(req.configure(AdminUsersGetExpirationRequest.builder()).build());
     }

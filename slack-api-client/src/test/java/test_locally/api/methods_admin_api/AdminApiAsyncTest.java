@@ -339,6 +339,8 @@ public class AdminApiAsyncTest {
 
         assertThat(methods.adminUsersAssign(r -> r.teamId("T123").userId("U123").isRestricted(false))
                 .get().isOk(), is(true));
+        assertThat(methods.adminUsersDeactivate(r -> r.userId("W12345678"))
+                .get().isOk(), is(true));
         assertThat(methods.adminUsersInvite(r ->
                 r.teamId("T123").channelIds(Arrays.asList("C123")).email("who@example.com"))
                 .get().isOk(), is(true));

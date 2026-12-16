@@ -404,6 +404,10 @@ public class FieldValidationTest {
             verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
         }
         {
+            AdminUsersDeactivateResponse obj = parse(prefix + "deactivate", AdminUsersDeactivateResponse.class);
+            verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
+        }
+        {
             AdminUsersInviteResponse obj = parse(prefix + "invite", AdminUsersInviteResponse.class);
             verifyIfAllGettersReturnNonNull(obj);
         }

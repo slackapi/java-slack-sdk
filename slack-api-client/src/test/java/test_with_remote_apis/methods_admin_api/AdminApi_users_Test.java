@@ -72,6 +72,17 @@ public class AdminApi_users_Test {
     }
 
     @Test
+    public void usersDeactivate() throws Exception {
+        if (orgAdminUserToken != null) {
+            AdminUsersDeactivateResponse response = slack.methods(orgAdminUserToken).adminUsersDeactivate(r -> r.userId("W00000000"));
+            assertThat(response.getError(), is("user_not_found"));
+
+            response = methodsAsync.adminUsersDeactivate(r -> r.userId("W00000000")).get();
+            assertThat(response.getError(), is("user_not_found"));
+        }
+    }
+
+    @Test
     public void usersSessionInvalidate() throws Exception {
         if (teamAdminUserToken != null && orgAdminUserToken != null) {
             String userId = findUserId(Collections.emptyList());
