@@ -75,6 +75,7 @@ public class MethodsRateLimits {
                 ADMIN_ANALYTICS_CHANNELS_ACTIVITY,
                 ADMIN_ANALYTICS_CHANNELS_METADATA,
                 ADMIN_ANALYTICS_MESSAGES_ACTIVITY,
+                ADMIN_ANALYTICS_MESSAGES_METADATA,
 
                 ADMIN_APPS_APPROVE,
                 ADMIN_APPS_CLEAR_RESOLUTION,

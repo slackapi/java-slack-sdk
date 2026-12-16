@@ -5,6 +5,7 @@ import com.slack.api.methods.RequestFormBuilder;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
+import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.AdminAppsApproveRequest;
@@ -223,6 +224,25 @@ public class RequestFormBuilderTest {
         assertThat(form.value(3), is("cGFnZTo0"));
         assertThat(form.name(4), is("limit"));
         assertThat(form.value(4), is("100"));
+    }
+
+    @Test
+    public void adminAnalyticsMessagesMetadata() {
+        FormBody form = RequestFormBuilder.toForm(AdminAnalyticsMessagesMetadataRequest.builder()
+                .channel("C0123456789")
+                .oldestTs("1234567890.123456")
+                .latestTs("1234567899.123456")
+                .cursor("cGFnZTo0")
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("channel"));
+        assertThat(form.value(0), is("C0123456789"));
+        assertThat(form.name(1), is("oldest_ts"));
+        assertThat(form.value(1), is("1234567890.123456"));
+        assertThat(form.name(2), is("latest_ts"));
+        assertThat(form.value(2), is("1234567899.123456"));
+        assertThat(form.name(3), is("cursor"));
+        assertThat(form.value(3), is("cGFnZTo0"));
     }
 
     @Test

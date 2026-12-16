@@ -1,0 +1,22 @@
+{
+  "ok": false,
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": "",
+  "messages": [
+    {
+      "type": "",
+      "ts": "0000000000.000000",
+      "text_character_count": 12345,
+      "user_id": "U00000000",
+      "thread_ts": "0000000000.000000",
+      "reactions": [
+        {
+          "name": "",
+          "count": 12345
+        }
+      ]
+    }
+  ]
+}

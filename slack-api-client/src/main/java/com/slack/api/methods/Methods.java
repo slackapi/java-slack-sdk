@@ -24,6 +24,7 @@ public class Methods {
     // ------------------------------
 
     public static final String ADMIN_ANALYTICS_MESSAGES_ACTIVITY = "admin.analytics.messages.activity";
+    public static final String ADMIN_ANALYTICS_MESSAGES_METADATA = "admin.analytics.messages.metadata";
 
     // ------------------------------
     // admin.analytics.slackbot
