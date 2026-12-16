@@ -3701,6 +3701,7 @@ public class RequestFormBuilder {
         if (req.getMcpServers() != null) {
             setIfNotNull("mcp_servers", GSON.toJson(req.getMcpServers()), form);
         }
+        setIfNotNull("custom_category_id", req.getCustomCategoryId(), form);
         return form;
     }
 
@@ -3719,12 +3720,14 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(SlackbotSkillsLibraryAddRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("skill_id", req.getSkillId(), form);
+        setIfNotNull("app_id", req.getAppId(), form);
         return form;
     }
 
     public static FormBody.Builder toForm(SlackbotSkillsLibraryRemoveRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("skill_id", req.getSkillId(), form);
+        setIfNotNull("app_id", req.getAppId(), form);
         return form;
     }
 
@@ -3734,6 +3737,8 @@ public class RequestFormBuilder {
         setIfNotNull("category", req.getCategory(), form);
         setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("limit", req.getLimit(), form);
+        setIfNotNull("custom_category_id", req.getCustomCategoryId(), form);
+        setIfNotNull("app_id", req.getAppId(), form);
         return form;
     }
 
@@ -3748,6 +3753,7 @@ public class RequestFormBuilder {
         if (req.getMcpServers() != null) {
             setIfNotNull("mcp_servers", GSON.toJson(req.getMcpServers()), form);
         }
+        setIfNotNull("custom_category_id", req.getCustomCategoryId(), form);
         return form;
     }
 
