@@ -12,6 +12,7 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChan
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveTeamsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUploadUsersResponse;
 import com.slack.api.methods.response.usergroups.UsergroupsDisableResponse;
 import config.Constants;
 import config.SlackTestConfig;
@@ -19,6 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.junit.AfterClass;
 import org.junit.Test;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -270,6 +272,36 @@ public class AdminApi_usergroups_Test {
                     .usergroup(usergroupId)
                     .teamId(teamId));
             assertThat(disabled.getError(), is(nullValue()));
+        }
+    }
+
+    @Test
+    public void uploadUsers() throws Exception {
+        if (orgAdminUserToken != null && memberUserId != null) {
+            String name = "java-slack-sdk-" + System.currentTimeMillis();
+            AdminUsergroupsCreateResponse created = slack.methods(orgAdminUserToken).adminUsergroupsCreate(r -> r
+                    .name(name)
+                    .handle(name));
+            assertThat(created.getError(), is(nullValue()));
+            String usergroupId = created.getSubteam().getId();
+
+            AdminUsergroupsUploadUsersResponse uploaded = slack.methods(orgAdminUserToken).adminUsergroupsUploadUsers(r -> r
+                    .id(usergroupId)
+                    .fileData((memberUserId + ",\n").getBytes(StandardCharsets.UTF_8)));
+            assertThat(uploaded.getError(), is(nullValue()));
+            assertThat(uploaded.getSuccessfulUserCount(), is(1));
+            assertThat(uploaded.getInvalidUsers(), is(Collections.emptyList()));
+
+            AdminUsergroupsUploadUsersResponse unknown = slack.methodsAsync(orgAdminUserToken).adminUsergroupsUploadUsers(r -> r
+                    .id("S00000000")
+                    .fileData((memberUserId + ",\n").getBytes(StandardCharsets.UTF_8))).get();
+            assertThat(unknown.getError(), is("invalid_usergroup"));
+
+            UsergroupsDisableResponse disabled = slack.methods(orgAdminUserToken).usergroupsDisable(r -> r
+                    .usergroup(usergroupId)
+                    .teamId(teamId));
+            assertThat(disabled.getError(), is(nullValue()));
+            assertThat(disabled.getUsergroup().getUsers(), is(Collections.singletonList(memberUserId)));
         }
     }
 }

@@ -116,6 +116,7 @@ public class MethodsTest {
                 "admin.usergroups.removeTeams",
                 "admin.usergroups.removeUsers",
                 "admin.usergroups.update",
+                "admin.usergroups.uploadUsers",
                 "admin.users.assign",
                 "admin.users.getExpiration",
                 "admin.users.invite",
