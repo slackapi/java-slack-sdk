@@ -4,6 +4,7 @@ import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsAddResponse;
 import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsListResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsRemoveResponse;
 import com.slack.api.methods.response.apps.manifest.AppsManifestCreateResponse;
 import com.slack.api.methods.response.apps.manifest.AppsManifestDeleteResponse;
 import com.slack.api.methods.response.conversations.ConversationsListResponse;
@@ -143,6 +144,48 @@ public class AdminApi_apps_permissions_Test {
                 assertThat(named.getUsergroupIds(), is(Collections.singletonList(usergroupId)));
                 assertThat(named.getChannelRestrictionMode(), is("specific_channels"));
                 assertThat(named.getChannelIds(), is(Collections.singletonList(channelIds.get(0))));
+            } finally {
+                deleteApp(client, appId);
+            }
+        }
+    }
+
+    @Test
+    public void remove() throws Exception {
+        if (orgAdminUserToken != null && gridTeamId != null && namedUserId != null && usergroupId != null) {
+            MethodsClient client = slack.methods(orgAdminUserToken);
+            String appId = createApp(client);
+            try {
+                List<String> channelIds = listChannelIds(client);
+                String userId = client.authTest(r -> r).getUserId();
+                AdminAppsPermissionsAddResponse namedEntities = Slack.getInstance().methods().postFormWithTokenAndParseResponse(form -> form
+                                .add("app_id", appId)
+                                .add("permission_type", "named_entities")
+                                .add("user_ids", namedUserId + "," + userId)
+                                .add("usergroup_ids", usergroupId)
+                                .add("channel_restriction_mode", "specific_channels")
+                                .add("channel_ids", String.join(",", channelIds)),
+                        "admin.apps.permissions.set",
+                        orgAdminUserToken,
+                        AdminAppsPermissionsAddResponse.class);
+                assertThat(namedEntities.getError(), is(nullValue()));
+                AdminAppsPermissionsRemoveResponse removal = client.adminAppsPermissionsRemove(r -> r
+                        .appId(appId)
+                        .userIds(Collections.singletonList(userId))
+                        .usergroupIds(Collections.singletonList(usergroupId))
+                        .channelIds(Collections.singletonList(channelIds.get(1))));
+                assertThat(removal.getError(), is(nullValue()));
+                assertThat(removal.isOk(), is(true));
+                assertThat(removal.getPermissionType(), is("named_entities"));
+                assertThat(removal.getUserIds(), is(Collections.singletonList(namedUserId)));
+                assertThat(removal.getUsergroupIds(), is(nullValue()));
+                assertThat(removal.getChannelRestrictionMode(), is("specific_channels"));
+                assertThat(removal.getChannelIds(), is(Collections.singletonList(channelIds.get(0))));
+                AdminAppsPermissionsListResponse remaining = slack.methodsAsync(orgAdminUserToken).adminAppsPermissionsList(r -> r
+                        .appId(appId)).get();
+                assertThat(remaining.getError(), is(nullValue()));
+                assertThat(remaining.getUserIds(), is(Collections.singletonList(namedUserId)));
+                assertThat(remaining.getChannelIds(), is(Collections.singletonList(channelIds.get(0))));
             } finally {
                 deleteApp(client, appId);
             }

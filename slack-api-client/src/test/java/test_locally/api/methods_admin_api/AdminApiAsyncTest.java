@@ -136,6 +136,10 @@ public class AdminApiAsyncTest {
         assertThat(methods.adminAppsPermissionsList(r -> r
                 .appId("A0000000001"))
                 .get().isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsRemove(r -> r
+                .appId("A0000000001")
+                .userIds(Arrays.asList("U00000001")))
+                .get().isOk(), is(true));
     }
 
     @Test
