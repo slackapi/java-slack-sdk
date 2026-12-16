@@ -1409,6 +1409,28 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseStaticSelectWithShowSearchInput() {
+        String json = "{\n" +
+                "  \"type\": \"actions\",\n" +
+                "  \"elements\": [\n" +
+                "    {\n" +
+                "      \"type\": \"static_select\",\n" +
+                "      \"action_id\": \"office_select\",\n" +
+                "      \"show_search_input\": true,\n" +
+                "      \"options\": [\n" +
+                "        {\"text\": {\"type\": \"plain_text\", \"text\": \"Amsterdam\"}, \"value\": \"ams\"}\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}";
+        ActionsBlock block = GsonFactory.createSnakeCase().fromJson(json, ActionsBlock.class);
+        StaticSelectElement select = (StaticSelectElement) block.getElements().get(0);
+        assertEquals(Boolean.TRUE, select.getShowSearchInput());
+        String serialized = GsonFactory.createSnakeCase().toJson(block);
+        assertThat(serialized, containsString("\"show_search_input\":true"));
+    }
+
+    @Test
     public void parseButtonWithAgentPrompt() {
         String json = "{\n" +
                 "  \"type\": \"actions\",\n" +

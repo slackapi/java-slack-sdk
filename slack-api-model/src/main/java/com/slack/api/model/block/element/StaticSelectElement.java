@@ -63,4 +63,12 @@ public class StaticSelectElement extends BlockElement {
      * Only one element can be set to true. Defaults to false.
      */
     private Boolean focusOnLoad;
+
+    /**
+     * Whether the menu shows a search input that filters the options as the user types.
+     * Set to true for long lists of options. If omitted, the menu shows a search input until January 2027,
+     * when Slack changes the default to a standard list of options without one.
+     * The Slack mobile apps don't use this field.
+     */
+    private Boolean showSearchInput;
 }

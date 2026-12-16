@@ -32,6 +32,28 @@ class ActionsBlockTest {
     }
 
     @Test
+    fun staticSelectWithShowSearchInput() {
+        val gson = GsonFactory.createSnakeCase()
+        val blocks = withBlocks {
+            actions {
+                staticSelect {
+                    actionId("office_select")
+                    showSearchInput(true)
+                    options {
+                        option {
+                            plainText("Amsterdam")
+                            value("ams")
+                        }
+                    }
+                }
+            }
+        }
+        val result = gson.toJson(blocks)
+        val expected = """[{"type":"actions","elements":[{"type":"static_select","action_id":"office_select","options":[{"text":{"type":"plain_text","text":"Amsterdam"},"value":"ams"}],"show_search_input":true}]}]"""
+        assertEquals(expected, result)
+    }
+
+    @Test
     fun buttonWithAgentPrompt() {
         val gson = GsonFactory.createSnakeCase()
         val blocks = withBlocks {
