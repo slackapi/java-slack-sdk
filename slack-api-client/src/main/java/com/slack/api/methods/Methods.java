@@ -49,6 +49,12 @@ public class Methods {
     public static final String ADMIN_APPS_MCP_SERVERS_PERMISSIONS_SET = "admin.apps.mcp.servers.permissions.set";
 
     // ------------------------------
+    // admin.apps.permissions
+    // ------------------------------
+
+    public static final String ADMIN_APPS_PERMISSIONS_ADD = "admin.apps.permissions.add";
+
+    // ------------------------------
     // admin.apps.requests
     // ------------------------------
 
