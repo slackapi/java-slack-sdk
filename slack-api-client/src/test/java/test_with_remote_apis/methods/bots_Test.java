@@ -54,7 +54,7 @@ public class bots_Test {
             List<User> users = slack.methodsAsync(botToken).usersList(req -> req).get().getMembers();
             User user = null;
             for (User u : users) {
-                if (u.isBot() && !"USLACKBOT".equals(u.getId())) {
+                if (u.isBot() && !u.isDeleted() && !"USLACKBOT".equals(u.getId())) {
                     user = u;
                     break;
                 }
