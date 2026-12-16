@@ -6,6 +6,7 @@ import com.slack.api.methods.response.admin.conversations.AdminConversationsBulk
 import com.slack.api.methods.response.admin.conversations.AdminConversationsGetConversationPrefsResponse;
 import com.slack.api.methods.response.admin.conversations.AdminConversationsSearchResponse;
 import com.slack.api.methods.response.admin.users.AdminUsersSessionGetSettingsResponse;
+import com.slack.api.methods.response.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupResponse;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsGetCanvasResponse;
 import com.slack.api.methods.response.chat.scheduled_messages.ChatScheduledMessagesListResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsInfoResponse;
@@ -766,6 +767,18 @@ public class JsonDataRecorder {
                     metadata.add("Fn0000000000", obj);
                     metadata.add("Fn0000000000_", obj);
                 }
+            }
+            if (name != null && name.equals("metadata") && path.equals("/api/admin.workflows.triggers.types.permissions.lookup")) {
+                JsonObject metadata = element.getAsJsonObject();
+                List<String> oldKeys = new ArrayList<>(metadata.keySet());
+                for (String key : oldKeys) {
+                    metadata.remove(key);
+                }
+                JsonElement triggerTypeMetadata = gson.toJsonTree(initProperties(
+                        new AdminWorkflowsTriggersTypesPermissionsLookupResponse.TriggerTypeMetadata()));
+                metadata.add("F00000000", triggerTypeMetadata);
+                metadata.add("F00000001", triggerTypeMetadata);
+                return;
             }
             if (name != null && name.equals("prefs") && path.equals("/api/admin.conversations.getConversationPrefs")) {
                 JsonObject prefs = element.getAsJsonObject();
