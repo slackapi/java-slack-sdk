@@ -1257,7 +1257,7 @@ public class RequestFormBuilder {
 
     public static FormBody.Builder toForm(AdminWorkflowsTriggersTypesPermissionsLookupRequest req) {
         FormBody.Builder form = new FormBody.Builder();
-        if (req.getTriggerTypeIds() != null) {
+        if (req.getTriggerTypeIds() != null && req.getTriggerTypeIds().size() > 0) {
             setIfNotNull("trigger_type_ids", req.getTriggerTypeIds().stream().collect(joining(",")), form);
         }
         return form;
