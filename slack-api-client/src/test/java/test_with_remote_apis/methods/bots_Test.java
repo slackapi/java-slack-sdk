@@ -109,7 +109,7 @@ public class bots_Test {
         List<User> users = slack.methodsAsync(botToken).usersList(req -> req).get().getMembers();
         BotsInfoResponse.Bot connectorBot = null;
         for (User u : users) {
-            if (!u.isBot() || "USLACKBOT".equals(u.getId())) {
+            if (!u.isBot() || u.isDeleted() || "USLACKBOT".equals(u.getId())) {
                 continue;
             }
             String botId = u.getProfile() != null ? u.getProfile().getBotId() : null;
