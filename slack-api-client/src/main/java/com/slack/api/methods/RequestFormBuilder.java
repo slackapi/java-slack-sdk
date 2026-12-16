@@ -51,6 +51,7 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchReques
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
 import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
@@ -1145,6 +1146,15 @@ public class RequestFormBuilder {
         setIfNotNull("usergroup_id", req.getUsergroupId(), form);
         if (req.getTeamIds() != null) {
             setIfNotNull("team_ids", req.getTeamIds().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsRemoveUsersRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        if (req.getUsers() != null) {
+            setIfNotNull("users", req.getUsers().stream().collect(joining(",")), form);
         }
         return form;
     }

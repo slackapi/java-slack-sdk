@@ -665,6 +665,8 @@ public class AdminApiTest {
                 .isOk(), is(true));
         assertThat(methods.adminUsergroupsRemoveTeams(r -> r.usergroupId("S12345678").teamIds(Arrays.asList("T12345678", "T98765432")))
                 .isOk(), is(true));
+        assertThat(methods.adminUsergroupsRemoveUsers(r -> r.id("S0604QSJC").users(Arrays.asList("U060R4BJ4", "U060RNRCZ")))
+                .isOk(), is(true));
         assertThat(methods.adminUsergroupsUpdate(r -> r.id("S0604QSJC").name("Marketing Team").handle("marketing-team").description("Marketing gurus, PR experts and product advocates.").isVisible(true))
                 .isOk(), is(true));
         assertThat(methods.adminUsergroupsAddTeams(r -> r.usergroupId("S123").teamIds(Arrays.asList("T123", "T234")))

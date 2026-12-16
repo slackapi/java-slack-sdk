@@ -214,6 +214,7 @@ public class Methods {
     public static final String ADMIN_USERGROUPS_LIST_CHANNELS = "admin.usergroups.listChannels";
     public static final String ADMIN_USERGROUPS_REMOVE_CHANNELS = "admin.usergroups.removeChannels";
     public static final String ADMIN_USERGROUPS_REMOVE_TEAMS = "admin.usergroups.removeTeams";
+    public static final String ADMIN_USERGROUPS_REMOVE_USERS = "admin.usergroups.removeUsers";
     public static final String ADMIN_USERGROUPS_UPDATE = "admin.usergroups.update";
 
     // ------------------------------

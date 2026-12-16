@@ -34,6 +34,7 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchRespo
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
 import com.slack.api.methods.response.admin.users.*;
 import com.slack.api.methods.response.admin.workflows.*;
@@ -515,6 +516,10 @@ public class FieldValidationTest {
         }
         {
             AdminUsergroupsRemoveTeamsResponse obj = parse(prefix + "removeTeams", AdminUsergroupsRemoveTeamsResponse.class);
+            verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
+        }
+        {
+            AdminUsergroupsRemoveUsersResponse obj = parse(prefix + "removeUsers", AdminUsergroupsRemoveUsersResponse.class);
             verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
         }
         {

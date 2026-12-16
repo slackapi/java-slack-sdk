@@ -12,6 +12,7 @@ import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlin
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
@@ -262,6 +263,19 @@ public class RequestFormBuilderTest {
         assertThat(form.value(0), is("S12345678"));
         assertThat(form.name(1), is("team_ids"));
         assertThat(form.value(1), is("T12345678,T98765432"));
+    }
+
+    @Test
+    public void adminUsergroupsRemoveUsers() {
+        FormBody form = RequestFormBuilder.toForm(AdminUsergroupsRemoveUsersRequest.builder()
+                .id("S0604QSJC")
+                .users(Arrays.asList("U060R4BJ4", "U060RNRCZ"))
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("id"));
+        assertThat(form.value(0), is("S0604QSJC"));
+        assertThat(form.name(1), is("users"));
+        assertThat(form.value(1), is("U060R4BJ4,U060RNRCZ"));
     }
 
     @Test
