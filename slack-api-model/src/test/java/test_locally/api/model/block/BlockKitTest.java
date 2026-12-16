@@ -1431,6 +1431,13 @@ public class BlockKitTest {
     }
 
     @Test
+    public void staticSelectSevenArgumentConstructor() {
+        StaticSelectElement select = new StaticSelectElement(null, "office_select", null, null, null, null, null);
+        assertEquals("office_select", select.getActionId());
+        assertNull(select.getShowSearchInput());
+    }
+
+    @Test
     public void parseButtonWithAgentPrompt() {
         String json = "{\n" +
                 "  \"type\": \"actions\",\n" +
