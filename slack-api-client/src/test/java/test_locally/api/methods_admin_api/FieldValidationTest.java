@@ -28,6 +28,7 @@ import com.slack.api.methods.response.admin.teams.owners.AdminTeamsOwnersListRes
 import com.slack.api.methods.response.admin.teams.settings.*;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
 import com.slack.api.methods.response.admin.users.*;
@@ -499,6 +500,10 @@ public class FieldValidationTest {
         {
             AdminUsergroupsAddChannelsResponse obj = parse(prefix + "addChannels", AdminUsergroupsAddChannelsResponse.class);
             verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata", "getInvalidChannels");
+        }
+        {
+            AdminUsergroupsCreateResponse obj = parse(prefix + "create", AdminUsergroupsCreateResponse.class);
+            verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
         }
         {
             AdminUsergroupsListChannelsResponse obj = parse(prefix + "listChannels", AdminUsergroupsListChannelsResponse.class);
