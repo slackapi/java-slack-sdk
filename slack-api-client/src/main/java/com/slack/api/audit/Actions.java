@@ -500,6 +500,11 @@ public class Actions {
         public static final String mcp_slack_create_surface_tool_called = "mcp_slack_create_surface_tool_called";
         public static final String pref_default_group_channel_membership_mode = "pref.default_group_channel_membership_mode";
         public static final String pref_slackbot_ai_previews_enabled_changed = "pref.slackbot_ai_previews_enabled_changed";
+        public static final String mcp_slack_share_canvas_tool_called = "mcp_slack_share_canvas_tool_called";
+        public static final String mcp_slack_read_draft_and_scheduled_messages_tool_called = "mcp_slack_read_draft_and_scheduled_messages_tool_called";
+        public static final String mcp_slack_connect_workflow_account_tool_called = "mcp_slack_connect_workflow_account_tool_called";
+        public static final String mcp_slack_search_marketplace_apps_tool_called = "mcp_slack_search_marketplace_apps_tool_called";
+        public static final String mcp_slack_get_current_user_tool_called = "mcp_slack_get_current_user_tool_called";
     }
 
     public static class User {
