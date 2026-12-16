@@ -23,6 +23,7 @@ public class MethodsTest {
                 "admin.analytics.channels.activity",
                 "admin.analytics.channels.metadata",
                 "admin.analytics.getFile",
+                "admin.analytics.messages.activity",
                 "admin.analytics.slackbot.skills",
                 "admin.analytics.slackbot.tools",
                 "admin.apps.activities.list",
@@ -56,6 +57,8 @@ public class MethodsTest {
                 "admin.conversations.bulkArchive",
                 "admin.conversations.bulkDelete",
                 "admin.conversations.bulkMove",
+                "admin.conversations.bulkSetExcludeFromSlackAi",
+                "admin.conversations.bulkSetProperties",
                 "admin.conversations.convertToPrivate",
                 "admin.conversations.convertToPublic",
                 "admin.conversations.create",
@@ -66,6 +69,7 @@ public class MethodsTest {
                 "admin.conversations.getCustomRetention",
                 "admin.conversations.getTeams",
                 "admin.conversations.invite",
+                "admin.conversations.kick",
                 "admin.conversations.linkObjects",
                 "admin.conversations.lookup",
                 "admin.conversations.removeCustomRetention",
@@ -419,7 +423,6 @@ public class MethodsTest {
                 "admin.workflows.triggers.types.permissions.set",
                 // TODO: admin.audit.anomaly.allow.*
                 // The endpoints requires a "session" token
-                "admin.audit.anomaly.allow.getItem",
                 "admin.audit.anomaly.allow.updateItem",
                 // TODO: Assistant's search
                 "assistant.search.context"
