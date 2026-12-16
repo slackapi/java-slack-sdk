@@ -1,0 +1,31 @@
+{
+  "ok": false,
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": "",
+  "message_activities": [
+    {
+      "channel_id": "C00000000",
+      "timestamp": "0000000000.000000",
+      "unique_user_reactions_count": 12345,
+      "unique_user_shares_count": 12345,
+      "unique_user_views_count": 12345,
+      "unique_user_clicks_count": 12345,
+      "unique_views_client": {
+        "desktop_views_count": 12345,
+        "mobile_views_count": 12345,
+        "web_views_count": 12345
+      },
+      "unique_stats_by_department": [
+        {
+          "department": "",
+          "views": 12345,
+          "reactions": 12345,
+          "shares": 12345,
+          "clicks": 12345
+        }
+      ]
+    }
+  ]
+}

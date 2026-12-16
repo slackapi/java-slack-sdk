@@ -36,4 +36,9 @@ public class AdminAppsRequestsListRequest implements SlackApiRequest {
      */
     private String teamId;
 
+    /**
+     * Include requests for certified apps
+     */
+    private Boolean certified;
+
 }

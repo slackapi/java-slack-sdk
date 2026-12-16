@@ -20,4 +20,10 @@ public class AdminAppsConfigSetRequest implements SlackApiRequest {
     private String appId;
     private AppConfig.DomainRestrictions domainRestrictions;
     private String workflowAuthStrategy;
+
+    /**
+     * Indicates the app-level override for rich link preview. Unsupported for free teams.
+     * Acceptable values: `all_details`, `limited_details`, `no_preview`, `default_to_global_setting`
+     */
+    private String richLinkPreviewType;
 }

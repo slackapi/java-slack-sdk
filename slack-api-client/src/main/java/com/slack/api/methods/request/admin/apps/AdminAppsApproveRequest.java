@@ -36,4 +36,19 @@ public class AdminAppsApproveRequest implements SlackApiRequest {
      */
     private String teamId;
 
+    /**
+     * Auto-create an Admin-Approved App automation rule that pre-approves future child app installs from this manager app.
+     */
+    private Boolean allowChildAutoInstall;
+
+    /**
+     * User scopes to approve for the app
+     */
+    private String userScopes;
+
+    /**
+     * Bot scopes to approve for the app
+     */
+    private String botScopes;
+
 }
