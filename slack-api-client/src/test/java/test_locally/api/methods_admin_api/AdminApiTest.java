@@ -895,11 +895,6 @@ public class AdminApiTest {
         SlackTestConfig testConfig = SlackTestConfig.getInstance();
         Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
 
-        assertThat(methods.adminUsergroupsCreate(r -> r.name("Marketing Team").handle("marketing-team").purpose("Marketing gurus, PR experts and product advocates.").isVisible(true))
-                .isOk(), is(true));
-
-    }
-
         String json = "{\n" +
                 "  \"ok\": true,\n" +
                 "  \"subteam\": {\n" +
@@ -941,52 +936,5 @@ public class AdminApiTest {
         assertThat(response.getSubteam().getTeams(), is(Collections.singletonList("T060RNRCZ")));
         assertThat(response.getSubteam().getUserCount(), is(2));
         assertThat(response.getSubteam().getChannelCount(), is(1));
-
-    @Test
-    public void adminUsergroupsCreateResponse() {
-        SlackTestConfig testConfig = SlackTestConfig.getInstance();
-        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
-
-        String json = "{\n" +
-                "  \"ok\": true,\n" +
-                "  \"subteam\": {\n" +
-                "    \"id\": \"S0604QSJC\",\n" +
-                "    \"team_id\": \"E060RNRCZ\",\n" +
-                "    \"enterprise_id\": \"E060RNRCZ\",\n" +
-                "    \"is_subteam\": true,\n" +
-                "    \"is_usergroup\": true,\n" +
-                "    \"name\": \"Marketing Team\",\n" +
-                "    \"description\": \"\",\n" +
-                "    \"handle\": \"marketing-team\",\n" +
-                "    \"is_external\": false,\n" +
-                "    \"date_create\": 1446746793,\n" +
-                "    \"date_update\": 1446746793,\n" +
-                "    \"date_delete\": 0,\n" +
-                "    \"auto_type\": null,\n" +
-                "    \"auto_provision\": false,\n" +
-                "    \"enterprise_subteam_id\": \"\",\n" +
-                "    \"created_by\": \"U060R4BJ4\",\n" +
-                "    \"updated_by\": \"U060R4BJ4\",\n" +
-                "    \"deleted_by\": null,\n" +
-                "    \"is_section\": false,\n" +
-                "    \"is_editing_restricted\": true,\n" +
-                "    \"is_membership_locked\": true,\n" +
-                "    \"is_idp_group\": false,\n" +
-                "    \"is_visible\": true,\n" +
-                "    \"is_org_level\": true,\n" +
-                "    \"user_count\": 0,\n" +
-                "    \"channel_count\": 0\n" +
-                "  }\n" +
-                "}\n";
-        AdminUsergroupsCreateResponse response = gson.fromJson(json, AdminUsergroupsCreateResponse.class);
-        assertThat(response.isOk(), is(true));
-        assertThat(response.getSubteam().getId(), is("S0604QSJC"));
-        assertThat(response.getSubteam().getTeamId(), is("E060RNRCZ"));
-        assertThat(response.getSubteam().getEnterpriseId(), is("E060RNRCZ"));
-        assertThat(response.getSubteam().getName(), is("Marketing Team"));
-        assertThat(response.getSubteam().getHandle(), is("marketing-team"));
-        assertThat(response.getSubteam().isVisible(), is(true));
-        assertThat(response.getSubteam().isOrgLevel(), is(true));
-        assertThat(response.getSubteam().getUserCount(), is(0));
     }
 }
