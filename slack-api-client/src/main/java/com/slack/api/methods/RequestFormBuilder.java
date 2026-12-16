@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.*;
@@ -292,6 +293,16 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(AdminAnalyticsMessagesActivityRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("channel", req.getChannel(), form);
+        setIfNotNull("oldest_ts", req.getOldestTs(), form);
+        setIfNotNull("latest_ts", req.getLatestTs(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        setIfNotNull("limit", req.getLimit(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(AdminAnalyticsSlackbotSkillsRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("date", req.getDate(), form);
@@ -328,6 +339,7 @@ public class RequestFormBuilder {
 
     public static FormBody.Builder toForm(AdminUsersSessionInvalidateRequest req) {
         FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("user_id", req.getUserId(), form);
         setIfNotNull("session_id", req.getSessionId(), form);
         setIfNotNull("team_id", req.getTeamId(), form);
         return form;
@@ -374,6 +386,9 @@ public class RequestFormBuilder {
         setIfNotNull("request_id", req.getRequestId(), form);
         setIfNotNull("enterprise_id", req.getEnterpriseId(), form);
         setIfNotNull("team_id", req.getTeamId(), form);
+        setIfNotNull("allow_child_auto_install", req.getAllowChildAutoInstall(), form);
+        setIfNotNull("user_scopes", req.getUserScopes(), form);
+        setIfNotNull("bot_scopes", req.getBotScopes(), form);
         return form;
     }
 
@@ -420,6 +435,7 @@ public class RequestFormBuilder {
         setIfNotNull("limit", req.getLimit(), form);
         setIfNotNull("enterprise_id", req.getEnterpriseId(), form);
         setIfNotNull("team_id", req.getTeamId(), form);
+        setIfNotNull("certified", req.getCertified(), form);
         return form;
     }
 
@@ -464,6 +480,9 @@ public class RequestFormBuilder {
         if (req.getAppIds() != null) {
             setIfNotNull("app_ids", req.getAppIds().stream().collect(joining(",")), form);
         }
+        if (req.getRichLinkPreviewTypes() != null) {
+            setIfNotNull("rich_link_preview_types", req.getRichLinkPreviewTypes().stream().collect(joining(",")), form);
+        }
         return form;
     }
 
@@ -474,6 +493,7 @@ public class RequestFormBuilder {
             setIfNotNull("domain_restrictions", GSON.toJson(req.getDomainRestrictions()), form);
         }
         setIfNotNull("workflow_auth_strategy", req.getWorkflowAuthStrategy(), form);
+        setIfNotNull("rich_link_preview_type", req.getRichLinkPreviewType(), form);
         return form;
     }
 
@@ -646,6 +666,7 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(AdminConversationsConvertToPrivateRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel_id", req.getChannelId(), form);
+        setIfNotNull("name", req.getName(), form);
         return form;
     }
 
@@ -733,6 +754,10 @@ public class RequestFormBuilder {
         if (req.getTeamIds() != null) {
             setIfNotNull("team_ids", req.getTeamIds().stream().collect(joining(",")), form);
         }
+        if (req.getConnectedTeamIds() != null) {
+            setIfNotNull("connected_team_ids", req.getConnectedTeamIds().stream().collect(joining(",")), form);
+        }
+        setIfNotNull("total_count_only", req.getTotalCountOnly(), form);
         return form;
     }
 
@@ -923,6 +948,7 @@ public class RequestFormBuilder {
         setIfNotNull("limit", req.getLimit(), form);
         setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("team_id", req.getTeamId(), form);
+        setIfNotNull("include_non_distributed_functions", req.getIncludeNonDistributedFunctions(), form);
         return form;
     }
 
@@ -1035,6 +1061,7 @@ public class RequestFormBuilder {
         setIfNotNull("auto_enabled_status", req.getAutoEnabledStatus(), form);
         setIfNotNull("sort", req.getSort(), form);
         setIfNotNull("sort_dir", req.getSortDir(), form);
+        setIfNotNull("custom_category_id", req.getCustomCategoryId(), form);
         return form;
     }
 
@@ -1209,6 +1236,9 @@ public class RequestFormBuilder {
         setIfNotNull("is_active", req.getIsActive(), form);
         setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("limit", req.getLimit(), form);
+        setIfNotNull("only_guests", req.getOnlyGuests(), form);
+        setIfNotNull("include_admins", req.getIncludeAdmins(), form);
+        setIfNotNull("include_owners", req.getIncludeOwners(), form);
         return form;
     }
 
@@ -1300,6 +1330,12 @@ public class RequestFormBuilder {
         setIfNotNull("sort", req.getSort(), form);
         setIfNotNull("sort_dir", req.getSortDir(), form);
         setIfNotNull("source", req.getSource(), form);
+        setIfNotNull("is_sales_elevate", req.getIsSalesElevate(), form);
+        setIfNotNull("trigger_type_id", req.getTriggerTypeId(), form);
+        setIfNotNull("publish_status", req.getPublishStatus(), form);
+        if (req.getStepFunctionIds() != null) {
+            setIfNotNull("step_function_ids", req.getStepFunctionIds().stream().collect(joining(",")), form);
+        }
         return form;
     }
 
@@ -1577,6 +1613,12 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("app_id", req.getAppId(), form);
         setIfNotNull("permissions", req.getPermissions(), form);
+        if (req.getUserIds() != null) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        if (req.getUsergroupIds() != null) {
+            setIfNotNull("usergroup_ids", req.getUsergroupIds().stream().collect(joining(",")), form);
+        }
         return form;
     }
 
@@ -1597,6 +1639,7 @@ public class RequestFormBuilder {
         } else if (req.getManifest() != null) {
             setIfNotNull("manifest", GSON.toJson(req.getManifest()), form);
         }
+        setIfNotNull("team_id", req.getTeamId(), form);
         return form;
     }
 
@@ -2791,6 +2834,8 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("file", req.getFile(), form);
         setIfNotNull("count", req.getCount(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        setIfNotNull("limit", req.getLimit(), form);
         setIfNotNull("page", req.getPage(), form);
         return form;
     }
@@ -2893,6 +2938,9 @@ public class RequestFormBuilder {
         if (req.getBlocksAsString() != null && req.getBlocks() != null) {
             log.warn("Although you set both blocksAsString and blocks, only blocksAsString was used.");
         }
+        setIfNotNull("username", req.getUsername(), form);
+        setIfNotNull("icon_url", req.getIconUrl(), form);
+        setIfNotNull("icon_emoji", req.getIconEmoji(), form);
         return form;
     }
 
@@ -2978,6 +3026,7 @@ public class RequestFormBuilder {
         MultipartBody.Builder form = new MultipartBody.Builder();
         setIfNotNull("external_id", req.getExternalId(), form);
         setIfNotNull("external_url", req.getExternalUrl(), form);
+        setIfNotNull("file", req.getFile(), form);
         setIfNotNull("title", req.getTitle(), form);
         setIfNotNull("filetype", req.getFiletype(), form);
         if (req.getIndexableFileContents() != null) {
@@ -3598,6 +3647,10 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("list_id", req.getListId(), form);
         setIfNotNull("job_id", req.getJobId(), form);
+        setIfNotNull("format", req.getFormat(), form);
+        setIfNotNull("include_threads", req.getIncludeThreads(), form);
+        setIfNotNull("include_attachments", req.getIncludeAttachments(), form);
+        setIfNotNull("include_archived", req.getIncludeArchived(), form);
         return form;
     }
 
@@ -3605,6 +3658,9 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("list_id", req.getListId(), form);
         setIfNotNull("include_archived", req.getIncludeArchived(), form);
+        setIfNotNull("format", req.getFormat(), form);
+        setIfNotNull("include_threads", req.getIncludeThreads(), form);
+        setIfNotNull("include_attachments", req.getIncludeAttachments(), form);
         return form;
     }
 
@@ -3651,6 +3707,7 @@ public class RequestFormBuilder {
         setIfNotNull("limit", req.getLimit(), form);
         setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("archived", req.getArchived(), form);
+        setIfNotNull("view_id", req.getViewId(), form);
         return form;
     }
 
