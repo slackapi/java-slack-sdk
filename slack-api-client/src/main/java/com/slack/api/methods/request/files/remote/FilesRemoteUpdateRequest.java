@@ -27,6 +27,11 @@ public class FilesRemoteUpdateRequest implements SlackApiRequest {
     private String externalUrl;
 
     /**
+     * Specify a file by providing its ID.
+     */
+    private String file;
+
+    /**
      * Title of the file being shared.
      */
     private String title;

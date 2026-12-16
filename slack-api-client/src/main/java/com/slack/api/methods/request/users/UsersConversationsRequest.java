@@ -38,6 +38,11 @@ public class UsersConversationsRequest implements SlackApiRequest {
     private boolean excludeArchived;
 
     /**
+     * Set to `true` to exclude muted channels from the list
+     */
+    private Boolean excludeMuted;
+
+    /**
      * The maximum number of items to return. Fewer than the requested number of items may be returned,
      * even if the end of the list hasn't been reached. Must be an integer no larger than 1000.
      */

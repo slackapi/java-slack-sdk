@@ -69,6 +69,16 @@ public class AdminApiAsyncTest {
     }
 
     @Test
+    public void adminAnalyticsMessages() throws Exception {
+        AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
+
+        assertThat(methods.adminAnalyticsMessagesActivity(r -> r
+                .channel("C123ABC456")
+                .limit(100))
+                .get().isOk(), is(true));
+    }
+
+    @Test
     public void adminAnalyticsSlackbot() throws Exception {
         AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
 
@@ -122,6 +132,27 @@ public class AdminApiAsyncTest {
                 .permissionType("named_entities")
                 .userIds(Arrays.asList("U0123ABCD", "U0456EFGH"))
                 .usergroupIds(Arrays.asList("S0123ABCD")))
+                .get().isOk(), is(true));
+    }
+
+    @Test
+    public void adminAppsPermissions() throws Exception {
+        AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
+
+        assertThat(methods.adminAppsPermissionsAdd(r -> r
+                .appId("A0000000001")
+                .userIds(Arrays.asList("U00000001", "U00000002")))
+                .get().isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsList(r -> r
+                .appId("A0000000001"))
+                .get().isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsRemove(r -> r
+                .appId("A0000000001")
+                .userIds(Arrays.asList("U00000001")))
+                .get().isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsSet(r -> r
+                .appId("A0000000001")
+                .permissionType("everyone"))
                 .get().isOk(), is(true));
     }
 
