@@ -16,6 +16,7 @@ import java.util.List;
 @AllArgsConstructor
 public class Skill {
     private String access;
+    private String agentAppId;
     private String category;
     private String creatorId;
     private String customCategoryId;
