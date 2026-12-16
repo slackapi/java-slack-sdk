@@ -1372,6 +1372,8 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(AgentsConversationsSetPropertiesRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel_id", req.getChannelId(), form);
+        setIfNotNull("title", req.getTitle(), form);
+        setIfNotNull("status", req.getStatus(), form);
         if (req.getCodeChannel() != null) {
             form.add("code_channel", GSON.toJson(req.getCodeChannel()));
         }

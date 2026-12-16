@@ -334,6 +334,20 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void agentsConversationsSetPropertiesTitleAndStatus() {
+        FormBody form = RequestFormBuilder.toForm(AgentsConversationsSetPropertiesRequest.builder()
+                .channelId("C0123456789")
+                .title("Fix the flaky test")
+                .status("processing")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(1), is("title"));
+        assertThat(form.value(1), is("Fix the flaky test"));
+        assertThat(form.name(2), is("status"));
+        assertThat(form.value(2), is("processing"));
+    }
+
+    @Test
     public void agentsConversationsSetViewFileIdAndListId() {
         FormBody html = RequestFormBuilder.toForm(AgentsConversationsSetViewRequest.builder()
                 .viewKey("reports/coverage.html")
