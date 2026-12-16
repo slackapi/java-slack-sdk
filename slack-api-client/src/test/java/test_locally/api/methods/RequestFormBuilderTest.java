@@ -6,6 +6,7 @@ import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChan
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
+import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowUpdateItemRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
@@ -189,6 +190,19 @@ public class RequestFormBuilderTest {
         assertThat(form.value(1), is("rINXW545qlMoCHsOvVoSbLyn"));
         assertThat(form.name(2), is("limit"));
         assertThat(form.value(2), is("500"));
+    }
+
+    @Test
+    public void adminAuditAnomalyAllowUpdateItem() {
+        FormBody form = RequestFormBuilder.toForm(AdminAuditAnomalyAllowUpdateItemRequest.builder()
+                .trustedCidr(Arrays.asList("8.8.8.8/24", "8.8.4.4/22"))
+                .trustedAsns(Arrays.asList(12345, 12344))
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("trusted_cidr"));
+        assertThat(form.value(0), is("[\"8.8.8.8/24\",\"8.8.4.4/22\"]"));
+        assertThat(form.name(1), is("trusted_asns"));
+        assertThat(form.value(1), is("[12345,12344]"));
     }
 
     @Test

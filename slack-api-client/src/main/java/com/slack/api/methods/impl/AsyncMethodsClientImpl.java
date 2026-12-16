@@ -15,6 +15,7 @@ import com.slack.api.methods.request.admin.apps.mcp.servers.AdminAppsMcpServersL
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetRequest;
 import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowGetItemRequest;
+import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowUpdateItemRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyAssignEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyGetEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyRemoveEntitiesRequest;
@@ -230,6 +231,7 @@ import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServers
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
 import com.slack.api.methods.response.admin.audit.anomaly.allow.AdminAuditAnomalyAllowGetItemResponse;
+import com.slack.api.methods.response.admin.audit.anomaly.allow.AdminAuditAnomalyAllowUpdateItemResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyAssignEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyGetEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyRemoveEntitiesResponse;
@@ -684,6 +686,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AdminAuditAnomalyAllowGetItemResponse> adminAuditAnomalyAllowGetItem(RequestConfigurator<AdminAuditAnomalyAllowGetItemRequest.AdminAuditAnomalyAllowGetItemRequestBuilder> req) {
         return adminAuditAnomalyAllowGetItem(req.configure(AdminAuditAnomalyAllowGetItemRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminAuditAnomalyAllowUpdateItemResponse> adminAuditAnomalyAllowUpdateItem(AdminAuditAnomalyAllowUpdateItemRequest req) {
+        return executor.execute(ADMIN_AUDIT_ANOMALY_ALLOW_UPDATE_ITEM, toMap(req), () -> methods.adminAuditAnomalyAllowUpdateItem(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminAuditAnomalyAllowUpdateItemResponse> adminAuditAnomalyAllowUpdateItem(RequestConfigurator<AdminAuditAnomalyAllowUpdateItemRequest.AdminAuditAnomalyAllowUpdateItemRequestBuilder> req) {
+        return adminAuditAnomalyAllowUpdateItem(req.configure(AdminAuditAnomalyAllowUpdateItemRequest.builder()).build());
     }
 
     @Override
