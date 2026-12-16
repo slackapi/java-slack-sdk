@@ -161,6 +161,7 @@ public class MethodsRateLimits {
                 ADMIN_USERS_SESSION_RESET_BULK,
 
                 ADMIN_USERGROUPS_ADD_TEAMS,
+                ADMIN_USERGROUPS_ADD_USERS,
                 ADMIN_USERGROUPS_LIST_CHANNELS,
                 ADMIN_USERGROUPS_REMOVE_CHANNELS,
 

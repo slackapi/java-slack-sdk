@@ -10,6 +10,7 @@ import com.slack.api.methods.request.admin.conversations.AdminConversationsCreat
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
@@ -234,6 +235,19 @@ public class RequestFormBuilderTest {
         assertThat(form.value(0), is("C0123456789"));
         assertThat(form.name(1), is("new_name"));
         assertThat(form.value(1), is("example-unlinked"));
+    }
+
+    @Test
+    public void adminUsergroupsAddUsers() {
+        FormBody form = RequestFormBuilder.toForm(AdminUsergroupsAddUsersRequest.builder()
+                .id("S0123ABC456")
+                .users(Arrays.asList("U1111AAA111", "U222BBB222"))
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("id"));
+        assertThat(form.value(0), is("S0123ABC456"));
+        assertThat(form.name(1), is("users"));
+        assertThat(form.value(1), is("U1111AAA111,U222BBB222"));
     }
 
     @Test

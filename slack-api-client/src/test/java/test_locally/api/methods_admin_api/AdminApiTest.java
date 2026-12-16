@@ -12,6 +12,7 @@ import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSla
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.util.json.GsonFactory;
@@ -666,11 +667,33 @@ public class AdminApiTest {
                 .isOk(), is(true));
         assertThat(methods.adminUsergroupsAddTeams(r -> r.usergroupId("S123").teamIds(Arrays.asList("T123", "T234")))
                 .isOk(), is(true));
+        assertThat(methods.adminUsergroupsAddUsers(r -> r.id("S0123ABC456").users(Arrays.asList("U1111AAA111", "U222BBB222")))
+                .isOk(), is(true));
         assertThat(methods.adminUsergroupsCreate(r -> r.name("Marketing Team").handle("marketing-team").purpose("Marketing gurus, PR experts and product advocates.").isVisible(true))
                 .isOk(), is(true));
         assertThat(methods.adminUsergroupsFetch(r -> r.id("S0604QSJC"))
                 .isOk(), is(true));
 
+    }
+
+    @Test
+    public void adminUsergroupsAddUsersResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"invalid_users\": [\n" +
+                "    {\n" +
+                "      \"user_id\": \"U222BBB222\",\n" +
+                "      \"reason\": \"guest_user\"\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}\n";
+        AdminUsergroupsAddUsersResponse response = gson.fromJson(json, AdminUsergroupsAddUsersResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getInvalidUsers().get(0).getUserId(), is("U222BBB222"));
+        assertThat(response.getInvalidUsers().get(0).getReason(), is("guest_user"));
     }
 
     @Test
