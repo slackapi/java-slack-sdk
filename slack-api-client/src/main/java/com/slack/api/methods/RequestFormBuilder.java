@@ -11,6 +11,10 @@ import com.slack.api.methods.request.admin.apps.*;
 import com.slack.api.methods.request.admin.apps.mcp.servers.AdminAppsMcpServersListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsAddRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsListRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyAssignEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyGetEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyRemoveEntitiesRequest;
@@ -496,6 +500,59 @@ public class RequestFormBuilder {
         }
         if (req.getUsergroupIds() != null) {
             setIfNotNull("usergroup_ids", req.getUsergroupIds().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminAppsPermissionsAddRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("app_id", req.getAppId(), form);
+        if (req.getUserIds() != null) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        if (req.getUsergroupIds() != null) {
+            setIfNotNull("usergroup_ids", req.getUsergroupIds().stream().collect(joining(",")), form);
+        }
+        if (req.getChannelIds() != null) {
+            setIfNotNull("channel_ids", req.getChannelIds().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminAppsPermissionsListRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("app_id", req.getAppId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminAppsPermissionsRemoveRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("app_id", req.getAppId(), form);
+        if (req.getUserIds() != null) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        if (req.getUsergroupIds() != null) {
+            setIfNotNull("usergroup_ids", req.getUsergroupIds().stream().collect(joining(",")), form);
+        }
+        if (req.getChannelIds() != null) {
+            setIfNotNull("channel_ids", req.getChannelIds().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminAppsPermissionsSetRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("app_id", req.getAppId(), form);
+        setIfNotNull("permission_type", req.getPermissionType(), form);
+        if (req.getUserIds() != null) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        if (req.getUsergroupIds() != null) {
+            setIfNotNull("usergroup_ids", req.getUsergroupIds().stream().collect(joining(",")), form);
+        }
+        setIfNotNull("channel_restriction_mode", req.getChannelRestrictionMode(), form);
+        if (req.getChannelIds() != null) {
+            setIfNotNull("channel_ids", req.getChannelIds().stream().collect(joining(",")), form);
         }
         return form;
     }
@@ -2474,6 +2531,7 @@ public class RequestFormBuilder {
         if (req.getUsers() != null) {
             setIfNotNull("users", req.getUsers().stream().collect(joining(",")), form);
         }
+        setIfNotNull("prevent_creation", req.getPreventCreation(), form);
         return form;
     }
 
