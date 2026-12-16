@@ -22,4 +22,9 @@ public class AdminFunctionsListRequest implements SlackApiRequest {
     private String cursor;
     private Integer limit;
     private String teamId;
+
+    /**
+     * Whether to also include functions that are not yet distributed to any users in the function list. This is needed for admins that are approving an app request and will only work if the team owns the app.
+     */
+    private Boolean includeNonDistributedFunctions;
 }
