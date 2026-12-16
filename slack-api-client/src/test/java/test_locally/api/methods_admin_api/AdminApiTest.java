@@ -8,6 +8,7 @@ import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileRespo
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
 import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesActivityResponse;
+import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesMetadataResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
@@ -181,6 +182,11 @@ public class AdminApiTest {
                 .latestTs("1234567899.123456")
                 .cursor("cGFnZTo0")
                 .limit(100)).isOk(), is(true));
+        assertThat(methods.adminAnalyticsMessagesMetadata(r -> r
+                .channel("C0123456789")
+                .oldestTs("1234567890.123456")
+                .latestTs("1234567899.123456")
+                .cursor("cGFnZTo0")).isOk(), is(true));
     }
 
     @Test
@@ -249,6 +255,63 @@ public class AdminApiTest {
         assertThat(activity.getUniqueStatsByOrg().get(0).getReactions(), is(12));
         assertThat(activity.getUniqueStatsByOrg().get(0).getShares(), is(5));
         assertThat(activity.getUniqueStatsByOrg().get(0).getClicks(), is(18));
+        assertThat(response.getResponseMetadata().getNextCursor(), is("cGFnZTo0"));
+    }
+
+    @Test
+    public void adminAnalyticsMessagesMetadataResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"messages\": [\n" +
+                "    {\n" +
+                "      \"type\": \"message\",\n" +
+                "      \"ts\": \"1234567890.123456\",\n" +
+                "      \"user_id\": \"U123ABC456\",\n" +
+                "      \"text_character_count\": 42,\n" +
+                "      \"subtype\": \"bot_message\",\n" +
+                "      \"thread_ts\": \"1234567890.123456\",\n" +
+                "      \"reactions\": [\n" +
+                "        {\n" +
+                "          \"name\": \"thumbsup\",\n" +
+                "          \"count\": 5\n" +
+                "        }\n" +
+                "      ],\n" +
+                "      \"files\": [\n" +
+                "        {\n" +
+                "          \"id\": \"F123ABC456\",\n" +
+                "          \"created\": 1234567890,\n" +
+                "          \"timestamp\": 1234567890,\n" +
+                "          \"mimetype\": \"image/png\",\n" +
+                "          \"filetype\": \"png\",\n" +
+                "          \"pretty_type\": \"PNG\"\n" +
+                "        }\n" +
+                "      ]\n" +
+                "    }\n" +
+                "  ],\n" +
+                "  \"response_metadata\": {\n" +
+                "    \"next_cursor\": \"cGFnZTo0\"\n" +
+                "  }\n" +
+                "}\n";
+        AdminAnalyticsMessagesMetadataResponse response = gson.fromJson(json, AdminAnalyticsMessagesMetadataResponse.class);
+        assertThat(response.isOk(), is(true));
+        AdminAnalyticsMessagesMetadataResponse.Message message = response.getMessages().get(0);
+        assertThat(message.getType(), is("message"));
+        assertThat(message.getTs(), is("1234567890.123456"));
+        assertThat(message.getUserId(), is("U123ABC456"));
+        assertThat(message.getTextCharacterCount(), is(42));
+        assertThat(message.getSubtype(), is("bot_message"));
+        assertThat(message.getThreadTs(), is("1234567890.123456"));
+        assertThat(message.getReactions().get(0).getName(), is("thumbsup"));
+        assertThat(message.getReactions().get(0).getCount(), is(5));
+        assertThat(message.getFiles().get(0).getId(), is("F123ABC456"));
+        assertThat(message.getFiles().get(0).getCreated(), is(1234567890));
+        assertThat(message.getFiles().get(0).getTimestamp(), is(1234567890));
+        assertThat(message.getFiles().get(0).getMimetype(), is("image/png"));
+        assertThat(message.getFiles().get(0).getFiletype(), is("png"));
+        assertThat(message.getFiles().get(0).getPrettyType(), is("PNG"));
         assertThat(response.getResponseMetadata().getNextCursor(), is("cGFnZTo0"));
     }
 

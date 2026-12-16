@@ -6,6 +6,7 @@ import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileReques
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
+import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.*;
@@ -296,6 +297,15 @@ public class RequestFormBuilder {
         setIfNotNull("latest_ts", req.getLatestTs(), form);
         setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("limit", req.getLimit(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminAnalyticsMessagesMetadataRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("channel", req.getChannel(), form);
+        setIfNotNull("oldest_ts", req.getOldestTs(), form);
+        setIfNotNull("latest_ts", req.getLatestTs(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
         return form;
     }
 

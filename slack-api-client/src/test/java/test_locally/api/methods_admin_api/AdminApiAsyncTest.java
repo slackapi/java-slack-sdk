@@ -76,6 +76,9 @@ public class AdminApiAsyncTest {
                 .channel("C123ABC456")
                 .limit(100))
                 .get().isOk(), is(true));
+        assertThat(methods.adminAnalyticsMessagesMetadata(r -> r
+                .channel("C0123456789"))
+                .get().isOk(), is(true));
     }
 
     @Test
