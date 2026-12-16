@@ -20,7 +20,9 @@ import com.slack.api.methods.request.apps.auth.external.AppsAuthExternalGetReque
 import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsAddRequest;
 import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsListRequest;
 import com.slack.api.methods.request.apps.collaborators.AppsCollaboratorsRemoveRequest;
+import com.slack.api.methods.request.apps.managed.permissions.AppsManagedPermissionsSetRequest;
 import com.slack.api.methods.request.apps.managed.team_access.AppsManagedTeamAccessRevokeRequest;
+import com.slack.api.methods.request.apps.manifest.AppsManifestCreateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionBulkUpdateRequest;
 import com.slack.api.methods.request.apps.user.connection.AppsUserConnectionRequestAuthRequest;
 import com.slack.api.methods.request.assistant.search.AssistantSearchContextRequest;
@@ -402,6 +404,21 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void appsManagedPermissionsSetSpecificUsers() {
+        FormBody form = RequestFormBuilder.toForm(AppsManagedPermissionsSetRequest.builder()
+                .appId("A0123456789")
+                .permissions("specific_users")
+                .userIds(Arrays.asList("U0123456789", "U0234567890"))
+                .usergroupIds(Arrays.asList("S0123456789"))
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(2), is("user_ids"));
+        assertThat(form.value(2), is("U0123456789,U0234567890"));
+        assertThat(form.name(3), is("usergroup_ids"));
+        assertThat(form.value(3), is("S0123456789"));
+    }
+
+    @Test
     public void appsManagedTeamAccessRevoke() {
         FormBody form = RequestFormBuilder.toForm(AppsManagedTeamAccessRevokeRequest.builder()
                 .appId("A12345678")
@@ -415,6 +432,17 @@ public class RequestFormBuilderTest {
         assertThat(form.value(1), is("T00000001,T00000002"));
         assertThat(form.name(2), is("exclude_future_workspaces"));
         assertThat(form.value(2), is("1"));
+    }
+
+    @Test
+    public void appsManifestCreateTeamId() {
+        FormBody form = RequestFormBuilder.toForm(AppsManifestCreateRequest.builder()
+                .manifestAsString("{}")
+                .teamId("T0123456789")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("team_id"));
+        assertThat(form.value(1), is("T0123456789"));
     }
 
     @Test
