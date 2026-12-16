@@ -673,6 +673,26 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void adminUsersAccessResumeUserIdsOnly() {
+        FormBody form = RequestFormBuilder.toForm(AdminUsersAccessResumeRequest.builder()
+                .userIds(Arrays.asList("U1111AAA111"))
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("user_ids"));
+        assertThat(form.value(0), is("U1111AAA111"));
+    }
+
+    @Test
+    public void adminUsersAccessResumeWithoutUserIds() {
+        FormBody form = RequestFormBuilder.toForm(AdminUsersAccessResumeRequest.builder()
+                .reason("Back from break")
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("reason"));
+        assertThat(form.value(0), is("Back from break"));
+    }
+
+    @Test
     public void agentsConversationsSetPropertiesPrStatus() {
         for (String prStatus : Arrays.asList("open", "")) {
             FormBody form = RequestFormBuilder.toForm(AgentsConversationsSetPropertiesRequest.builder()
