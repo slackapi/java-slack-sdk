@@ -1613,6 +1613,12 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("app_id", req.getAppId(), form);
         setIfNotNull("permissions", req.getPermissions(), form);
+        if (req.getUserIds() != null) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        if (req.getUsergroupIds() != null) {
+            setIfNotNull("usergroup_ids", req.getUsergroupIds().stream().collect(joining(",")), form);
+        }
         return form;
     }
 
@@ -1633,6 +1639,7 @@ public class RequestFormBuilder {
         } else if (req.getManifest() != null) {
             setIfNotNull("manifest", GSON.toJson(req.getManifest()), form);
         }
+        setIfNotNull("team_id", req.getTeamId(), form);
         return form;
     }
 
