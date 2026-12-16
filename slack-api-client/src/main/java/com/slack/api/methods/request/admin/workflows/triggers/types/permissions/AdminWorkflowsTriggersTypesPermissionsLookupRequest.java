@@ -14,7 +14,7 @@ import java.util.List;
 public class AdminWorkflowsTriggersTypesPermissionsLookupRequest implements SlackApiRequest {
 
     /**
-     * Authentication token bearing required scopes. Tokens should be passed as an HTTP Authorization header or alternatively, as a POST parameter.
+     * Authentication token bearing required scopes.
      */
     private String token;
 
