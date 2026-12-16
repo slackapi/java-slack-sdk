@@ -28,4 +28,25 @@ public class AdminWorkflowsSearchRequest implements SlackApiRequest {
     private String sort;
     private String sortDir;
     private String source;
+
+    /**
+     * Filter workflows by their Sales Elevate status
+     */
+    private Boolean isSalesElevate;
+
+    /**
+     * Only include workflows with this trigger type
+     */
+    private String triggerTypeId;
+
+    /**
+     * Filter workflows by their published status
+     * Acceptable values: `all`, `published`, `unpublished`
+     */
+    private String publishStatus;
+
+    /**
+     * Only include workflows that use all of the provided step function ids
+     */
+    private List<String> stepFunctionIds;
 }
