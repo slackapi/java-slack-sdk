@@ -1,0 +1,24 @@
+{
+  "ok": false,
+  "removed_user_ids": [
+    "U00000000"
+  ],
+  "failed_user_ids": [
+    {
+      "user_id": "U00000000",
+      "error": ""
+    }
+  ],
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "response_metadata": {
+    "messages": [
+      ""
+    ],
+    "warnings": [
+      ""
+    ]
+  },
+  "warning": ""
+}

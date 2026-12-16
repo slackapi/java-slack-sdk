@@ -29,8 +29,7 @@ public class ChatUnfurlRequest implements SlackApiRequest {
     private String token;
 
     /**
-     * Provide a simply-formatted string to send as an ephemeral message to the user
-     * as invitation to authenticate further and enable full unfurling behavior
+     * Provide a simply-formatted string to send as an ephemeral message to the user as invitation to authenticate further and enable full unfurling behavior. Provides two buttons, `Not now` or `Never ask me again`.
      */
     private String userAuthMessage;
 
@@ -54,26 +53,35 @@ public class ChatUnfurlRequest implements SlackApiRequest {
     private String userAuthUrl;
 
     /**
-     * URL-encoded JSON map with keys set to URLs featured in the message, pointing to their unfurl message attachments.
+     * URL-encoded JSON map with keys set to URLs featured in the message, pointing to their unfurl blocks or message attachments. Required for public channels.
      */
     private String rawUnfurls;
 
+    /**
+     * Map with keys set to URLs featured in the message, pointing to their unfurl blocks or message attachments. Required for public channels.
+     */
     private Map<String, UnfurlDetail> unfurls;
 
     /**
-     * Timestamp of the message to add unfurl behavior to.
+     * Timestamp of the message to add unfurl behavior to. Required for public channels.
      */
     private String ts;
 
     /**
-     * Channel ID of the message
+     * Channel ID of the message. Both `channel` and `ts` must be provided together, _or_ `unfurl_id` and `source` must be provided together. Required for public channels.
      */
     private String channel;
 
     // https://docs.slack.dev/changelog/2021-08-changes-to-unfurls
+    /**
+     * The ID of the link to unfurl. Both `unfurl_id` and `source` must be provided together, _or_ `channel` and `ts` must be provided together.
+     */
     private String unfurlId;
 
     // https://docs.slack.dev/changelog/2021-08-changes-to-unfurls
+    /**
+     * The source of the link to unfurl. The source may either be `composer`, when the link is inside the message composer, or `conversations_history`, when the link has been posted to a conversation.
+     */
     private String source;
 
     /**
