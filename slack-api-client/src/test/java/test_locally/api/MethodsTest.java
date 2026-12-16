@@ -24,6 +24,7 @@ public class MethodsTest {
                 "admin.analytics.channels.metadata",
                 "admin.analytics.getFile",
                 "admin.analytics.messages.activity",
+                "admin.analytics.messages.metadata",
                 "admin.analytics.slackbot.skills",
                 "admin.analytics.slackbot.tools",
                 "admin.apps.activities.list",
