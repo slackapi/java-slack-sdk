@@ -34,6 +34,9 @@ import com.slack.api.methods.request.chat.ChatUnfurlRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
+import com.slack.api.methods.request.files.FilesCompleteUploadExternalRequest;
+import com.slack.api.methods.request.files.FilesInfoRequest;
+import com.slack.api.methods.request.files.remote.FilesRemoteUpdateRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsAddRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsListRequest;
 import com.slack.api.methods.request.functions.distributions.permissions.FunctionsDistributionsPermissionsRemoveRequest;
@@ -83,6 +86,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import okhttp3.FormBody;
+import okhttp3.MultipartBody;
+import okio.Buffer;
 import org.junit.Test;
 
 import java.beans.Introspector;
@@ -520,6 +525,48 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(3));
         assertThat(form.name(2), is("chunks"));
         assertThat(form.value(2), is("[{\"type\":\"task_update\",\"id\":\"unique_task_id\",\"status\":\"complete\"}]"));
+    }
+
+    @Test
+    public void filesCompleteUploadExternalAuthorship() {
+        FormBody form = RequestFormBuilder.toForm(FilesCompleteUploadExternalRequest.builder()
+                .username("My Bot")
+                .iconUrl("http://lorempixel.com/48/48")
+                .iconEmoji(":chart_with_upwards_trend:")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(0), is("username"));
+        assertThat(form.value(0), is("My Bot"));
+        assertThat(form.name(1), is("icon_url"));
+        assertThat(form.value(1), is("http://lorempixel.com/48/48"));
+        assertThat(form.name(2), is("icon_emoji"));
+        assertThat(form.value(2), is(":chart_with_upwards_trend:"));
+    }
+
+    @Test
+    public void filesInfoCursorAndLimit() {
+        FormBody form = RequestFormBuilder.toForm(FilesInfoRequest.builder()
+                .file("F2147483862")
+                .cursor("dXNlcjpVMDYxTkZUVDI=")
+                .limit(20)
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(1), is("cursor"));
+        assertThat(form.value(1), is("dXNlcjpVMDYxTkZUVDI="));
+        assertThat(form.name(2), is("limit"));
+        assertThat(form.value(2), is("20"));
+    }
+
+    @Test
+    public void filesRemoteUpdateFile() throws Exception {
+        MultipartBody body = RequestFormBuilder.toMultipartBody(FilesRemoteUpdateRequest.builder()
+                .file("F2147483862")
+                .build()).setType(MultipartBody.FORM).build();
+        assertThat(body.size(), is(1));
+        assertThat(body.part(0).headers().get("Content-Disposition"), is("form-data; name=\"file\""));
+        Buffer value = new Buffer();
+        body.part(0).body().writeTo(value);
+        assertThat(value.readUtf8(), is("F2147483862"));
     }
 
     @Test
