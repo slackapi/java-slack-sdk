@@ -29,6 +29,7 @@ import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPu
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.AdminUsersListRequest;
 import com.slack.api.methods.request.admin.users.AdminUsersSessionInvalidateRequest;
 import com.slack.api.methods.request.admin.workflows.AdminWorkflowsSearchRequest;
@@ -134,6 +135,7 @@ import java.lang.reflect.Modifier;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.lang.reflect.WildcardType;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -594,6 +596,17 @@ public class RequestFormBuilderTest {
         assertThat(form.value(0), is("S0604QSJC"));
         assertThat(form.name(1), is("users"));
         assertThat(form.value(1), is("U060R4BJ4,U060RNRCZ"));
+    }
+
+    @Test
+    public void adminUsergroupsUploadUsers() {
+        MultipartBody form = RequestFormBuilder.toMultipartBody(AdminUsergroupsUploadUsersRequest.builder()
+                .id("S0604QSJC")
+                .fileData("U060R4BJ4,\n".getBytes(StandardCharsets.UTF_8))
+                .build()).setType(MultipartBody.FORM).build();
+        assertThat(form.parts().size(), is(2));
+        assertThat(form.part(0).headers().get("Content-Disposition"), is("form-data; name=\"id\""));
+        assertThat(form.part(1).headers().get("Content-Disposition"), is("form-data; name=\"file\"; filename=\"file\""));
     }
 
     @Test

@@ -18,6 +18,7 @@ import com.slack.api.methods.response.admin.audit.anomaly.allow.AdminAuditAnomal
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUploadUsersResponse;
 import com.slack.api.util.json.GsonFactory;
 import config.SlackTestConfig;
 import org.junit.After;
@@ -25,6 +26,7 @@ import org.junit.Before;
 import org.junit.Test;
 import util.MockSlackApiServer;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Collections;
 
@@ -840,6 +842,8 @@ public class AdminApiTest {
                 .isOk(), is(true));
         assertThat(methods.adminUsergroupsUpdate(r -> r.id("S0604QSJC").name("Marketing Team").handle("marketing-team").description("Marketing gurus, PR experts and product advocates.").isVisible(true))
                 .isOk(), is(true));
+        assertThat(methods.adminUsergroupsUploadUsers(r -> r.id("S0604QSJC").fileData("U060R4BJ4,\n".getBytes(StandardCharsets.UTF_8)))
+                .isOk(), is(true));
         assertThat(methods.adminUsergroupsAddTeams(r -> r.usergroupId("S123").teamIds(Arrays.asList("T123", "T234")))
                 .isOk(), is(true));
         assertThat(methods.adminUsergroupsAddUsers(r -> r.id("S0123ABC456").users(Arrays.asList("U1111AAA111", "U222BBB222")))
@@ -965,5 +969,27 @@ public class AdminApiTest {
         assertThat(response.getSubteam().getTeams(), is(Collections.singletonList("T060RNRCZ")));
         assertThat(response.getSubteam().getUserCount(), is(2));
         assertThat(response.getSubteam().getChannelCount(), is(1));
+    }
+
+    @Test
+    public void adminUsergroupsUploadUsersResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": true,\n" +
+                "  \"successful_user_count\": 2,\n" +
+                "  \"invalid_users\": [\n" +
+                "    {\n" +
+                "      \"user_id\": \"U0G9QF9C6\",\n" +
+                "      \"reason\": \"guest_user\"\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}\n";
+        AdminUsergroupsUploadUsersResponse response = gson.fromJson(json, AdminUsergroupsUploadUsersResponse.class);
+        assertThat(response.isOk(), is(true));
+        assertThat(response.getSuccessfulUserCount(), is(2));
+        assertThat(response.getInvalidUsers().get(0).getUserId(), is("U0G9QF9C6"));
+        assertThat(response.getInvalidUsers().get(0).getReason(), is("guest_user"));
     }
 }

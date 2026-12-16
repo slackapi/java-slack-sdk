@@ -59,6 +59,7 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChann
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
@@ -1283,6 +1284,19 @@ public class RequestFormBuilder {
         setIfNotNull("handle", req.getHandle(), form);
         setIfNotNull("description", req.getDescription(), form);
         setIfNotNull("is_visible", req.getIsVisible(), form);
+        return form;
+    }
+
+    public static MultipartBody.Builder toMultipartBody(AdminUsergroupsUploadUsersRequest req) {
+        MultipartBody.Builder form = new MultipartBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        if (req.getFileData() != null) {
+            RequestBody file = RequestBody.create(req.getFileData(), MultipartBody.FORM);
+            form.addFormDataPart("file", "file", file);
+        } else if (req.getFile() != null) {
+            RequestBody file = RequestBody.create(req.getFile(), MultipartBody.FORM);
+            form.addFormDataPart("file", "file", file);
+        }
         return form;
     }
 
