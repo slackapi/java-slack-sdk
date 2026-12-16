@@ -51,7 +51,11 @@ import com.slack.api.methods.request.slackbot.feedback.SlackbotFeedbackListReque
 import com.slack.api.methods.request.slackbot.skill_sets.SlackbotSkillSetsUpdateRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsAddRequest;
 import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSetsItemsRemoveRequest;
+import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsCreateRequest;
+import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsListRequest;
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
+import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryAddRequest;
+import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryRemoveRequest;
 import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.team.TeamInfoRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
@@ -1068,6 +1072,50 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void slackbotSkillsCreateCustomCategoryId() {
+        FormBody form = RequestFormBuilder.toForm(SlackbotSkillsCreateRequest.builder()
+                .displayName("Weekly digest")
+                .customCategoryId("Cc0123ABCD")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("custom_category_id"));
+        assertThat(form.value(1), is("Cc0123ABCD"));
+    }
+
+    @Test
+    public void slackbotSkillsLibraryAppId() {
+        FormBody add = RequestFormBuilder.toForm(SlackbotSkillsLibraryAddRequest.builder()
+                .skillId("F0123ABCD")
+                .appId("A0123ABCD")
+                .build()).build();
+        assertThat(add.size(), is(2));
+        assertThat(add.name(1), is("app_id"));
+        assertThat(add.value(1), is("A0123ABCD"));
+
+        FormBody remove = RequestFormBuilder.toForm(SlackbotSkillsLibraryRemoveRequest.builder()
+                .skillId("F0123ABCD")
+                .appId("A0123ABCD")
+                .build()).build();
+        assertThat(remove.size(), is(2));
+        assertThat(remove.name(1), is("app_id"));
+        assertThat(remove.value(1), is("A0123ABCD"));
+    }
+
+    @Test
+    public void slackbotSkillsListCustomCategoryIdAndAppId() {
+        FormBody form = RequestFormBuilder.toForm(SlackbotSkillsListRequest.builder()
+                .filter("library")
+                .customCategoryId("Cc0123ABCD")
+                .appId("A0123ABCD")
+                .build()).build();
+        assertThat(form.size(), is(3));
+        assertThat(form.name(1), is("custom_category_id"));
+        assertThat(form.value(1), is("Cc0123ABCD"));
+        assertThat(form.name(2), is("app_id"));
+        assertThat(form.value(2), is("A0123ABCD"));
+    }
+
+    @Test
     public void slackbotSkillsUpdateMcpServers() {
         FormBody omitted = RequestFormBuilder.toForm(SlackbotSkillsUpdateRequest.builder()
                 .skillId("F0123ABCD").build()).build();
@@ -1090,6 +1138,17 @@ public class RequestFormBuilderTest {
                 .build()).build();
         assertThat(declared.name(1), is("mcp_servers"));
         assertThat(declared.value(1), is("[{\"service_type\":\"app\",\"app_id\":\"A0123ABCD\",\"server_id\":\"Amcp0456EFGH\"}]"));
+    }
+
+    @Test
+    public void slackbotSkillsUpdateCustomCategoryId() {
+        FormBody form = RequestFormBuilder.toForm(SlackbotSkillsUpdateRequest.builder()
+                .skillId("F0123ABCD")
+                .customCategoryId("Cc0123ABCD")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("custom_category_id"));
+        assertThat(form.value(1), is("Cc0123ABCD"));
     }
 
     @Test
