@@ -60,6 +60,7 @@ public class MethodsRateLimits {
                 ADMIN_TEAMS_CREATE,
                 ADMIN_USERGROUPS_ADD_CHANNELS,
                 ADMIN_USERGROUPS_CREATE,
+                ADMIN_USERGROUPS_FETCH,
                 ADMIN_USERS_UNSUPPORTED_VERSIONS_EXPORT,
                 ADMIN_APPS_UNINSTALL
         );

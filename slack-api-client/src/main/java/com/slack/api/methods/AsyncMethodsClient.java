@@ -51,6 +51,7 @@ import com.slack.api.methods.request.admin.teams.settings.*;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddTeamsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsCreateRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChannelsRequest;
 import com.slack.api.methods.request.admin.users.*;
@@ -272,6 +273,7 @@ import com.slack.api.methods.response.admin.teams.settings.*;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddTeamsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
 import com.slack.api.methods.response.admin.users.*;
@@ -969,6 +971,10 @@ public interface AsyncMethodsClient {
     CompletableFuture<AdminUsergroupsCreateResponse> adminUsergroupsCreate(AdminUsergroupsCreateRequest req);
 
     CompletableFuture<AdminUsergroupsCreateResponse> adminUsergroupsCreate(RequestConfigurator<AdminUsergroupsCreateRequest.AdminUsergroupsCreateRequestBuilder> req);
+
+    CompletableFuture<AdminUsergroupsFetchResponse> adminUsergroupsFetch(AdminUsergroupsFetchRequest req);
+
+    CompletableFuture<AdminUsergroupsFetchResponse> adminUsergroupsFetch(RequestConfigurator<AdminUsergroupsFetchRequest.AdminUsergroupsFetchRequestBuilder> req);
 
     CompletableFuture<AdminUsergroupsListChannelsResponse> adminUsergroupsListChannels(AdminUsergroupsListChannelsRequest req);
 

@@ -117,6 +117,7 @@ public class MethodsTest {
                 "admin.usergroups.addChannels",
                 "admin.usergroups.addTeams",
                 "admin.usergroups.create",
+                "admin.usergroups.fetch",
                 "admin.usergroups.listChannels",
                 "admin.usergroups.removeChannels",
                 "admin.users.assign",

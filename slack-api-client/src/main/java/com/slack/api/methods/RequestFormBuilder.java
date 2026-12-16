@@ -52,6 +52,7 @@ import com.slack.api.methods.request.admin.teams.settings.*;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddTeamsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsCreateRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChannelsRequest;
 import com.slack.api.methods.request.admin.users.*;
@@ -1220,6 +1221,12 @@ public class RequestFormBuilder {
         setIfNotNull("handle", req.getHandle(), form);
         setIfNotNull("purpose", req.getPurpose(), form);
         setIfNotNull("is_visible", req.getIsVisible(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsFetchRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("id", req.getId(), form);
         return form;
     }
 

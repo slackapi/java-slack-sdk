@@ -430,6 +430,8 @@ public class AdminApiAsyncTest {
                 .get().isOk(), is(true));
         assertThat(methods.adminUsergroupsCreate(r -> r.name("Marketing Team").handle("marketing-team").purpose("Marketing gurus, PR experts and product advocates.").isVisible(true))
                 .get().isOk(), is(true));
+        assertThat(methods.adminUsergroupsFetch(r -> r.id("S0604QSJC"))
+                .get().isOk(), is(true));
     }
 
     @Test
