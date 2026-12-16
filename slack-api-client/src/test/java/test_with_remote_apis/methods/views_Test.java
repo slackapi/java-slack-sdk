@@ -1,6 +1,7 @@
 package test_with_remote_apis.methods;
 
 import com.slack.api.Slack;
+import com.slack.api.SlackConfig;
 import com.slack.api.methods.SlackApiException;
 import com.slack.api.methods.response.views.ViewsOpenResponse;
 import com.slack.api.methods.response.views.ViewsPublishResponse;
@@ -24,9 +25,16 @@ import static org.hamcrest.MatcherAssert.assertThat;
 public class views_Test {
 
     static SlackTestConfig testConfig = SlackTestConfig.getInstance();
+
+    static SlackConfig config = new SlackConfig();
+
+    static {
+        config.setHttpClientReadTimeoutMillis(testConfig.getConfig().getHttpClientReadTimeoutMillis());
+    }
+
     // we don't store the result by this API call
     // see also: test_locally.sample_json_generation.MethodsResponseDumpTest
-    static Slack slack = Slack.getInstance();
+    static Slack slack = Slack.getInstance(config);
 
     @BeforeClass
     public static void setUp() throws Exception {
