@@ -689,6 +689,20 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void adminWorkflowsTriggersTypesPermissionsSetEmptyIds() {
+        FormBody form = RequestFormBuilder.toForm(AdminWorkflowsTriggersTypesPermissionsSetRequest.builder()
+                .id("FTT01")
+                .visibility("everyone")
+                .userIds(Collections.emptyList())
+                .teamIds(Collections.emptyList())
+                .orgIds(Collections.emptyList())
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("id"));
+        assertThat(form.name(1), is("visibility"));
+    }
+
+    @Test
     public void agentsConversationsSetPropertiesPrStatus() {
         for (String prStatus : Arrays.asList("open", "")) {
             FormBody form = RequestFormBuilder.toForm(AgentsConversationsSetPropertiesRequest.builder()

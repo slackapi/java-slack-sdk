@@ -32,7 +32,7 @@ public class AdminWorkflowsTriggersTypesPermissionsSetRequest implements SlackAp
     private String visibility;
 
     /**
-     * List of user IDs to allow for named_entities visibility
+     * List of user IDs to allow for named_entities visibility (max 50 items)
      */
     private List<String> userIds;
 
@@ -46,6 +46,9 @@ public class AdminWorkflowsTriggersTypesPermissionsSetRequest implements SlackAp
      */
     private List<String> orgIds;
 
+    /**
+     * Permissions keyed by permission type: trigger_type, private_channel_access, private_channel_message_access or agent_task
+     */
     private Permissions permissions;
 
     @Data
