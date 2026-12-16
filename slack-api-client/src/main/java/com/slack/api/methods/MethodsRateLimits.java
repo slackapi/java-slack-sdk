@@ -59,6 +59,7 @@ public class MethodsRateLimits {
                 ADMIN_CONVERSATIONS_WHITELIST_REMOVE,
                 ADMIN_TEAMS_CREATE,
                 ADMIN_USERGROUPS_ADD_CHANNELS,
+                ADMIN_USERGROUPS_CREATE,
                 ADMIN_USERS_UNSUPPORTED_VERSIONS_EXPORT,
                 ADMIN_APPS_UNINSTALL
         );

@@ -19,6 +19,7 @@ public class Usergroup {
 
     private String id;
     private String teamId;
+    private String enterpriseId;
     private String enterpriseSubteamId;
     @SerializedName("is_usergroup")
     private boolean usergroup;

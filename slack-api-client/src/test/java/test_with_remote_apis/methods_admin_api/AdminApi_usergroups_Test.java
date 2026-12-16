@@ -4,8 +4,10 @@ import com.slack.api.Slack;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
+import com.slack.api.methods.response.usergroups.UsergroupsDisableResponse;
 import config.Constants;
 import config.SlackTestConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -16,6 +18,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 
@@ -57,6 +60,31 @@ public class AdminApi_usergroups_Test {
             AdminUsergroupsRemoveChannelsResponse removeChannels = orgAdminClient.adminUsergroupsRemoveChannels(r -> r
                     .usergroupId(idpUsergroupId).channelIds(channelIds));
             assertThat(removeChannels.getError(), is(nullValue()));
+        }
+    }
+
+    @Test
+    public void create() throws Exception {
+        if (orgAdminUserToken != null) {
+            String name = "java-slack-sdk-" + System.currentTimeMillis();
+            AdminUsergroupsCreateResponse created = slack.methods(orgAdminUserToken).adminUsergroupsCreate(r -> r
+                    .name(name)
+                    .handle(name)
+                    .purpose("Created by the java-slack-sdk tests")
+                    .isVisible(true));
+            assertThat(created.getError(), is(nullValue()));
+            assertThat(created.getSubteam().getId(), is(notNullValue()));
+            assertThat(created.getSubteam().getEnterpriseId(), is(notNullValue()));
+            assertThat(created.getSubteam().getName(), is(name));
+            assertThat(created.getSubteam().getHandle(), is(name));
+            assertThat(created.getSubteam().getDescription(), is("Created by the java-slack-sdk tests"));
+            assertThat(created.getSubteam().isVisible(), is(true));
+            assertThat(created.getSubteam().isOrgLevel(), is(true));
+
+            UsergroupsDisableResponse disabled = slack.methods(orgAdminUserToken).usergroupsDisable(r -> r
+                    .usergroup(created.getSubteam().getId())
+                    .teamId(teamId));
+            assertThat(disabled.getError(), is(nullValue()));
         }
     }
 

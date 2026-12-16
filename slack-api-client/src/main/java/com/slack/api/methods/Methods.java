@@ -208,6 +208,7 @@ public class Methods {
 
     public static final String ADMIN_USERGROUPS_ADD_CHANNELS = "admin.usergroups.addChannels";
     public static final String ADMIN_USERGROUPS_ADD_TEAMS = "admin.usergroups.addTeams";
+    public static final String ADMIN_USERGROUPS_CREATE = "admin.usergroups.create";
     public static final String ADMIN_USERGROUPS_LIST_CHANNELS = "admin.usergroups.listChannels";
     public static final String ADMIN_USERGROUPS_REMOVE_CHANNELS = "admin.usergroups.removeChannels";
 
