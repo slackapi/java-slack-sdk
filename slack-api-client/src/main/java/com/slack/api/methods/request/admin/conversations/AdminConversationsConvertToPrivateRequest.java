@@ -21,4 +21,9 @@ public class AdminConversationsConvertToPrivateRequest implements SlackApiReques
      */
     private String channelId;
 
+    /**
+     * Name of private channel to create. Only respected when converting an MPIM.
+     */
+    private String name;
+
 }
