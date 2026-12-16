@@ -233,8 +233,15 @@ public class Methods {
 
     public static final String ADMIN_USERGROUPS_ADD_CHANNELS = "admin.usergroups.addChannels";
     public static final String ADMIN_USERGROUPS_ADD_TEAMS = "admin.usergroups.addTeams";
+    public static final String ADMIN_USERGROUPS_ADD_USERS = "admin.usergroups.addUsers";
+    public static final String ADMIN_USERGROUPS_CREATE = "admin.usergroups.create";
+    public static final String ADMIN_USERGROUPS_FETCH = "admin.usergroups.fetch";
     public static final String ADMIN_USERGROUPS_LIST_CHANNELS = "admin.usergroups.listChannels";
     public static final String ADMIN_USERGROUPS_REMOVE_CHANNELS = "admin.usergroups.removeChannels";
+    public static final String ADMIN_USERGROUPS_REMOVE_TEAMS = "admin.usergroups.removeTeams";
+    public static final String ADMIN_USERGROUPS_REMOVE_USERS = "admin.usergroups.removeUsers";
+    public static final String ADMIN_USERGROUPS_UPDATE = "admin.usergroups.update";
+    public static final String ADMIN_USERGROUPS_UPLOAD_USERS = "admin.usergroups.uploadUsers";
 
     // ------------------------------
     // admin.users

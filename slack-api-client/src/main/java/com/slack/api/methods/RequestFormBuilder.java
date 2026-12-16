@@ -52,8 +52,15 @@ import com.slack.api.methods.request.admin.teams.owners.AdminTeamsOwnersListRequ
 import com.slack.api.methods.request.admin.teams.settings.*;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsCreateRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChannelsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
@@ -1225,6 +1232,30 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(AdminUsergroupsAddUsersRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        if (req.getUsers() != null) {
+            setIfNotNull("users", req.getUsers().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsCreateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("name", req.getName(), form);
+        setIfNotNull("handle", req.getHandle(), form);
+        setIfNotNull("purpose", req.getPurpose(), form);
+        setIfNotNull("is_visible", req.getIsVisible(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsFetchRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(AdminUsergroupsListChannelsRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("team_id", req.getTeamId(), form);
@@ -1237,6 +1268,47 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel_ids", req.getChannelIds().stream().collect(joining(",")), form);
         setIfNotNull("usergroup_id", req.getUsergroupId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsRemoveTeamsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("usergroup_id", req.getUsergroupId(), form);
+        if (req.getTeamIds() != null) {
+            setIfNotNull("team_ids", req.getTeamIds().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsRemoveUsersRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        if (req.getUsers() != null) {
+            setIfNotNull("users", req.getUsers().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsUpdateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        setIfNotNull("name", req.getName(), form);
+        setIfNotNull("handle", req.getHandle(), form);
+        setIfNotNull("description", req.getDescription(), form);
+        setIfNotNull("is_visible", req.getIsVisible(), form);
+        return form;
+    }
+
+    public static MultipartBody.Builder toMultipartBody(AdminUsergroupsUploadUsersRequest req) {
+        MultipartBody.Builder form = new MultipartBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        if (req.getFileData() != null) {
+            RequestBody file = RequestBody.create(req.getFileData(), MultipartBody.FORM);
+            form.addFormDataPart("file", "file", file);
+        } else if (req.getFile() != null) {
+            RequestBody file = RequestBody.create(req.getFile(), MultipartBody.FORM);
+            form.addFormDataPart("file", "file", file);
+        }
         return form;
     }
 
@@ -2371,11 +2443,13 @@ public class RequestFormBuilder {
         }
         setIfNotNull("unfurl_links", req.isUnfurlLinks(), form);
         setIfNotNull("unfurl_media", req.isUnfurlMedia(), form);
+        setIfNotNull("unfurl_app_links", req.getUnfurlAppLinks(), form);
         setIfNotNull("username", req.getUsername(), form);
         setIfNotNull("as_user", req.isAsUser(), form);
         setIfNotNull("icon_url", req.getIconUrl(), form);
         setIfNotNull("icon_emoji", req.getIconEmoji(), form);
         setIfNotNull("reply_broadcast", req.isReplyBroadcast(), form);
+        setIfNotNull("current_draft_last_updated_ts", req.getCurrentDraftLastUpdatedTs(), form);
         return form;
     }
 

@@ -52,8 +52,15 @@ import com.slack.api.methods.request.admin.teams.owners.AdminTeamsOwnersListRequ
 import com.slack.api.methods.request.admin.teams.settings.*;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsCreateRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChannelsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
@@ -286,8 +293,15 @@ import com.slack.api.methods.response.admin.teams.owners.AdminTeamsOwnersListRes
 import com.slack.api.methods.response.admin.teams.settings.*;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddUsersResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUsersResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUploadUsersResponse;
 import com.slack.api.methods.response.admin.users.*;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
 import com.slack.api.methods.response.admin.workflows.*;
@@ -1523,6 +1537,36 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
+    public AdminUsergroupsAddUsersResponse adminUsergroupsAddUsers(AdminUsergroupsAddUsersRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_USERGROUPS_ADD_USERS, getToken(req), AdminUsergroupsAddUsersResponse.class);
+    }
+
+    @Override
+    public AdminUsergroupsAddUsersResponse adminUsergroupsAddUsers(RequestConfigurator<AdminUsergroupsAddUsersRequest.AdminUsergroupsAddUsersRequestBuilder> req) throws IOException, SlackApiException {
+        return adminUsergroupsAddUsers(req.configure(AdminUsergroupsAddUsersRequest.builder()).build());
+    }
+
+    @Override
+    public AdminUsergroupsCreateResponse adminUsergroupsCreate(AdminUsergroupsCreateRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_USERGROUPS_CREATE, getToken(req), AdminUsergroupsCreateResponse.class);
+    }
+
+    @Override
+    public AdminUsergroupsCreateResponse adminUsergroupsCreate(RequestConfigurator<AdminUsergroupsCreateRequest.AdminUsergroupsCreateRequestBuilder> req) throws IOException, SlackApiException {
+        return adminUsergroupsCreate(req.configure(AdminUsergroupsCreateRequest.builder()).build());
+    }
+
+    @Override
+    public AdminUsergroupsFetchResponse adminUsergroupsFetch(AdminUsergroupsFetchRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_USERGROUPS_FETCH, getToken(req), AdminUsergroupsFetchResponse.class);
+    }
+
+    @Override
+    public AdminUsergroupsFetchResponse adminUsergroupsFetch(RequestConfigurator<AdminUsergroupsFetchRequest.AdminUsergroupsFetchRequestBuilder> req) throws IOException, SlackApiException {
+        return adminUsergroupsFetch(req.configure(AdminUsergroupsFetchRequest.builder()).build());
+    }
+
+    @Override
     public AdminUsergroupsListChannelsResponse adminUsergroupsListChannels(AdminUsergroupsListChannelsRequest req) throws IOException, SlackApiException {
         return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_USERGROUPS_LIST_CHANNELS, getToken(req), AdminUsergroupsListChannelsResponse.class);
     }
@@ -1540,6 +1584,46 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public AdminUsergroupsRemoveChannelsResponse adminUsergroupsRemoveChannels(RequestConfigurator<AdminUsergroupsRemoveChannelsRequest.AdminUsergroupsRemoveChannelsRequestBuilder> req) throws IOException, SlackApiException {
         return adminUsergroupsRemoveChannels(req.configure(AdminUsergroupsRemoveChannelsRequest.builder()).build());
+    }
+
+    @Override
+    public AdminUsergroupsRemoveTeamsResponse adminUsergroupsRemoveTeams(AdminUsergroupsRemoveTeamsRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_USERGROUPS_REMOVE_TEAMS, getToken(req), AdminUsergroupsRemoveTeamsResponse.class);
+    }
+
+    @Override
+    public AdminUsergroupsRemoveTeamsResponse adminUsergroupsRemoveTeams(RequestConfigurator<AdminUsergroupsRemoveTeamsRequest.AdminUsergroupsRemoveTeamsRequestBuilder> req) throws IOException, SlackApiException {
+        return adminUsergroupsRemoveTeams(req.configure(AdminUsergroupsRemoveTeamsRequest.builder()).build());
+    }
+
+    @Override
+    public AdminUsergroupsRemoveUsersResponse adminUsergroupsRemoveUsers(AdminUsergroupsRemoveUsersRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_USERGROUPS_REMOVE_USERS, getToken(req), AdminUsergroupsRemoveUsersResponse.class);
+    }
+
+    @Override
+    public AdminUsergroupsRemoveUsersResponse adminUsergroupsRemoveUsers(RequestConfigurator<AdminUsergroupsRemoveUsersRequest.AdminUsergroupsRemoveUsersRequestBuilder> req) throws IOException, SlackApiException {
+        return adminUsergroupsRemoveUsers(req.configure(AdminUsergroupsRemoveUsersRequest.builder()).build());
+    }
+
+    @Override
+    public AdminUsergroupsUpdateResponse adminUsergroupsUpdate(AdminUsergroupsUpdateRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_USERGROUPS_UPDATE, getToken(req), AdminUsergroupsUpdateResponse.class);
+    }
+
+    @Override
+    public AdminUsergroupsUpdateResponse adminUsergroupsUpdate(RequestConfigurator<AdminUsergroupsUpdateRequest.AdminUsergroupsUpdateRequestBuilder> req) throws IOException, SlackApiException {
+        return adminUsergroupsUpdate(req.configure(AdminUsergroupsUpdateRequest.builder()).build());
+    }
+
+    @Override
+    public AdminUsergroupsUploadUsersResponse adminUsergroupsUploadUsers(AdminUsergroupsUploadUsersRequest req) throws IOException, SlackApiException {
+        return postMultipartAndParseResponse(toMultipartBody(req), Methods.ADMIN_USERGROUPS_UPLOAD_USERS, getToken(req), AdminUsergroupsUploadUsersResponse.class);
+    }
+
+    @Override
+    public AdminUsergroupsUploadUsersResponse adminUsergroupsUploadUsers(RequestConfigurator<AdminUsergroupsUploadUsersRequest.AdminUsergroupsUploadUsersRequestBuilder> req) throws IOException, SlackApiException {
+        return adminUsergroupsUploadUsers(req.configure(AdminUsergroupsUploadUsersRequest.builder()).build());
     }
 
     @Override
