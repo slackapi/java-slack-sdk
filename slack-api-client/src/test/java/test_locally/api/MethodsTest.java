@@ -57,6 +57,8 @@ public class MethodsTest {
                 "admin.conversations.bulkArchive",
                 "admin.conversations.bulkDelete",
                 "admin.conversations.bulkMove",
+                "admin.conversations.bulkSetExcludeFromSlackAi",
+                "admin.conversations.bulkSetProperties",
                 "admin.conversations.convertToPrivate",
                 "admin.conversations.convertToPublic",
                 "admin.conversations.create",
@@ -67,6 +69,7 @@ public class MethodsTest {
                 "admin.conversations.getCustomRetention",
                 "admin.conversations.getTeams",
                 "admin.conversations.invite",
+                "admin.conversations.kick",
                 "admin.conversations.linkObjects",
                 "admin.conversations.lookup",
                 "admin.conversations.removeCustomRetention",
@@ -113,8 +116,15 @@ public class MethodsTest {
                 "admin.teams.settings.setName",
                 "admin.usergroups.addChannels",
                 "admin.usergroups.addTeams",
+                "admin.usergroups.addUsers",
+                "admin.usergroups.create",
+                "admin.usergroups.fetch",
                 "admin.usergroups.listChannels",
                 "admin.usergroups.removeChannels",
+                "admin.usergroups.removeTeams",
+                "admin.usergroups.removeUsers",
+                "admin.usergroups.update",
+                "admin.usergroups.uploadUsers",
                 "admin.users.assign",
                 "admin.users.getExpiration",
                 "admin.users.invite",
@@ -417,7 +427,6 @@ public class MethodsTest {
                 "admin.workflows.triggers.types.permissions.set",
                 // TODO: admin.audit.anomaly.allow.*
                 // The endpoints requires a "session" token
-                "admin.audit.anomaly.allow.getItem",
                 "admin.audit.anomaly.allow.updateItem",
                 // TODO: Assistant's search
                 "assistant.search.context"

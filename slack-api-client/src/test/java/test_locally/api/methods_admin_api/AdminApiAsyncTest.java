@@ -12,6 +12,7 @@ import org.junit.Test;
 import util.MockSlackApiServer;
 
 import java.lang.reflect.Array;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Optional;
 
@@ -157,6 +158,14 @@ public class AdminApiAsyncTest {
     }
 
     @Test
+
+    public void adminAuditAnomalyAllow() throws Exception {
+        AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
+
+        assertThat(methods.adminAuditAnomalyAllowGetItem(r -> r).get().isOk(), is(true));
+    }
+
+    @Test
     public void adminAuthPolicy() throws Exception {
         AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
 
@@ -192,12 +201,21 @@ public class AdminApiAsyncTest {
         assertThat(methods.adminConversationsGetConversationPrefs(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsGetTeams(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsInvite(r -> r).get().isOk(), is(true));
+        assertThat(methods.adminConversationsKick(r -> r
+                .channelId("C12345")
+                .userIds(Arrays.asList("U12345", "U67890"))).get().isOk(), is(true));
         assertThat(methods.adminConversationsRename(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsSearch(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsSetConversationPrefs(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsSetTeams(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsUnarchive(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsBulkMove(r -> r).get().isOk(), is(true));
+        assertThat(methods.adminConversationsBulkSetExcludeFromSlackAi(r -> r
+                .channelIds(Arrays.asList("C12345", "C98765"))
+                .exclude(true)).get().isOk(), is(true));
+        assertThat(methods.adminConversationsBulkSetProperties(r -> r
+                .channelIds(Arrays.asList("C12345", "C98765"))
+                .property("{\"exclude_from_slack_ai\": true }")).get().isOk(), is(true));
         assertThat(methods.adminConversationsBulkDelete(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsBulkArchive(r -> r).get().isOk(), is(true));
     }
@@ -409,7 +427,21 @@ public class AdminApiAsyncTest {
                 .get().isOk(), is(true));
         assertThat(methods.adminUsergroupsRemoveChannels(r -> r.usergroupId("S123").channelIds(Arrays.asList("C123", "C234")))
                 .get().isOk(), is(true));
+        assertThat(methods.adminUsergroupsRemoveTeams(r -> r.usergroupId("S12345678").teamIds(Arrays.asList("T12345678", "T98765432")))
+                .get().isOk(), is(true));
+        assertThat(methods.adminUsergroupsRemoveUsers(r -> r.id("S0604QSJC").users(Arrays.asList("U060R4BJ4", "U060RNRCZ")))
+                .get().isOk(), is(true));
+        assertThat(methods.adminUsergroupsUpdate(r -> r.id("S0604QSJC").name("Marketing Team").handle("marketing-team").description("Marketing gurus, PR experts and product advocates.").isVisible(true))
+                .get().isOk(), is(true));
+        assertThat(methods.adminUsergroupsUploadUsers(r -> r.id("S0604QSJC").fileData("U060R4BJ4,\n".getBytes(StandardCharsets.UTF_8)))
+                .get().isOk(), is(true));
         assertThat(methods.adminUsergroupsAddTeams(r -> r.usergroupId("S123").teamIds(Arrays.asList("T123", "T234")))
+                .get().isOk(), is(true));
+        assertThat(methods.adminUsergroupsAddUsers(r -> r.id("S0123ABC456").users(Arrays.asList("U1111AAA111", "U222BBB222")))
+                .get().isOk(), is(true));
+        assertThat(methods.adminUsergroupsCreate(r -> r.name("Marketing Team").handle("marketing-team").purpose("Marketing gurus, PR experts and product advocates.").isVisible(true))
+                .get().isOk(), is(true));
+        assertThat(methods.adminUsergroupsFetch(r -> r.id("S0604QSJC"))
                 .get().isOk(), is(true));
     }
 

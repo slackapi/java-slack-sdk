@@ -16,6 +16,7 @@ import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissions
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsListRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
+import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowGetItemRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyAssignEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyGetEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyRemoveEntitiesRequest;
@@ -50,8 +51,15 @@ import com.slack.api.methods.request.admin.teams.owners.AdminTeamsOwnersListRequ
 import com.slack.api.methods.request.admin.teams.settings.*;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsCreateRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChannelsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
@@ -577,6 +585,11 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(AdminAuditAnomalyAllowGetItemRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        return form;
+    }
+
     public static FormBody.Builder toForm(AdminAuthPolicyAssignEntitiesRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("entity_type", req.getEntityType(), form);
@@ -726,6 +739,15 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(AdminConversationsKickRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("channel_id", req.getChannelId(), form);
+        if (req.getUserIds() != null) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
     public static FormBody.Builder toForm(AdminConversationsLinkObjectsRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel", req.getChannel(), form);
@@ -807,6 +829,24 @@ public class RequestFormBuilder {
             setIfNotNull("channel_ids", req.getChannelIds().stream().collect(joining(",")), form);
         }
         setIfNotNull("target_team_id", req.getTargetTeamId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminConversationsBulkSetExcludeFromSlackAiRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        if (req.getChannelIds() != null) {
+            setIfNotNull("channel_ids", req.getChannelIds().stream().collect(joining(",")), form);
+        }
+        setIfNotNull("exclude", req.getExclude(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminConversationsBulkSetPropertiesRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        if (req.getChannelIds() != null) {
+            setIfNotNull("channel_ids", req.getChannelIds().stream().collect(joining(",")), form);
+        }
+        setIfNotNull("property", req.getProperty(), form);
         return form;
     }
 
@@ -1180,6 +1220,30 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(AdminUsergroupsAddUsersRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        if (req.getUsers() != null) {
+            setIfNotNull("users", req.getUsers().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsCreateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("name", req.getName(), form);
+        setIfNotNull("handle", req.getHandle(), form);
+        setIfNotNull("purpose", req.getPurpose(), form);
+        setIfNotNull("is_visible", req.getIsVisible(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsFetchRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(AdminUsergroupsListChannelsRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("team_id", req.getTeamId(), form);
@@ -1192,6 +1256,47 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel_ids", req.getChannelIds().stream().collect(joining(",")), form);
         setIfNotNull("usergroup_id", req.getUsergroupId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsRemoveTeamsRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("usergroup_id", req.getUsergroupId(), form);
+        if (req.getTeamIds() != null) {
+            setIfNotNull("team_ids", req.getTeamIds().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsRemoveUsersRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        if (req.getUsers() != null) {
+            setIfNotNull("users", req.getUsers().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsergroupsUpdateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        setIfNotNull("name", req.getName(), form);
+        setIfNotNull("handle", req.getHandle(), form);
+        setIfNotNull("description", req.getDescription(), form);
+        setIfNotNull("is_visible", req.getIsVisible(), form);
+        return form;
+    }
+
+    public static MultipartBody.Builder toMultipartBody(AdminUsergroupsUploadUsersRequest req) {
+        MultipartBody.Builder form = new MultipartBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        if (req.getFileData() != null) {
+            RequestBody file = RequestBody.create(req.getFileData(), MultipartBody.FORM);
+            form.addFormDataPart("file", "file", file);
+        } else if (req.getFile() != null) {
+            RequestBody file = RequestBody.create(req.getFile(), MultipartBody.FORM);
+            form.addFormDataPart("file", "file", file);
+        }
         return form;
     }
 

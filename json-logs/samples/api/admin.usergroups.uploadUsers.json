@@ -1,0 +1,19 @@
+{
+  "ok": false,
+  "successful_user_count": 12345,
+  "invalid_users": [
+    {
+      "user_id": "U00000000",
+      "reason": ""
+    }
+  ],
+  "response_metadata": {
+    "messages": [
+      ""
+    ]
+  },
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": ""
+}

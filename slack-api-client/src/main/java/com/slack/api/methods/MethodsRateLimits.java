@@ -59,6 +59,9 @@ public class MethodsRateLimits {
                 ADMIN_CONVERSATIONS_WHITELIST_REMOVE,
                 ADMIN_TEAMS_CREATE,
                 ADMIN_USERGROUPS_ADD_CHANNELS,
+                ADMIN_USERGROUPS_CREATE,
+                ADMIN_USERGROUPS_FETCH,
+                ADMIN_USERGROUPS_UPDATE,
                 ADMIN_USERS_UNSUPPORTED_VERSIONS_EXPORT,
                 ADMIN_APPS_UNINSTALL
         );
@@ -86,6 +89,8 @@ public class MethodsRateLimits {
 
                 ADMIN_APPS_CONFIG_LOOKUP,
 
+                ADMIN_AUDIT_ANOMALY_ALLOW_GET_ITEM,
+
                 ADMIN_BARRIERS_CREATE,
                 ADMIN_BARRIERS_DELETE,
                 ADMIN_BARRIERS_LIST,
@@ -104,6 +109,7 @@ public class MethodsRateLimits {
                 ADMIN_CONVERSATIONS_GET_CONVERSATION_PREFS,
                 ADMIN_CONVERSATIONS_GET_TEAMS,
                 ADMIN_CONVERSATIONS_INVITE,
+                ADMIN_CONVERSATIONS_KICK,
                 ADMIN_CONVERSATIONS_LINK_OBJECTS,
                 ADMIN_CONVERSATIONS_RENAME,
                 ADMIN_CONVERSATIONS_SEARCH,
@@ -118,6 +124,8 @@ public class MethodsRateLimits {
                 ADMIN_CONVERSATIONS_BULK_ARCHIVE,
                 ADMIN_CONVERSATIONS_BULK_DELETE,
                 ADMIN_CONVERSATIONS_BULK_MOVE,
+                ADMIN_CONVERSATIONS_BULK_SET_EXCLUDE_FROM_SLACK_AI,
+                ADMIN_CONVERSATIONS_BULK_SET_PROPERTIES,
                 ADMIN_CONVERSATIONS_CONVERT_TO_PUBLIC,
                 ADMIN_CONVERSATIONS_LOOKUP,
 
@@ -162,8 +170,12 @@ public class MethodsRateLimits {
                 ADMIN_USERS_SESSION_RESET_BULK,
 
                 ADMIN_USERGROUPS_ADD_TEAMS,
+                ADMIN_USERGROUPS_ADD_USERS,
                 ADMIN_USERGROUPS_LIST_CHANNELS,
                 ADMIN_USERGROUPS_REMOVE_CHANNELS,
+                ADMIN_USERGROUPS_REMOVE_TEAMS,
+                ADMIN_USERGROUPS_REMOVE_USERS,
+                ADMIN_USERGROUPS_UPLOAD_USERS,
 
                 ADMIN_WORKFLOWS_COLLABORATORS_ADD,
                 ADMIN_WORKFLOWS_COLLABORATORS_REMOVE,
