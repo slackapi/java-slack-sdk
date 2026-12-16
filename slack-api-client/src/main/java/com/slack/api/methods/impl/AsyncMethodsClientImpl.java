@@ -14,6 +14,10 @@ import com.slack.api.methods.request.admin.apps.*;
 import com.slack.api.methods.request.admin.apps.mcp.servers.AdminAppsMcpServersListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListRequest;
 import com.slack.api.methods.request.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsAddRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsListRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyAssignEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyGetEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyRemoveEntitiesRequest;
@@ -228,6 +232,10 @@ import com.slack.api.methods.response.admin.apps.*;
 import com.slack.api.methods.response.admin.apps.mcp.servers.AdminAppsMcpServersListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsListResponse;
 import com.slack.api.methods.response.admin.apps.mcp.servers.permissions.AdminAppsMcpServersPermissionsSetResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsAddResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsListResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsRemoveResponse;
+import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsSetResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyAssignEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyGetEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyRemoveEntitiesResponse;
@@ -652,6 +660,46 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AdminAppsMcpServersPermissionsSetResponse> adminAppsMcpServersPermissionsSet(RequestConfigurator<AdminAppsMcpServersPermissionsSetRequest.AdminAppsMcpServersPermissionsSetRequestBuilder> req) {
         return adminAppsMcpServersPermissionsSet(req.configure(AdminAppsMcpServersPermissionsSetRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminAppsPermissionsAddResponse> adminAppsPermissionsAdd(AdminAppsPermissionsAddRequest req) {
+        return executor.execute(ADMIN_APPS_PERMISSIONS_ADD, toMap(req), () -> methods.adminAppsPermissionsAdd(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminAppsPermissionsAddResponse> adminAppsPermissionsAdd(RequestConfigurator<AdminAppsPermissionsAddRequest.AdminAppsPermissionsAddRequestBuilder> req) {
+        return adminAppsPermissionsAdd(req.configure(AdminAppsPermissionsAddRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminAppsPermissionsListResponse> adminAppsPermissionsList(AdminAppsPermissionsListRequest req) {
+        return executor.execute(ADMIN_APPS_PERMISSIONS_LIST, toMap(req), () -> methods.adminAppsPermissionsList(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminAppsPermissionsListResponse> adminAppsPermissionsList(RequestConfigurator<AdminAppsPermissionsListRequest.AdminAppsPermissionsListRequestBuilder> req) {
+        return adminAppsPermissionsList(req.configure(AdminAppsPermissionsListRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminAppsPermissionsRemoveResponse> adminAppsPermissionsRemove(AdminAppsPermissionsRemoveRequest req) {
+        return executor.execute(ADMIN_APPS_PERMISSIONS_REMOVE, toMap(req), () -> methods.adminAppsPermissionsRemove(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminAppsPermissionsRemoveResponse> adminAppsPermissionsRemove(RequestConfigurator<AdminAppsPermissionsRemoveRequest.AdminAppsPermissionsRemoveRequestBuilder> req) {
+        return adminAppsPermissionsRemove(req.configure(AdminAppsPermissionsRemoveRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminAppsPermissionsSetResponse> adminAppsPermissionsSet(AdminAppsPermissionsSetRequest req) {
+        return executor.execute(ADMIN_APPS_PERMISSIONS_SET, toMap(req), () -> methods.adminAppsPermissionsSet(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminAppsPermissionsSetResponse> adminAppsPermissionsSet(RequestConfigurator<AdminAppsPermissionsSetRequest.AdminAppsPermissionsSetRequestBuilder> req) {
+        return adminAppsPermissionsSet(req.configure(AdminAppsPermissionsSetRequest.builder()).build());
     }
 
     @Override
