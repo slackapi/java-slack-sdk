@@ -432,6 +432,62 @@ public class files_Test {
         }
     }
 
+    @Test
+    public void createTextFile_v2_customized_share_message() throws Exception {
+        com.slack.api.model.File fileObj;
+        String ts = null;
+        {
+            FilesUploadV2Response response = slack.methods(botToken).filesUploadV2(r -> r
+                    .content("howdy")
+                    .channel(channelId)
+                    .filename("sample.txt")
+                    .iconEmoji(":chart_with_upwards_trend:")
+                    .username("My Bot")
+            );
+            assertThat(response.getError(), is(nullValue()));
+            assertThat(response.isOk(), is(true));
+
+            fileObj = response.getFile();
+            while (ts == null) {
+                if (fileObj.getShares() != null && fileObj.getShares().getPublicChannels() != null) {
+                    ts = fileObj.getShares().getPublicChannels().get(channelId).get(0).getTs();
+                } else {
+                    Thread.sleep(2000L);
+                    String fileId = fileObj.getId();
+                    fileObj = slack.methods(botToken).filesInfo(r -> r.file(fileId)).getFile();
+                }
+            }
+        }
+        {
+            final String _ts = ts;
+            ConversationsHistoryResponse response = slack.methods(botToken).conversationsHistory(r -> r
+                    .channel(channelId)
+                    .latest(_ts)
+                    .inclusive(true)
+                    .limit(1)
+            );
+            assertThat(response.getError(), is(nullValue()));
+            assertThat(response.isOk(), is(true));
+            assertThat(response.getMessages().get(0).getUsername(), is("My Bot"));
+            assertThat(response.getMessages().get(0).getIcons().getEmoji(), is(":chart_with_upwards_trend:"));
+        }
+        {
+            final String _ts = ts;
+            ChatDeleteResponse response = slack.methods(botToken).chatDelete(r -> r
+                    .channel(channelId)
+                    .ts(_ts)
+            );
+            assertThat(response.getError(), is(nullValue()));
+            assertThat(response.isOk(), is(true));
+        }
+        {
+            String fileId = fileObj.getId();
+            FilesDeleteResponse response = slack.methods(botToken).filesDelete(r -> r.file(fileId));
+            assertThat(response.getError(), is(nullValue()));
+            assertThat(response.isOk(), is(true));
+        }
+    }
+
     @Ignore // "method_deprecated" 2025-11-12 https://docs.slack.dev/changelog/2025/03/17/files-upload-extension/
     @Test
     public void createImageFileAndComments() throws IOException, SlackApiException {
