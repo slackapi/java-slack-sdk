@@ -1,5 +1,42 @@
 # java-slack-sdk
 
+## 1.60.0
+
+### Minor Changes
+
+- db5dd00: Adds the [`admin.analytics.channels.activity`](https://docs.slack.dev/reference/methods/admin.analytics.channels.activity) method.
+- b90b614: Adds the [`admin.analytics.channels.metadata`](https://docs.slack.dev/reference/methods/admin.analytics.channels.metadata) method.
+- cbe1e34: Adds the [`admin.analytics.slackbot.skills`](https://docs.slack.dev/reference/methods/admin.analytics.slackbot.skills) method.
+- e4cb4e5: Adds the [`admin.analytics.slackbot.tools`](https://docs.slack.dev/reference/methods/admin.analytics.slackbot.tools) method.
+- 72f0665: Adds the [`apps.collaborators.add`](https://docs.slack.dev/reference/methods/apps.collaborators.add) method.
+- 0ad8d71: Adds the [`apps.collaborators.list`](https://docs.slack.dev/reference/methods/apps.collaborators.list) method.
+- d1e45ef: Adds the [`apps.collaborators.remove`](https://docs.slack.dev/reference/methods/apps.collaborators.remove) method.
+- dc15e69: Adds the [`apps.connectManager`](https://docs.slack.dev/reference/methods/apps.connectManager) method.
+- ecf7c3e: Adds the [`apps.disconnectManager`](https://docs.slack.dev/reference/methods/apps.disconnectManager) method.
+- 6fe1bdb: Adds the [`apps.managedInstall`](https://docs.slack.dev/reference/methods/apps.managedInstall) method.
+- cb25cba: Adds the [`apps.managed.teamAccess.revoke`](https://docs.slack.dev/reference/methods/apps.managed.teamAccess.revoke) method.
+- 712c6f5: The Audit Logs API [`logs`](https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference) entry `details` add `installMethod`, `isReinstall` and `tokenType` for the `child_app_auto_installed` action and `denialReason` for the `child_app_auto_install_denied` action, `orgIds` and `teamIds` for the `workflow_trigger_permission_added` and `workflow_trigger_permission_removed` actions, and read `botScopes` sent as one comma-separated string.
+- 712c6f5: The Audit Logs API `Actions` constants add the `pref.default_group_channel_membership_mode`, `pref.slackbot_ai_previews_enabled_changed`, `slack_ai_skill_set_unverified` and `slack_ai_skill_set_verified` [actions](https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference#actions).
+- 66c5b44: The Audit Logs API `Actions` constants add the `mcp_slack_connect_workflow_account_tool_called`, `mcp_slack_get_current_user_tool_called`, `mcp_slack_read_draft_and_scheduled_messages_tool_called`, `mcp_slack_search_marketplace_apps_tool_called` and `mcp_slack_share_canvas_tool_called` [actions](https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference#actions).
+- 8ffd016: The Audit Logs API `Actions` constants add the `premium_api_usage_export_started` and `pref.slackbot_channel_connector_app_ids` [actions](https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference#actions).
+- 66b46d5: Adds the [`functions.distributions.permissions.add`](https://docs.slack.dev/reference/methods/functions.distributions.permissions.add) method.
+- 1c820f6: Adds the [`functions.distributions.permissions.list`](https://docs.slack.dev/reference/methods/functions.distributions.permissions.list) method.
+- 8edda56: Adds the [`functions.distributions.permissions.remove`](https://docs.slack.dev/reference/methods/functions.distributions.permissions.remove) method.
+- bd08d56: Adds the [`functions.distributions.permissions.set`](https://docs.slack.dev/reference/methods/functions.distributions.permissions.set) method.
+- c471fa8: Adds the [`functions.workflows.steps.list`](https://docs.slack.dev/reference/methods/functions.workflows.steps.list) method.
+- 7e60455: Adds the [`functions.workflows.steps.responses.export`](https://docs.slack.dev/reference/methods/functions.workflows.steps.responses.export) method.
+- 277e3e2: The `AppManifest` and `AppManifestParams` [app manifest](https://docs.slack.dev/reference/app-manifest) settings add `managed_app_settings`.
+- 2b59674: Adds the [`citation`](https://docs.slack.dev/reference/block-kit/block-elements/citation-element) rich text element as `RichTextSectionElement.Citation`.
+- eb583ae: Adds the [`file`](https://docs.slack.dev/reference/block-kit/block-elements/file-element) rich text element as `RichTextSectionElement.File`.
+- e36acec: Adds the [`list_record`](https://docs.slack.dev/reference/block-kit/block-elements/list-record-element) rich text element as `RichTextSectionElement.ListRecord`.
+- c771c07: Adds the [`salesforce_data_field`](https://docs.slack.dev/reference/block-kit/block-elements/salesforce-data-field-element) rich text element as `RichTextSectionElement.SalesforceDataField`.
+- 66c5b44: The [Slackbot skills](https://docs.slack.dev/ai/slackbot-skills) `Skill` model adds `agentAppId`.
+- 731b09f: Adds the [`tag`](https://docs.slack.dev/reference/block-kit/block-elements/tag-element) rich text element as `RichTextSectionElement.Tag`.
+- 7df709f: Adds the [`workflows.triggers.permissions.add`](https://docs.slack.dev/reference/methods/workflows.triggers.permissions.add) method.
+- 9f7330a: Adds the [`workflows.triggers.permissions.list`](https://docs.slack.dev/reference/methods/workflows.triggers.permissions.list) method.
+- e0d8e04: Adds the [`workflows.triggers.permissions.remove`](https://docs.slack.dev/reference/methods/workflows.triggers.permissions.remove) method.
+- e6340cb: Adds the [`workflows.triggers.permissions.set`](https://docs.slack.dev/reference/methods/workflows.triggers.permissions.set) method.
+
 ## 1.59.0
 
 ### Minor Changes
