@@ -19,4 +19,10 @@ public class AdminAppsConfigLookupRequest implements SlackApiRequest {
     private String token;
 
     private List<String> appIds;
+
+    /**
+     * return apps with the corresponding rich link preview layouts
+     * Acceptable values: `all_details`, `limited_details`, `no_preview`, `default_to_global_setting`
+     */
+    private List<String> richLinkPreviewTypes;
 }
