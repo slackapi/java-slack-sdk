@@ -91,6 +91,7 @@ public class MethodsRateLimits {
                 ADMIN_APPS_CONFIG_LOOKUP,
 
                 ADMIN_AUDIT_ANOMALY_ALLOW_GET_ITEM,
+                ADMIN_AUDIT_ANOMALY_ALLOW_UPDATE_ITEM,
 
                 ADMIN_BARRIERS_CREATE,
                 ADMIN_BARRIERS_DELETE,
@@ -171,8 +172,12 @@ public class MethodsRateLimits {
                 ADMIN_USERS_SESSION_RESET_BULK,
 
                 ADMIN_USERGROUPS_ADD_TEAMS,
+                ADMIN_USERGROUPS_ADD_USERS,
                 ADMIN_USERGROUPS_LIST_CHANNELS,
                 ADMIN_USERGROUPS_REMOVE_CHANNELS,
+                ADMIN_USERGROUPS_REMOVE_TEAMS,
+                ADMIN_USERGROUPS_REMOVE_USERS,
+                ADMIN_USERGROUPS_UPLOAD_USERS,
 
                 ADMIN_WORKFLOWS_COLLABORATORS_ADD,
                 ADMIN_WORKFLOWS_COLLABORATORS_REMOVE,

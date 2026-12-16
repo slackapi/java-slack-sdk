@@ -114,6 +114,11 @@ public class ChatPostMessageRequest implements SlackApiRequest {
     private boolean unfurlMedia;
 
     /**
+     * Pass true to unfurl links from installed apps, or false to prevent app links from unfurling. When omitted, app links follow the `unfurl_links` setting.
+     */
+    private Boolean unfurlAppLinks;
+
+    /**
      * (Legacy) Pass true to post the message as the authed user instead of as a bot. Defaults to false. Can only be used by classic apps. See [legacy `as_user` parameter](#legacy_as_user) below.
      * <p>
      * NOTE: The default value is intentionally null to support workplace apps.
@@ -154,5 +159,10 @@ public class ChatPostMessageRequest implements SlackApiRequest {
      * everyone in the channel or conversation. Defaults to `false`.
      */
     private boolean replyBroadcast;
+
+    /**
+     * This field represents the timestamp of the draft's last update at the time this API is called. If the current message is a draft, this field can be provided to ensure synchronization with the server.
+     */
+    private String currentDraftLastUpdatedTs;
 
 }

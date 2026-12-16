@@ -21,6 +21,7 @@ import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissions
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
 import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowGetItemRequest;
+import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowUpdateItemRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyAssignEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyGetEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyRemoveEntitiesRequest;
@@ -58,11 +59,15 @@ import com.slack.api.methods.request.admin.teams.owners.AdminTeamsOwnersListRequ
 import com.slack.api.methods.request.admin.teams.settings.*;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsCreateRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChannelsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
@@ -245,6 +250,7 @@ import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermission
 import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsRemoveResponse;
 import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsSetResponse;
 import com.slack.api.methods.response.admin.audit.anomaly.allow.AdminAuditAnomalyAllowGetItemResponse;
+import com.slack.api.methods.response.admin.audit.anomaly.allow.AdminAuditAnomalyAllowUpdateItemResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyAssignEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyGetEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyRemoveEntitiesResponse;
@@ -282,11 +288,15 @@ import com.slack.api.methods.response.admin.teams.owners.AdminTeamsOwnersListRes
 import com.slack.api.methods.response.admin.teams.settings.*;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUploadUsersResponse;
 import com.slack.api.methods.response.admin.users.*;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
 import com.slack.api.methods.response.admin.workflows.*;
@@ -762,6 +772,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AdminAuditAnomalyAllowGetItemResponse> adminAuditAnomalyAllowGetItem(RequestConfigurator<AdminAuditAnomalyAllowGetItemRequest.AdminAuditAnomalyAllowGetItemRequestBuilder> req) {
         return adminAuditAnomalyAllowGetItem(req.configure(AdminAuditAnomalyAllowGetItemRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminAuditAnomalyAllowUpdateItemResponse> adminAuditAnomalyAllowUpdateItem(AdminAuditAnomalyAllowUpdateItemRequest req) {
+        return executor.execute(ADMIN_AUDIT_ANOMALY_ALLOW_UPDATE_ITEM, toMap(req), () -> methods.adminAuditAnomalyAllowUpdateItem(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminAuditAnomalyAllowUpdateItemResponse> adminAuditAnomalyAllowUpdateItem(RequestConfigurator<AdminAuditAnomalyAllowUpdateItemRequest.AdminAuditAnomalyAllowUpdateItemRequestBuilder> req) {
+        return adminAuditAnomalyAllowUpdateItem(req.configure(AdminAuditAnomalyAllowUpdateItemRequest.builder()).build());
     }
 
     @Override
@@ -1495,6 +1515,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    public CompletableFuture<AdminUsergroupsAddUsersResponse> adminUsergroupsAddUsers(AdminUsergroupsAddUsersRequest req) {
+        return executor.execute(ADMIN_USERGROUPS_ADD_USERS, toMap(req), () -> methods.adminUsergroupsAddUsers(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminUsergroupsAddUsersResponse> adminUsergroupsAddUsers(RequestConfigurator<AdminUsergroupsAddUsersRequest.AdminUsergroupsAddUsersRequestBuilder> req) {
+        return adminUsergroupsAddUsers(req.configure(AdminUsergroupsAddUsersRequest.builder()).build());
+    }
+
+    @Override
     public CompletableFuture<AdminUsergroupsCreateResponse> adminUsergroupsCreate(AdminUsergroupsCreateRequest req) {
         return executor.execute(ADMIN_USERGROUPS_CREATE, toMap(req), () -> methods.adminUsergroupsCreate(req));
     }
@@ -1535,6 +1565,26 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    public CompletableFuture<AdminUsergroupsRemoveTeamsResponse> adminUsergroupsRemoveTeams(AdminUsergroupsRemoveTeamsRequest req) {
+        return executor.execute(ADMIN_USERGROUPS_REMOVE_TEAMS, toMap(req), () -> methods.adminUsergroupsRemoveTeams(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminUsergroupsRemoveTeamsResponse> adminUsergroupsRemoveTeams(RequestConfigurator<AdminUsergroupsRemoveTeamsRequest.AdminUsergroupsRemoveTeamsRequestBuilder> req) {
+        return adminUsergroupsRemoveTeams(req.configure(AdminUsergroupsRemoveTeamsRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminUsergroupsRemoveUsersResponse> adminUsergroupsRemoveUsers(AdminUsergroupsRemoveUsersRequest req) {
+        return executor.execute(ADMIN_USERGROUPS_REMOVE_USERS, toMap(req), () -> methods.adminUsergroupsRemoveUsers(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminUsergroupsRemoveUsersResponse> adminUsergroupsRemoveUsers(RequestConfigurator<AdminUsergroupsRemoveUsersRequest.AdminUsergroupsRemoveUsersRequestBuilder> req) {
+        return adminUsergroupsRemoveUsers(req.configure(AdminUsergroupsRemoveUsersRequest.builder()).build());
+    }
+
+    @Override
     public CompletableFuture<AdminUsergroupsUpdateResponse> adminUsergroupsUpdate(AdminUsergroupsUpdateRequest req) {
         return executor.execute(ADMIN_USERGROUPS_UPDATE, toMap(req), () -> methods.adminUsergroupsUpdate(req));
     }
@@ -1542,6 +1592,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AdminUsergroupsUpdateResponse> adminUsergroupsUpdate(RequestConfigurator<AdminUsergroupsUpdateRequest.AdminUsergroupsUpdateRequestBuilder> req) {
         return adminUsergroupsUpdate(req.configure(AdminUsergroupsUpdateRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminUsergroupsUploadUsersResponse> adminUsergroupsUploadUsers(AdminUsergroupsUploadUsersRequest req) {
+        return executor.execute(ADMIN_USERGROUPS_UPLOAD_USERS, toMap(req), () -> methods.adminUsergroupsUploadUsers(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminUsergroupsUploadUsersResponse> adminUsergroupsUploadUsers(RequestConfigurator<AdminUsergroupsUploadUsersRequest.AdminUsergroupsUploadUsersRequestBuilder> req) {
+        return adminUsergroupsUploadUsers(req.configure(AdminUsergroupsUploadUsersRequest.builder()).build());
     }
 
     @Override

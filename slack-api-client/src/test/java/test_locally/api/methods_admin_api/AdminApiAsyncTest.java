@@ -12,6 +12,7 @@ import org.junit.Test;
 import util.MockSlackApiServer;
 
 import java.lang.reflect.Array;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Optional;
 
@@ -165,6 +166,10 @@ public class AdminApiAsyncTest {
         AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
 
         assertThat(methods.adminAuditAnomalyAllowGetItem(r -> r).get().isOk(), is(true));
+        assertThat(methods.adminAuditAnomalyAllowUpdateItem(r -> r
+                .trustedCidr(Arrays.asList("8.8.8.8/24", "8.8.4.4/22"))
+                .trustedAsns(Arrays.asList(12345L, 12344L)))
+                .get().isOk(), is(true));
     }
 
     @Test
@@ -429,9 +434,17 @@ public class AdminApiAsyncTest {
                 .get().isOk(), is(true));
         assertThat(methods.adminUsergroupsRemoveChannels(r -> r.usergroupId("S123").channelIds(Arrays.asList("C123", "C234")))
                 .get().isOk(), is(true));
+        assertThat(methods.adminUsergroupsRemoveTeams(r -> r.usergroupId("S12345678").teamIds(Arrays.asList("T12345678", "T98765432")))
+                .get().isOk(), is(true));
+        assertThat(methods.adminUsergroupsRemoveUsers(r -> r.id("S0604QSJC").users(Arrays.asList("U060R4BJ4", "U060RNRCZ")))
+                .get().isOk(), is(true));
         assertThat(methods.adminUsergroupsUpdate(r -> r.id("S0604QSJC").name("Marketing Team").handle("marketing-team").description("Marketing gurus, PR experts and product advocates.").isVisible(true))
                 .get().isOk(), is(true));
+        assertThat(methods.adminUsergroupsUploadUsers(r -> r.id("S0604QSJC").fileData("U060R4BJ4,\n".getBytes(StandardCharsets.UTF_8)))
+                .get().isOk(), is(true));
         assertThat(methods.adminUsergroupsAddTeams(r -> r.usergroupId("S123").teamIds(Arrays.asList("T123", "T234")))
+                .get().isOk(), is(true));
+        assertThat(methods.adminUsergroupsAddUsers(r -> r.id("S0123ABC456").users(Arrays.asList("U1111AAA111", "U222BBB222")))
                 .get().isOk(), is(true));
         assertThat(methods.adminUsergroupsCreate(r -> r.name("Marketing Team").handle("marketing-team").purpose("Marketing gurus, PR experts and product advocates.").isVisible(true))
                 .get().isOk(), is(true));

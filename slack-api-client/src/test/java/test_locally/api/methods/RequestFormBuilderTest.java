@@ -16,6 +16,7 @@ import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissions
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsListRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
+import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowUpdateItemRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsBulkSetExcludeFromSlackAiRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsBulkSetPropertiesRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsConvertToPrivateRequest;
@@ -27,6 +28,10 @@ import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlin
 import com.slack.api.methods.request.admin.functions.AdminFunctionsListRequest;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsListRequest;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.AdminUsersListRequest;
 import com.slack.api.methods.request.admin.users.AdminUsersSessionInvalidateRequest;
 import com.slack.api.methods.request.admin.workflows.AdminWorkflowsSearchRequest;
@@ -132,6 +137,7 @@ import java.lang.reflect.Modifier;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.lang.reflect.WildcardType;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -433,6 +439,20 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+
+    public void adminAuditAnomalyAllowUpdateItem() {
+        FormBody form = RequestFormBuilder.toForm(AdminAuditAnomalyAllowUpdateItemRequest.builder()
+                .trustedCidr(Arrays.asList("8.8.8.8/24", "8.8.4.4/22"))
+                .trustedAsns(Arrays.asList(12345L, 12344L))
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("trusted_cidr"));
+        assertThat(form.value(0), is("[\"8.8.8.8/24\",\"8.8.4.4/22\"]"));
+        assertThat(form.name(1), is("trusted_asns"));
+        assertThat(form.value(1), is("[12345,12344]"));
+    }
+
+    @Test
     public void adminConversationsCreateForObjects() {
         FormBody form = RequestFormBuilder.toForm(AdminConversationsCreateForObjectsRequest.builder()
                 .objectId("0019000000DmehKAAR")
@@ -571,6 +591,57 @@ public class RequestFormBuilderTest {
         assertThat(form.value(2), is("published"));
         assertThat(form.name(3), is("step_function_ids"));
         assertThat(form.value(3), is("Fn0123ABCD,Fn0456EFGH"));
+    }
+
+    @Test
+
+    public void adminUsergroupsAddUsers() {
+        FormBody form = RequestFormBuilder.toForm(AdminUsergroupsAddUsersRequest.builder()
+                .id("S0123ABC456")
+                .users(Arrays.asList("U1111AAA111", "U222BBB222"))
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("id"));
+        assertThat(form.value(0), is("S0123ABC456"));
+        assertThat(form.name(1), is("users"));
+        assertThat(form.value(1), is("U1111AAA111,U222BBB222"));
+    }
+
+    @Test
+    public void adminUsergroupsRemoveTeams() {
+        FormBody form = RequestFormBuilder.toForm(AdminUsergroupsRemoveTeamsRequest.builder()
+                .usergroupId("S12345678")
+                .teamIds(Arrays.asList("T12345678", "T98765432"))
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("usergroup_id"));
+        assertThat(form.value(0), is("S12345678"));
+        assertThat(form.name(1), is("team_ids"));
+        assertThat(form.value(1), is("T12345678,T98765432"));
+    }
+
+    @Test
+    public void adminUsergroupsRemoveUsers() {
+        FormBody form = RequestFormBuilder.toForm(AdminUsergroupsRemoveUsersRequest.builder()
+                .id("S0604QSJC")
+                .users(Arrays.asList("U060R4BJ4", "U060RNRCZ"))
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("id"));
+        assertThat(form.value(0), is("S0604QSJC"));
+        assertThat(form.name(1), is("users"));
+        assertThat(form.value(1), is("U060R4BJ4,U060RNRCZ"));
+    }
+
+    @Test
+    public void adminUsergroupsUploadUsers() {
+        MultipartBody form = RequestFormBuilder.toMultipartBody(AdminUsergroupsUploadUsersRequest.builder()
+                .id("S0604QSJC")
+                .fileData("U060R4BJ4,\n".getBytes(StandardCharsets.UTF_8))
+                .build()).setType(MultipartBody.FORM).build();
+        assertThat(form.parts().size(), is(2));
+        assertThat(form.part(0).headers().get("Content-Disposition"), is("form-data; name=\"id\""));
+        assertThat(form.part(1).headers().get("Content-Disposition"), is("form-data; name=\"file\"; filename=\"file\""));
     }
 
     @Test
@@ -820,6 +891,28 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(3));
         assertThat(form.name(2), is("chunks"));
         assertThat(form.value(2), is("[{\"type\":\"plan_update\",\"title\":\"The new and improved plan\"}]"));
+    }
+
+    @Test
+    public void chatPostMessageUnfurlAppLinksAndCurrentDraftLastUpdatedTs() {
+        List<String> omitted = new ArrayList<>();
+        FormBody defaults = RequestFormBuilder.toForm(ChatPostMessageRequest.builder().build()).build();
+        for (int i = 0; i < defaults.size(); i++) {
+            omitted.add(defaults.name(i));
+        }
+        assertThat(omitted.contains("unfurl_app_links"), is(false));
+        assertThat(omitted.contains("current_draft_last_updated_ts"), is(false));
+
+        FormBody form = RequestFormBuilder.toForm(ChatPostMessageRequest.builder()
+                .unfurlAppLinks(false)
+                .currentDraftLastUpdatedTs("1524523204.000192")
+                .build()).build();
+        List<String> fieldNames = new ArrayList<>();
+        for (int i = 0; i < form.size(); i++) {
+            fieldNames.add(form.name(i));
+        }
+        assertThat(form.value(fieldNames.indexOf("unfurl_app_links")), is("0"));
+        assertThat(form.value(fieldNames.indexOf("current_draft_last_updated_ts")), is("1524523204.000192"));
     }
 
     @Test

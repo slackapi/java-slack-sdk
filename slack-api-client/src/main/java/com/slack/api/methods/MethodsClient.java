@@ -17,6 +17,7 @@ import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissions
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
 import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowGetItemRequest;
+import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowUpdateItemRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyAssignEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyGetEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyRemoveEntitiesRequest;
@@ -51,11 +52,15 @@ import com.slack.api.methods.request.admin.teams.owners.AdminTeamsOwnersListRequ
 import com.slack.api.methods.request.admin.teams.settings.*;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsCreateRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChannelsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
@@ -254,6 +259,7 @@ import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermission
 import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsRemoveResponse;
 import com.slack.api.methods.response.admin.apps.permissions.AdminAppsPermissionsSetResponse;
 import com.slack.api.methods.response.admin.audit.anomaly.allow.AdminAuditAnomalyAllowGetItemResponse;
+import com.slack.api.methods.response.admin.audit.anomaly.allow.AdminAuditAnomalyAllowUpdateItemResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyAssignEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyGetEntitiesResponse;
 import com.slack.api.methods.response.admin.auth.policy.AdminAuthPolicyRemoveEntitiesResponse;
@@ -288,11 +294,15 @@ import com.slack.api.methods.response.admin.teams.owners.AdminTeamsOwnersListRes
 import com.slack.api.methods.response.admin.teams.settings.*;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveTeamsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUsersResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUploadUsersResponse;
 import com.slack.api.methods.response.admin.users.*;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
 import com.slack.api.methods.response.admin.workflows.*;
@@ -724,6 +734,13 @@ public interface MethodsClient {
 
     AdminAuditAnomalyAllowGetItemResponse adminAuditAnomalyAllowGetItem(
             RequestConfigurator<AdminAuditAnomalyAllowGetItemRequest.AdminAuditAnomalyAllowGetItemRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AdminAuditAnomalyAllowUpdateItemResponse adminAuditAnomalyAllowUpdateItem(AdminAuditAnomalyAllowUpdateItemRequest req)
+            throws IOException, SlackApiException;
+
+    AdminAuditAnomalyAllowUpdateItemResponse adminAuditAnomalyAllowUpdateItem(
+            RequestConfigurator<AdminAuditAnomalyAllowUpdateItemRequest.AdminAuditAnomalyAllowUpdateItemRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------
@@ -1287,6 +1304,13 @@ public interface MethodsClient {
             RequestConfigurator<AdminUsergroupsAddTeamsRequest.AdminUsergroupsAddTeamsRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    AdminUsergroupsAddUsersResponse adminUsergroupsAddUsers(AdminUsergroupsAddUsersRequest req)
+            throws IOException, SlackApiException;
+
+    AdminUsergroupsAddUsersResponse adminUsergroupsAddUsers(
+            RequestConfigurator<AdminUsergroupsAddUsersRequest.AdminUsergroupsAddUsersRequestBuilder> req)
+            throws IOException, SlackApiException;
+
     AdminUsergroupsCreateResponse adminUsergroupsCreate(AdminUsergroupsCreateRequest req)
             throws IOException, SlackApiException;
 
@@ -1315,11 +1339,32 @@ public interface MethodsClient {
             RequestConfigurator<AdminUsergroupsRemoveChannelsRequest.AdminUsergroupsRemoveChannelsRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    AdminUsergroupsRemoveTeamsResponse adminUsergroupsRemoveTeams(AdminUsergroupsRemoveTeamsRequest req)
+            throws IOException, SlackApiException;
+
+    AdminUsergroupsRemoveTeamsResponse adminUsergroupsRemoveTeams(
+            RequestConfigurator<AdminUsergroupsRemoveTeamsRequest.AdminUsergroupsRemoveTeamsRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AdminUsergroupsRemoveUsersResponse adminUsergroupsRemoveUsers(AdminUsergroupsRemoveUsersRequest req)
+            throws IOException, SlackApiException;
+
+    AdminUsergroupsRemoveUsersResponse adminUsergroupsRemoveUsers(
+            RequestConfigurator<AdminUsergroupsRemoveUsersRequest.AdminUsergroupsRemoveUsersRequestBuilder> req)
+            throws IOException, SlackApiException;
+
     AdminUsergroupsUpdateResponse adminUsergroupsUpdate(AdminUsergroupsUpdateRequest req)
             throws IOException, SlackApiException;
 
     AdminUsergroupsUpdateResponse adminUsergroupsUpdate(
             RequestConfigurator<AdminUsergroupsUpdateRequest.AdminUsergroupsUpdateRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AdminUsergroupsUploadUsersResponse adminUsergroupsUploadUsers(AdminUsergroupsUploadUsersRequest req)
+            throws IOException, SlackApiException;
+
+    AdminUsergroupsUploadUsersResponse adminUsergroupsUploadUsers(
+            RequestConfigurator<AdminUsergroupsUploadUsersRequest.AdminUsergroupsUploadUsersRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------

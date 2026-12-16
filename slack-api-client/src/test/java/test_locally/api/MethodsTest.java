@@ -117,11 +117,15 @@ public class MethodsTest {
                 "admin.teams.settings.setName",
                 "admin.usergroups.addChannels",
                 "admin.usergroups.addTeams",
+                "admin.usergroups.addUsers",
                 "admin.usergroups.create",
                 "admin.usergroups.fetch",
                 "admin.usergroups.listChannels",
                 "admin.usergroups.removeChannels",
+                "admin.usergroups.removeTeams",
+                "admin.usergroups.removeUsers",
                 "admin.usergroups.update",
+                "admin.usergroups.uploadUsers",
                 "admin.users.assign",
                 "admin.users.getExpiration",
                 "admin.users.invite",
@@ -422,9 +426,6 @@ public class MethodsTest {
                 "apps.datastore.count",
                 "admin.workflows.triggers.types.permissions.lookup",
                 "admin.workflows.triggers.types.permissions.set",
-                // TODO: admin.audit.anomaly.allow.*
-                // The endpoints requires a "session" token
-                "admin.audit.anomaly.allow.updateItem",
                 // TODO: Assistant's search
                 "assistant.search.context"
         );
