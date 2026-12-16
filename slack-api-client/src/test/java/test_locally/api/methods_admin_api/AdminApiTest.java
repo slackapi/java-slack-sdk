@@ -452,6 +452,11 @@ public class AdminApiTest {
                 .channelIds(Arrays.asList("C00000001"))).isOk(), is(true));
         assertThat(methods.adminAppsPermissionsList(r -> r
                 .appId("A0000000001")).isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsRemove(r -> r
+                .appId("A0000000001")
+                .userIds(Arrays.asList("U00000001"))
+                .usergroupIds(Arrays.asList("S00000001"))
+                .channelIds(Arrays.asList("C00000001"))).isOk(), is(true));
     }
 
     @Test

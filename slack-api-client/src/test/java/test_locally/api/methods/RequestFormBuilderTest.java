@@ -8,6 +8,7 @@ import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlac
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotToolsRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsAddRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsListRequest;
+import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
@@ -220,6 +221,25 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(1));
         assertThat(form.name(0), is("app_id"));
         assertThat(form.value(0), is("A0000000001"));
+    }
+
+    @Test
+    public void adminAppsPermissionsRemove() {
+        FormBody form = RequestFormBuilder.toForm(AdminAppsPermissionsRemoveRequest.builder()
+                .appId("A0000000001")
+                .userIds(Arrays.asList("U00000001", "U00000002"))
+                .usergroupIds(Arrays.asList("S00000001", "S00000002"))
+                .channelIds(Arrays.asList("C00000001", "C00000002"))
+                .build()).build();
+        assertThat(form.size(), is(4));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A0000000001"));
+        assertThat(form.name(1), is("user_ids"));
+        assertThat(form.value(1), is("U00000001,U00000002"));
+        assertThat(form.name(2), is("usergroup_ids"));
+        assertThat(form.value(2), is("S00000001,S00000002"));
+        assertThat(form.name(3), is("channel_ids"));
+        assertThat(form.value(3), is("C00000001,C00000002"));
     }
 
     @Test
