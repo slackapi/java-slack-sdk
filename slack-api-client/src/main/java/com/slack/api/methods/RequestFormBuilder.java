@@ -2834,6 +2834,8 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("file", req.getFile(), form);
         setIfNotNull("count", req.getCount(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
+        setIfNotNull("limit", req.getLimit(), form);
         setIfNotNull("page", req.getPage(), form);
         return form;
     }
@@ -2936,6 +2938,9 @@ public class RequestFormBuilder {
         if (req.getBlocksAsString() != null && req.getBlocks() != null) {
             log.warn("Although you set both blocksAsString and blocks, only blocksAsString was used.");
         }
+        setIfNotNull("username", req.getUsername(), form);
+        setIfNotNull("icon_url", req.getIconUrl(), form);
+        setIfNotNull("icon_emoji", req.getIconEmoji(), form);
         return form;
     }
 
@@ -3021,6 +3026,7 @@ public class RequestFormBuilder {
         MultipartBody.Builder form = new MultipartBody.Builder();
         setIfNotNull("external_id", req.getExternalId(), form);
         setIfNotNull("external_url", req.getExternalUrl(), form);
+        setIfNotNull("file", req.getFile(), form);
         setIfNotNull("title", req.getTitle(), form);
         setIfNotNull("filetype", req.getFiletype(), form);
         if (req.getIndexableFileContents() != null) {
