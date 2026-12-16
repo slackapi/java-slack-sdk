@@ -20,12 +20,12 @@ public class ChatStartStreamRequest implements SlackApiRequest {
     private String token;
 
     /**
-     * An encoded ID that represents a channel, private group, or DM.
+     * An encoded ID that represents a channel, thread, or DM.
      */
     private String channel;
 
     /**
-     * Provide another message's `ts` value to reply to. Streamed messages should always be replies to a user request.
+     * Provide another message's `ts` value to reply to. Omit it to stream a top-level message instead of a thread reply; this is only supported in channels where the whole channel is one session, such as Slack Code, and returns `invalid_thread_ts` elsewhere. Passing `"0"` is equivalent to omitting it.
      */
     private String threadTs;
 
@@ -50,7 +50,7 @@ public class ChatStartStreamRequest implements SlackApiRequest {
     private String recipientTeamId;
 
     /**
-     * Specifies how tasks are displayed in the message. `timeline` task updates render as individual task cards interleaved with streamed text. `plan` task updates render together in a plan block. Defaults to `timeline`.
+     * Specifies how tasks are displayed in the message. `timeline` task updates render as individual task cards interleaved with streamed text. `plan` task updates render together in a plan block.
      */
     private String taskDisplayMode;
 

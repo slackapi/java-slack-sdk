@@ -25,4 +25,24 @@ public class SlackListsDownloadGetRequest implements SlackApiRequest {
      * The ID of the recently started job to export the List.
      */
     private String jobId;
+
+    /**
+     * Format the export was started with. Must match the `format` passed to `slackLists.download.start`. Defaults to `csv`.
+     */
+    private String format;
+
+    /**
+     * Must match the `include_threads` passed to `slackLists.download.start`. The returned `download_url` carries this through so the served export matches what was generated. Only applies when `format` is `json`.
+     */
+    private Boolean includeThreads;
+
+    /**
+     * Must match the `include_attachments` passed to `slackLists.download.start`. The returned `download_url` carries this through so the served export matches what was generated. Only applies when `format` is `json`.
+     */
+    private Boolean includeAttachments;
+
+    /**
+     * Must match the `include_archived` passed to `slackLists.download.start`. The returned `download_url` carries this through so the served export includes archived items when they were requested.
+     */
+    private Boolean includeArchived;
 }
