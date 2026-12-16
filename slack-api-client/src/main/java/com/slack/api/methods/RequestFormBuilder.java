@@ -17,6 +17,7 @@ import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissions
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
 import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowGetItemRequest;
+import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowUpdateItemRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyAssignEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyGetEntitiesRequest;
 import com.slack.api.methods.request.admin.auth.policy.AdminAuthPolicyRemoveEntitiesRequest;
@@ -587,6 +588,17 @@ public class RequestFormBuilder {
 
     public static FormBody.Builder toForm(AdminAuditAnomalyAllowGetItemRequest req) {
         FormBody.Builder form = new FormBody.Builder();
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminAuditAnomalyAllowUpdateItemRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        if (req.getTrustedCidr() != null) {
+            setIfNotNull("trusted_cidr", GSON.toJson(req.getTrustedCidr()), form);
+        }
+        if (req.getTrustedAsns() != null) {
+            setIfNotNull("trusted_asns", GSON.toJson(req.getTrustedAsns()), form);
+        }
         return form;
     }
 

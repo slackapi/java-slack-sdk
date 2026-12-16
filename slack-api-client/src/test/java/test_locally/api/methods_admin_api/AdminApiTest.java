@@ -372,6 +372,9 @@ public class AdminApiTest {
         MethodsClient methods = slack.methods(ValidToken);
 
         assertThat(methods.adminAuditAnomalyAllowGetItem(r -> r).isOk(), is(true));
+        assertThat(methods.adminAuditAnomalyAllowUpdateItem(r -> r
+                .trustedCidr(Arrays.asList("8.8.8.8/24", "8.8.4.4/22"))
+                .trustedAsns(Arrays.asList(12345L, 12344L))).isOk(), is(true));
     }
 
     @Test

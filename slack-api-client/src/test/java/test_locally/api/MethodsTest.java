@@ -425,9 +425,6 @@ public class MethodsTest {
                 "apps.datastore.count",
                 "admin.workflows.triggers.types.permissions.lookup",
                 "admin.workflows.triggers.types.permissions.set",
-                // TODO: admin.audit.anomaly.allow.*
-                // The endpoints requires a "session" token
-                "admin.audit.anomaly.allow.updateItem",
                 // TODO: Assistant's search
                 "assistant.search.context"
         );

@@ -163,6 +163,10 @@ public class AdminApiAsyncTest {
         AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
 
         assertThat(methods.adminAuditAnomalyAllowGetItem(r -> r).get().isOk(), is(true));
+        assertThat(methods.adminAuditAnomalyAllowUpdateItem(r -> r
+                .trustedCidr(Arrays.asList("8.8.8.8/24", "8.8.4.4/22"))
+                .trustedAsns(Arrays.asList(12345L, 12344L)))
+                .get().isOk(), is(true));
     }
 
     @Test

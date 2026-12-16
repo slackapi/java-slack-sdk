@@ -15,6 +15,7 @@ import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissions
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsListRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
+import com.slack.api.methods.request.admin.audit.anomaly.allow.AdminAuditAnomalyAllowUpdateItemRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsBulkSetExcludeFromSlackAiRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsBulkSetPropertiesRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsConvertToPrivateRequest;
@@ -415,6 +416,20 @@ public class RequestFormBuilderTest {
         assertThat(form.value(0), is("C12345,C98765"));
         assertThat(form.name(1), is("property"));
         assertThat(form.value(1), is("{\"exclude_from_slack_ai\": true }"));
+    }
+
+    @Test
+
+    public void adminAuditAnomalyAllowUpdateItem() {
+        FormBody form = RequestFormBuilder.toForm(AdminAuditAnomalyAllowUpdateItemRequest.builder()
+                .trustedCidr(Arrays.asList("8.8.8.8/24", "8.8.4.4/22"))
+                .trustedAsns(Arrays.asList(12345L, 12344L))
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("trusted_cidr"));
+        assertThat(form.value(0), is("[\"8.8.8.8/24\",\"8.8.4.4/22\"]"));
+        assertThat(form.name(1), is("trusted_asns"));
+        assertThat(form.value(1), is("[12345,12344]"));
     }
 
     @Test
