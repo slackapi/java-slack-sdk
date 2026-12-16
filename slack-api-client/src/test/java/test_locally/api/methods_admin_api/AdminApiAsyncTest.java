@@ -126,6 +126,28 @@ public class AdminApiAsyncTest {
     }
 
     @Test
+    public void adminAppsPermissions() throws Exception {
+        AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
+
+        assertThat(methods.adminAppsPermissionsAdd(r -> r
+                .appId("A0000000001")
+                .userIds(Arrays.asList("U00000001", "U00000002")))
+                .get().isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsList(r -> r
+                .appId("A0000000001"))
+                .get().isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsRemove(r -> r
+                .appId("A0000000001")
+                .userIds(Arrays.asList("U00000001")))
+                .get().isOk(), is(true));
+        assertThat(methods.adminAppsPermissionsSet(r -> r
+                .appId("A0000000001")
+                .permissionType("everyone"))
+                .get().isOk(), is(true));
+    }
+
+    @Test
+
     public void adminAuditAnomalyAllow() throws Exception {
         AsyncMethodsClient methods = slack.methodsAsync(ValidToken);
 

@@ -56,6 +56,11 @@ public class SlackbotSkillsCreateRequest implements SlackApiRequest {
      */
     private List<McpServer> mcpServers;
 
+    /**
+     * An existing custom category ID from the caller's organization. Requires custom categories to be enabled for the caller. Cannot be combined with `category`.
+     */
+    private String customCategoryId;
+
     @Data
     @Builder
     @NoArgsConstructor
