@@ -3,7 +3,7 @@
   "admin.analytics.channels.metadata": "Tier2",
   "admin.analytics.getFile": "Tier2",
   "admin.analytics.messages.activity": "Tier2",
-  "admin.analytics.messages.metadata": "Tier4",
+  "admin.analytics.messages.metadata": "Tier2",
   "admin.analytics.slackbot.skills": "Tier3",
   "admin.analytics.slackbot.tools": "Tier3",
   "admin.apps.activities.list": "Tier3",
