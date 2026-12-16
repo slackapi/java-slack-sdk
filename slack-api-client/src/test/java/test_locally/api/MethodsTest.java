@@ -127,6 +127,7 @@ public class MethodsTest {
                 "admin.users.setOwner",
                 "admin.users.setRegular",
                 "admin.users.access.pause",
+                "admin.users.access.resume",
                 "admin.users.session.clearSettings",
                 "admin.users.session.getSettings",
                 "admin.users.session.invalidate",

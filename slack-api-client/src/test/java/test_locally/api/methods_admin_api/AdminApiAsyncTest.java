@@ -356,6 +356,8 @@ public class AdminApiAsyncTest {
                 .get().isOk(), is(true));
         assertThat(methods.adminUsersAccessPause(r -> r.userIds(Arrays.asList("U1111AAA111", "U222BBB222")).reason("Seasonal break"))
                 .get().isOk(), is(true));
+        assertThat(methods.adminUsersAccessResume(r -> r.userIds(Arrays.asList("U1111AAA111", "U222BBB222")).reason("Back from break"))
+                .get().isOk(), is(true));
 
         assertThat(methods.adminUsersSessionReset(r -> r.userId("U123").mobileOnly(false))
                 .get().isOk(), is(true));

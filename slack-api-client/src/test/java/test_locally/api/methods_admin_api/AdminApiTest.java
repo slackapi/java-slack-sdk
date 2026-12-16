@@ -17,6 +17,7 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResp
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUploadUsersResponse;
 import com.slack.api.methods.response.admin.users.access.AdminUsersAccessPauseResponse;
+import com.slack.api.methods.response.admin.users.access.AdminUsersAccessResumeResponse;
 import com.slack.api.util.json.GsonFactory;
 import config.SlackTestConfig;
 import org.junit.After;
@@ -641,6 +642,8 @@ public class AdminApiTest {
                 .isOk(), is(true));
         assertThat(methods.adminUsersAccessPause(r -> r.userIds(Arrays.asList("U1111AAA111", "U222BBB222")).reason("Seasonal break"))
                 .isOk(), is(true));
+        assertThat(methods.adminUsersAccessResume(r -> r.userIds(Arrays.asList("U1111AAA111", "U222BBB222")).reason("Back from break"))
+                .isOk(), is(true));
 
         assertThat(methods.adminUsersSessionReset(r -> r.userId("U123").mobileOnly(false))
                 .isOk(), is(true));
@@ -674,6 +677,28 @@ public class AdminApiTest {
                 "  ]\n" +
                 "}\n";
         AdminUsersAccessPauseResponse response = gson.fromJson(json, AdminUsersAccessPauseResponse.class);
+        assertThat(response.isOk(), is(false));
+        assertThat(response.getError(), is("failed_for_some_users"));
+        assertThat(response.getInvalidUsers().get(0).getUserId(), is("U222BBB222"));
+        assertThat(response.getInvalidUsers().get(0).getReason(), is("user_not_frontline_member"));
+    }
+
+    @Test
+    public void adminUsersAccessResumeResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": false,\n" +
+                "  \"error\": \"failed_for_some_users\",\n" +
+                "  \"invalid_users\": [\n" +
+                "    {\n" +
+                "      \"user_id\": \"U222BBB222\",\n" +
+                "      \"reason\": \"user_not_frontline_member\"\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}\n";
+        AdminUsersAccessResumeResponse response = gson.fromJson(json, AdminUsersAccessResumeResponse.class);
         assertThat(response.isOk(), is(false));
         assertThat(response.getError(), is("failed_for_some_users"));
         assertThat(response.getInvalidUsers().get(0).getUserId(), is("U222BBB222"));

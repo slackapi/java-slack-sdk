@@ -15,6 +15,7 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeams
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.access.AdminUsersAccessPauseRequest;
+import com.slack.api.methods.request.admin.users.access.AdminUsersAccessResumeRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
@@ -304,6 +305,19 @@ public class RequestFormBuilderTest {
         assertThat(form.value(0), is("U1111AAA111,U222BBB222"));
         assertThat(form.name(1), is("reason"));
         assertThat(form.value(1), is("Seasonal break"));
+    }
+
+    @Test
+    public void adminUsersAccessResume() {
+        FormBody form = RequestFormBuilder.toForm(AdminUsersAccessResumeRequest.builder()
+                .userIds(Arrays.asList("U1111AAA111", "U222BBB222"))
+                .reason("Back from break")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("user_ids"));
+        assertThat(form.value(0), is("U1111AAA111,U222BBB222"));
+        assertThat(form.name(1), is("reason"));
+        assertThat(form.value(1), is("Back from break"));
     }
 
     @Test
