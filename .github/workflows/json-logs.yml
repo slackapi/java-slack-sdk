@@ -1,0 +1,36 @@
+name: JSON logs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - json-logs/samples/api/**
+
+jobs:
+  dispatch:
+    name: Dispatch
+    if: github.repository == 'slackapi/java-slack-sdk'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: changeset
+    permissions:
+      contents: read
+    steps:
+      - name: Gather credentials
+        id: credentials
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: node-slack-sdk
+          permission-contents: write
+
+      - name: Regenerate node-slack-sdk response types
+        env:
+          GH_TOKEN: ${{ steps.credentials.outputs.token }}
+        run: |
+          gh api --method POST repos/slackapi/node-slack-sdk/dispatches \
+            -f event_type=json-logs \
+            -f "client_payload[sha]=${GITHUB_SHA}"
