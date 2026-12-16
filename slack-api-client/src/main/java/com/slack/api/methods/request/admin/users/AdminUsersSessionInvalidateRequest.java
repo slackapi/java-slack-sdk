@@ -17,6 +17,11 @@ public class AdminUsersSessionInvalidateRequest implements SlackApiRequest {
     private String token;
 
     /**
+     * ID of the user that the session belongs to.
+     */
+    private String userId;
+
+    /**
      *
      */
     private String sessionId;
