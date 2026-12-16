@@ -38,4 +38,14 @@ public class UsergroupsUsersUpdateRequest implements SlackApiRequest {
      */
     private String teamId;
 
+    /**
+     * A comma separated string of encoded channel IDs for which the User Group can custom add usergroup members too.
+     */
+    private List<String> additionalChannels;
+
+    /**
+     * Boolean to identify if the API is getting called when a shared section is getting shared
+     */
+    private Boolean isShared;
+
 }
