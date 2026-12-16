@@ -8,6 +8,7 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResp
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
 import com.slack.api.methods.response.usergroups.UsergroupsDisableResponse;
 import config.Constants;
 import config.SlackTestConfig;
@@ -133,6 +134,43 @@ public class AdminApi_usergroups_Test {
                     .adminUsergroupsAddTeams(r -> r.teamIds(teamIds).usergroupId(idpUsergroupId))
                     .get();
             assertThat(addTeams.getError(), is(nullValue()));
+        }
+    }
+
+    @Test
+    public void update() throws Exception {
+        if (orgAdminUserToken != null) {
+            String name = "java-slack-sdk-" + System.currentTimeMillis();
+            AdminUsergroupsCreateResponse created = slack.methods(orgAdminUserToken).adminUsergroupsCreate(r -> r
+                    .name(name)
+                    .handle(name));
+            assertThat(created.getError(), is(nullValue()));
+            String usergroupId = created.getSubteam().getId();
+
+            AdminUsergroupsUpdateResponse updated = slack.methods(orgAdminUserToken).adminUsergroupsUpdate(r -> r
+                    .id(usergroupId)
+                    .name(name + "-updated")
+                    .handle(name + "-updated")
+                    .description("Updated by the java-slack-sdk tests")
+                    .isVisible(true));
+            assertThat(updated.getError(), is(nullValue()));
+            assertThat(updated.getSubteam().getId(), is(usergroupId));
+            assertThat(updated.getSubteam().getName(), is(name + "-updated"));
+            assertThat(updated.getSubteam().getHandle(), is(name + "-updated"));
+            assertThat(updated.getSubteam().getDescription(), is("Updated by the java-slack-sdk tests"));
+            assertThat(updated.getSubteam().isVisible(), is(true));
+
+            updated = slack.methodsAsync(orgAdminUserToken).adminUsergroupsUpdate(r -> r
+                    .id(usergroupId)
+                    .description("Updated again by the java-slack-sdk tests")).get();
+            assertThat(updated.getError(), is(nullValue()));
+            assertThat(updated.getSubteam().getName(), is(name + "-updated"));
+            assertThat(updated.getSubteam().getDescription(), is("Updated again by the java-slack-sdk tests"));
+
+            UsergroupsDisableResponse disabled = slack.methods(orgAdminUserToken).usergroupsDisable(r -> r
+                    .usergroup(usergroupId)
+                    .teamId(teamId));
+            assertThat(disabled.getError(), is(nullValue()));
         }
     }
 }

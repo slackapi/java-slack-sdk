@@ -212,6 +212,7 @@ public class Methods {
     public static final String ADMIN_USERGROUPS_FETCH = "admin.usergroups.fetch";
     public static final String ADMIN_USERGROUPS_LIST_CHANNELS = "admin.usergroups.listChannels";
     public static final String ADMIN_USERGROUPS_REMOVE_CHANNELS = "admin.usergroups.removeChannels";
+    public static final String ADMIN_USERGROUPS_UPDATE = "admin.usergroups.update";
 
     // ------------------------------
     // admin.users

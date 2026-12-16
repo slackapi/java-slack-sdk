@@ -112,6 +112,7 @@ public class MethodsTest {
                 "admin.usergroups.fetch",
                 "admin.usergroups.listChannels",
                 "admin.usergroups.removeChannels",
+                "admin.usergroups.update",
                 "admin.users.assign",
                 "admin.users.getExpiration",
                 "admin.users.invite",
