@@ -46,6 +46,7 @@ import com.slack.api.methods.request.admin.teams.settings.*;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddTeamsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsCreateRequest;
+import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsFetchRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsListChannelsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveChannelsRequest;
 import com.slack.api.methods.request.admin.users.*;
@@ -274,6 +275,7 @@ import com.slack.api.methods.response.admin.teams.settings.*;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddTeamsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
 import com.slack.api.methods.response.admin.users.*;
@@ -1418,6 +1420,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public AdminUsergroupsCreateResponse adminUsergroupsCreate(RequestConfigurator<AdminUsergroupsCreateRequest.AdminUsergroupsCreateRequestBuilder> req) throws IOException, SlackApiException {
         return adminUsergroupsCreate(req.configure(AdminUsergroupsCreateRequest.builder()).build());
+    }
+
+    @Override
+    public AdminUsergroupsFetchResponse adminUsergroupsFetch(AdminUsergroupsFetchRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_USERGROUPS_FETCH, getToken(req), AdminUsergroupsFetchResponse.class);
+    }
+
+    @Override
+    public AdminUsergroupsFetchResponse adminUsergroupsFetch(RequestConfigurator<AdminUsergroupsFetchRequest.AdminUsergroupsFetchRequestBuilder> req) throws IOException, SlackApiException {
+        return adminUsergroupsFetch(req.configure(AdminUsergroupsFetchRequest.builder()).build());
     }
 
     @Override

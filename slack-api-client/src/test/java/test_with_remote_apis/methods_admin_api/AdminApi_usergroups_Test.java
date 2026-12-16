@@ -5,6 +5,7 @@ import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddTeamsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
+import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsListChannelsResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveChannelsResponse;
 import com.slack.api.methods.response.usergroups.UsergroupsDisableResponse;
@@ -83,6 +84,36 @@ public class AdminApi_usergroups_Test {
 
             UsergroupsDisableResponse disabled = slack.methods(orgAdminUserToken).usergroupsDisable(r -> r
                     .usergroup(created.getSubteam().getId())
+                    .teamId(teamId));
+            assertThat(disabled.getError(), is(nullValue()));
+        }
+    }
+
+    @Test
+    public void fetch() throws Exception {
+        if (orgAdminUserToken != null) {
+            String name = "java-slack-sdk-" + System.currentTimeMillis();
+            AdminUsergroupsCreateResponse created = slack.methods(orgAdminUserToken).adminUsergroupsCreate(r -> r
+                    .name(name)
+                    .handle(name));
+            assertThat(created.getError(), is(nullValue()));
+            String usergroupId = created.getSubteam().getId();
+
+            AdminUsergroupsFetchResponse fetched = slack.methods(orgAdminUserToken).adminUsergroupsFetch(r -> r.id(usergroupId));
+            assertThat(fetched.getError(), is(nullValue()));
+            assertThat(fetched.getSubteam().getId(), is(usergroupId));
+            assertThat(fetched.getSubteam().getName(), is(name));
+            assertThat(fetched.getSubteam().getTeams(), is(notNullValue()));
+
+            fetched = slack.methodsAsync(orgAdminUserToken).adminUsergroupsFetch(r -> r.id(usergroupId)).get();
+            assertThat(fetched.getError(), is(nullValue()));
+            assertThat(fetched.getSubteam().getHandle(), is(name));
+
+            AdminUsergroupsFetchResponse missing = slack.methods(orgAdminUserToken).adminUsergroupsFetch(r -> r.id("S00000000"));
+            assertThat(missing.getError(), is("invalid_usergroup"));
+
+            UsergroupsDisableResponse disabled = slack.methods(orgAdminUserToken).usergroupsDisable(r -> r
+                    .usergroup(usergroupId)
                     .teamId(teamId));
             assertThat(disabled.getError(), is(nullValue()));
         }

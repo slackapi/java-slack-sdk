@@ -89,6 +89,7 @@
   "admin.usergroups.addChannels": "Tier1",
   "admin.usergroups.addTeams": "Tier2",
   "admin.usergroups.create": "Tier1",
+  "admin.usergroups.fetch": "Tier1",
   "admin.usergroups.listChannels": "Tier2",
   "admin.usergroups.removeChannels": "Tier2",
   "admin.users.assign": "Tier2",

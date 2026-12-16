@@ -44,6 +44,7 @@ public class Usergroup {
     private String deletedBy;
     private Prefs prefs;
     private List<String> users;
+    private List<String> teams;
     private Integer userCount;
     private Integer channelCount;
     @SerializedName("is_visible")
