@@ -505,6 +505,40 @@ public class AdminApi_conversations_Test {
     }
 
     @Test
+    public void bulkSetProperties() throws Exception {
+        if (orgAdminUserToken != null) {
+            AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);
+            AdminConversationsCreateResponse creation = orgAdminClient.adminConversationsCreate(r -> r
+                    .name("test-channel-" + System.currentTimeMillis())
+                    .teamId(teamId)
+                    .isPrivate(false)
+            ).get();
+            assertThat(creation.getError(), is(nullValue()));
+            try {
+                AdminConversationsBulkSetPropertiesResponse update = null;
+                while (update == null || "action_already_in_progress".equals(update.getError())) {
+                    if (update != null) {
+                        Thread.sleep(3_000L);
+                    }
+                    update = orgAdminClient.adminConversationsBulkSetProperties(r -> r
+                            .channelIds(Arrays.asList(creation.getChannelId(), "C00000000"))
+                            .property("{\"exclude_from_slack_ai\": true}")
+                    ).get();
+                }
+                assertThat(update.getError(), is(nullValue()));
+                assertThat(update.getBulkActionId(), is(notNullValue()));
+                assertThat(update.getNotUpdated().size(), is(1));
+                assertThat(update.getNotUpdated().get(0).getChannelId(), is("C00000000"));
+            } finally {
+                AdminConversationsDeleteResponse deletion = orgAdminClient.adminConversationsDelete(r -> r
+                        .channelId(creation.getChannelId())
+                ).get();
+                assertThat(deletion.getError(), is(nullValue()));
+            }
+        }
+    }
+
+    @Test
     public void createForObjects() throws Exception {
         if (orgAdminUserToken != null) {
             AsyncMethodsClient orgAdminClient = slack.methodsAsync(orgAdminUserToken);

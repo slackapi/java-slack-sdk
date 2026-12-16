@@ -1063,6 +1063,16 @@ public class MethodsClientImpl implements MethodsClient {
     }
 
     @Override
+    public AdminConversationsBulkSetPropertiesResponse adminConversationsBulkSetProperties(AdminConversationsBulkSetPropertiesRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_CONVERSATIONS_BULK_SET_PROPERTIES, getToken(req), AdminConversationsBulkSetPropertiesResponse.class);
+    }
+
+    @Override
+    public AdminConversationsBulkSetPropertiesResponse adminConversationsBulkSetProperties(RequestConfigurator<AdminConversationsBulkSetPropertiesRequest.AdminConversationsBulkSetPropertiesRequestBuilder> req) throws IOException, SlackApiException {
+        return adminConversationsBulkSetProperties(req.configure(AdminConversationsBulkSetPropertiesRequest.builder()).build());
+    }
+
+    @Override
     public AdminConversationsConvertToPublicResponse adminConversationsConvertToPublic(AdminConversationsConvertToPublicRequest req) throws IOException, SlackApiException {
         return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_CONVERSATIONS_CONVERT_TO_PUBLIC, getToken(req), AdminConversationsConvertToPublicResponse.class);
     }

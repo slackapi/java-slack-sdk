@@ -225,6 +225,10 @@ public class FieldValidationTest {
                 "getWarning",
                 "getResponseMetadata"
         );
+        verifyIfAllGettersReturnNonNull(parse("admin.conversations.bulkSetProperties", AdminConversationsBulkSetPropertiesResponse.class),
+                "getWarning",
+                "getResponseMetadata"
+        );
         verifyIfAllGettersReturnNonNull(parse("admin.conversations.convertToPublic", AdminConversationsConvertToPublicResponse.class),
                 "getWarning",
                 "getResponseMetadata"

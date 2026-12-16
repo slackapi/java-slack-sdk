@@ -35,6 +35,7 @@
   "admin.conversations.bulkDelete": "Tier2",
   "admin.conversations.bulkMove": "Tier2",
   "admin.conversations.bulkSetExcludeFromSlackAi": "Tier2",
+  "admin.conversations.bulkSetProperties": "Tier2",
   "admin.conversations.convertToPrivate": "Tier2",
   "admin.conversations.convertToPublic": "Tier2",
   "admin.conversations.create": "Tier2",

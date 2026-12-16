@@ -16,6 +16,7 @@ import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissions
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsRemoveRequest;
 import com.slack.api.methods.request.admin.apps.permissions.AdminAppsPermissionsSetRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsBulkSetExcludeFromSlackAiRequest;
+import com.slack.api.methods.request.admin.conversations.AdminConversationsBulkSetPropertiesRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsConvertToPrivateRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsCreateForObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
@@ -395,6 +396,19 @@ public class RequestFormBuilderTest {
         assertThat(form.value(0), is("C12345,C98765"));
         assertThat(form.name(1), is("exclude"));
         assertThat(form.value(1), is("1"));
+    }
+
+    @Test
+    public void adminConversationsBulkSetProperties() {
+        FormBody form = RequestFormBuilder.toForm(AdminConversationsBulkSetPropertiesRequest.builder()
+                .channelIds(Arrays.asList("C12345", "C98765"))
+                .property("{\"exclude_from_slack_ai\": true }")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("channel_ids"));
+        assertThat(form.value(0), is("C12345,C98765"));
+        assertThat(form.name(1), is("property"));
+        assertThat(form.value(1), is("{\"exclude_from_slack_ai\": true }"));
     }
 
     @Test

@@ -201,6 +201,9 @@ public class AdminApiAsyncTest {
         assertThat(methods.adminConversationsBulkSetExcludeFromSlackAi(r -> r
                 .channelIds(Arrays.asList("C12345", "C98765"))
                 .exclude(true)).get().isOk(), is(true));
+        assertThat(methods.adminConversationsBulkSetProperties(r -> r
+                .channelIds(Arrays.asList("C12345", "C98765"))
+                .property("{\"exclude_from_slack_ai\": true }")).get().isOk(), is(true));
         assertThat(methods.adminConversationsBulkDelete(r -> r).get().isOk(), is(true));
         assertThat(methods.adminConversationsBulkArchive(r -> r).get().isOk(), is(true));
     }
