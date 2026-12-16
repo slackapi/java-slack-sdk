@@ -18,6 +18,6 @@ public class AdminAuditAnomalyAllowGetItemResponse implements SlackApiTextRespon
     private transient Map<String, List<String>> httpResponseHeaders;
 
     private List<String> trustedCidr;
-    private List<Integer> trustedAsns;
+    private List<Long> trustedAsns;
     private ErrorResponseMetadata responseMetadata;
 }

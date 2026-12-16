@@ -299,7 +299,7 @@ public class AdminApiTest {
         AdminAuditAnomalyAllowGetItemResponse response = gson.fromJson(json, AdminAuditAnomalyAllowGetItemResponse.class);
         assertThat(response.isOk(), is(true));
         assertThat(response.getTrustedCidr(), is(Arrays.asList("8.8.8.8/24", "8.8.4.4/22")));
-        assertThat(response.getTrustedAsns(), is(Arrays.asList(12345, 12344)));
+        assertThat(response.getTrustedAsns(), is(Arrays.asList(12345L, 12344L)));
     }
 
     @Test
