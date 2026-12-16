@@ -196,7 +196,7 @@ public class RequestFormBuilderTest {
     public void adminAuditAnomalyAllowUpdateItem() {
         FormBody form = RequestFormBuilder.toForm(AdminAuditAnomalyAllowUpdateItemRequest.builder()
                 .trustedCidr(Arrays.asList("8.8.8.8/24", "8.8.4.4/22"))
-                .trustedAsns(Arrays.asList(12345, 12344))
+                .trustedAsns(Arrays.asList(12345L, 12344L))
                 .build()).build();
         assertThat(form.size(), is(2));
         assertThat(form.name(0), is("trusted_cidr"));

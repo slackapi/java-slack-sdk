@@ -56,16 +56,16 @@ public class AdminApi_audit_anomaly_allow_Test {
             AdminAuditAnomalyAllowGetItemResponse original = client.adminAuditAnomalyAllowGetItem(r -> r);
             assertThat(original.getError(), is(nullValue()));
             List<String> originalCidr = original.getTrustedCidr() != null ? original.getTrustedCidr() : Collections.emptyList();
-            List<Integer> originalAsns = original.getTrustedAsns() != null ? original.getTrustedAsns() : Collections.emptyList();
+            List<Long> originalAsns = original.getTrustedAsns() != null ? original.getTrustedAsns() : Collections.emptyList();
             try {
                 AdminAuditAnomalyAllowUpdateItemResponse update = slack.methodsAsync(orgAdminUserToken).adminAuditAnomalyAllowUpdateItem(r -> r
                         .trustedCidr(Arrays.asList("8.8.8.8/24", "8.8.4.4/22"))
-                        .trustedAsns(Arrays.asList(12345, 12344))).get();
+                        .trustedAsns(Arrays.asList(12345L, 12344L))).get();
                 assertThat(update.getError(), is(nullValue()));
                 AdminAuditAnomalyAllowGetItemResponse updated = client.adminAuditAnomalyAllowGetItem(r -> r);
                 assertThat(updated.getError(), is(nullValue()));
                 assertThat(updated.getTrustedCidr(), is(Arrays.asList("8.8.8.8/24", "8.8.4.4/22")));
-                assertThat(updated.getTrustedAsns(), is(Arrays.asList(12345, 12344)));
+                assertThat(updated.getTrustedAsns(), is(Arrays.asList(12345L, 12344L)));
             } finally {
                 AdminAuditAnomalyAllowUpdateItemResponse restore = client.adminAuditAnomalyAllowUpdateItem(r -> r
                         .trustedCidr(originalCidr)

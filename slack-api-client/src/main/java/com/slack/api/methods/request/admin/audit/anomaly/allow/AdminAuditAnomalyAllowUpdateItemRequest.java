@@ -26,6 +26,6 @@ public class AdminAuditAnomalyAllowUpdateItemRequest implements SlackApiRequest 
     /**
      * allow list of Autonomous System Numbers (ASN) in the Enterprise organization configuration
      */
-    private List<Integer> trustedAsns;
+    private List<Long> trustedAsns;
 
 }
