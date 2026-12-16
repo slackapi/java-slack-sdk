@@ -1233,7 +1233,7 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("app_id", req.getAppId(), form);
         if (req.getCollaboratorIds() != null && req.getCollaboratorIds().size() > 0) {
-            setIfNotNull("collaborator_ids", req.getCollaboratorIds(), form);
+            setIfNotNull("collaborator_ids", req.getCollaboratorIds().stream().collect(joining(",")), form);
         }
         setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("limit", req.getLimit(), form);
@@ -2542,7 +2542,7 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel_name", req.getChannelName(), form);
         setIfNotNull("channel_id", req.getChannelId(), form);
-        setIfNotNull("free_trial_accept", req.getFreeTrialAccept(), form);
+        setIfNotNull("free_trial_accepted", req.getFreeTrialAccept(), form);
         setIfNotNull("invite_id", req.getInviteId(), form);
         setIfNotNull("is_private", req.getIsPrivate(), form);
         setIfNotNull("team_id", req.getTeamId(), form);
@@ -3790,6 +3790,7 @@ public class RequestFormBuilder {
 
     public static FormBody.Builder toForm(TeamIntegrationLogsRequest req) {
         FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("app_id", req.getAppId(), form);
         setIfNotNull("service_id", req.getServiceId(), form);
         setIfNotNull("user", req.getUser(), form);
         setIfNotNull("change_type", req.getChangeType(), form);
@@ -3819,6 +3820,7 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(TeamExternalTeamsListRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("connection_status_filter", req.getConnectionStatusFilter(), form);
+        setIfNotNull("cursor", req.getCursor(), form);
         setIfNotNull("limit", req.getLimit(), form);
         if (req.getSlackConnectPrefFilter() != null) {
             setIfNotNull("slack_connect_pref_filter", req.getSlackConnectPrefFilter().stream().collect(joining(",")),

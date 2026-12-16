@@ -10,6 +10,7 @@ import com.slack.api.methods.request.admin.conversations.AdminConversationsCreat
 import com.slack.api.methods.request.admin.conversations.AdminConversationsLinkObjectsRequest;
 import com.slack.api.methods.request.admin.conversations.AdminConversationsUnlinkObjectsRequest;
 import com.slack.api.methods.request.admin.slackbot.skills.AdminSlackbotSkillsPublishRequest;
+import com.slack.api.methods.request.admin.workflows.AdminWorkflowsSearchRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
@@ -31,6 +32,7 @@ import com.slack.api.methods.request.chat.ChatPostMessageRequest;
 import com.slack.api.methods.request.chat.ChatStartStreamRequest;
 import com.slack.api.methods.request.chat.ChatStopStreamRequest;
 import com.slack.api.methods.request.chat.ChatUnfurlRequest;
+import com.slack.api.methods.request.conversations.ConversationsAcceptSharedInviteRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
@@ -49,6 +51,8 @@ import com.slack.api.methods.request.slackbot.skill_sets.items.SlackbotSkillSets
 import com.slack.api.methods.request.slackbot.skills.SlackbotSkillsUpdateRequest;
 import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.team.TeamInfoRequest;
+import com.slack.api.methods.request.team.TeamIntegrationLogsRequest;
+import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.todos.TodosListRequest;
 import com.slack.api.methods.request.todos.TodosUpdateRequest;
@@ -234,6 +238,16 @@ public class RequestFormBuilderTest {
         assertThat(form.value(0), is("C0123456789"));
         assertThat(form.name(1), is("new_name"));
         assertThat(form.value(1), is("example-unlinked"));
+    }
+
+    @Test
+    public void adminWorkflowsSearchCollaboratorIds() {
+        FormBody form = RequestFormBuilder.toForm(AdminWorkflowsSearchRequest.builder()
+                .collaboratorIds(Arrays.asList("U0123456789", "W0123456789"))
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("collaborator_ids"));
+        assertThat(form.value(0), is("U0123456789,W0123456789"));
     }
 
     @Test
@@ -523,6 +537,17 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void conversationsAcceptSharedInviteFreeTrialAccepted() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsAcceptSharedInviteRequest.builder()
+                .channelName("puppies-r-us")
+                .freeTrialAccept(true)
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("free_trial_accepted"));
+        assertThat(form.value(1), is("1"));
+    }
+
+    @Test
     public void functionsDistributionsPermissionsAdd() {
         FormBody form = RequestFormBuilder.toForm(FunctionsDistributionsPermissionsAddRequest.builder()
                 .functionId("Fn12345")
@@ -674,6 +699,16 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void teamExternalTeamsListCursor() {
+        FormBody form = RequestFormBuilder.toForm(TeamExternalTeamsListRequest.builder()
+                .cursor("T123ABC456")
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("cursor"));
+        assertThat(form.value(0), is("T123ABC456"));
+    }
+
+    @Test
     public void teamInfoSlackbotAvailability() {
         FormBody omitted = RequestFormBuilder.toForm(TeamInfoRequest.builder().build()).build();
         assertThat(omitted.size(), is(0));
@@ -685,6 +720,16 @@ public class RequestFormBuilderTest {
             assertThat(form.name(0), is("include_slackbot_availability"));
             assertThat(form.value(0), is(include ? "1" : "0"));
         }
+    }
+
+    @Test
+    public void teamIntegrationLogsAppId() {
+        FormBody form = RequestFormBuilder.toForm(TeamIntegrationLogsRequest.builder()
+                .appId("A0123456789")
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A0123456789"));
     }
 
     @Test
