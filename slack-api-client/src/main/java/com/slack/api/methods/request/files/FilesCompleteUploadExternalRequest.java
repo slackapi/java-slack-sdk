@@ -59,6 +59,21 @@ public class FilesCompleteUploadExternalRequest implements SlackApiRequest {
      */
     private String blocksAsString;
 
+    /**
+     * Set your bot's user name for the file share message. Requires the [`chat:write.customize`](https://docs.slack.dev/reference/scopes/chat.write.customize) scope.
+     */
+    private String username;
+
+    /**
+     * URL to an image to use as the icon for the file share message. Requires the [`chat:write.customize`](https://docs.slack.dev/reference/scopes/chat.write.customize) scope.
+     */
+    private String iconUrl;
+
+    /**
+     * Emoji to use as the icon for the file share message. Overrides `icon_url`. Requires the [`chat:write.customize`](https://docs.slack.dev/reference/scopes/chat.write.customize) scope.
+     */
+    private String iconEmoji;
+
     @Data
     @Builder
     @NoArgsConstructor

@@ -62,4 +62,14 @@ public class AdminConversationsSearchRequest implements SlackApiRequest {
      */
     private List<String> teamIds;
 
+    /**
+     * Array of encoded team IDs, signifying the external orgs to search through.
+     */
+    private List<String> connectedTeamIds;
+
+    /**
+     * Only return the total_count of channels. Omits channel data and allows access for admins without channel manager permissions.
+     */
+    private Boolean totalCountOnly;
+
 }
