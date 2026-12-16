@@ -14,6 +14,7 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersReq
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
+import com.slack.api.methods.request.admin.users.access.AdminUsersAccessPauseRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
@@ -290,6 +291,19 @@ public class RequestFormBuilderTest {
         assertThat(form.parts().size(), is(2));
         assertThat(form.part(0).headers().get("Content-Disposition"), is("form-data; name=\"id\""));
         assertThat(form.part(1).headers().get("Content-Disposition"), is("form-data; name=\"file\"; filename=\"file\""));
+    }
+
+    @Test
+    public void adminUsersAccessPause() {
+        FormBody form = RequestFormBuilder.toForm(AdminUsersAccessPauseRequest.builder()
+                .userIds(Arrays.asList("U1111AAA111", "U222BBB222"))
+                .reason("Seasonal break")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("user_ids"));
+        assertThat(form.value(0), is("U1111AAA111,U222BBB222"));
+        assertThat(form.name(1), is("reason"));
+        assertThat(form.value(1), is("Seasonal break"));
     }
 
     @Test

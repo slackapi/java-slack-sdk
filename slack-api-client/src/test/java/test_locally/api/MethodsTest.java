@@ -126,6 +126,7 @@ public class MethodsTest {
                 "admin.users.setExpiration",
                 "admin.users.setOwner",
                 "admin.users.setRegular",
+                "admin.users.access.pause",
                 "admin.users.session.clearSettings",
                 "admin.users.session.getSettings",
                 "admin.users.session.invalidate",

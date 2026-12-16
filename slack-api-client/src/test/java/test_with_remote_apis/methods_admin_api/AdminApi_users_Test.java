@@ -5,6 +5,7 @@ import com.slack.api.methods.AsyncMethodsClient;
 import com.slack.api.methods.request.admin.users.AdminUsersSessionResetBulkRequest;
 import com.slack.api.methods.request.admin.users.AdminUsersSessionResetRequest;
 import com.slack.api.methods.response.admin.users.*;
+import com.slack.api.methods.response.admin.users.access.AdminUsersAccessPauseResponse;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
 import com.slack.api.methods.response.users.UsersListResponse;
 import com.slack.api.model.User;
@@ -36,6 +37,22 @@ public class AdminApi_users_Test {
     static String teamId = System.getenv(Constants.SLACK_SDK_TEST_GRID_TEAM_ID);
 
     static AsyncMethodsClient methodsAsync = slack.methodsAsync(orgAdminUserToken);
+
+    @Test
+    public void usersAccessPause() throws Exception {
+        if (orgAdminUserToken != null) {
+            AdminUsersAccessPauseResponse response = slack.methods(orgAdminUserToken).adminUsersAccessPause(r -> r
+                    .userIds(Collections.singletonList("W00000000"))
+                    .reason("Checked by the java-slack-sdk tests"));
+            assertThat(response.getError(), is("failed_for_all_users"));
+            assertThat(response.getInvalidUsers().size(), is(1));
+            assertThat(response.getInvalidUsers().get(0).getUserId(), is("W00000000"));
+            assertThat(response.getInvalidUsers().get(0).getReason(), is("user_not_found"));
+
+            response = methodsAsync.adminUsersAccessPause(r -> r.userIds(Collections.singletonList("W00000000"))).get();
+            assertThat(response.getError(), is("failed_for_all_users"));
+        }
+    }
 
     @Test
     public void usersSessionInvalidate() throws Exception {

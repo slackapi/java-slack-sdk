@@ -38,6 +38,7 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUser
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUploadUsersResponse;
 import com.slack.api.methods.response.admin.users.*;
+import com.slack.api.methods.response.admin.users.access.AdminUsersAccessPauseResponse;
 import com.slack.api.methods.response.admin.workflows.*;
 import com.slack.api.util.json.GsonFactory;
 import lombok.extern.slf4j.Slf4j;
@@ -435,6 +436,10 @@ public class FieldValidationTest {
         }
         {
             AdminUsersSetRegularResponse obj = parse(prefix + "setRegular", AdminUsersSetRegularResponse.class);
+            verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
+        }
+        {
+            AdminUsersAccessPauseResponse obj = parse(prefix + "access.pause", AdminUsersAccessPauseResponse.class);
             verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
         }
         {
