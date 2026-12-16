@@ -867,6 +867,18 @@ public class AdminApiTest {
         assertThat(response.getInvalidUsers().get(0).getReason(), is("guest_user"));
     }
 
+        assertThat(methods.adminUsergroupsCreate(r -> r.name("Marketing Team").handle("marketing-team").purpose("Marketing gurus, PR experts and product advocates.").isVisible(true))
+                .isOk(), is(true));
+        assertThat(methods.adminUsergroupsFetch(r -> r.id("S0604QSJC"))
+                .isOk(), is(true));
+
+    }
+
+    @Test
+    public void adminUsergroupsCreateResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
     @Test
     public void adminUsergroupsCreateResponse() {
         SlackTestConfig testConfig = SlackTestConfig.getInstance();
