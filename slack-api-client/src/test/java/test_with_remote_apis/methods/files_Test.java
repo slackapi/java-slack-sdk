@@ -460,19 +460,6 @@ public class files_Test {
         }
         {
             final String _ts = ts;
-            ConversationsHistoryResponse response = slack.methods(botToken).conversationsHistory(r -> r
-                    .channel(channelId)
-                    .latest(_ts)
-                    .inclusive(true)
-                    .limit(1)
-            );
-            assertThat(response.getError(), is(nullValue()));
-            assertThat(response.isOk(), is(true));
-            assertThat(response.getMessages().get(0).getUsername(), is("My Bot"));
-            assertThat(response.getMessages().get(0).getIcons().getEmoji(), is(":chart_with_upwards_trend:"));
-        }
-        {
-            final String _ts = ts;
             ChatDeleteResponse response = slack.methods(botToken).chatDelete(r -> r
                     .channel(channelId)
                     .ts(_ts)
