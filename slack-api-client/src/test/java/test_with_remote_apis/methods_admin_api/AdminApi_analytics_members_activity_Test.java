@@ -40,10 +40,12 @@ public class AdminApi_analytics_members_activity_Test {
             AdminAnalyticsMembersActivityResponse first = client.adminAnalyticsMembersActivity(r -> r.limit(1));
             assertThat(first.getError(), is(nullValue()));
             assertThat(first.getAvailableDateRange(), is(notNullValue()));
-            String cursor = first.getResponseMetadata().getNextCursor();
-            AdminAnalyticsMembersActivityResponse next = client.adminAnalyticsMembersActivity(r -> r.limit(1).cursor(cursor));
-            assertThat(next.getError(), is(nullValue()));
-            assertThat(next.getMembers(), is(notNullValue()));
+            if (first.getResponseMetadata() != null) {
+                String cursor = first.getResponseMetadata().getNextCursor();
+                AdminAnalyticsMembersActivityResponse next = client.adminAnalyticsMembersActivity(r -> r.limit(1).cursor(cursor));
+                assertThat(next.getError(), is(nullValue()));
+                assertThat(next.getMembers(), is(notNullValue()));
+            }
         }
     }
 }

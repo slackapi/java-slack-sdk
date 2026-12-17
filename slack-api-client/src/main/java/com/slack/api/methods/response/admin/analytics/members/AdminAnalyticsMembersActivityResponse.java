@@ -35,9 +35,9 @@ public class AdminAnalyticsMembersActivityResponse implements SlackApiTextRespon
         private String userId;
         private String teamId;
         private String enterpriseId;
-        private Integer dateCreated;
-        private Integer dateClaimed;
-        private Integer dateDeleted;
+        private Long dateCreated;
+        private Long dateClaimed;
+        private Long dateDeleted;
         @SerializedName("is_admin")
         private boolean admin;
         @SerializedName("is_owner")
@@ -53,10 +53,10 @@ public class AdminAnalyticsMembersActivityResponse implements SlackApiTextRespon
         @SerializedName("is_invited_guest")
         private Boolean invitedGuest;
         private String accountType;
-        private Integer dateLastActive;
-        private Integer dateLastActiveDesktop;
-        private Integer dateLastActiveAndroid;
-        private Integer dateLastActiveIos;
+        private Long dateLastActive;
+        private Long dateLastActiveDesktop;
+        private Long dateLastActiveAndroid;
+        private Long dateLastActiveIos;
         private Integer activeDayCount;
         private Integer activeOnDesktopDayCount;
         private Integer activeOnAndroidDayCount;

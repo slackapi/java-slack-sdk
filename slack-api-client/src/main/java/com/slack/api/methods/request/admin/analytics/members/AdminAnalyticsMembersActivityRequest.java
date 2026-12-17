@@ -19,28 +19,29 @@ public class AdminAnalyticsMembersActivityRequest implements SlackApiRequest {
     private String token;
 
     /**
-     * The day to report on, as `YYYY-MM-DD` in UTC. Defaults to the most recent day with data.
+     * The day to report on, as `YYYY-MM-DD` in UTC. Each metric counts that day's activity. Defaults to the most recent day with data. The response's `available_date_range` gives the earliest and latest days you can request.
      */
     private String date;
 
     /**
-     * Workspace ID to scope the results to. With an organization-level token, omit it for organization-wide results.
+     * Workspace ID to scope the results to. With an organization-level token, omit it for organization-wide results. A workspace-level token may only pass its own workspace.
      */
     private String teamId;
 
     /**
-     * Member types to include: `regular_members`, `single_channel_guests`, `multi_channel_guests`, `frontline_members`,
-     * `org_owners`, `org_admins`, `workspace_owners`, `workspace_admins`, or `invited`. Omit to include every member type.
+     * Comma-separated list of member types to include. Omit to include every member type.
+     * Acceptable values: `regular_members`, `single_channel_guests`, `multi_channel_guests`, `frontline_members`,
+     * `org_owners`, `org_admins`, `workspace_owners`, `workspace_admins`, `invited`.
      */
     private List<String> memberTypes;
 
     /**
-     * User IDs to return. Up to 500 IDs. Omit to return every member.
+     * Comma-separated list of user IDs to return. Use `admin.analytics.members.metadata`, which supports searching by name and email, to find them; this method never returns names or email addresses. Up to 500 IDs. Deactivated members may be included. Omit to return every member.
      */
     private List<String> userIds;
 
     /**
-     * Set `cursor` to `next_cursor` returned by the previous call to list items in the next page.
+     * Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection.
      */
     private String cursor;
 
