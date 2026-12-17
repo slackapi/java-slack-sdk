@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.members.AdminAnalyticsMembersActivityRequest;
+import com.slack.api.methods.request.admin.analytics.members.AdminAnalyticsMembersMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
@@ -205,6 +207,56 @@ public class RequestFormBuilderTest {
         assertThat(form.value(3), is("Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA="));
         assertThat(form.name(4), is("limit"));
         assertThat(form.value(4), is("100"));
+    }
+
+    @Test
+    public void adminAnalyticsMembersActivity() {
+        FormBody form = RequestFormBuilder.toForm(AdminAnalyticsMembersActivityRequest.builder()
+                .date("2026-09-30")
+                .teamId("T1234567890")
+                .memberTypes(Arrays.asList("single_channel_guests", "multi_channel_guests"))
+                .userIds(Arrays.asList("U0123ABCD", "U0456EFGH"))
+                .cursor("Y3Vyc29yX21hcms6QW9JSUtqWTA=")
+                .limit(100)
+                .build()).build();
+        assertThat(form.size(), is(6));
+        assertThat(form.name(0), is("date"));
+        assertThat(form.value(0), is("2026-09-30"));
+        assertThat(form.name(1), is("team_id"));
+        assertThat(form.value(1), is("T1234567890"));
+        assertThat(form.name(2), is("member_types"));
+        assertThat(form.value(2), is("single_channel_guests,multi_channel_guests"));
+        assertThat(form.name(3), is("user_ids"));
+        assertThat(form.value(3), is("U0123ABCD,U0456EFGH"));
+        assertThat(form.name(4), is("cursor"));
+        assertThat(form.value(4), is("Y3Vyc29yX21hcms6QW9JSUtqWTA="));
+        assertThat(form.name(5), is("limit"));
+        assertThat(form.value(5), is("100"));
+    }
+
+    @Test
+    public void adminAnalyticsMembersMetadata() {
+        FormBody form = RequestFormBuilder.toForm(AdminAnalyticsMembersMetadataRequest.builder()
+                .includeDeactivatedSince("2026-09-01")
+                .teamId("T1234567890")
+                .memberTypes(Arrays.asList("single_channel_guests", "multi_channel_guests"))
+                .query("jane doe")
+                .cursor("Y3Vyc29yX21hcms6QW9JSUtqWTA=")
+                .limit(100)
+                .build()).build();
+        assertThat(form.size(), is(6));
+        assertThat(form.name(0), is("include_deactivated_since"));
+        assertThat(form.value(0), is("2026-09-01"));
+        assertThat(form.name(1), is("team_id"));
+        assertThat(form.value(1), is("T1234567890"));
+        assertThat(form.name(2), is("member_types"));
+        assertThat(form.value(2), is("single_channel_guests,multi_channel_guests"));
+        assertThat(form.name(3), is("query"));
+        assertThat(form.value(3), is("jane doe"));
+        assertThat(form.name(4), is("cursor"));
+        assertThat(form.value(4), is("Y3Vyc29yX21hcms6QW9JSUtqWTA="));
+        assertThat(form.name(5), is("limit"));
+        assertThat(form.value(5), is("100"));
     }
 
     @Test

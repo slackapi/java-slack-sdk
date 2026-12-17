@@ -4,6 +4,8 @@ import com.slack.api.RequestConfigurator;
 import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.members.AdminAnalyticsMembersActivityRequest;
+import com.slack.api.methods.request.admin.analytics.members.AdminAnalyticsMembersMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
@@ -246,6 +248,8 @@ import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTri
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
+import com.slack.api.methods.response.admin.analytics.members.AdminAnalyticsMembersActivityResponse;
+import com.slack.api.methods.response.admin.analytics.members.AdminAnalyticsMembersMetadataResponse;
 import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesActivityResponse;
 import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesMetadataResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
@@ -571,6 +575,20 @@ public interface MethodsClient {
     AdminAnalyticsChannelsMetadataResponse adminAnalyticsChannelsMetadata(AdminAnalyticsChannelsMetadataRequest req) throws IOException, SlackApiException;
 
     AdminAnalyticsChannelsMetadataResponse adminAnalyticsChannelsMetadata(RequestConfigurator<AdminAnalyticsChannelsMetadataRequest.AdminAnalyticsChannelsMetadataRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    // ------------------------------
+    // admin.analytics.members
+    // ------------------------------
+
+    AdminAnalyticsMembersActivityResponse adminAnalyticsMembersActivity(AdminAnalyticsMembersActivityRequest req) throws IOException, SlackApiException;
+
+    AdminAnalyticsMembersActivityResponse adminAnalyticsMembersActivity(RequestConfigurator<AdminAnalyticsMembersActivityRequest.AdminAnalyticsMembersActivityRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AdminAnalyticsMembersMetadataResponse adminAnalyticsMembersMetadata(AdminAnalyticsMembersMetadataRequest req) throws IOException, SlackApiException;
+
+    AdminAnalyticsMembersMetadataResponse adminAnalyticsMembersMetadata(RequestConfigurator<AdminAnalyticsMembersMetadataRequest.AdminAnalyticsMembersMetadataRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------
