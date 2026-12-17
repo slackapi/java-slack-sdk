@@ -20,6 +20,12 @@ public class Methods {
     public static final String ADMIN_ANALYTICS_CHANNELS_METADATA = "admin.analytics.channels.metadata";
 
     // ------------------------------
+    // admin.analytics.members
+    // ------------------------------
+
+    public static final String ADMIN_ANALYTICS_MEMBERS_ACTIVITY = "admin.analytics.members.activity";
+
+    // ------------------------------
     // admin.analytics.messages
     // ------------------------------
 
