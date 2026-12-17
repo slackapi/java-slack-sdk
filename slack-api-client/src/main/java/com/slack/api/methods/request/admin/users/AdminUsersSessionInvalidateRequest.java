@@ -27,9 +27,7 @@ public class AdminUsersSessionInvalidateRequest implements SlackApiRequest {
     private String sessionId;
 
     /**
-     * ID of the team that the session belongs to
-     *
-     * @deprecated Slack does not use this. Use {@code userId} instead.
+     * @deprecated No longer listed in the method reference. Use {@code userId} instead.
      */
     @Deprecated
     private String teamId;
