@@ -695,6 +695,10 @@ public class AppManifestParams {
         private String authProviderKey;
         private String authType;
         private String description;
+        /**
+         * @deprecated The app manifest reference no longer lists {@code mcp_servers.<server_key>.headers}.
+         */
+        @Deprecated
         private Map<String, String> headers;
         private String iconEmoji;
         private String url;
