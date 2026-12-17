@@ -5,6 +5,7 @@ import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileReques
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.members.AdminAnalyticsMembersActivityRequest;
+import com.slack.api.methods.request.admin.analytics.members.AdminAnalyticsMembersMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
@@ -235,6 +236,7 @@ import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileRespo
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
 import com.slack.api.methods.response.admin.analytics.members.AdminAnalyticsMembersActivityResponse;
+import com.slack.api.methods.response.admin.analytics.members.AdminAnalyticsMembersMetadataResponse;
 import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesActivityResponse;
 import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesMetadataResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
@@ -501,6 +503,10 @@ public interface AsyncMethodsClient {
     CompletableFuture<AdminAnalyticsMembersActivityResponse> adminAnalyticsMembersActivity(AdminAnalyticsMembersActivityRequest req);
 
     CompletableFuture<AdminAnalyticsMembersActivityResponse> adminAnalyticsMembersActivity(RequestConfigurator<AdminAnalyticsMembersActivityRequest.AdminAnalyticsMembersActivityRequestBuilder> req);
+
+    CompletableFuture<AdminAnalyticsMembersMetadataResponse> adminAnalyticsMembersMetadata(AdminAnalyticsMembersMetadataRequest req);
+
+    CompletableFuture<AdminAnalyticsMembersMetadataResponse> adminAnalyticsMembersMetadata(RequestConfigurator<AdminAnalyticsMembersMetadataRequest.AdminAnalyticsMembersMetadataRequestBuilder> req);
 
     // ------------------------------
     // admin.analytics.messages
