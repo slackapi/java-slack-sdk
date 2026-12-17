@@ -509,6 +509,7 @@ public class Actions {
         public static final String agent_action_audit_log_export_started = "agent_action_audit_log_export_started";
         public static final String agent_action_audit_log_export_completed = "agent_action_audit_log_export_completed";
         public static final String pref_extended_log_retention_changed = "pref.extended_log_retention_changed";
+        public static final String mcp_slack_edit_draft_message_tool_called = "mcp_slack_edit_draft_message_tool_called";
     }
 
     public static class User {
