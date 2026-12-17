@@ -195,8 +195,8 @@ public class OAuthCallbacksTest {
             installer.setIsEnterpriseInstall(true);
             installer.setEnterpriseUrl("https://test.enterprise.slack.com/");
             String page = renderer.renderSuccessPage(installer, null);
-            assertThat(page.contains("<meta http-equiv=\"refresh\" content=\"0; URL=https://test.enterprise.slack.com/manage/organization/apps/profile/A123/workspaces/add\">"), is(true));
-            assertThat(page.contains("<a href=\"https://test.enterprise.slack.com/manage/organization/apps/profile/A123/workspaces/add\">here</a>"), is(true));
+            assertThat(page.contains("<meta http-equiv=\"refresh\" content=\"0; URL=https://test.enterprise.slack.com/manage/integrations/profile/A123/workspaces/add\">"), is(true));
+            assertThat(page.contains("<a href=\"https://test.enterprise.slack.com/manage/integrations/profile/A123/workspaces/add\">here</a>"), is(true));
             assertThat(page.contains("<a href=\"https://app.slack.com/client/T123\" target=\"_blank\">"), is(true));
         }
     }
