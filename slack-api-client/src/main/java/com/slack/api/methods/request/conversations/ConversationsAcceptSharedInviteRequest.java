@@ -26,8 +26,16 @@ public class ConversationsAcceptSharedInviteRequest implements SlackApiRequest {
 
     /**
      * Whether you'd like to use your workspace's free trial to begin using Slack Connect.
+     *
+     * @deprecated Use {@code freeTrialAccepted} instead.
      */
+    @Deprecated
     private Boolean freeTrialAccept;
+
+    /**
+     * Whether you'd like to use your workspace's free trial to begin using Slack Connect.
+     */
+    private Boolean freeTrialAccepted;
 
     /**
      * See the shared_channel_invite_received event payload for more details

@@ -1114,11 +1114,34 @@ public class RequestFormBuilderTest {
     public void conversationsAcceptSharedInviteFreeTrialAccepted() {
         FormBody form = RequestFormBuilder.toForm(ConversationsAcceptSharedInviteRequest.builder()
                 .channelName("puppies-r-us")
+                .freeTrialAccepted(true)
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("free_trial_accepted"));
+        assertThat(form.value(1), is("1"));
+    }
+
+    @Test
+    public void conversationsAcceptSharedInviteFreeTrialAccept() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsAcceptSharedInviteRequest.builder()
+                .channelName("puppies-r-us")
                 .freeTrialAccept(true)
                 .build()).build();
         assertThat(form.size(), is(2));
         assertThat(form.name(1), is("free_trial_accepted"));
         assertThat(form.value(1), is("1"));
+    }
+
+    @Test
+    public void conversationsAcceptSharedInviteFreeTrialAcceptedOverFreeTrialAccept() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsAcceptSharedInviteRequest.builder()
+                .channelName("puppies-r-us")
+                .freeTrialAccept(true)
+                .freeTrialAccepted(false)
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("free_trial_accepted"));
+        assertThat(form.value(1), is("0"));
     }
 
     @Test
