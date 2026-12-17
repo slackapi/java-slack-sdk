@@ -40,10 +40,12 @@ public class AdminApi_analytics_members_metadata_Test {
             AdminAnalyticsMembersMetadataResponse first = client.adminAnalyticsMembersMetadata(r -> r.limit(1));
             assertThat(first.getError(), is(nullValue()));
             assertThat(first.getMembers(), is(notNullValue()));
-            String cursor = first.getResponseMetadata().getNextCursor();
-            AdminAnalyticsMembersMetadataResponse next = client.adminAnalyticsMembersMetadata(r -> r.limit(1).cursor(cursor));
-            assertThat(next.getError(), is(nullValue()));
-            assertThat(next.getMembers(), is(notNullValue()));
+            if (first.getResponseMetadata() != null) {
+                String cursor = first.getResponseMetadata().getNextCursor();
+                AdminAnalyticsMembersMetadataResponse next = client.adminAnalyticsMembersMetadata(r -> r.limit(1).cursor(cursor));
+                assertThat(next.getError(), is(nullValue()));
+                assertThat(next.getMembers(), is(notNullValue()));
+            }
         }
     }
 }

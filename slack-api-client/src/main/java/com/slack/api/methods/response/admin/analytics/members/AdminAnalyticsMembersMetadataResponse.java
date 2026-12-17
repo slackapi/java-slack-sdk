@@ -26,8 +26,8 @@ public class AdminAnalyticsMembersMetadataResponse implements SlackApiTextRespon
         private String userId;
         private String teamId;
         private String enterpriseId;
-        private Integer dateCreated;
-        private Integer dateDeleted;
+        private Long dateCreated;
+        private Long dateDeleted;
         private String username;
         private String realName;
         private String displayName;
