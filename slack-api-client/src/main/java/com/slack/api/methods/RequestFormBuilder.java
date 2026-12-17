@@ -2804,7 +2804,7 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("channel_name", req.getChannelName(), form);
         setIfNotNull("channel_id", req.getChannelId(), form);
-        setIfNotNull("free_trial_accepted", req.getFreeTrialAccept(), form);
+        setIfNotNull("free_trial_accepted", req.getFreeTrialAccepted() != null ? req.getFreeTrialAccepted() : req.getFreeTrialAccept(), form);
         setIfNotNull("invite_id", req.getInviteId(), form);
         setIfNotNull("is_private", req.getIsPrivate(), form);
         setIfNotNull("team_id", req.getTeamId(), form);
@@ -2836,7 +2836,7 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(ConversationsRequestSharedInviteApproveRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("invite_id", req.getInviteId(), form);
-        setIfNotNull("team_id", req.getChannelId(), form);
+        setIfNotNull("channel_id", req.getChannelId(), form);
         setIfNotNull("is_external_limited", req.getIsExternalLimited(), form);
         if (req.getMessage() != null) {
             setIfNotNull("message", GSON.toJson(req.getMessage()), form);

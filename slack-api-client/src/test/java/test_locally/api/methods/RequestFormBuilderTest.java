@@ -62,6 +62,7 @@ import com.slack.api.methods.request.chat.ChatStopStreamRequest;
 import com.slack.api.methods.request.chat.ChatUnfurlRequest;
 import com.slack.api.methods.request.conversations.ConversationsAcceptSharedInviteRequest;
 import com.slack.api.methods.request.conversations.ConversationsOpenRequest;
+import com.slack.api.methods.request.conversations.request_shared_invite.ConversationsRequestSharedInviteApproveRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
@@ -1069,6 +1070,17 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void conversationsRequestSharedInviteApproveChannelId() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsRequestSharedInviteApproveRequest.builder()
+                .inviteId("I12345")
+                .channelId("C12345")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("channel_id"));
+        assertThat(form.value(1), is("C12345"));
+    }
+
+    @Test
     public void filesCompleteUploadExternalAuthorship() {
         FormBody form = RequestFormBuilder.toForm(FilesCompleteUploadExternalRequest.builder()
                 .username("My Bot")
@@ -1114,11 +1126,34 @@ public class RequestFormBuilderTest {
     public void conversationsAcceptSharedInviteFreeTrialAccepted() {
         FormBody form = RequestFormBuilder.toForm(ConversationsAcceptSharedInviteRequest.builder()
                 .channelName("puppies-r-us")
+                .freeTrialAccepted(true)
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("free_trial_accepted"));
+        assertThat(form.value(1), is("1"));
+    }
+
+    @Test
+    public void conversationsAcceptSharedInviteFreeTrialAccept() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsAcceptSharedInviteRequest.builder()
+                .channelName("puppies-r-us")
                 .freeTrialAccept(true)
                 .build()).build();
         assertThat(form.size(), is(2));
         assertThat(form.name(1), is("free_trial_accepted"));
         assertThat(form.value(1), is("1"));
+    }
+
+    @Test
+    public void conversationsAcceptSharedInviteFreeTrialAcceptedOverFreeTrialAccept() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsAcceptSharedInviteRequest.builder()
+                .channelName("puppies-r-us")
+                .freeTrialAccept(true)
+                .freeTrialAccepted(false)
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("free_trial_accepted"));
+        assertThat(form.value(1), is("0"));
     }
 
     @Test
