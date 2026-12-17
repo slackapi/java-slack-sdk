@@ -22,8 +22,9 @@ public class TeamProfileGetRequest implements SlackApiRequest {
     private String visibility;
 
     /**
-     * Required for org-wide apps.
+     * @deprecated Slack does not use this, including for org-wide apps.
      */
+    @Deprecated
     private String teamId;
 
 }
