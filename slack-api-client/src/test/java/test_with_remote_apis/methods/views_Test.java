@@ -1,12 +1,14 @@
 package test_with_remote_apis.methods;
 
 import com.slack.api.Slack;
+import com.slack.api.SlackConfig;
 import com.slack.api.methods.SlackApiException;
 import com.slack.api.methods.response.views.ViewsOpenResponse;
 import com.slack.api.methods.response.views.ViewsPublishResponse;
 import com.slack.api.methods.response.views.ViewsPushResponse;
 import com.slack.api.methods.response.views.ViewsUpdateResponse;
 import com.slack.api.model.view.View;
+import com.slack.api.util.thread.DaemonThreadExecutorServiceProvider;
 import config.Constants;
 import config.SlackTestConfig;
 import lombok.extern.slf4j.Slf4j;
@@ -24,9 +26,17 @@ import static org.hamcrest.MatcherAssert.assertThat;
 public class views_Test {
 
     static SlackTestConfig testConfig = SlackTestConfig.getInstance();
+
+    static SlackConfig config = new SlackConfig();
+
+    static {
+        config.setHttpClientReadTimeoutMillis(testConfig.getConfig().getHttpClientReadTimeoutMillis());
+        config.setExecutorServiceProvider(new DaemonThreadExecutorServiceProvider());
+    }
+
     // we don't store the result by this API call
     // see also: test_locally.sample_json_generation.MethodsResponseDumpTest
-    static Slack slack = Slack.getInstance();
+    static Slack slack = Slack.getInstance(config);
 
     @BeforeClass
     public static void setUp() throws Exception {
@@ -34,8 +44,9 @@ public class views_Test {
     }
 
     @AfterClass
-    public static void tearDown() throws InterruptedException {
+    public static void tearDown() throws Exception {
         SlackTestConfig.awaitCompletion(testConfig);
+        slack.close();
     }
 
     String botToken = System.getenv(Constants.SLACK_SDK_TEST_BOT_TOKEN);
