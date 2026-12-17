@@ -62,6 +62,7 @@ import com.slack.api.methods.request.chat.ChatStopStreamRequest;
 import com.slack.api.methods.request.chat.ChatUnfurlRequest;
 import com.slack.api.methods.request.conversations.ConversationsAcceptSharedInviteRequest;
 import com.slack.api.methods.request.conversations.ConversationsOpenRequest;
+import com.slack.api.methods.request.conversations.request_shared_invite.ConversationsRequestSharedInviteApproveRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
@@ -1066,6 +1067,17 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(3));
         assertThat(form.name(2), is("prevent_creation"));
         assertThat(form.value(2), is("1"));
+    }
+
+    @Test
+    public void conversationsRequestSharedInviteApproveChannelId() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsRequestSharedInviteApproveRequest.builder()
+                .inviteId("I12345")
+                .channelId("C12345")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("channel_id"));
+        assertThat(form.value(1), is("C12345"));
     }
 
     @Test

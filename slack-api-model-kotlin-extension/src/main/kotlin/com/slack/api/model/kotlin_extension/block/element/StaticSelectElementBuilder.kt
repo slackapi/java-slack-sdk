@@ -23,6 +23,7 @@ class StaticSelectElementBuilder : Builder<StaticSelectElement> {
     private var initialOption: OptionObject? = null
     private var confirm: ConfirmationDialogObject? = null
     private var _focusOnLoad: Boolean? = null
+    private var _showSearchInput: Boolean? = null
 
     /**
      * Adds a plain text object to the placeholder field.
@@ -95,6 +96,18 @@ class StaticSelectElementBuilder : Builder<StaticSelectElement> {
         _focusOnLoad = focusOnLoad
     }
 
+    /**
+     * Whether the menu shows a search input that filters the options as the user types.
+     * Set to true for long lists of options. If omitted, the menu shows a search input until Slack changes
+     * the default between January 13 and 20, 2027, after which it opens a standard list of options without one.
+     * The Slack mobile apps don't use this field.
+     *
+     * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element#static_select">Static select element documentation</a>
+     */
+    fun showSearchInput(showSearchInput: Boolean) {
+        _showSearchInput = showSearchInput
+    }
+
     override fun build(): StaticSelectElement {
         return StaticSelectElement.builder()
             .placeholder(placeholder)
@@ -104,6 +117,7 @@ class StaticSelectElementBuilder : Builder<StaticSelectElement> {
             .initialOption(initialOption)
             .confirm(confirm)
             .focusOnLoad(_focusOnLoad)
+            .showSearchInput(_showSearchInput)
             .build()
     }
 }

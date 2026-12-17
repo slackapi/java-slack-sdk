@@ -2836,7 +2836,7 @@ public class RequestFormBuilder {
     public static FormBody.Builder toForm(ConversationsRequestSharedInviteApproveRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("invite_id", req.getInviteId(), form);
-        setIfNotNull("team_id", req.getChannelId(), form);
+        setIfNotNull("channel_id", req.getChannelId(), form);
         setIfNotNull("is_external_limited", req.getIsExternalLimited(), form);
         if (req.getMessage() != null) {
             setIfNotNull("message", GSON.toJson(req.getMessage()), form);
