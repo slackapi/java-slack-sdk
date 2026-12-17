@@ -18,6 +18,7 @@ import java.util.Collections;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -90,5 +91,18 @@ public class FilesUploadV2HelperTest {
         assertThat(completeRequest.getIconEmoji(), is(":chart_with_upwards_trend:"));
         assertThat(completeRequest.getIconUrl(), is("https://www.example.com/icon.png"));
         assertThat(completeRequest.getUsername(), is("My Bot"));
+    }
+
+    @Test
+    public void requestKeepsTheReleasedAllArgsConstructor() {
+        FilesUploadV2Request request = new FilesUploadV2Request(
+                "xoxb-", null, null, "howdy", "sample.txt", null, null, null, null,
+                true, null, null, "C00000000", null, null, null, null);
+
+        assertThat(request.getContent(), is("howdy"));
+        assertThat(request.getChannel(), is("C00000000"));
+        assertThat(request.getIconEmoji(), is(nullValue()));
+        assertThat(request.getIconUrl(), is(nullValue()));
+        assertThat(request.getUsername(), is(nullValue()));
     }
 }
