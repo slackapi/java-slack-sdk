@@ -6,7 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * Defines a built-in Slack icon that can be displayed next to the title and subtitle of a card block.
+ * Defines an object containing Slack icon information to be used in a card block or task card block.
  *
  * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object">document</a>
  */
