@@ -505,6 +505,10 @@ public class Actions {
         public static final String mcp_slack_connect_workflow_account_tool_called = "mcp_slack_connect_workflow_account_tool_called";
         public static final String mcp_slack_search_marketplace_apps_tool_called = "mcp_slack_search_marketplace_apps_tool_called";
         public static final String mcp_slack_get_current_user_tool_called = "mcp_slack_get_current_user_tool_called";
+        public static final String mcp_slack_submit_workflow_step_tool_called = "mcp_slack_submit_workflow_step_tool_called";
+        public static final String agent_action_audit_log_export_started = "agent_action_audit_log_export_started";
+        public static final String agent_action_audit_log_export_completed = "agent_action_audit_log_export_completed";
+        public static final String pref_extended_log_retention_changed = "pref.extended_log_retention_changed";
     }
 
     public static class User {
