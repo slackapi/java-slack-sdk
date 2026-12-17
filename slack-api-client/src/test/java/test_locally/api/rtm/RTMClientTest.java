@@ -1,10 +1,11 @@
 package test_locally.api.rtm;
 
 import com.slack.api.Slack;
-import com.slack.api.methods.SlackApiException;
+import com.slack.api.SlackConfig;
 import com.slack.api.model.User;
 import com.slack.api.rtm.RTMClient;
 import org.junit.Test;
+import util.MockSlackApiServer;
 
 import javax.websocket.CloseReason;
 import javax.websocket.DeploymentException;
@@ -42,9 +43,18 @@ public class RTMClientTest {
     }
 
     @Test(expected = IllegalStateException.class)
-    public void reconnect() throws IOException, DeploymentException, URISyntaxException, SlackApiException {
-        RTMClient client = new RTMClient(Slack.getInstance(), "xoxb-123", "wss://xxxx", new User());
-        client.reconnect();
+    public void reconnect() throws Exception {
+        MockSlackApiServer apiServer = new MockSlackApiServer();
+        apiServer.start();
+
+        try {
+            SlackConfig config = new SlackConfig();
+            config.setMethodsEndpointUrlPrefix(apiServer.getMethodsEndpointPrefix());
+            RTMClient client = new RTMClient(Slack.getInstance(config), "xoxb-123", "wss://xxxx", new User());
+            client.reconnect();
+        } finally {
+            apiServer.stop();
+        }
     }
 
     @Test

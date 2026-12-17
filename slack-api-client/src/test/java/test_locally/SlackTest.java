@@ -3,7 +3,7 @@ package test_locally;
 import com.slack.api.Slack;
 import com.slack.api.SlackConfig;
 import com.slack.api.audit.AuditClient;
-import com.slack.api.methods.SlackApiException;
+import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.impl.ThreadPools;
 import com.slack.api.methods.response.api.ApiTestResponse;
 import com.slack.api.rtm.RTMClient;
@@ -16,7 +16,6 @@ import util.MockSlackApi;
 import util.MockSlackApiServer;
 import util.MockWebhookServer;
 
-import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 
@@ -28,32 +27,58 @@ import static org.junit.Assert.*;
 public class SlackTest {
 
     @Test
-    public void noArgConstructor() throws IOException, SlackApiException {
-        Slack slack = new Slack();
-        assertNotNull(slack);
+    public void noArgConstructor() throws Exception {
+        MockSlackApiServer apiServer = new MockSlackApiServer();
+        apiServer.start();
 
-        ApiTestResponse response = slack.methods().apiTest(r -> r.foo("bar"));
-        assertNull(response.getError());
+        try {
+            Slack slack = new Slack();
+            assertNotNull(slack);
+
+            MethodsClient methods = slack.methods();
+            methods.setEndpointUrlPrefix(apiServer.getMethodsEndpointPrefix());
+            ApiTestResponse response = methods.apiTest(r -> r.foo("bar"));
+            assertThat(response.isOk(), is(true));
+        } finally {
+            apiServer.stop();
+        }
     }
 
     @Test
-    public void getInstance_config_httpClient() throws IOException, SlackApiException {
-        SlackConfig config = new SlackConfig();
-        Slack slack = Slack.getInstance(config, new SlackHttpClient());
-        assertNotNull(slack);
-        assertEquals(config, slack.getConfig());
+    public void getInstance_config_httpClient() throws Exception {
+        MockSlackApiServer apiServer = new MockSlackApiServer();
+        apiServer.start();
 
-        ApiTestResponse response = slack.methods().apiTest(r -> r.foo("bar"));
-        assertNull(response.getError());
+        try {
+            SlackConfig config = new SlackConfig();
+            config.setMethodsEndpointUrlPrefix(apiServer.getMethodsEndpointPrefix());
+            Slack slack = Slack.getInstance(config, new SlackHttpClient());
+            assertNotNull(slack);
+            assertEquals(config, slack.getConfig());
+
+            ApiTestResponse response = slack.methods().apiTest(r -> r.foo("bar"));
+            assertThat(response.isOk(), is(true));
+        } finally {
+            apiServer.stop();
+        }
     }
 
     @Test
-    public void getInstance_httpClient() throws IOException, SlackApiException {
-        Slack slack = Slack.getInstance(new SlackHttpClient());
-        assertNotNull(slack);
+    public void getInstance_httpClient() throws Exception {
+        MockSlackApiServer apiServer = new MockSlackApiServer();
+        apiServer.start();
 
-        ApiTestResponse response = slack.methods().apiTest(r -> r.foo("bar"));
-        assertNull(response.getError());
+        try {
+            Slack slack = Slack.getInstance(new SlackHttpClient());
+            assertNotNull(slack);
+
+            MethodsClient methods = slack.methods();
+            methods.setEndpointUrlPrefix(apiServer.getMethodsEndpointPrefix());
+            ApiTestResponse response = methods.apiTest(r -> r.foo("bar"));
+            assertThat(response.isOk(), is(true));
+        } finally {
+            apiServer.stop();
+        }
     }
 
     @Test

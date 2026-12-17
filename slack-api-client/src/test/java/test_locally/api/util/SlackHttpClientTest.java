@@ -8,6 +8,7 @@ import okhttp3.FormBody;
 import okhttp3.MultipartBody;
 import okhttp3.Response;
 import org.junit.Test;
+import util.MockSlackApiServer;
 
 import java.util.Collections;
 
@@ -20,40 +21,57 @@ public class SlackHttpClientTest {
 
     @Test
     public void close_Slack() throws Exception {
-        {
-            Slack slack = Slack.getInstance();
-            MethodsClient methods = slack.methods();
-            ApiTestResponse response1 = methods.apiTest(r -> r.foo("bar"));
-            slack.close();
-            assertThat(response1.isOk(), is(true));
+        MockSlackApiServer apiServer = new MockSlackApiServer();
+        apiServer.start();
 
-            ApiTestResponse response2 = methods.apiTest(r -> r.foo("bar"));
-            slack.close();
-            assertThat(response2.isOk(), is(true));
-        }
+        try {
+            {
+                Slack slack = Slack.getInstance();
+                MethodsClient methods = slack.methods();
+                methods.setEndpointUrlPrefix(apiServer.getMethodsEndpointPrefix());
+                ApiTestResponse response1 = methods.apiTest(r -> r.foo("bar"));
+                slack.close();
+                assertThat(response1.isOk(), is(true));
 
-        try (Slack slack = Slack.getInstance()) {
-            MethodsClient methods = slack.methods();
-            ApiTestResponse response3 = methods.apiTest(r -> r.foo("bar"));
-            assertThat(response3.isOk(), is(true));
+                ApiTestResponse response2 = methods.apiTest(r -> r.foo("bar"));
+                slack.close();
+                assertThat(response2.isOk(), is(true));
+            }
+
+            try (Slack slack = Slack.getInstance()) {
+                MethodsClient methods = slack.methods();
+                methods.setEndpointUrlPrefix(apiServer.getMethodsEndpointPrefix());
+                ApiTestResponse response3 = methods.apiTest(r -> r.foo("bar"));
+                assertThat(response3.isOk(), is(true));
+            }
+        } finally {
+            apiServer.stop();
         }
     }
 
     @Test
     public void close_SlackHttpClient() throws Exception {
-        FormBody body = new FormBody.Builder().build();
-        {
-            SlackHttpClient httpClient = new SlackHttpClient();
-            for (int i = 0; i < 3; i++) {
-                Response response = httpClient.postForm("https://slack.com/api/api.test", body);
+        MockSlackApiServer apiServer = new MockSlackApiServer();
+        apiServer.start();
+
+        try {
+            String url = apiServer.getMethodsEndpointPrefix() + "api.test";
+            FormBody body = new FormBody.Builder().build();
+            {
+                SlackHttpClient httpClient = new SlackHttpClient();
+                for (int i = 0; i < 3; i++) {
+                    Response response = httpClient.postForm(url, body);
+                    assertThat(response.code(), is(200));
+                }
+                httpClient.close();
+            }
+
+            try (SlackHttpClient httpClient = new SlackHttpClient()) {
+                Response response = httpClient.postForm(url, body);
                 assertThat(response.code(), is(200));
             }
-            httpClient.close();
-        }
-
-        try (SlackHttpClient httpClient = new SlackHttpClient()) {
-            Response response = httpClient.postForm("https://slack.com/api/api.test", body);
-            assertThat(response.code(), is(200));
+        } finally {
+            apiServer.stop();
         }
     }
 
