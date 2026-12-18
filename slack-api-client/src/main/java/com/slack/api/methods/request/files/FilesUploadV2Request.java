@@ -163,4 +163,42 @@ public class FilesUploadV2Request implements SlackApiRequest {
      */
     private String blocksAsString;
 
+    /**
+     * Emoji to use as the icon for the file share message. Overrides `icon_url`. Requires the [`chat:write.customize`](https://docs.slack.dev/reference/scopes/chat.write.customize) scope.
+     */
+    private String iconEmoji;
+
+    /**
+     * URL to an image to use as the icon for the file share message. Requires the [`chat:write.customize`](https://docs.slack.dev/reference/scopes/chat.write.customize) scope.
+     */
+    private String iconUrl;
+
+    /**
+     * Set your bot's user name for the file share message. Requires the [`chat:write.customize`](https://docs.slack.dev/reference/scopes/chat.write.customize) scope.
+     */
+    private String username;
+
+    public FilesUploadV2Request(
+            String token,
+            File file,
+            byte[] fileData,
+            String content,
+            String filename,
+            String title,
+            String altTxt,
+            String snippetType,
+            String highlightType,
+            boolean requestFileInfo,
+            List<UploadFile> uploadFiles,
+            String initialComment,
+            String channel,
+            List<String> channels,
+            String threadTs,
+            List<LayoutBlock> blocks,
+            String blocksAsString) {
+        this(token, file, fileData, content, filename, title, altTxt, snippetType, highlightType,
+                requestFileInfo, uploadFiles, initialComment, channel, channels, threadTs, blocks,
+                blocksAsString, null, null, null);
+    }
+
 }
