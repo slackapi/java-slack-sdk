@@ -508,6 +508,8 @@ public void conversationsRequestSharedInviteApprove_async() throws Exception {
 }
 ```
 
+A new test class turns off the async rate limiter's burst detection in its `@Before` with `config.getMethodsConfig().setStatsEnabled(false)`, like `ConversationsTest`. Otherwise an async call to a Tier 1 or Tier 2 method that the sync test already called waits on the limiter's pacing, 180 seconds for a Tier 1 method and 9 seconds for a Tier 2 one.
+
 `admin.*` methods go in `test_locally/api/methods_admin_api/AdminApiTest.java` and `AdminApiAsyncTest.java` instead. `FieldValidationTest` in the same folder checks that every getter on an admin sample returns non-null, so an admin method whose family it lists gets a case there.
 
 Add a test only for a new shape:
