@@ -11,6 +11,9 @@ import org.junit.Test;
 
 import java.io.File;
 
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+
 public class FileInstallationServiceTest {
 
     public static void deleteFolder(File folder) {
@@ -132,6 +135,70 @@ public class FileInstallationServiceTest {
 
         service.deleteBot(bot);
         service.deleteInstaller(installer);
+    }
+
+    @Test
+    public void deleteAll() throws Exception {
+        FileInstallationService service = new FileInstallationService(AppConfig.builder().build(), "target/files");
+        service.initializer().accept(null);
+
+        Bot bot = new DefaultBot();
+        bot.setEnterpriseId("E123");
+        bot.setTeamId("T123");
+        Installer installer1 = new MyInstaller(bot);
+        installer1.setEnterpriseId("E123");
+        installer1.setTeamId("T123");
+        installer1.setInstallerUserId("U123");
+        Installer installer2 = new MyInstaller(bot);
+        installer2.setEnterpriseId("E123");
+        installer2.setTeamId("T123");
+        installer2.setInstallerUserId("U456");
+
+        Bot otherBot = new DefaultBot();
+        otherBot.setEnterpriseId("E123");
+        otherBot.setTeamId("T1230");
+        Installer otherInstaller = new MyInstaller(otherBot);
+        otherInstaller.setEnterpriseId("E123");
+        otherInstaller.setTeamId("T1230");
+        otherInstaller.setInstallerUserId("U789");
+
+        service.saveInstallerAndBot(installer1);
+        service.saveInstallerAndBot(installer2);
+        service.saveInstallerAndBot(otherInstaller);
+
+        service.deleteAll("E123", "T123");
+
+        assertNull(service.findBot("E123", "T123"));
+        assertNull(service.findInstaller("E123", "T123", "U123"));
+        assertNull(service.findInstaller("E123", "T123", "U456"));
+        assertNotNull(service.findBot("E123", "T1230"));
+        assertNotNull(service.findInstaller("E123", "T1230", "U789"));
+    }
+
+    @Test
+    public void deleteAll_historical_data() throws Exception {
+        FileInstallationService service = new FileInstallationService(AppConfig.builder().build(), "target/files");
+        service.setHistoricalDataEnabled(true);
+        service.initializer().accept(null);
+
+        Bot bot = new DefaultBot();
+        bot.setEnterpriseId("E123");
+        bot.setTeamId("T123");
+        bot.setInstalledAt(1234567890L);
+        Installer installer = new MyInstaller(bot);
+        installer.setEnterpriseId("E123");
+        installer.setTeamId("T123");
+        installer.setInstallerUserId("U123");
+        installer.setInstalledAt(1234567890L);
+
+        service.saveInstallerAndBot(installer);
+        assertNotNull(service.findBot("E123", "T123"));
+        assertNotNull(service.findInstaller("E123", "T123", "U123"));
+
+        service.deleteAll("E123", "T123");
+
+        assertNull(service.findBot("E123", "T123"));
+        assertNull(service.findInstaller("E123", "T123", "U123"));
     }
 
 }
