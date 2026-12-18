@@ -26,6 +26,7 @@ public class CanvasesTest {
     public void setup() throws Exception {
         server.start();
         config.setMethodsEndpointUrlPrefix(server.getMethodsEndpointPrefix());
+        config.getMethodsConfig().setStatsEnabled(false);
     }
 
     @After
