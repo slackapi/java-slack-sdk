@@ -2,6 +2,8 @@
   "admin.analytics.channels.activity": "Tier2",
   "admin.analytics.channels.metadata": "Tier2",
   "admin.analytics.getFile": "Tier2",
+  "admin.analytics.members.activity": "Tier2",
+  "admin.analytics.members.metadata": "Tier2",
   "admin.analytics.messages.activity": "Tier2",
   "admin.analytics.messages.metadata": "Tier2",
   "admin.analytics.slackbot.skills": "Tier3",

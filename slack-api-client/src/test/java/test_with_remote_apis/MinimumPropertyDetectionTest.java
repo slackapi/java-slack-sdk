@@ -337,9 +337,7 @@ public class MinimumPropertyDetectionTest {
         TeamInfoResponse team = client.teamInfo(r -> r);
         assertThat(team.getError(), is(nullValue()));
 
-        String teamId = team.getTeam().getId();
-
-        TeamProfileGetResponse profile = client.teamProfileGet(r -> r.teamId(teamId));
+        TeamProfileGetResponse profile = client.teamProfileGet(r -> r);
         assertThat(profile.getError(), is(nullValue()));
 
         TeamPreferencesListResponse preferences = client.teamPreferencesList(r -> r);
