@@ -189,6 +189,7 @@ public class MethodsRateLimits {
                 ADMIN_WORKFLOWS_COLLABORATORS_REMOVE,
                 ADMIN_WORKFLOWS_PERMISSIONS_LOOKUP,
                 ADMIN_WORKFLOWS_SEARCH,
+                ADMIN_WORKFLOWS_TRIGGERS_TYPES_PERMISSIONS_LOOKUP,
                 ADMIN_WORKFLOWS_UNPUBLISH
         );
         for (String methods : adminApiMethods_Tier2) {

@@ -7,6 +7,7 @@ import com.slack.api.methods.response.admin.conversations.AdminConversationsBulk
 import com.slack.api.methods.response.admin.conversations.AdminConversationsGetConversationPrefsResponse;
 import com.slack.api.methods.response.admin.conversations.AdminConversationsSearchResponse;
 import com.slack.api.methods.response.admin.users.AdminUsersSessionGetSettingsResponse;
+import com.slack.api.methods.response.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupResponse;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsGetCanvasResponse;
 import com.slack.api.methods.response.chat.scheduled_messages.ChatScheduledMessagesListResponse;
 import com.slack.api.methods.response.slackbot.skill_sets.SlackbotSkillSetsInfoResponse;
@@ -770,6 +771,18 @@ public class JsonDataRecorder {
                     metadata.add("Fn0000000000_", obj);
                 }
             }
+            if (name != null && name.equals("metadata") && path.equals("/api/admin.workflows.triggers.types.permissions.lookup")) {
+                JsonObject metadata = element.getAsJsonObject();
+                List<String> oldKeys = new ArrayList<>(metadata.keySet());
+                for (String key : oldKeys) {
+                    metadata.remove(key);
+                }
+                JsonElement triggerTypeMetadata = gson.toJsonTree(initProperties(
+                        new AdminWorkflowsTriggersTypesPermissionsLookupResponse.TriggerTypeMetadata()));
+                metadata.add("F00000000", triggerTypeMetadata);
+                metadata.add("F00000001", triggerTypeMetadata);
+                return;
+            }
             if (name != null && name.equals("prefs") && path.equals("/api/admin.conversations.getConversationPrefs")) {
                 JsonObject prefs = element.getAsJsonObject();
                 try {
@@ -834,7 +847,7 @@ public class JsonDataRecorder {
                     inputs.add("0000000000", p);
                     inputs.add("0000000000_", p);
                 }
-                if (name != null && name.equals("permissions")) {
+                if (name != null && name.equals("permissions") && !path.startsWith("/api/admin.workflows.triggers.types.permissions.")) {
                     JsonObject inputs = element.getAsJsonObject();
                     try {
                         // To avoid concurrent modification of the underlying objects

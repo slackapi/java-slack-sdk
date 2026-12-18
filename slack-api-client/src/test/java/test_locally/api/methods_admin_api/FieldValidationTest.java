@@ -41,6 +41,7 @@ import com.slack.api.methods.response.admin.users.*;
 import com.slack.api.methods.response.admin.users.access.AdminUsersAccessPauseResponse;
 import com.slack.api.methods.response.admin.users.access.AdminUsersAccessResumeResponse;
 import com.slack.api.methods.response.admin.workflows.*;
+import com.slack.api.methods.response.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupResponse;
 import com.slack.api.util.json.GsonFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Ignore;
@@ -593,6 +594,10 @@ public class FieldValidationTest {
         }
         {
             AdminWorkflowsPermissionsLookupResponse obj = parse(prefix + "permissions.lookup", AdminWorkflowsPermissionsLookupResponse.class);
+            verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
+        }
+        {
+            AdminWorkflowsTriggersTypesPermissionsLookupResponse obj = parse(prefix + "triggers.types.permissions.lookup", AdminWorkflowsTriggersTypesPermissionsLookupResponse.class);
             verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
         }
         {
