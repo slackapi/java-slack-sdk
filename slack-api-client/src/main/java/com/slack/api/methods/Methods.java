@@ -266,6 +266,12 @@ public class Methods {
     public static final String ADMIN_USERS_SET_REGULAR = "admin.users.setRegular";
 
     // ------------------------------
+    // admin.users.access
+    // ------------------------------
+
+    public static final String ADMIN_USERS_ACCESS_PAUSE = "admin.users.access.pause";
+
+    // ------------------------------
     // admin.users.unsupportedVersions
     // ------------------------------
 

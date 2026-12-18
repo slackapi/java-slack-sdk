@@ -64,6 +64,7 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsers
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.*;
+import com.slack.api.methods.request.admin.users.access.AdminUsersAccessPauseRequest;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsArchiveRequest;
@@ -295,6 +296,7 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUser
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUploadUsersResponse;
 import com.slack.api.methods.response.admin.users.*;
+import com.slack.api.methods.response.admin.users.access.AdminUsersAccessPauseResponse;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
 import com.slack.api.methods.response.admin.workflows.*;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsArchiveResponse;
@@ -1081,6 +1083,14 @@ public interface AsyncMethodsClient {
     CompletableFuture<AdminUsersSetRegularResponse> adminUsersSetRegular(AdminUsersSetRegularRequest req);
 
     CompletableFuture<AdminUsersSetRegularResponse> adminUsersSetRegular(RequestConfigurator<AdminUsersSetRegularRequest.AdminUsersSetRegularRequestBuilder> req);
+
+    // ------------------------------
+    // admin.users.access
+    // ------------------------------
+
+    CompletableFuture<AdminUsersAccessPauseResponse> adminUsersAccessPause(AdminUsersAccessPauseRequest req);
+
+    CompletableFuture<AdminUsersAccessPauseResponse> adminUsersAccessPause(RequestConfigurator<AdminUsersAccessPauseRequest.AdminUsersAccessPauseRequestBuilder> req);
 
     // ------------------------------
     // admin.users.session
