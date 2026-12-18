@@ -311,6 +311,214 @@ public class AppManifestTest {
     }
 
     @Test
+    @SuppressWarnings("deprecation")
+    public void legacyFunctionParameterConstructors() {
+        AppManifest.ParameterProperty manifestProperty = new AppManifest.ParameterProperty("number", "value", true,
+                "description", "title", "hint", 1, 2, 3, 4);
+        assertThat(manifestProperty.getType(), is("number"));
+        assertThat(manifestProperty.getName(), is("value"));
+        assertThat(manifestProperty.isRequired(), is(true));
+        assertThat(manifestProperty.getDescription(), is("description"));
+        assertThat(manifestProperty.getTitle(), is("title"));
+        assertThat(manifestProperty.getHint(), is("hint"));
+        assertThat(manifestProperty.getMinLength(), is(1));
+        assertThat(manifestProperty.getMaxLength(), is(2));
+        assertThat(manifestProperty.getMinimum(), is(3));
+        assertThat(manifestProperty.getMaximum(), is(4));
+        assertThat(manifestProperty.getMinimumDecimal(), is(nullValue()));
+        assertThat(manifestProperty.getMaximumDecimal(), is(nullValue()));
+
+        AppManifestParams.ParameterProperty paramsProperty = new AppManifestParams.ParameterProperty("number",
+                "description", "title", "hint", "value", true, 1, 2, 3, 4);
+        assertThat(paramsProperty.getType(), is("number"));
+        assertThat(paramsProperty.getDescription(), is("description"));
+        assertThat(paramsProperty.getTitle(), is("title"));
+        assertThat(paramsProperty.getHint(), is("hint"));
+        assertThat(paramsProperty.getName(), is("value"));
+        assertThat(paramsProperty.getRequired(), is(true));
+        assertThat(paramsProperty.getMinLength(), is(1));
+        assertThat(paramsProperty.getMaxLength(), is(2));
+        assertThat(paramsProperty.getMinimum(), is(3));
+        assertThat(paramsProperty.getMaximum(), is(4));
+        assertThat(paramsProperty.getMinimumDecimal(), is(nullValue()));
+        assertThat(paramsProperty.getMaximumDecimal(), is(nullValue()));
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    public void functionParameterBounds() {
+        String json = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"temperature\"\n" +
+                "    },\n" +
+                "    \"functions\": {\n" +
+                "        \"convert_temperature\": {\n" +
+                "            \"title\": \"Convert temperature\",\n" +
+                "            \"description\": \"Converts a temperature\",\n" +
+                "            \"input_parameters\": {\n" +
+                "                \"value\": {\n" +
+                "                    \"type\": \"number\",\n" +
+                "                    \"name\": \"value\",\n" +
+                "                    \"is_required\": true,\n" +
+                "                    \"minimum\": 0,\n" +
+                "                    \"maximum\": 26.2\n" +
+                "                },\n" +
+                "                \"ratio\": {\n" +
+                "                    \"type\": \"number\",\n" +
+                "                    \"name\": \"ratio\",\n" +
+                "                    \"minimum\": -1.5,\n" +
+                "                    \"maximum\": 1.5\n" +
+                "                },\n" +
+                "                \"count\": {\n" +
+                "                    \"type\": \"number\",\n" +
+                "                    \"name\": \"count\",\n" +
+                "                    \"minimum\": 1,\n" +
+                "                    \"maximum\": 10\n" +
+                "                }\n" +
+                "            },\n" +
+                "            \"output_parameters\": {}\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+        AppManifest manifest = gson.fromJson(json, AppManifest.class);
+        Map<String, AppManifest.ParameterProperty> manifestParameters = manifest.getFunctions()
+                .get("convert_temperature").getInputParameters();
+
+        AppManifest.ParameterProperty value = manifestParameters.get("value");
+        assertThat(value.getType(), is("number"));
+        assertThat(value.getName(), is("value"));
+        assertThat(value.isRequired(), is(true));
+        assertThat(value.getMinimum(), is(0));
+        assertThat(value.getMaximum(), is(nullValue()));
+        assertThat(value.getMinimumDecimal(), is(nullValue()));
+        assertThat(value.getMaximumDecimal(), is(new BigDecimal("26.2")));
+
+        AppManifest.ParameterProperty ratio = manifestParameters.get("ratio");
+        assertThat(ratio.getMinimum(), is(nullValue()));
+        assertThat(ratio.getMaximum(), is(nullValue()));
+        assertThat(ratio.getMinimumDecimal(), is(new BigDecimal("-1.5")));
+        assertThat(ratio.getMaximumDecimal(), is(new BigDecimal("1.5")));
+
+        AppManifest.ParameterProperty count = manifestParameters.get("count");
+        assertThat(count.getMinimum(), is(1));
+        assertThat(count.getMaximum(), is(10));
+        assertThat(count.getMinimumDecimal(), is(nullValue()));
+        assertThat(count.getMaximumDecimal(), is(nullValue()));
+
+        String manifestJson = gson.toJson(manifest);
+        assertThat(manifestJson, containsString("\"value\":{\"type\":\"number\",\"name\":\"value\","
+                + "\"is_required\":true,\"minimum\":0,\"maximum\":26.2}"));
+        assertThat(manifestJson, containsString("\"ratio\":{\"type\":\"number\",\"name\":\"ratio\","
+                + "\"is_required\":false,\"minimum\":-1.5,\"maximum\":1.5}"));
+        assertThat(manifestJson, containsString("\"count\":{\"type\":\"number\",\"name\":\"count\","
+                + "\"is_required\":false,\"minimum\":1,\"maximum\":10}"));
+        assertThat(manifestJson.contains("decimal"), is(false));
+        AppManifest reparsedManifest = gson.fromJson(manifestJson, AppManifest.class);
+        assertThat(reparsedManifest.getFunctions().get("convert_temperature").getInputParameters()
+                .get("value").getMaximumDecimal(), is(new BigDecimal("26.2")));
+
+        String paramsInputJson = "{\n" +
+                "    \"display_information\": {\n" +
+                "        \"name\": \"temperature\"\n" +
+                "    },\n" +
+                "    \"functions\": {\n" +
+                "        \"convert_temperature\": {\n" +
+                "            \"title\": \"Convert temperature\",\n" +
+                "            \"description\": \"Converts a temperature\",\n" +
+                "            \"input_parameters\": {\n" +
+                "                \"properties\": {\n" +
+                "                    \"value\": {\n" +
+                "                        \"type\": \"number\",\n" +
+                "                        \"name\": \"value\",\n" +
+                "                        \"is_required\": true,\n" +
+                "                        \"minimum\": 0,\n" +
+                "                        \"maximum\": 26.2\n" +
+                "                    },\n" +
+                "                    \"ratio\": {\n" +
+                "                        \"type\": \"number\",\n" +
+                "                        \"name\": \"ratio\",\n" +
+                "                        \"minimum\": -1.5,\n" +
+                "                        \"maximum\": 1.5\n" +
+                "                    },\n" +
+                "                    \"count\": {\n" +
+                "                        \"type\": \"number\",\n" +
+                "                        \"name\": \"count\",\n" +
+                "                        \"minimum\": 1,\n" +
+                "                        \"maximum\": 10\n" +
+                "                    }\n" +
+                "                }\n" +
+                "            },\n" +
+                "            \"output_parameters\": {}\n" +
+                "        }\n" +
+                "    }\n" +
+                "}";
+        AppManifestParams params = gson.fromJson(paramsInputJson, AppManifestParams.class);
+        Map<String, AppManifestParams.ParameterProperty> paramsParameters = params.getFunctions()
+                .get("convert_temperature").getInputParameters().getProperties();
+
+        AppManifestParams.ParameterProperty paramsValue = paramsParameters.get("value");
+        assertThat(paramsValue.getType(), is("number"));
+        assertThat(paramsValue.getName(), is("value"));
+        assertThat(paramsValue.getRequired(), is(true));
+        assertThat(paramsValue.getMinimum(), is(0));
+        assertThat(paramsValue.getMaximum(), is(nullValue()));
+        assertThat(paramsValue.getMinimumDecimal(), is(nullValue()));
+        assertThat(paramsValue.getMaximumDecimal(), is(new BigDecimal("26.2")));
+
+        AppManifestParams.ParameterProperty paramsRatio = paramsParameters.get("ratio");
+        assertThat(paramsRatio.getMinimum(), is(nullValue()));
+        assertThat(paramsRatio.getMaximum(), is(nullValue()));
+        assertThat(paramsRatio.getMinimumDecimal(), is(new BigDecimal("-1.5")));
+        assertThat(paramsRatio.getMaximumDecimal(), is(new BigDecimal("1.5")));
+
+        AppManifestParams.ParameterProperty paramsCount = paramsParameters.get("count");
+        assertThat(paramsCount.getMinimum(), is(1));
+        assertThat(paramsCount.getMaximum(), is(10));
+        assertThat(paramsCount.getMinimumDecimal(), is(nullValue()));
+        assertThat(paramsCount.getMaximumDecimal(), is(nullValue()));
+
+        String paramsJson = gson.toJson(params);
+        assertThat(paramsJson, containsString("\"value\":{\"type\":\"number\",\"name\":\"value\","
+                + "\"is_required\":true,\"minimum\":0,\"maximum\":26.2}"));
+        assertThat(paramsJson, containsString("\"ratio\":{\"type\":\"number\",\"name\":\"ratio\","
+                + "\"minimum\":-1.5,\"maximum\":1.5}"));
+        assertThat(paramsJson, containsString("\"count\":{\"type\":\"number\",\"name\":\"count\","
+                + "\"minimum\":1,\"maximum\":10}"));
+        assertThat(paramsJson.contains("decimal"), is(false));
+        AppManifestParams reparsedParams = gson.fromJson(paramsJson, AppManifestParams.class);
+        assertThat(reparsedParams.getFunctions().get("convert_temperature").getInputParameters()
+                .getProperties().get("value").getMaximumDecimal(), is(new BigDecimal("26.2")));
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    public void functionParameterBoundsSerialization() {
+        Gson gson = GsonFactory.createSnakeCase(true, true);
+
+        String manifestPropertyJson = gson.toJson(AppManifest.ParameterProperty.builder()
+                .type("number")
+                .name("value")
+                .required(true)
+                .minimum(0)
+                .maximumDecimal(new BigDecimal("26.2"))
+                .build());
+        assertThat(manifestPropertyJson, is("{\"type\":\"number\",\"name\":\"value\","
+                + "\"is_required\":true,\"minimum\":0,\"maximum\":26.2}"));
+
+        String paramsPropertyJson = gson.toJson(AppManifestParams.ParameterProperty.builder()
+                .type("number")
+                .name("value")
+                .required(true)
+                .minimumDecimal(new BigDecimal("-1.5"))
+                .maximumDecimal(new BigDecimal("26.2"))
+                .build());
+        assertThat(paramsPropertyJson, is("{\"type\":\"number\",\"name\":\"value\","
+                + "\"is_required\":true,\"minimum\":-1.5,\"maximum\":26.2}"));
+    }
+
+    @Test
     public void userConnections() {
         String json = "{\n" +
                 "    \"display_information\": {\n" +
