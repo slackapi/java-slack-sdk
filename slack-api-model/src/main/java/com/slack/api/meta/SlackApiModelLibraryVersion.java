@@ -5,7 +5,7 @@ public final class SlackApiModelLibraryVersion {
     }
 
     public static final String get() {
-        return "1.60.1-SNAPSHOT";
+        return "1.61.0";
     }
 }
 
