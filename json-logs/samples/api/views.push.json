@@ -3116,7 +3116,8 @@
             },
             "style": ""
           },
-          "focus_on_load": false
+          "focus_on_load": false,
+          "show_search_input": false
         },
         "dispatch_action": false,
         "hint": {
@@ -3853,7 +3854,8 @@
               },
               "style": ""
             },
-            "focus_on_load": false
+            "focus_on_load": false,
+            "show_search_input": false
           },
           {
             "type": "multi_static_select",
