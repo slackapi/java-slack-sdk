@@ -198,14 +198,4 @@ public class oauth_Test {
         dumper.dump("oauth.v2.exchange", response);
     }
 
-    @Test
-    public void dumpFullJsonV2UserAccess() throws IOException {
-        ObjectToJsonDumper dumper = new ObjectToJsonDumper("../json-logs/samples/api");
-        OAuthV2UserAccessResponse response = new OAuthV2UserAccessResponse();
-        response.setEnterprise(new OAuthV2UserAccessResponse.Enterprise());
-        response.setTeam(new OAuthV2UserAccessResponse.Team());
-        ObjectInitializer.initProperties(response);
-        dumper.dump("oauth.v2.user.access", response);
-    }
-
 }
