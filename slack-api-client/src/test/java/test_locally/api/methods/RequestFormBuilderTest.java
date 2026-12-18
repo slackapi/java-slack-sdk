@@ -760,6 +760,16 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void adminWorkflowsSearchCollaboratorIds() {
+        FormBody form = RequestFormBuilder.toForm(AdminWorkflowsSearchRequest.builder()
+                .collaboratorIds(Arrays.asList("U0123456789", "W0123456789"))
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("collaborator_ids"));
+        assertThat(form.value(0), is("U0123456789,W0123456789"));
+    }
+
+    @Test
     public void agentsConversationsSetPropertiesPrStatus() {
         for (String prStatus : Arrays.asList("open", "")) {
             FormBody form = RequestFormBuilder.toForm(AgentsConversationsSetPropertiesRequest.builder()
