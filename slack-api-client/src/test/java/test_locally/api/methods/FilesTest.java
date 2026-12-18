@@ -36,6 +36,7 @@ public class FilesTest {
     public void setup() throws Exception {
         server.start();
         config.setMethodsEndpointUrlPrefix(server.getMethodsEndpointPrefix());
+        config.getMethodsConfig().setStatsEnabled(false);
     }
 
     @After
