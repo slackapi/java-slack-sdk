@@ -169,6 +169,7 @@ public class MethodsRateLimits {
                 ADMIN_USERS_SET_REGULAR,
 
                 ADMIN_USERS_ACCESS_PAUSE,
+                ADMIN_USERS_ACCESS_RESUME,
 
                 ADMIN_USERS_SESSION_INVALIDATE,
                 ADMIN_USERS_SESSION_LIST,

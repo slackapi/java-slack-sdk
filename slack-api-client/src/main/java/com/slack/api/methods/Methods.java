@@ -270,6 +270,7 @@ public class Methods {
     // ------------------------------
 
     public static final String ADMIN_USERS_ACCESS_PAUSE = "admin.users.access.pause";
+    public static final String ADMIN_USERS_ACCESS_RESUME = "admin.users.access.resume";
 
     // ------------------------------
     // admin.users.unsupportedVersions

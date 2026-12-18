@@ -1,0 +1,18 @@
+{
+  "ok": false,
+  "invalid_users": [
+    {
+      "user_id": "U00000000",
+      "reason": ""
+    }
+  ],
+  "response_metadata": {
+    "messages": [
+      ""
+    ]
+  },
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": ""
+}

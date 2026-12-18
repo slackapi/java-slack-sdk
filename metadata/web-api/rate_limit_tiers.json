@@ -111,6 +111,7 @@
   "admin.usergroups.update": "Tier1",
   "admin.usergroups.uploadUsers": "Tier2",
   "admin.users.access.pause": "Tier2",
+  "admin.users.access.resume": "Tier2",
   "admin.users.assign": "Tier2",
   "admin.users.getExpiration": "Tier4",
   "admin.users.invite": "Tier2",

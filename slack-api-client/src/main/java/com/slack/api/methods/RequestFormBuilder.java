@@ -66,6 +66,7 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateReque
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.*;
 import com.slack.api.methods.request.admin.users.access.AdminUsersAccessPauseRequest;
+import com.slack.api.methods.request.admin.users.access.AdminUsersAccessResumeRequest;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsArchiveRequest;
@@ -1437,6 +1438,15 @@ public class RequestFormBuilder {
     }
 
     public static FormBody.Builder toForm(AdminUsersAccessPauseRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        if (req.getUserIds() != null) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        setIfNotNull("reason", req.getReason(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsersAccessResumeRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         if (req.getUserIds() != null) {
             setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
