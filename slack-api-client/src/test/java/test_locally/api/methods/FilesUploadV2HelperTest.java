@@ -18,6 +18,7 @@ import java.util.Collections;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -57,5 +58,51 @@ public class FilesUploadV2HelperTest {
                 .build();
         assertThat(completeRequest.getBlocks(), is(blocks));
         assertThat(completeRequest.getBlocksAsString(), is(blocksAsString));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    public void completeUploadsPropagatesFileShareMessageCustomizations() throws Exception {
+        // GIVEN
+        MethodsClient client = mock(MethodsClient.class);
+        when(client.getSlackHttpClient()).thenReturn(new SlackHttpClient(new OkHttpClient()));
+
+        FilesCompleteUploadExternalResponse response = new FilesCompleteUploadExternalResponse();
+        response.setOk(true);
+        response.setFiles(Collections.emptyList());
+
+        ArgumentCaptor<RequestConfigurator<FilesCompleteUploadExternalRequest.FilesCompleteUploadExternalRequestBuilder>> captor =
+                ArgumentCaptor.forClass(RequestConfigurator.class);
+        when(client.filesCompleteUploadExternal(captor.capture())).thenReturn(response);
+
+        FilesUploadV2Request request = FilesUploadV2Request.builder()
+                .iconEmoji(":chart_with_upwards_trend:")
+                .iconUrl("https://www.example.com/icon.png")
+                .username("My Bot")
+                .build();
+
+        // WHEN
+        new FilesUploadV2Helper(client).completeUploads(request, Collections.emptyList());
+
+        // THEN
+        FilesCompleteUploadExternalRequest completeRequest = captor.getValue()
+                .configure(FilesCompleteUploadExternalRequest.builder())
+                .build();
+        assertThat(completeRequest.getIconEmoji(), is(":chart_with_upwards_trend:"));
+        assertThat(completeRequest.getIconUrl(), is("https://www.example.com/icon.png"));
+        assertThat(completeRequest.getUsername(), is("My Bot"));
+    }
+
+    @Test
+    public void requestKeepsTheReleasedAllArgsConstructor() {
+        FilesUploadV2Request request = new FilesUploadV2Request(
+                "xoxb-", null, null, "howdy", "sample.txt", null, null, null, null,
+                true, null, null, "C00000000", null, null, null, null);
+
+        assertThat(request.getContent(), is("howdy"));
+        assertThat(request.getChannel(), is("C00000000"));
+        assertThat(request.getIconEmoji(), is(nullValue()));
+        assertThat(request.getIconUrl(), is(nullValue()));
+        assertThat(request.getUsername(), is(nullValue()));
     }
 }

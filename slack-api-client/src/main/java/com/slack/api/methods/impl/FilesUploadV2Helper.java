@@ -99,6 +99,9 @@ public class FilesUploadV2Helper implements AutoCloseable {
                 .threadTs(v2Request.getThreadTs())
                 .blocks(v2Request.getBlocks())
                 .blocksAsString(v2Request.getBlocksAsString())
+                .iconEmoji(v2Request.getIconEmoji())
+                .iconUrl(v2Request.getIconUrl())
+                .username(v2Request.getUsername())
         );
         underlyingException.setCompleteResponse(response);
         if (!response.isOk()) {
