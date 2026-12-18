@@ -55,7 +55,7 @@ public class OAuthDefaultRedirectUriPageRenderer implements OAuthRedirectUriPage
                 ) {
                     // org-level installation
                     String rootUrl = installer.getEnterpriseUrl(); // https://{org domain}.enterprise.slack.com/
-                    url = rootUrl + "manage/organization/apps/profile/" + installer.getAppId() + "/workspaces/add";
+                    url = rootUrl + "manage/integrations/profile/" + installer.getAppId() + "/workspaces/add";
                 } else if (installer.getTeamId() == null || installer.getAppId() == null) {
                     url = "slack://open";
                 } else {
