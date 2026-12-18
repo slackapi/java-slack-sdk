@@ -38,7 +38,7 @@ public class AdminWorkflowsTriggersTypesPermissionsLookupResponse implements Sla
 
     @Data
     public static class TriggerTypeMetadata {
-        private Integer dateReleased;
+        private Long dateReleased;
         private Integer workflowsUsing;
         private Boolean availableInWorkflowBuilder;
     }

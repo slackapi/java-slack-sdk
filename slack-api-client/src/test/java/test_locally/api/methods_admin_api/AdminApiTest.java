@@ -1272,7 +1272,7 @@ public class AdminApiTest {
         assertThat(response.getPermissions().get("Ftt02").getPermissions().get("trigger_type").getPermission(), is("everyone"));
         assertThat(response.getPermissions().get("Ftt02").getPermissions().get("private_channel_access").getPermission(), is("named_entities"));
         assertThat(response.getPermissions().get("Ftt02").getPermissions().get("private_channel_access").getTeamIds(), is(Collections.singletonList("T00000001")));
-        assertThat(response.getMetadata().get("Ftt01").getDateReleased(), is(1700000000));
+        assertThat(response.getMetadata().get("Ftt01").getDateReleased(), is(1700000000L));
         assertThat(response.getMetadata().get("Ftt01").getWorkflowsUsing(), is(3));
         assertThat(response.getMetadata().get("Ftt01").getAvailableInWorkflowBuilder(), is(true));
     }
