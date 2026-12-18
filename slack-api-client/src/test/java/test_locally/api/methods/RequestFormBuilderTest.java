@@ -34,6 +34,7 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsAddUsersReq
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveTeamsRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsersRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
+import com.slack.api.methods.request.admin.users.AdminUsersDeactivateRequest;
 import com.slack.api.methods.request.admin.users.AdminUsersListRequest;
 import com.slack.api.methods.request.admin.users.AdminUsersSessionInvalidateRequest;
 import com.slack.api.methods.request.admin.users.access.AdminUsersAccessPauseRequest;
@@ -746,6 +747,16 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(1));
         assertThat(form.name(0), is("reason"));
         assertThat(form.value(0), is("Back from break"));
+    }
+
+    @Test
+    public void adminUsersDeactivate() {
+        FormBody form = RequestFormBuilder.toForm(AdminUsersDeactivateRequest.builder()
+                .userId("W12345678")
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("user_id"));
+        assertThat(form.value(0), is("W12345678"));
     }
 
     @Test

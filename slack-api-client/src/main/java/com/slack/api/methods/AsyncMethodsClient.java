@@ -1054,6 +1054,10 @@ public interface AsyncMethodsClient {
 
     CompletableFuture<AdminUsersAssignResponse> adminUsersAssign(RequestConfigurator<AdminUsersAssignRequest.AdminUsersAssignRequestBuilder> req);
 
+    CompletableFuture<AdminUsersDeactivateResponse> adminUsersDeactivate(AdminUsersDeactivateRequest req);
+
+    CompletableFuture<AdminUsersDeactivateResponse> adminUsersDeactivate(RequestConfigurator<AdminUsersDeactivateRequest.AdminUsersDeactivateRequestBuilder> req);
+
     CompletableFuture<AdminUsersGetExpirationResponse> adminUsersGetExpiration(AdminUsersGetExpirationRequest req);
 
     CompletableFuture<AdminUsersGetExpirationResponse> adminUsersGetExpiration(RequestConfigurator<AdminUsersGetExpirationRequest.AdminUsersGetExpirationRequestBuilder> req);

@@ -1366,6 +1366,12 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(AdminUsersDeactivateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("user_id", req.getUserId(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(AdminUsersGetExpirationRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("user_id", req.getUserId(), form);

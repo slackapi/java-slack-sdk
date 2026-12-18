@@ -1399,6 +1399,13 @@ public interface MethodsClient {
             RequestConfigurator<AdminUsersAssignRequest.AdminUsersAssignRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    AdminUsersDeactivateResponse adminUsersDeactivate(AdminUsersDeactivateRequest req)
+            throws IOException, SlackApiException;
+
+    AdminUsersDeactivateResponse adminUsersDeactivate(
+            RequestConfigurator<AdminUsersDeactivateRequest.AdminUsersDeactivateRequestBuilder> req)
+            throws IOException, SlackApiException;
+
     AdminUsersGetExpirationResponse adminUsersGetExpiration(AdminUsersGetExpirationRequest req) throws IOException, SlackApiException;
 
     AdminUsersGetExpirationResponse adminUsersGetExpiration(

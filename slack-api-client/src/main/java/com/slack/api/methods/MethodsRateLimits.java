@@ -161,6 +161,7 @@ public class MethodsRateLimits {
                 ADMIN_TEAMS_SETTINGS_SET_ICON,
 
                 ADMIN_USERS_ASSIGN,
+                ADMIN_USERS_DEACTIVATE,
                 ADMIN_USERS_INVITE,
                 ADMIN_USERS_REMOVE,
                 ADMIN_USERS_SET_ADMIN,

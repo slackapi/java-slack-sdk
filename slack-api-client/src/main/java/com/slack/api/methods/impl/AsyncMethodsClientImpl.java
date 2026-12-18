@@ -1643,6 +1643,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     }
 
     @Override
+    public CompletableFuture<AdminUsersDeactivateResponse> adminUsersDeactivate(AdminUsersDeactivateRequest req) {
+        return executor.execute(ADMIN_USERS_DEACTIVATE, toMap(req), () -> methods.adminUsersDeactivate(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminUsersDeactivateResponse> adminUsersDeactivate(RequestConfigurator<AdminUsersDeactivateRequest.AdminUsersDeactivateRequestBuilder> req) {
+        return adminUsersDeactivate(req.configure(AdminUsersDeactivateRequest.builder()).build());
+    }
+
+    @Override
     public CompletableFuture<AdminUsersGetExpirationResponse> adminUsersGetExpiration(AdminUsersGetExpirationRequest req) {
         return executor.execute(ADMIN_USERS_GET_EXPIRATION, toMap(req), () -> methods.adminUsersGetExpiration(req));
     }

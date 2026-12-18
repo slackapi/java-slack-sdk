@@ -971,6 +971,8 @@ public class AdminApiTest {
 
         assertThat(methods.adminUsersAssign(r -> r.teamId("T123").userId("U123").isRestricted(false))
                 .isOk(), is(true));
+        assertThat(methods.adminUsersDeactivate(r -> r.userId("W12345678"))
+                .isOk(), is(true));
         assertThat(methods.adminUsersGetExpiration(r -> r.userId("U123").targetTeam("T123"))
                 .isOk(), is(true));    
         assertThat(methods.adminUsersInvite(r ->
