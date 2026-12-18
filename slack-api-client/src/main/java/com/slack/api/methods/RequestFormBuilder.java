@@ -65,6 +65,8 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsers
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.*;
+import com.slack.api.methods.request.admin.users.access.AdminUsersAccessPauseRequest;
+import com.slack.api.methods.request.admin.users.access.AdminUsersAccessResumeRequest;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
 import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupRequest;
@@ -1365,6 +1367,12 @@ public class RequestFormBuilder {
         return form;
     }
 
+    public static FormBody.Builder toForm(AdminUsersDeactivateRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("user_id", req.getUserId(), form);
+        return form;
+    }
+
     public static FormBody.Builder toForm(AdminUsersGetExpirationRequest req) {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("user_id", req.getUserId(), form);
@@ -1433,6 +1441,24 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         setIfNotNull("team_id", req.getTeamId(), form);
         setIfNotNull("user_id", req.getUserId(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsersAccessPauseRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        if (req.getUserIds() != null) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        setIfNotNull("reason", req.getReason(), form);
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminUsersAccessResumeRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        if (req.getUserIds() != null) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        setIfNotNull("reason", req.getReason(), form);
         return form;
     }
 

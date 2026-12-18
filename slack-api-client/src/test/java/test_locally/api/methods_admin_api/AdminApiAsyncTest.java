@@ -420,6 +420,8 @@ public class AdminApiAsyncTest {
 
         assertThat(methods.adminUsersAssign(r -> r.teamId("T123").userId("U123").isRestricted(false))
                 .get().isOk(), is(true));
+        assertThat(methods.adminUsersDeactivate(r -> r.userId("W12345678"))
+                .get().isOk(), is(true));
         assertThat(methods.adminUsersInvite(r ->
                 r.teamId("T123").channelIds(Arrays.asList("C123")).email("who@example.com"))
                 .get().isOk(), is(true));
@@ -434,6 +436,10 @@ public class AdminApiAsyncTest {
         assertThat(methods.adminUsersSetRegular(r -> r.teamId("T123").userId("U123"))
                 .get().isOk(), is(true));
         assertThat(methods.adminUsersSetExpiration(r -> r.teamId("T123").userId("U123").expirationTs(12345L))
+                .get().isOk(), is(true));
+        assertThat(methods.adminUsersAccessPause(r -> r.userIds(Arrays.asList("U1111AAA111", "U222BBB222")).reason("Seasonal break"))
+                .get().isOk(), is(true));
+        assertThat(methods.adminUsersAccessResume(r -> r.userIds(Arrays.asList("U1111AAA111", "U222BBB222")).reason("Back from break"))
                 .get().isOk(), is(true));
 
         assertThat(methods.adminUsersSessionReset(r -> r.userId("U123").mobileOnly(false))

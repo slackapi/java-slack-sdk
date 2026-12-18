@@ -38,6 +38,8 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUser
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUploadUsersResponse;
 import com.slack.api.methods.response.admin.users.*;
+import com.slack.api.methods.response.admin.users.access.AdminUsersAccessPauseResponse;
+import com.slack.api.methods.response.admin.users.access.AdminUsersAccessResumeResponse;
 import com.slack.api.methods.response.admin.workflows.*;
 import com.slack.api.util.json.GsonFactory;
 import lombok.extern.slf4j.Slf4j;
@@ -414,6 +416,10 @@ public class FieldValidationTest {
             verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
         }
         {
+            AdminUsersDeactivateResponse obj = parse(prefix + "deactivate", AdminUsersDeactivateResponse.class);
+            verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
+        }
+        {
             AdminUsersInviteResponse obj = parse(prefix + "invite", AdminUsersInviteResponse.class);
             verifyIfAllGettersReturnNonNull(obj);
         }
@@ -447,6 +453,14 @@ public class FieldValidationTest {
         }
         {
             AdminUsersSetRegularResponse obj = parse(prefix + "setRegular", AdminUsersSetRegularResponse.class);
+            verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
+        }
+        {
+            AdminUsersAccessPauseResponse obj = parse(prefix + "access.pause", AdminUsersAccessPauseResponse.class);
+            verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
+        }
+        {
+            AdminUsersAccessResumeResponse obj = parse(prefix + "access.resume", AdminUsersAccessResumeResponse.class);
             verifyIfAllGettersReturnNonNull(obj, "getWarning", "getResponseMetadata");
         }
         {
