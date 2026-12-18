@@ -71,6 +71,7 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsers
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.*;
+import com.slack.api.methods.request.admin.users.access.AdminUsersAccessPauseRequest;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsArchiveRequest;
@@ -302,6 +303,7 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUser
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUploadUsersResponse;
 import com.slack.api.methods.response.admin.users.*;
+import com.slack.api.methods.response.admin.users.access.AdminUsersAccessPauseResponse;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
 import com.slack.api.methods.response.admin.workflows.*;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsArchiveResponse;
@@ -1716,6 +1718,16 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AdminUsersSetRegularResponse> adminUsersSetRegular(RequestConfigurator<AdminUsersSetRegularRequest.AdminUsersSetRegularRequestBuilder> req) {
         return adminUsersSetRegular(req.configure(AdminUsersSetRegularRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminUsersAccessPauseResponse> adminUsersAccessPause(AdminUsersAccessPauseRequest req) {
+        return executor.execute(ADMIN_USERS_ACCESS_PAUSE, toMap(req), () -> methods.adminUsersAccessPause(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminUsersAccessPauseResponse> adminUsersAccessPause(RequestConfigurator<AdminUsersAccessPauseRequest.AdminUsersAccessPauseRequestBuilder> req) {
+        return adminUsersAccessPause(req.configure(AdminUsersAccessPauseRequest.builder()).build());
     }
 
     @Override
