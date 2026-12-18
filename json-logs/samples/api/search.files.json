@@ -87,8 +87,7 @@
                 "team_id": "T00000000",
                 "share_user_id": "U00000000",
                 "source": "",
-                "is_silent_share": false,
-                "access": ""
+                "is_silent_share": false
               }
             ],
             "C00000001": [
@@ -112,8 +111,7 @@
                 "team_id": "T00000000",
                 "share_user_id": "U00000000",
                 "source": "",
-                "is_silent_share": false,
-                "access": ""
+                "is_silent_share": false
               }
             ]
           },
@@ -1006,7 +1004,8 @@
                       },
                       "style": ""
                     },
-                    "focus_on_load": false
+                    "focus_on_load": false,
+                    "show_search_input": false
                   },
                   {
                     "type": "multi_static_select",
@@ -4699,7 +4698,8 @@
                     },
                     "style": ""
                   },
-                  "focus_on_load": false
+                  "focus_on_load": false,
+                  "show_search_input": false
                 },
                 "expand": false
               },
@@ -5623,7 +5623,8 @@
                             },
                             "style": ""
                           },
-                          "focus_on_load": false
+                          "focus_on_load": false,
+                          "show_search_input": false
                         },
                         {
                           "type": "multi_static_select",
@@ -9316,7 +9317,8 @@
                           },
                           "style": ""
                         },
-                        "focus_on_load": false
+                        "focus_on_load": false,
+                        "show_search_input": false
                       },
                       "expand": false
                     },
@@ -12514,7 +12516,8 @@
                           },
                           "style": ""
                         },
-                        "focus_on_load": false
+                        "focus_on_load": false,
+                        "show_search_input": false
                       },
                       {
                         "type": "multi_static_select",
@@ -16207,7 +16210,8 @@
                         },
                         "style": ""
                       },
-                      "focus_on_load": false
+                      "focus_on_load": false,
+                      "show_search_input": false
                     },
                     "expand": false
                   },
@@ -17263,7 +17267,8 @@
                             },
                             "style": ""
                           },
-                          "focus_on_load": false
+                          "focus_on_load": false,
+                          "show_search_input": false
                         },
                         {
                           "type": "multi_static_select",
@@ -20956,7 +20961,8 @@
                           },
                           "style": ""
                         },
-                        "focus_on_load": false
+                        "focus_on_load": false,
+                        "show_search_input": false
                       },
                       "expand": false
                     },
@@ -21930,7 +21936,8 @@
                           },
                           "style": ""
                         },
-                        "focus_on_load": false
+                        "focus_on_load": false,
+                        "show_search_input": false
                       },
                       {
                         "type": "multi_static_select",
@@ -25623,7 +25630,8 @@
                         },
                         "style": ""
                       },
-                      "focus_on_load": false
+                      "focus_on_load": false,
+                      "show_search_input": false
                     },
                     "expand": false
                   },
@@ -26573,7 +26581,8 @@
                   },
                   "style": ""
                 },
-                "focus_on_load": false
+                "focus_on_load": false,
+                "show_search_input": false
               },
               {
                 "type": "multi_static_select",
@@ -30115,7 +30124,8 @@
                         },
                         "style": ""
                       },
-                      "focus_on_load": false
+                      "focus_on_load": false,
+                      "show_search_input": false
                     },
                     {
                       "type": "multi_static_select",
@@ -33808,7 +33818,8 @@
                       },
                       "style": ""
                     },
-                    "focus_on_load": false
+                    "focus_on_load": false,
+                    "show_search_input": false
                   },
                   "expand": false
                 },
@@ -34864,7 +34875,8 @@
                           },
                           "style": ""
                         },
-                        "focus_on_load": false
+                        "focus_on_load": false,
+                        "show_search_input": false
                       },
                       {
                         "type": "multi_static_select",
@@ -38557,7 +38569,8 @@
                         },
                         "style": ""
                       },
-                      "focus_on_load": false
+                      "focus_on_load": false,
+                      "show_search_input": false
                     },
                     "expand": false
                   },
@@ -39531,7 +39544,8 @@
                         },
                         "style": ""
                       },
-                      "focus_on_load": false
+                      "focus_on_load": false,
+                      "show_search_input": false
                     },
                     {
                       "type": "multi_static_select",
@@ -43224,7 +43238,8 @@
                       },
                       "style": ""
                     },
-                    "focus_on_load": false
+                    "focus_on_load": false,
+                    "show_search_input": false
                   },
                   "expand": false
                 },
@@ -43675,6 +43690,7 @@
                   ]
                 }
               ],
+              "show_search_input": false,
               "initial_user": "",
               "initial_users": [
                 ""
@@ -43843,6 +43859,7 @@
                   ]
                 }
               ],
+              "show_search_input": false,
               "initial_user": "",
               "initial_users": [
                 ""
