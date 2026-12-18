@@ -77,9 +77,9 @@ public class AdminApi_users_Test {
             String userId = findUserId(Collections.emptyList());
             assertThat(userId, is(notNullValue()));
             AdminUsersSessionInvalidateResponse response = methodsAsync
-                    .adminUsersSessionInvalidate(r -> r.sessionId("sessionId").teamId(teamId))
+                    .adminUsersSessionInvalidate(r -> r.sessionId("12345").userId(userId))
                     .get();
-            assertThat(response.getError(), is("invalid_arguments"));
+            assertThat(response.getError(), is("session_not_found"));
         }
     }
 
