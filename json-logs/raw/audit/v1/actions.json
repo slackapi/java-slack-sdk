@@ -493,7 +493,12 @@
       "mcp_slack_read_draft_and_scheduled_messages_tool_called",
       "mcp_slack_connect_workflow_account_tool_called",
       "mcp_slack_search_marketplace_apps_tool_called",
-      "mcp_slack_get_current_user_tool_called"
+      "mcp_slack_get_current_user_tool_called",
+      "mcp_slack_submit_workflow_step_tool_called",
+      "agent_action_audit_log_export_started",
+      "agent_action_audit_log_export_completed",
+      "pref.extended_log_retention_changed",
+      "mcp_slack_edit_draft_message_tool_called"
     ],
     "user": [
       "custom_tos_accepted",

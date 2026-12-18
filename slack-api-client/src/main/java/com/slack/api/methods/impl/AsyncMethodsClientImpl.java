@@ -8,6 +8,8 @@ import com.slack.api.methods.SlackApiRequest;
 import com.slack.api.methods.request.admin.analytics.AdminAnalyticsGetFileRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.members.AdminAnalyticsMembersActivityRequest;
+import com.slack.api.methods.request.admin.analytics.members.AdminAnalyticsMembersMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
@@ -237,6 +239,8 @@ import com.slack.api.methods.request.workflows.triggers.permissions.WorkflowsTri
 import com.slack.api.methods.response.admin.analytics.AdminAnalyticsGetFileResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsActivityResponse;
 import com.slack.api.methods.response.admin.analytics.channels.AdminAnalyticsChannelsMetadataResponse;
+import com.slack.api.methods.response.admin.analytics.members.AdminAnalyticsMembersActivityResponse;
+import com.slack.api.methods.response.admin.analytics.members.AdminAnalyticsMembersMetadataResponse;
 import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesActivityResponse;
 import com.slack.api.methods.response.admin.analytics.messages.AdminAnalyticsMessagesMetadataResponse;
 import com.slack.api.methods.response.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsResponse;
@@ -542,6 +546,26 @@ public class AsyncMethodsClientImpl implements AsyncMethodsClient {
     @Override
     public CompletableFuture<AdminAnalyticsChannelsMetadataResponse> adminAnalyticsChannelsMetadata(RequestConfigurator<AdminAnalyticsChannelsMetadataRequest.AdminAnalyticsChannelsMetadataRequestBuilder> req) {
         return adminAnalyticsChannelsMetadata(req.configure(AdminAnalyticsChannelsMetadataRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminAnalyticsMembersActivityResponse> adminAnalyticsMembersActivity(AdminAnalyticsMembersActivityRequest req) {
+        return executor.execute(ADMIN_ANALYTICS_MEMBERS_ACTIVITY, toMap(req), () -> methods.adminAnalyticsMembersActivity(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminAnalyticsMembersActivityResponse> adminAnalyticsMembersActivity(RequestConfigurator<AdminAnalyticsMembersActivityRequest.AdminAnalyticsMembersActivityRequestBuilder> req) {
+        return adminAnalyticsMembersActivity(req.configure(AdminAnalyticsMembersActivityRequest.builder()).build());
+    }
+
+    @Override
+    public CompletableFuture<AdminAnalyticsMembersMetadataResponse> adminAnalyticsMembersMetadata(AdminAnalyticsMembersMetadataRequest req) {
+        return executor.execute(ADMIN_ANALYTICS_MEMBERS_METADATA, toMap(req), () -> methods.adminAnalyticsMembersMetadata(req));
+    }
+
+    @Override
+    public CompletableFuture<AdminAnalyticsMembersMetadataResponse> adminAnalyticsMembersMetadata(RequestConfigurator<AdminAnalyticsMembersMetadataRequest.AdminAnalyticsMembersMetadataRequestBuilder> req) {
+        return adminAnalyticsMembersMetadata(req.configure(AdminAnalyticsMembersMetadataRequest.builder()).build());
     }
 
     @Override

@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import com.slack.api.methods.RequestFormBuilder;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsActivityRequest;
 import com.slack.api.methods.request.admin.analytics.channels.AdminAnalyticsChannelsMetadataRequest;
+import com.slack.api.methods.request.admin.analytics.members.AdminAnalyticsMembersActivityRequest;
+import com.slack.api.methods.request.admin.analytics.members.AdminAnalyticsMembersMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesActivityRequest;
 import com.slack.api.methods.request.admin.analytics.messages.AdminAnalyticsMessagesMetadataRequest;
 import com.slack.api.methods.request.admin.analytics.slackbot.AdminAnalyticsSlackbotSkillsRequest;
@@ -58,7 +60,9 @@ import com.slack.api.methods.request.chat.ChatPostMessageRequest;
 import com.slack.api.methods.request.chat.ChatStartStreamRequest;
 import com.slack.api.methods.request.chat.ChatStopStreamRequest;
 import com.slack.api.methods.request.chat.ChatUnfurlRequest;
+import com.slack.api.methods.request.conversations.ConversationsAcceptSharedInviteRequest;
 import com.slack.api.methods.request.conversations.ConversationsOpenRequest;
+import com.slack.api.methods.request.conversations.request_shared_invite.ConversationsRequestSharedInviteApproveRequest;
 import com.slack.api.methods.request.entity.EntityAcknowledgeCommentActionRequest;
 import com.slack.api.methods.request.entity.EntityPresentCommentsRequest;
 import com.slack.api.methods.request.entity.EntityPresentDetailsRequest;
@@ -87,6 +91,8 @@ import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibra
 import com.slack.api.methods.request.slackbot.skills.library.SlackbotSkillsLibraryRemoveRequest;
 import com.slack.api.methods.request.slackbot.traces.SlackbotTracesListRequest;
 import com.slack.api.methods.request.team.TeamInfoRequest;
+import com.slack.api.methods.request.team.TeamIntegrationLogsRequest;
+import com.slack.api.methods.request.team.external_teams.TeamExternalTeamsListRequest;
 import com.slack.api.methods.request.todos.TodosCreateRequest;
 import com.slack.api.methods.request.todos.TodosListRequest;
 import com.slack.api.methods.request.todos.TodosUpdateRequest;
@@ -202,6 +208,56 @@ public class RequestFormBuilderTest {
         assertThat(form.value(3), is("Y2hhbm5lbHNfbWV0YWRhdGE6QW9JSUtqWTA="));
         assertThat(form.name(4), is("limit"));
         assertThat(form.value(4), is("100"));
+    }
+
+    @Test
+    public void adminAnalyticsMembersActivity() {
+        FormBody form = RequestFormBuilder.toForm(AdminAnalyticsMembersActivityRequest.builder()
+                .date("2026-09-30")
+                .teamId("T1234567890")
+                .memberTypes(Arrays.asList("single_channel_guests", "multi_channel_guests"))
+                .userIds(Arrays.asList("U0123ABCD", "U0456EFGH"))
+                .cursor("Y3Vyc29yX21hcms6QW9JSUtqWTA=")
+                .limit(100)
+                .build()).build();
+        assertThat(form.size(), is(6));
+        assertThat(form.name(0), is("date"));
+        assertThat(form.value(0), is("2026-09-30"));
+        assertThat(form.name(1), is("team_id"));
+        assertThat(form.value(1), is("T1234567890"));
+        assertThat(form.name(2), is("member_types"));
+        assertThat(form.value(2), is("single_channel_guests,multi_channel_guests"));
+        assertThat(form.name(3), is("user_ids"));
+        assertThat(form.value(3), is("U0123ABCD,U0456EFGH"));
+        assertThat(form.name(4), is("cursor"));
+        assertThat(form.value(4), is("Y3Vyc29yX21hcms6QW9JSUtqWTA="));
+        assertThat(form.name(5), is("limit"));
+        assertThat(form.value(5), is("100"));
+    }
+
+    @Test
+    public void adminAnalyticsMembersMetadata() {
+        FormBody form = RequestFormBuilder.toForm(AdminAnalyticsMembersMetadataRequest.builder()
+                .includeDeactivatedSince("2026-09-01")
+                .teamId("T1234567890")
+                .memberTypes(Arrays.asList("single_channel_guests", "multi_channel_guests"))
+                .query("jane doe")
+                .cursor("Y3Vyc29yX21hcms6QW9JSUtqWTA=")
+                .limit(100)
+                .build()).build();
+        assertThat(form.size(), is(6));
+        assertThat(form.name(0), is("include_deactivated_since"));
+        assertThat(form.value(0), is("2026-09-01"));
+        assertThat(form.name(1), is("team_id"));
+        assertThat(form.value(1), is("T1234567890"));
+        assertThat(form.name(2), is("member_types"));
+        assertThat(form.value(2), is("single_channel_guests,multi_channel_guests"));
+        assertThat(form.name(3), is("query"));
+        assertThat(form.value(3), is("jane doe"));
+        assertThat(form.name(4), is("cursor"));
+        assertThat(form.value(4), is("Y3Vyc29yX21hcms6QW9JSUtqWTA="));
+        assertThat(form.name(5), is("limit"));
+        assertThat(form.value(5), is("100"));
     }
 
     @Test
@@ -645,6 +701,16 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void adminWorkflowsSearchCollaboratorIds() {
+        FormBody form = RequestFormBuilder.toForm(AdminWorkflowsSearchRequest.builder()
+                .collaboratorIds(Arrays.asList("U0123456789", "W0123456789"))
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("collaborator_ids"));
+        assertThat(form.value(0), is("U0123456789,W0123456789"));
+    }
+
+    @Test
     public void agentsConversationsSetPropertiesPrStatus() {
         for (String prStatus : Arrays.asList("open", "")) {
             FormBody form = RequestFormBuilder.toForm(AgentsConversationsSetPropertiesRequest.builder()
@@ -1004,6 +1070,17 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void conversationsRequestSharedInviteApproveChannelId() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsRequestSharedInviteApproveRequest.builder()
+                .inviteId("I12345")
+                .channelId("C12345")
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("channel_id"));
+        assertThat(form.value(1), is("C12345"));
+    }
+
+    @Test
     public void filesCompleteUploadExternalAuthorship() {
         FormBody form = RequestFormBuilder.toForm(FilesCompleteUploadExternalRequest.builder()
                 .username("My Bot")
@@ -1043,6 +1120,40 @@ public class RequestFormBuilderTest {
         Buffer value = new Buffer();
         body.part(0).body().writeTo(value);
         assertThat(value.readUtf8(), is("F2147483862"));
+    }
+
+    @Test
+    public void conversationsAcceptSharedInviteFreeTrialAccepted() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsAcceptSharedInviteRequest.builder()
+                .channelName("puppies-r-us")
+                .freeTrialAccepted(true)
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("free_trial_accepted"));
+        assertThat(form.value(1), is("1"));
+    }
+
+    @Test
+    public void conversationsAcceptSharedInviteFreeTrialAccept() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsAcceptSharedInviteRequest.builder()
+                .channelName("puppies-r-us")
+                .freeTrialAccept(true)
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("free_trial_accepted"));
+        assertThat(form.value(1), is("1"));
+    }
+
+    @Test
+    public void conversationsAcceptSharedInviteFreeTrialAcceptedOverFreeTrialAccept() {
+        FormBody form = RequestFormBuilder.toForm(ConversationsAcceptSharedInviteRequest.builder()
+                .channelName("puppies-r-us")
+                .freeTrialAccept(true)
+                .freeTrialAccepted(false)
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(1), is("free_trial_accepted"));
+        assertThat(form.value(1), is("0"));
     }
 
     @Test
@@ -1246,6 +1357,16 @@ public class RequestFormBuilderTest {
     }
 
     @Test
+    public void teamExternalTeamsListCursor() {
+        FormBody form = RequestFormBuilder.toForm(TeamExternalTeamsListRequest.builder()
+                .cursor("T123ABC456")
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("cursor"));
+        assertThat(form.value(0), is("T123ABC456"));
+    }
+
+    @Test
     public void teamInfoSlackbotAvailability() {
         FormBody omitted = RequestFormBuilder.toForm(TeamInfoRequest.builder().build()).build();
         assertThat(omitted.size(), is(0));
@@ -1257,6 +1378,16 @@ public class RequestFormBuilderTest {
             assertThat(form.name(0), is("include_slackbot_availability"));
             assertThat(form.value(0), is(include ? "1" : "0"));
         }
+    }
+
+    @Test
+    public void teamIntegrationLogsAppId() {
+        FormBody form = RequestFormBuilder.toForm(TeamIntegrationLogsRequest.builder()
+                .appId("A0123456789")
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("app_id"));
+        assertThat(form.value(0), is("A0123456789"));
     }
 
     @Test
