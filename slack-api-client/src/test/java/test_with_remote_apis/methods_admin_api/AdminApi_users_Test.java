@@ -6,6 +6,7 @@ import com.slack.api.methods.request.admin.users.AdminUsersSessionResetBulkReque
 import com.slack.api.methods.request.admin.users.AdminUsersSessionResetRequest;
 import com.slack.api.methods.response.admin.users.*;
 import com.slack.api.methods.response.admin.users.access.AdminUsersAccessPauseResponse;
+import com.slack.api.methods.response.admin.users.access.AdminUsersAccessResumeResponse;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
 import com.slack.api.methods.response.users.UsersListResponse;
 import com.slack.api.model.User;
@@ -51,6 +52,33 @@ public class AdminApi_users_Test {
 
             response = methodsAsync.adminUsersAccessPause(r -> r.userIds(Collections.singletonList("W00000000"))).get();
             assertThat(response.getError(), is("failed_for_all_users"));
+        }
+    }
+
+    @Test
+    public void usersAccessResume() throws Exception {
+        if (orgAdminUserToken != null) {
+            AdminUsersAccessResumeResponse response = slack.methods(orgAdminUserToken).adminUsersAccessResume(r -> r
+                    .userIds(Collections.singletonList("W00000000"))
+                    .reason("Checked by the java-slack-sdk tests"));
+            assertThat(response.getError(), is("failed_for_all_users"));
+            assertThat(response.getInvalidUsers().size(), is(1));
+            assertThat(response.getInvalidUsers().get(0).getUserId(), is("W00000000"));
+            assertThat(response.getInvalidUsers().get(0).getReason(), is("user_not_found"));
+
+            response = methodsAsync.adminUsersAccessResume(r -> r.userIds(Collections.singletonList("W00000000"))).get();
+            assertThat(response.getError(), is("failed_for_all_users"));
+        }
+    }
+
+    @Test
+    public void usersDeactivate() throws Exception {
+        if (orgAdminUserToken != null) {
+            AdminUsersDeactivateResponse response = slack.methods(orgAdminUserToken).adminUsersDeactivate(r -> r.userId("W00000000"));
+            assertThat(response.getError(), is("user_not_found"));
+
+            response = methodsAsync.adminUsersDeactivate(r -> r.userId("W00000000")).get();
+            assertThat(response.getError(), is("user_not_found"));
         }
     }
 
