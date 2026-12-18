@@ -70,6 +70,7 @@ import com.slack.api.methods.request.admin.users.access.AdminUsersAccessResumeRe
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
 import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupRequest;
+import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsSetRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsArchiveRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsCreateRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsGetCanvasRequest;
@@ -1535,6 +1536,25 @@ public class RequestFormBuilder {
         FormBody.Builder form = new FormBody.Builder();
         if (req.getTriggerTypeIds() != null && req.getTriggerTypeIds().size() > 0) {
             setIfNotNull("trigger_type_ids", req.getTriggerTypeIds().stream().collect(joining(",")), form);
+        }
+        return form;
+    }
+
+    public static FormBody.Builder toForm(AdminWorkflowsTriggersTypesPermissionsSetRequest req) {
+        FormBody.Builder form = new FormBody.Builder();
+        setIfNotNull("id", req.getId(), form);
+        setIfNotNull("visibility", req.getVisibility(), form);
+        if (req.getUserIds() != null && req.getUserIds().size() > 0) {
+            setIfNotNull("user_ids", req.getUserIds().stream().collect(joining(",")), form);
+        }
+        if (req.getTeamIds() != null && req.getTeamIds().size() > 0) {
+            setIfNotNull("team_ids", req.getTeamIds().stream().collect(joining(",")), form);
+        }
+        if (req.getOrgIds() != null && req.getOrgIds().size() > 0) {
+            setIfNotNull("org_ids", req.getOrgIds().stream().collect(joining(",")), form);
+        }
+        if (req.getPermissions() != null) {
+            setIfNotNull("permissions", GSON.toJson(req.getPermissions()), form);
         }
         return form;
     }

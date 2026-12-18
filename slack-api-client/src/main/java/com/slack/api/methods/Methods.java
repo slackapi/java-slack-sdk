@@ -306,6 +306,7 @@ public class Methods {
     // ------------------------------
 
     public static final String ADMIN_WORKFLOWS_TRIGGERS_TYPES_PERMISSIONS_LOOKUP = "admin.workflows.triggers.types.permissions.lookup";
+    public static final String ADMIN_WORKFLOWS_TRIGGERS_TYPES_PERMISSIONS_SET = "admin.workflows.triggers.types.permissions.set";
 
     // ------------------------------
     // agents.conversations

@@ -70,6 +70,7 @@ import com.slack.api.methods.request.admin.users.access.AdminUsersAccessResumeRe
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
 import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupRequest;
+import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsSetRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsArchiveRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsCreateRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsGetCanvasRequest;
@@ -317,6 +318,7 @@ import com.slack.api.methods.response.admin.users.access.AdminUsersAccessResumeR
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
 import com.slack.api.methods.response.admin.workflows.*;
 import com.slack.api.methods.response.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupResponse;
+import com.slack.api.methods.response.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsSetResponse;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsArchiveResponse;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsCreateResponse;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsGetCanvasResponse;
@@ -1906,6 +1908,16 @@ public class MethodsClientImpl implements MethodsClient {
     @Override
     public AdminWorkflowsTriggersTypesPermissionsLookupResponse adminWorkflowsTriggersTypesPermissionsLookup(RequestConfigurator<AdminWorkflowsTriggersTypesPermissionsLookupRequest.AdminWorkflowsTriggersTypesPermissionsLookupRequestBuilder> req) throws IOException, SlackApiException {
         return adminWorkflowsTriggersTypesPermissionsLookup(req.configure(AdminWorkflowsTriggersTypesPermissionsLookupRequest.builder()).build());
+    }
+
+    @Override
+    public AdminWorkflowsTriggersTypesPermissionsSetResponse adminWorkflowsTriggersTypesPermissionsSet(AdminWorkflowsTriggersTypesPermissionsSetRequest req) throws IOException, SlackApiException {
+        return postFormWithTokenAndParseResponse(toForm(req), Methods.ADMIN_WORKFLOWS_TRIGGERS_TYPES_PERMISSIONS_SET, getToken(req), AdminWorkflowsTriggersTypesPermissionsSetResponse.class);
+    }
+
+    @Override
+    public AdminWorkflowsTriggersTypesPermissionsSetResponse adminWorkflowsTriggersTypesPermissionsSet(RequestConfigurator<AdminWorkflowsTriggersTypesPermissionsSetRequest.AdminWorkflowsTriggersTypesPermissionsSetRequestBuilder> req) throws IOException, SlackApiException {
+        return adminWorkflowsTriggersTypesPermissionsSet(req.configure(AdminWorkflowsTriggersTypesPermissionsSetRequest.builder()).build());
     }
 
     @Override

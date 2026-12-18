@@ -135,6 +135,7 @@
   "admin.workflows.permissions.lookup": "Tier2",
   "admin.workflows.search": "Tier2",
   "admin.workflows.triggers.types.permissions.lookup": "Tier2",
+  "admin.workflows.triggers.types.permissions.set": "Tier3",
   "admin.workflows.unpublish": "Tier2",
   "agents.conversations.archive": "Tier2",
   "agents.conversations.create": "Tier2",

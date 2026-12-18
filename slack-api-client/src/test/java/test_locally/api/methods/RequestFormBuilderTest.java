@@ -41,6 +41,7 @@ import com.slack.api.methods.request.admin.users.access.AdminUsersAccessPauseReq
 import com.slack.api.methods.request.admin.users.access.AdminUsersAccessResumeRequest;
 import com.slack.api.methods.request.admin.workflows.AdminWorkflowsSearchRequest;
 import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupRequest;
+import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsSetRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
@@ -778,6 +779,51 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(1));
         assertThat(form.name(0), is("trigger_type_ids"));
         assertThat(form.value(0), is("FTT01,FTT02,FTT03"));
+    }
+
+    @Test
+    public void adminWorkflowsTriggersTypesPermissionsSet() {
+        FormBody form = RequestFormBuilder.toForm(AdminWorkflowsTriggersTypesPermissionsSetRequest.builder()
+                .id("FTT01")
+                .visibility("named_entities")
+                .userIds(Arrays.asList("U00000001", "U00000002"))
+                .teamIds(Arrays.asList("T00000001", "T00000002"))
+                .orgIds(Arrays.asList("E00000001"))
+                .permissions(AdminWorkflowsTriggersTypesPermissionsSetRequest.Permissions.builder()
+                        .permissions(Collections.singletonMap("trigger_type", AdminWorkflowsTriggersTypesPermissionsSetRequest.Permission.builder()
+                                .visibility("named_entities")
+                                .userIds(Arrays.asList("U00000001", "U00000002"))
+                                .teamIds(Arrays.asList("T00000001"))
+                                .build()))
+                        .build())
+                .build()).build();
+        assertThat(form.size(), is(6));
+        assertThat(form.name(0), is("id"));
+        assertThat(form.value(0), is("FTT01"));
+        assertThat(form.name(1), is("visibility"));
+        assertThat(form.value(1), is("named_entities"));
+        assertThat(form.name(2), is("user_ids"));
+        assertThat(form.value(2), is("U00000001,U00000002"));
+        assertThat(form.name(3), is("team_ids"));
+        assertThat(form.value(3), is("T00000001,T00000002"));
+        assertThat(form.name(4), is("org_ids"));
+        assertThat(form.value(4), is("E00000001"));
+        assertThat(form.name(5), is("permissions"));
+        assertThat(form.value(5), is("{\"permissions\":{\"trigger_type\":{\"visibility\":\"named_entities\",\"user_ids\":[\"U00000001\",\"U00000002\"],\"team_ids\":[\"T00000001\"]}}}"));
+    }
+
+    @Test
+    public void adminWorkflowsTriggersTypesPermissionsSetEmptyIds() {
+        FormBody form = RequestFormBuilder.toForm(AdminWorkflowsTriggersTypesPermissionsSetRequest.builder()
+                .id("FTT01")
+                .visibility("everyone")
+                .userIds(Collections.emptyList())
+                .teamIds(Collections.emptyList())
+                .orgIds(Collections.emptyList())
+                .build()).build();
+        assertThat(form.size(), is(2));
+        assertThat(form.name(0), is("id"));
+        assertThat(form.name(1), is("visibility"));
     }
 
     @Test
