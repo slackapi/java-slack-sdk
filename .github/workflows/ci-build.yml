@@ -33,15 +33,11 @@ jobs:
           key: maven-${{ runner.os }}-${{ matrix.java-version }}-${{ hashFiles('**/pom.xml') }}
           restore-keys: |
             maven-${{ runner.os }}-${{ matrix.java-version }}-
-      - name: Compile
-        run: ./scripts/run_no_prep_tests.sh clean test-compile
+      - name: Run tests
+        run: ./scripts/run_no_prep_tests.sh clean test
         env:
           CI_ARGS: "--batch-mode"
           MAVEN_OPTS: "-Xmx10g -Xms1g"
-      - name: Run tests
-        run: ./scripts/run_no_prep_tests.sh test
-        env:
-          CI_ARGS: "--batch-mode"
           SKIP_UNSTABLE_TESTS: 1
       - name: Upload test results to Codecov
         if: ${{ !cancelled() && hashFiles('**/target/surefire-reports/TEST-*.xml') != '' }}

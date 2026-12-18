@@ -40,7 +40,7 @@ There are two main components:
 
 ### CI Tests
 
-CI runs `./scripts/run_no_prep_tests.sh -ci` across JDK 8, 14, and 17. Only tests in the `test_locally` package are executed in CI:
+CI runs `./scripts/run_no_prep_tests.sh clean test` across JDK 8, 14, and 17, compiling and testing in one Maven run so the Kotlin modules compile once. Only tests in the `test_locally` package are executed in CI:
 
 ```text
 -Dtest=test_locally.**.*Test
