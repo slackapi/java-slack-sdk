@@ -22,6 +22,8 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsAddUsersRe
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsCreateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsFetchResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUploadUsersResponse;
+import com.slack.api.methods.response.admin.users.access.AdminUsersAccessPauseResponse;
+import com.slack.api.methods.response.admin.users.access.AdminUsersAccessResumeResponse;
 import com.slack.api.util.json.GsonFactory;
 import config.SlackTestConfig;
 import org.junit.After;
@@ -969,6 +971,8 @@ public class AdminApiTest {
 
         assertThat(methods.adminUsersAssign(r -> r.teamId("T123").userId("U123").isRestricted(false))
                 .isOk(), is(true));
+        assertThat(methods.adminUsersDeactivate(r -> r.userId("W12345678"))
+                .isOk(), is(true));
         assertThat(methods.adminUsersGetExpiration(r -> r.userId("U123").targetTeam("T123"))
                 .isOk(), is(true));    
         assertThat(methods.adminUsersInvite(r ->
@@ -986,6 +990,10 @@ public class AdminApiTest {
                 .isOk(), is(true));
         assertThat(methods.adminUsersSetExpiration(r -> r.teamId("T123").userId("U123").expirationTs(12345L))
                 .isOk(), is(true));
+        assertThat(methods.adminUsersAccessPause(r -> r.userIds(Arrays.asList("U1111AAA111", "U222BBB222")).reason("Seasonal break"))
+                .isOk(), is(true));
+        assertThat(methods.adminUsersAccessResume(r -> r.userIds(Arrays.asList("U1111AAA111", "U222BBB222")).reason("Back from break"))
+                .isOk(), is(true));
 
         assertThat(methods.adminUsersSessionReset(r -> r.userId("U123").mobileOnly(false))
                 .isOk(), is(true));
@@ -1001,6 +1009,50 @@ public class AdminApiTest {
                 .isOk(), is(true));
 
         assertThat(methods.adminUsersUnsupportedVersionsExport(r -> r).isOk(), is(true));
+    }
+
+    @Test
+    public void adminUsersAccessPauseResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": false,\n" +
+                "  \"error\": \"failed_for_some_users\",\n" +
+                "  \"invalid_users\": [\n" +
+                "    {\n" +
+                "      \"user_id\": \"U222BBB222\",\n" +
+                "      \"reason\": \"user_not_frontline_member\"\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}\n";
+        AdminUsersAccessPauseResponse response = gson.fromJson(json, AdminUsersAccessPauseResponse.class);
+        assertThat(response.isOk(), is(false));
+        assertThat(response.getError(), is("failed_for_some_users"));
+        assertThat(response.getInvalidUsers().get(0).getUserId(), is("U222BBB222"));
+        assertThat(response.getInvalidUsers().get(0).getReason(), is("user_not_frontline_member"));
+    }
+
+    @Test
+    public void adminUsersAccessResumeResponse() {
+        SlackTestConfig testConfig = SlackTestConfig.getInstance();
+        Gson gson = GsonFactory.createSnakeCase(testConfig.getConfig());
+
+        String json = "{\n" +
+                "  \"ok\": false,\n" +
+                "  \"error\": \"failed_for_some_users\",\n" +
+                "  \"invalid_users\": [\n" +
+                "    {\n" +
+                "      \"user_id\": \"U222BBB222\",\n" +
+                "      \"reason\": \"user_not_frontline_member\"\n" +
+                "    }\n" +
+                "  ]\n" +
+                "}\n";
+        AdminUsersAccessResumeResponse response = gson.fromJson(json, AdminUsersAccessResumeResponse.class);
+        assertThat(response.isOk(), is(false));
+        assertThat(response.getError(), is("failed_for_some_users"));
+        assertThat(response.getInvalidUsers().get(0).getUserId(), is("U222BBB222"));
+        assertThat(response.getInvalidUsers().get(0).getReason(), is("user_not_frontline_member"));
     }
 
     @Test

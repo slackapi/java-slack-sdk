@@ -5,7 +5,7 @@ public final class BoltLibraryVersion {
     }
 
     public static final String get() {
-        return "1.60.1-SNAPSHOT";
+        return "1.61.1-SNAPSHOT";
     }
 }
 

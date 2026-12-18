@@ -64,6 +64,8 @@ import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsRemoveUsers
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUpdateRequest;
 import com.slack.api.methods.request.admin.usergroups.AdminUsergroupsUploadUsersRequest;
 import com.slack.api.methods.request.admin.users.*;
+import com.slack.api.methods.request.admin.users.access.AdminUsersAccessPauseRequest;
+import com.slack.api.methods.request.admin.users.access.AdminUsersAccessResumeRequest;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsArchiveRequest;
@@ -308,6 +310,8 @@ import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsRemoveUser
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUpdateResponse;
 import com.slack.api.methods.response.admin.usergroups.AdminUsergroupsUploadUsersResponse;
 import com.slack.api.methods.response.admin.users.*;
+import com.slack.api.methods.response.admin.users.access.AdminUsersAccessPauseResponse;
+import com.slack.api.methods.response.admin.users.access.AdminUsersAccessResumeResponse;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
 import com.slack.api.methods.response.admin.workflows.*;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsArchiveResponse;
@@ -1395,6 +1399,13 @@ public interface MethodsClient {
             RequestConfigurator<AdminUsersAssignRequest.AdminUsersAssignRequestBuilder> req)
             throws IOException, SlackApiException;
 
+    AdminUsersDeactivateResponse adminUsersDeactivate(AdminUsersDeactivateRequest req)
+            throws IOException, SlackApiException;
+
+    AdminUsersDeactivateResponse adminUsersDeactivate(
+            RequestConfigurator<AdminUsersDeactivateRequest.AdminUsersDeactivateRequestBuilder> req)
+            throws IOException, SlackApiException;
+
     AdminUsersGetExpirationResponse adminUsersGetExpiration(AdminUsersGetExpirationRequest req) throws IOException, SlackApiException;
 
     AdminUsersGetExpirationResponse adminUsersGetExpiration(
@@ -1442,6 +1453,24 @@ public interface MethodsClient {
 
     AdminUsersSetRegularResponse adminUsersSetRegular(
             RequestConfigurator<AdminUsersSetRegularRequest.AdminUsersSetRegularRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    // ------------------------------
+    // admin.users.access
+    // ------------------------------
+
+    AdminUsersAccessPauseResponse adminUsersAccessPause(AdminUsersAccessPauseRequest req)
+            throws IOException, SlackApiException;
+
+    AdminUsersAccessPauseResponse adminUsersAccessPause(
+            RequestConfigurator<AdminUsersAccessPauseRequest.AdminUsersAccessPauseRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    AdminUsersAccessResumeResponse adminUsersAccessResume(AdminUsersAccessResumeRequest req)
+            throws IOException, SlackApiException;
+
+    AdminUsersAccessResumeResponse adminUsersAccessResume(
+            RequestConfigurator<AdminUsersAccessResumeRequest.AdminUsersAccessResumeRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------
