@@ -510,6 +510,9 @@ public class Actions {
         public static final String agent_action_audit_log_export_completed = "agent_action_audit_log_export_completed";
         public static final String pref_extended_log_retention_changed = "pref.extended_log_retention_changed";
         public static final String mcp_slack_edit_draft_message_tool_called = "mcp_slack_edit_draft_message_tool_called";
+        public static final String mcp_slack_search_user_groups_tool_called = "mcp_slack_search_user_groups_tool_called";
+        public static final String pref_slackbot_ai_in_channels_slack_connect_enabled_changed = "pref.slackbot_ai_in_channels_slack_connect_enabled_changed";
+        public static final String pref_slack_connect_allowed_partner_orgs = "pref.slack_connect_allowed_partner_orgs";
     }
 
     public static class User {
@@ -821,6 +824,7 @@ public class Actions {
         public static final String agent_dm_access_extended = "agent_dm_access_extended";
         public static final String agent_dm_access_removed = "agent_dm_access_removed";
         public static final String agent_dm_access_expired = "agent_dm_access_expired";
+        public static final String child_app_pending_credentials_promoted = "child_app_pending_credentials_promoted";
     }
 
     public static class Message {
@@ -979,6 +983,7 @@ public class Actions {
         public static final String external_auth_oauth2_token_fetched = "external_auth_oauth2_token_fetched";
         public static final String external_auth_oauth2_token_refreshed = "external_auth_oauth2_token_refreshed";
         public static final String external_auth_oauth2_token_deleted = "external_auth_oauth2_token_deleted";
+        public static final String workflow_v2_owner_transferred = "workflow_v2_owner_transferred";
     }
 
     public static class SalesforceMcpServer {
