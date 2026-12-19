@@ -498,7 +498,10 @@
       "agent_action_audit_log_export_started",
       "agent_action_audit_log_export_completed",
       "pref.extended_log_retention_changed",
-      "mcp_slack_edit_draft_message_tool_called"
+      "mcp_slack_edit_draft_message_tool_called",
+      "mcp_slack_search_user_groups_tool_called",
+      "pref.slackbot_ai_in_channels_slack_connect_enabled_changed",
+      "pref.slack_connect_allowed_partner_orgs"
     ],
     "user": [
       "custom_tos_accepted",
@@ -793,7 +796,8 @@
       "agent_dm_access_added",
       "agent_dm_access_extended",
       "agent_dm_access_removed",
-      "agent_dm_access_expired"
+      "agent_dm_access_expired",
+      "child_app_pending_credentials_promoted"
     ],
     "workflow_builder": [
       "workflow_created",
@@ -906,7 +910,8 @@
       "external_auth_oauth2_token_refreshed",
       "external_auth_oauth2_token_deleted",
       "workflow_v2_unpublished",
-      "workflow_v2_deleted"
+      "workflow_v2_deleted",
+      "workflow_v2_owner_transferred"
     ],
     "canvas": [
       "canvas_access_added",
