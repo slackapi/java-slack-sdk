@@ -116,6 +116,7 @@ public class slackbot_skills_Test {
         String canvasId = canvas.getCanvasId();
 
         // A canvas converted before its first save can lose the conversion to that save
+        // Some canvases never show updated but still convert, so this waits without asserting
         for (int poll = 0; poll < 20; poll++) {
             FilesInfoResponse details = client.filesInfo(r -> r.file(canvasId));
             assertThat(details.getError(), is(nullValue()));
