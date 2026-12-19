@@ -4,6 +4,7 @@ import com.slack.api.Slack;
 import com.slack.api.methods.AsyncMethodsClient;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.response.canvases.CanvasesCreateResponse;
+import com.slack.api.methods.response.files.FilesInfoResponse;
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsCreateResponse;
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsDeleteResponse;
 import com.slack.api.methods.response.slackbot.skills.SlackbotSkillsInfoResponse;
@@ -106,39 +107,32 @@ public class slackbot_skills_Test {
     public void skills_canvas() throws Exception {
         MethodsClient client = slack.methods(botToken);
 
-        String convertedCanvasId = null;
-        for (int attempt = 0; attempt < 3 && convertedCanvasId == null; attempt++) {
-            CanvasesCreateResponse canvas = client.canvasesCreate(r -> r
-                    .title("java-slack-sdk canvas skill " + System.currentTimeMillis())
-                    .documentContent(CanvasDocumentContent.builder()
-                            .markdown("# Purpose\nCanvas converted to a skill by the java-slack-sdk tests. Safe to delete.")
-                            .build()));
-            assertThat(canvas.getError(), is(nullValue()));
-            String canvasId = canvas.getCanvasId();
+        CanvasesCreateResponse canvas = client.canvasesCreate(r -> r
+                .title("java-slack-sdk canvas skill " + System.currentTimeMillis())
+                .documentContent(CanvasDocumentContent.builder()
+                        .markdown("# Purpose\nCanvas converted to a skill by the java-slack-sdk tests. Safe to delete.")
+                        .build()));
+        assertThat(canvas.getError(), is(nullValue()));
+        String canvasId = canvas.getCanvasId();
 
-            SlackbotSkillsCreateResponse creation = client.slackbotSkillsCreate(r -> r
-                    .displayName("java-slack-sdk canvas skill")
-                    .canvasId(canvasId));
-            assertThat(creation.getError(), is(nullValue()));
-            assertThat(creation.getSkill().getId(), is(canvasId));
-
-            for (int poll = 0; poll < 10 && convertedCanvasId == null; poll++) {
-                Thread.sleep(500L);
-                String error = client.slackbotSkillsInfo(r -> r.skillId(canvasId)).getError();
-                if (error == null) {
-                    convertedCanvasId = canvasId;
-                } else {
-                    assertThat(error, is("skill_not_found"));
-                }
+        // A canvas converted before its first save can lose the conversion to that save
+        // Some canvases never show updated but still convert, so this waits without asserting
+        for (int poll = 0; poll < 20; poll++) {
+            FilesInfoResponse details = client.filesInfo(r -> r.file(canvasId));
+            assertThat(details.getError(), is(nullValue()));
+            if (details.getFile().getUpdated() != null) {
+                break;
             }
-            if (convertedCanvasId == null) {
-                client.canvasesDelete(r -> r.canvasId(canvasId));
-            }
+            Thread.sleep(250L);
         }
-        assertThat(convertedCanvasId, is(notNullValue()));
 
-        String skillId = convertedCanvasId;
-        SlackbotSkillsDeleteResponse deletion = client.slackbotSkillsDelete(r -> r.skillId(skillId));
+        SlackbotSkillsCreateResponse creation = client.slackbotSkillsCreate(r -> r
+                .displayName("java-slack-sdk canvas skill")
+                .canvasId(canvasId));
+        assertThat(creation.getError(), is(nullValue()));
+        assertThat(creation.getSkill().getId(), is(canvasId));
+
+        SlackbotSkillsDeleteResponse deletion = client.slackbotSkillsDelete(r -> r.skillId(canvasId));
         assertThat(deletion.getError(), is(nullValue()));
     }
 
