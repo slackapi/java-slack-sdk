@@ -117,7 +117,7 @@ public interface OAuthStateService extends Service {
             String[] cookies = header.split(";");
             for (String cookie : cookies) {
                 if (cookie.trim().startsWith(getSessionCookieName() + "=")) {
-                    return cookie.trim().split("=")[1];
+                    return cookie.trim().substring(getSessionCookieName().length() + 1);
                 }
             }
         }

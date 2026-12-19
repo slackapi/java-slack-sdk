@@ -57,6 +57,25 @@ public class OAuthStateServiceTest {
     }
 
     @Test
+    public void extractStateFromSession_empty_value() {
+        Map<String, List<String>> rawHeaders = new HashMap<>();
+        rawHeaders.put("Cookie", Arrays.asList(service.getSessionCookieName() + "="));
+        RequestHeaders headers = new RequestHeaders(rawHeaders);
+        String state = service.extractStateFromSession(new OAuthCallbackRequest(new HashMap<>(), "", new VerificationCodePayload(), headers));
+        assertEquals("", state);
+    }
+
+    @Test
+    public void extractStateFromSession_value_with_equals() {
+        Map<String, List<String>> rawHeaders = new HashMap<>();
+        rawHeaders.put("Cookie", Arrays.asList(
+                "other=foo=bar; " + service.getSessionCookieName() + "=abc=123==; trailing=1"));
+        RequestHeaders headers = new RequestHeaders(rawHeaders);
+        String state = service.extractStateFromSession(new OAuthCallbackRequest(new HashMap<>(), "", new VerificationCodePayload(), headers));
+        assertEquals("abc=123==", state);
+    }
+
+    @Test
     public void isValid() {
         Map<String, List<String>> query = new HashMap<>();
         query.put("foo", Arrays.asList("bar", "baz"));
