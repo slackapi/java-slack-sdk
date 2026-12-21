@@ -52,6 +52,7 @@ public class File {
     private Integer durationMs; // file URL when subtype is "slack_video"
     private Integer thumbVideoW; // file URL when subtype is "slack_video"
     private Integer thumbVideoH; // file URL when subtype is "slack_video"
+    private Boolean isTranscriptionRegionSupported;
 
     @Data
     @Builder
