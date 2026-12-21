@@ -1,5 +1,21 @@
 # java-slack-sdk
 
+## 1.62.0
+
+### Minor Changes
+
+- 3f6ed8e: The Audit Logs API `Actions` constants add the `child_app_pending_credentials_promoted`, `mcp_slack_search_user_groups_tool_called`, `pref.slack_connect_allowed_partner_orgs`, `pref.slackbot_ai_in_channels_slack_connect_enabled_changed` and `workflow_v2_owner_transferred` [actions](https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference#actions).
+- 30ec11f: The Audit Logs API `Actions` constants add the `mcp_slack_invite_to_channel_tool_called` [action](https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference#actions).
+- d0cb445: The [`entity_comments_requested`](https://docs.slack.dev/reference/events/entity_comments_requested) event adds `EntityCommentsRequestedEvent`, so Bolt apps can listen for it with `app.event(EntityCommentsRequestedEvent.class, ...)` and respond with the comments using the [`entity.presentComments`](https://docs.slack.dev/reference/methods/entity.presentComments) method.
+- 30ec11f: The `File` model adds `isTranscriptionRegionSupported`, and `File.Transcription` adds `displayError`, on the files that methods like [`files.info`](https://docs.slack.dev/reference/methods/files.info) and [`conversations.history`](https://docs.slack.dev/reference/methods/conversations.history) return.
+- 98f6f04: The [`managed_app_deleted`](https://docs.slack.dev/reference/events/managed_app_deleted) event adds `ManagedAppDeletedEvent`, so manager apps built with Bolt can listen for it with `app.event(ManagedAppDeletedEvent.class, ...)` and clean up resources for the deleted app.
+- b29dfa3: The [`user_guest_status_changed`](https://docs.slack.dev/reference/events/user_guest_status_changed) event adds `UserGuestStatusChangedEvent`, so Bolt apps can listen for it with `app.event(UserGuestStatusChangedEvent.class, ...)` when a user becomes a guest, changes guest type, or stops being a guest.
+
+### Patch Changes
+
+- 5b677b4: The default OAuth success page now sends an organization-wide install to the app's `manage/integrations/profile/<APP_ID>/workspaces/add` page, the path the [developing for Enterprise organizations](https://docs.slack.dev/enterprise/developing-for-enterprise-orgs) guide uses, in place of the older `manage/organization/apps/profile` path, which reaches the same page through an extra redirect.
+- 267e891: `OAuthStateService#extractStateFromSession` now returns the whole state cookie value, so a custom state value that contains `=` characters, like base64 padding, passes the browser session check instead of being cut at its first `=`, and an empty state cookie fails the check instead of throwing an `ArrayIndexOutOfBoundsException`.
+
 ## 1.61.0
 
 ### Minor Changes
