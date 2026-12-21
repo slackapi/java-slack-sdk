@@ -183,6 +183,12 @@ public class Blocks {
         return configurator.configure(PlanBlock.builder()).build();
     }
 
+    // QuestionBlock
+
+    public static QuestionBlock question(ModelConfigurator<QuestionBlock.QuestionBlockBuilder> configurator) {
+        return configurator.configure(QuestionBlock.builder()).build();
+    }
+
     // TableBlock
 
     public static TableBlock table(ModelConfigurator<TableBlock.TableBlockBuilder> configurator) {
