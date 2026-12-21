@@ -71,6 +71,8 @@ public class GsonLayoutBlockFactory implements JsonDeserializer<LayoutBlock>, Js
                 return MarkdownBlock.class;
             case PlanBlock.TYPE:
                 return PlanBlock.class;
+            case QuestionBlock.TYPE:
+                return QuestionBlock.class;
             case RichTextBlock.TYPE:
                 return RichTextBlock.class;
             case SectionBlock.TYPE:
