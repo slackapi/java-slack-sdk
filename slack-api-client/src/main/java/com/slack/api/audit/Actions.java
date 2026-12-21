@@ -513,6 +513,7 @@ public class Actions {
         public static final String mcp_slack_search_user_groups_tool_called = "mcp_slack_search_user_groups_tool_called";
         public static final String pref_slackbot_ai_in_channels_slack_connect_enabled_changed = "pref.slackbot_ai_in_channels_slack_connect_enabled_changed";
         public static final String pref_slack_connect_allowed_partner_orgs = "pref.slack_connect_allowed_partner_orgs";
+        public static final String mcp_slack_invite_to_channel_tool_called = "mcp_slack_invite_to_channel_tool_called";
     }
 
     public static class User {

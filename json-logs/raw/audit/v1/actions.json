@@ -501,7 +501,8 @@
       "mcp_slack_edit_draft_message_tool_called",
       "mcp_slack_search_user_groups_tool_called",
       "pref.slackbot_ai_in_channels_slack_connect_enabled_changed",
-      "pref.slack_connect_allowed_partner_orgs"
+      "pref.slack_connect_allowed_partner_orgs",
+      "mcp_slack_invite_to_channel_tool_called"
     ],
     "user": [
       "custom_tos_accepted",

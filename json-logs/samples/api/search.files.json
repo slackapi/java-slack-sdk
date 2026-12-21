@@ -85,10 +85,10 @@
                 "ts": "0000000000.000000",
                 "channel_name": "",
                 "team_id": "T00000000",
-                "access": "",
                 "share_user_id": "U00000000",
                 "source": "",
-                "is_silent_share": false
+                "is_silent_share": false,
+                "access": ""
               }
             ],
             "C00000001": [
@@ -110,10 +110,10 @@
                 "ts": "0000000000.000000",
                 "channel_name": "",
                 "team_id": "T00000000",
-                "access": "",
                 "share_user_id": "U00000000",
                 "source": "",
-                "is_silent_share": false
+                "is_silent_share": false,
+                "access": ""
               }
             ]
           },
@@ -202,8 +202,7 @@
         "sent_to_self": false,
         "bot_id": "B00000000",
         "editors": [
-          "",
-          "U00000000"
+          ""
         ],
         "url_static_preview": "https://www.example.com/",
         "quip_thread_id": "",
@@ -9628,6 +9627,7 @@
                     "duration_ms": 123,
                     "thumb_video_w": 123,
                     "thumb_video_h": 123,
+                    "is_transcription_region_supported": false,
                     "original_attachment_count": 123,
                     "inline_attachment_count": 123,
                     "is_external": false,
@@ -10191,6 +10191,7 @@
                         "duration_ms": 123,
                         "thumb_video_w": 123,
                         "thumb_video_h": 123,
+                        "is_transcription_region_supported": false,
                         "original_attachment_count": 123,
                         "inline_attachment_count": 123,
                         "is_external": false,
@@ -10803,6 +10804,7 @@
                         "duration_ms": 123,
                         "thumb_video_w": 123,
                         "thumb_video_h": 123,
+                        "is_transcription_region_supported": false,
                         "original_attachment_count": 123,
                         "inline_attachment_count": 123,
                         "is_external": false,
@@ -11617,6 +11619,7 @@
                 "duration_ms": 123,
                 "thumb_video_w": 123,
                 "thumb_video_h": 123,
+                "is_transcription_region_supported": false,
                 "original_attachment_count": 123,
                 "inline_attachment_count": 123,
                 "is_external": false,
@@ -29225,6 +29228,7 @@
               "duration_ms": 123,
               "thumb_video_w": 123,
               "thumb_video_h": 123,
+              "is_transcription_region_supported": false,
               "original_attachment_count": 123,
               "inline_attachment_count": 123,
               "is_external": false,
