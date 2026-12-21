@@ -62,6 +62,7 @@ public class File {
         private String status;
         private String locale;
         private TranscriptionPreview preview;
+        private String displayError;
     }
 
     @Data
