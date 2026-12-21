@@ -3402,7 +3402,8 @@
             "preview": {
               "content": "",
               "has_more": false
-            }
+            },
+            "display_error": ""
           },
           "mp4": "",
           "mp4_low": "",
@@ -3412,6 +3413,7 @@
           "duration_ms": 123,
           "thumb_video_w": 123,
           "thumb_video_h": 123,
+          "is_transcription_region_supported": false,
           "original_attachment_count": 123,
           "inline_attachment_count": 123,
           "is_external": false,
@@ -21375,7 +21377,8 @@
               "preview": {
                 "content": "",
                 "has_more": false
-              }
+              },
+              "display_error": ""
             },
             "mp4": "",
             "mp4_low": "",
@@ -21385,6 +21388,7 @@
             "duration_ms": 123,
             "thumb_video_w": 123,
             "thumb_video_h": 123,
+            "is_transcription_region_supported": false,
             "original_attachment_count": 123,
             "inline_attachment_count": 123,
             "is_external": false,
