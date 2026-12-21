@@ -13,7 +13,12 @@ import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.*;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.*;
@@ -125,6 +130,47 @@ public class AmazonS3InstallationServiceTest {
         service.findInstaller("E123", "T123", "U123");
     }
 
+    @Test
+    public void deleteAll_more_than_one_page() {
+        List<String> keys = new ArrayList<>();
+        for (int i = 0; i < 1500; i++) {
+            keys.add(String.format("installer/E123-T123-U%04d", i));
+        }
+        S3Client s3 = mock(S3Client.class);
+        when(s3.listObjectsV2Paginator((ListObjectsV2Request) notNull())).thenCallRealMethod();
+        // Same as Amazon S3: at most 1,000 keys per ListObjectsV2 response
+        when(s3.listObjectsV2((ListObjectsV2Request) notNull())).thenAnswer(invocation -> {
+            ListObjectsV2Request request = invocation.getArgument(0);
+            List<S3Object> matched = keys.stream()
+                    .filter(key -> key.startsWith(request.prefix()))
+                    .filter(key -> request.continuationToken() == null || key.compareTo(request.continuationToken()) > 0)
+                    .map(key -> S3Object.builder().key(key).build())
+                    .collect(Collectors.toList());
+            boolean truncated = matched.size() > 1000;
+            List<S3Object> page = truncated ? matched.subList(0, 1000) : matched;
+            return ListObjectsV2Response.builder()
+                    .contents(page)
+                    .isTruncated(truncated)
+                    .nextContinuationToken(truncated ? page.get(page.size() - 1).key() : null)
+                    .build();
+        });
+        when(s3.deleteObject((DeleteObjectRequest) notNull())).thenAnswer(invocation -> {
+            DeleteObjectRequest request = invocation.getArgument(0);
+            keys.remove(request.key());
+            return DeleteObjectResponse.builder().build();
+        });
+
+        AmazonS3InstallationService service = new AmazonS3InstallationService("test-bucket") {
+            @Override
+            protected S3Client createS3Client() {
+                return s3;
+            }
+        };
+        service.deleteAll("E123", "T123");
+
+        assertEquals(Collections.emptyList(), keys);
+    }
+
     static class MyService extends AmazonS3InstallationService {
         public MyService(String bucketName) {
             super(bucketName);
@@ -147,6 +193,7 @@ public class AmazonS3InstallationServiceTest {
 
     static AmazonS3InstallationService inMemoryService(Set<String> keys) {
         S3Client s3 = mock(S3Client.class);
+        when(s3.listObjectsV2Paginator((ListObjectsV2Request) notNull())).thenCallRealMethod();
         when(s3.putObject((PutObjectRequest) notNull(), (RequestBody) notNull())).thenAnswer(invocation -> {
             keys.add(((PutObjectRequest) invocation.getArgument(0)).key());
             return PutObjectResponse.builder().build();
@@ -235,6 +282,7 @@ public class AmazonS3InstallationServiceTest {
     @Test
     public void deleteAll_closes_s3_client() {
         S3Client s3 = mock(S3Client.class);
+        when(s3.listObjectsV2Paginator((ListObjectsV2Request) notNull())).thenCallRealMethod();
         when(s3.listObjectsV2((ListObjectsV2Request) notNull())).thenReturn(ListObjectsV2Response.builder().build());
         AmazonS3InstallationService service = new AmazonS3InstallationService("test-bucket") {
             @Override
