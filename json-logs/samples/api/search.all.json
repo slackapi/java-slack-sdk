@@ -3357,7 +3357,8 @@
                 "preview": {
                   "content": "",
                   "has_more": false
-                }
+                },
+                "display_error": ""
               },
               "mp4": "",
               "mp4_low": "",
@@ -27420,7 +27421,8 @@
                         "preview": {
                           "content": "",
                           "has_more": false
-                        }
+                        },
+                        "display_error": ""
                       },
                       "mp4": "",
                       "mp4_low": "",
@@ -27984,7 +27986,8 @@
                             "preview": {
                               "content": "",
                               "has_more": false
-                            }
+                            },
+                            "display_error": ""
                           },
                           "mp4": "",
                           "mp4_low": "",
@@ -28597,7 +28600,8 @@
                             "preview": {
                               "content": "",
                               "has_more": false
-                            }
+                            },
+                            "display_error": ""
                           },
                           "mp4": "",
                           "mp4_low": "",
@@ -29412,7 +29416,8 @@
                     "preview": {
                       "content": "",
                       "has_more": false
-                    }
+                    },
+                    "display_error": ""
                   },
                   "mp4": "",
                   "mp4_low": "",
@@ -47021,7 +47026,8 @@
                   "preview": {
                     "content": "",
                     "has_more": false
-                  }
+                  },
+                  "display_error": ""
                 },
                 "mp4": "",
                 "mp4_low": "",
@@ -71082,7 +71088,8 @@
                         "preview": {
                           "content": "",
                           "has_more": false
-                        }
+                        },
+                        "display_error": ""
                       },
                       "mp4": "",
                       "mp4_low": "",
@@ -71646,7 +71653,8 @@
                             "preview": {
                               "content": "",
                               "has_more": false
-                            }
+                            },
+                            "display_error": ""
                           },
                           "mp4": "",
                           "mp4_low": "",
@@ -72259,7 +72267,8 @@
                             "preview": {
                               "content": "",
                               "has_more": false
-                            }
+                            },
+                            "display_error": ""
                           },
                           "mp4": "",
                           "mp4_low": "",
@@ -73074,7 +73083,8 @@
                     "preview": {
                       "content": "",
                       "has_more": false
-                    }
+                    },
+                    "display_error": ""
                   },
                   "mp4": "",
                   "mp4_low": "",
@@ -90683,7 +90693,8 @@
                   "preview": {
                     "content": "",
                     "has_more": false
-                  }
+                  },
+                  "display_error": ""
                 },
                 "mp4": "",
                 "mp4_low": "",
@@ -114737,7 +114748,8 @@
                       "preview": {
                         "content": "",
                         "has_more": false
-                      }
+                      },
+                      "display_error": ""
                     },
                     "mp4": "",
                     "mp4_low": "",
@@ -115301,7 +115313,8 @@
                           "preview": {
                             "content": "",
                             "has_more": false
-                          }
+                          },
+                          "display_error": ""
                         },
                         "mp4": "",
                         "mp4_low": "",
@@ -115914,7 +115927,8 @@
                           "preview": {
                             "content": "",
                             "has_more": false
-                          }
+                          },
+                          "display_error": ""
                         },
                         "mp4": "",
                         "mp4_low": "",
@@ -116729,7 +116743,8 @@
                   "preview": {
                     "content": "",
                     "has_more": false
-                  }
+                  },
+                  "display_error": ""
                 },
                 "mp4": "",
                 "mp4_low": "",
@@ -131063,7 +131078,8 @@
               "preview": {
                 "content": "",
                 "has_more": false
-              }
+              },
+              "display_error": ""
             },
             "mp4": "",
             "mp4_low": "",
@@ -140791,10 +140807,10 @@
                 "ts": "0000000000.000000",
                 "channel_name": "",
                 "team_id": "T00000000",
+                "access": "",
                 "share_user_id": "U00000000",
                 "source": "",
-                "is_silent_share": false,
-                "access": ""
+                "is_silent_share": false
               }
             ],
             "C00000001": [
@@ -140816,10 +140832,10 @@
                 "ts": "0000000000.000000",
                 "channel_name": "",
                 "team_id": "T00000000",
+                "access": "",
                 "share_user_id": "U00000000",
                 "source": "",
-                "is_silent_share": false,
-                "access": ""
+                "is_silent_share": false
               }
             ]
           },
@@ -140856,7 +140872,8 @@
         "has_rich_preview": false,
         "file_access": "",
         "editors": [
-          ""
+          "",
+          "U00000000"
         ],
         "media_display_type": "",
         "thumb_64": "https://www.example.com/",
@@ -144202,7 +144219,8 @@
                 "preview": {
                   "content": "",
                   "has_more": false
-                }
+                },
+                "display_error": ""
               },
               "mp4": "",
               "mp4_low": "",
@@ -168318,7 +168336,8 @@
                       "preview": {
                         "content": "",
                         "has_more": false
-                      }
+                      },
+                      "display_error": ""
                     },
                     "mp4": "",
                     "mp4_low": "",
@@ -168882,7 +168901,8 @@
                           "preview": {
                             "content": "",
                             "has_more": false
-                          }
+                          },
+                          "display_error": ""
                         },
                         "mp4": "",
                         "mp4_low": "",
@@ -169495,7 +169515,8 @@
                           "preview": {
                             "content": "",
                             "has_more": false
-                          }
+                          },
+                          "display_error": ""
                         },
                         "mp4": "",
                         "mp4_low": "",
@@ -170310,7 +170331,8 @@
                   "preview": {
                     "content": "",
                     "has_more": false
-                  }
+                  },
+                  "display_error": ""
                 },
                 "mp4": "",
                 "mp4_low": "",
