@@ -140807,7 +140807,6 @@
                 "ts": "0000000000.000000",
                 "channel_name": "",
                 "team_id": "T00000000",
-                "access": "",
                 "share_user_id": "U00000000",
                 "source": "",
                 "is_silent_share": false
@@ -140832,7 +140831,6 @@
                 "ts": "0000000000.000000",
                 "channel_name": "",
                 "team_id": "T00000000",
-                "access": "",
                 "share_user_id": "U00000000",
                 "source": "",
                 "is_silent_share": false
@@ -140872,8 +140870,7 @@
         "has_rich_preview": false,
         "file_access": "",
         "editors": [
-          "",
-          "U00000000"
+          ""
         ],
         "media_display_type": "",
         "thumb_64": "https://www.example.com/",
