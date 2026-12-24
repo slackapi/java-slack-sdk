@@ -10,7 +10,17 @@ import org.junit.Before;
 import org.junit.Test;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 
@@ -28,6 +38,15 @@ public class FileInstallationServiceTest {
             }
         }
         folder.delete();
+    }
+
+    private static List<String> listFilenames(String dir) throws IOException {
+        try (Stream<Path> paths = Files.walk(Paths.get(dir))) {
+            return paths.filter(Files::isRegularFile)
+                    .map(path -> path.getFileName().toString())
+                    .sorted()
+                    .collect(Collectors.toList());
+        }
     }
 
     @Before
@@ -194,11 +213,19 @@ public class FileInstallationServiceTest {
         service.saveInstallerAndBot(installer);
         assertNotNull(service.findBot("E123", "T123"));
         assertNotNull(service.findInstaller("E123", "T123", "U123"));
+        assertEquals(Arrays.asList(
+                "E123-T123-1234567890",
+                "E123-T123-U123-1234567890",
+                "E123-T123-U123-latest",
+                "E123-T123-latest"
+        ), listFilenames("target/files"));
 
         service.deleteAll("E123", "T123");
 
         assertNull(service.findBot("E123", "T123"));
         assertNull(service.findInstaller("E123", "T123", "U123"));
+        // findBot and findInstaller read only the "-latest" files, so check the timestamped ones on disk
+        assertEquals(Collections.emptyList(), listFilenames("target/files"));
     }
 
 }
