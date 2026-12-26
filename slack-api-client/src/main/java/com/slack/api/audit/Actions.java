@@ -514,6 +514,13 @@ public class Actions {
         public static final String pref_slackbot_ai_in_channels_slack_connect_enabled_changed = "pref.slackbot_ai_in_channels_slack_connect_enabled_changed";
         public static final String pref_slack_connect_allowed_partner_orgs = "pref.slack_connect_allowed_partner_orgs";
         public static final String mcp_slack_invite_to_channel_tool_called = "mcp_slack_invite_to_channel_tool_called";
+        public static final String enterprise_managed_auth_client_enrolled = "enterprise_managed_auth_client_enrolled";
+        public static final String enterprise_managed_auth_client_removed = "enterprise_managed_auth_client_removed";
+        public static final String enterprise_managed_auth_server_mode_changed = "enterprise_managed_auth_server_mode_changed";
+        public static final String enterprise_managed_auth_user_connected = "enterprise_managed_auth_user_connected";
+        public static final String enterprise_managed_auth_seed_deleted = "enterprise_managed_auth_seed_deleted";
+        public static final String enterprise_managed_auth_connection_test_run = "enterprise_managed_auth_connection_test_run";
+        public static final String pref_block_agent_submits_to_external_workflows_changed = "pref.block_agent_submits_to_external_workflows_changed";
     }
 
     public static class User {

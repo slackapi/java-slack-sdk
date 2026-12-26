@@ -502,7 +502,14 @@
       "mcp_slack_search_user_groups_tool_called",
       "pref.slackbot_ai_in_channels_slack_connect_enabled_changed",
       "pref.slack_connect_allowed_partner_orgs",
-      "mcp_slack_invite_to_channel_tool_called"
+      "mcp_slack_invite_to_channel_tool_called",
+      "enterprise_managed_auth_client_enrolled",
+      "enterprise_managed_auth_client_removed",
+      "enterprise_managed_auth_server_mode_changed",
+      "enterprise_managed_auth_user_connected",
+      "enterprise_managed_auth_seed_deleted",
+      "enterprise_managed_auth_connection_test_run",
+      "pref.block_agent_submits_to_external_workflows_changed"
     ],
     "user": [
       "custom_tos_accepted",
