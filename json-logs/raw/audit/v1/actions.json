@@ -1110,7 +1110,12 @@
       "salesforce_record_deleted",
       "salesforce_record_transferred",
       "salesforce_org_slackbot_rules_kept_on_disconnect",
-      "salesforce_org_slackbot_rules_reset"
+      "salesforce_org_slackbot_rules_reset",
+      "salesforce_query_executed",
+      "salesforce_field_created",
+      "salesforce_field_updated",
+      "salesforce_field_visibility_updated",
+      "salesforce_file_attached"
     ]
   }
 }
