@@ -105,6 +105,8 @@ public class Message {
     public static class Edited {
         private String user;
         private String ts;
+        private String appId;
+        private String botId;
     }
 
     /**
