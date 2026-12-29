@@ -36,13 +36,12 @@ public class QuestionBlock implements LayoutBlock {
     private List<QuestionBlockAnswer> answers;
 
     /**
-     * The submitting user's ID. Ignored if an app sets it. Slack sets it when the user submits.
+     * The ID of the user who submitted the answers.
      */
     private String answeredBy;
 
     /**
-     * Section blocks with each question and its options, or its answer once submitted. Ignored; Slack regenerates it
-     * on every post or update.
+     * Section blocks with each question and its options, or its answer once submitted.
      */
     private List<LayoutBlock> fallback;
 
