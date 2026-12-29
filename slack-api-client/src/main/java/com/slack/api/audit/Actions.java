@@ -522,6 +522,8 @@ public class Actions {
         public static final String enterprise_managed_auth_connection_test_run = "enterprise_managed_auth_connection_test_run";
         public static final String pref_block_agent_submits_to_external_workflows_changed = "pref.block_agent_submits_to_external_workflows_changed";
         public static final String mcp_slack_delete_agent_task_tool_called = "mcp_slack_delete_agent_task_tool_called";
+        public static final String mcp_slack_create_agent_task_tool_called = "mcp_slack_create_agent_task_tool_called";
+        public static final String mcp_slack_list_agent_tasks_tool_called = "mcp_slack_list_agent_tasks_tool_called";
     }
 
     public static class User {
