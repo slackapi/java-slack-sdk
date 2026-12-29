@@ -509,7 +509,8 @@
       "enterprise_managed_auth_user_connected",
       "enterprise_managed_auth_seed_deleted",
       "enterprise_managed_auth_connection_test_run",
-      "pref.block_agent_submits_to_external_workflows_changed"
+      "pref.block_agent_submits_to_external_workflows_changed",
+      "mcp_slack_delete_agent_task_tool_called"
     ],
     "user": [
       "custom_tos_accepted",
