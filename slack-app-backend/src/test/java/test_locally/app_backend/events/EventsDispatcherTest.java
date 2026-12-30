@@ -7,6 +7,9 @@ import com.slack.api.app_backend.events.payload.GoodbyePayload;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.Test;
 
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -94,6 +97,54 @@ public class EventsDispatcherTest {
         assertFalse(dispatcher.isRunning());
 
         assertTrue(dispatcher.isEmpty());
+    }
+
+    @Test(timeout = 10_000L)
+    public void stop_terminates_the_thread() throws Exception {
+        List<Thread> threads = new CopyOnWriteArrayList<>();
+        EventsDispatcherImpl dispatcher = new EventsDispatcherImpl();
+        dispatcher.register(new GoodbyeHandler() {
+            @Override
+            public void handle(GoodbyePayload payload) {
+                threads.add(Thread.currentThread());
+            }
+        });
+        String payload = "{\"type\":\"event_callback\",\"event\":{\"type\":\"goodbye\"}}";
+        dispatcher.start();
+        for (int i = 0; i < 5; i++) {
+            dispatcher.enqueue(payload);
+        }
+        dispatcher.stop();
+        threads.get(0).join(5_000L);
+        assertFalse(threads.get(0).isAlive());
+        assertEquals(5, threads.size()); // the events in the queue are handled before the thread stops
+    }
+
+    @Test(timeout = 10_000L)
+    public void stop_gives_up_after_maxTerminationDelayMillis() throws Exception {
+        CountDownLatch started = new CountDownLatch(1);
+        CountDownLatch blocked = new CountDownLatch(1);
+        EventsDispatcherImpl dispatcher = new EventsDispatcherImpl();
+        dispatcher.setMaxTerminationDelayMillis(100L);
+        dispatcher.register(new GoodbyeHandler() {
+            @Override
+            public void handle(GoodbyePayload payload) {
+                started.countDown();
+                try {
+                    blocked.await();
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+        });
+        String payload = "{\"type\":\"event_callback\",\"event\":{\"type\":\"goodbye\"}}";
+        dispatcher.start();
+        for (int i = 0; i < 3; i++) {
+            dispatcher.enqueue(payload);
+        }
+        started.await();
+        dispatcher.stop();
+        assertFalse(dispatcher.isRunning());
     }
 
     @Test(expected = IllegalStateException.class)

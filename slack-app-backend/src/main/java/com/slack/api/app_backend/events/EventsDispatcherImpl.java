@@ -5,10 +5,10 @@ import com.slack.api.util.json.GsonFactory;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -29,10 +29,10 @@ public class EventsDispatcherImpl implements EventsDispatcher {
         this.maxTerminationDelayMillis = maxTerminationDelayMillis;
     }
 
-    private final Queue<String> queue = new LinkedList<>();
+    private final Queue<String> queue = new ConcurrentLinkedQueue<>();
 
     private final Thread eventLoopThread = new Thread(() -> {
-        while (true) {
+        while (!Thread.currentThread().isInterrupted()) {
             String json = queue.poll();
             if (json != null) {
                 log.debug("New message found: {}", json);
@@ -147,8 +147,9 @@ public class EventsDispatcherImpl implements EventsDispatcher {
         try {
             closed.set(true);
             long waitMillis = 0;
-            while (queue.size() > 1 & waitMillis < getMaxTerminationDelayMillis()) {
+            while (!queue.isEmpty() && waitMillis < getMaxTerminationDelayMillis()) {
                 Thread.sleep(50L);
+                waitMillis += 50L;
             }
             eventLoopThread.interrupt();
         } catch (InterruptedException e) {
