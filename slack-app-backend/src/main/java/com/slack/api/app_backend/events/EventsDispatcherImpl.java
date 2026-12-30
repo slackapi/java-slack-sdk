@@ -52,6 +52,8 @@ public class EventsDispatcherImpl implements EventsDispatcher {
         sb.append(":");
         if (subtype == null || subtype.trim().length() == 0) {
             sb.append("null");
+        } else {
+            sb.append(subtype);
         }
         return sb.toString();
     }
