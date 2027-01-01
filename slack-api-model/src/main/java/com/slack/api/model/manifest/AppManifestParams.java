@@ -1,5 +1,6 @@
 package com.slack.api.model.manifest;
 
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import lombok.*;
 
@@ -422,10 +423,16 @@ public class AppManifestParams {
         private Map<String, ParameterProperty> properties;
         private List<String> required;
     }
+    /**
+     * A function input or output parameter. The integer {@code minimum} and {@code maximum} fields are
+     * deprecated in favor of {@link #minimumDecimal} and {@link #maximumDecimal}, which keep decimal bounds.
+     * Integral bounds still populate the integer fields.
+     */
     @Data
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    @JsonAdapter(ParameterPropertyAdapters.AppManifestParamsAdapter.class)
     public static class ParameterProperty {
         // TODO: this type definition does not cover all the available options yet
         private String type; // "string", "slack#/types/interactivity" etc.
@@ -439,12 +446,27 @@ public class AppManifestParams {
         private Integer minLength; // type: string
         @SerializedName("maxLength")
         private Integer maxLength; // type: string
+        /**
+         * @deprecated Use {@link #minimumDecimal} instead. This field only holds integral bounds.
+         */
+        @Deprecated
         private Integer minimum; // type: number
+        /**
+         * @deprecated Use {@link #maximumDecimal} instead. This field only holds integral bounds.
+         */
+        @Deprecated
         private Integer maximum; // type: number
+        private BigDecimal minimumDecimal; // type: number
+        private BigDecimal maximumDecimal; // type: number
 
         public ParameterProperty(String type, String description, String title, String hint, Integer minLength,
                 Integer maxLength, Integer minimum, Integer maximum) {
-            this(type, description, title, hint, null, null, minLength, maxLength, minimum, maximum);
+            this(type, description, title, hint, null, null, minLength, maxLength, minimum, maximum, null, null);
+        }
+
+        public ParameterProperty(String type, String description, String title, String hint, String name,
+                Boolean required, Integer minLength, Integer maxLength, Integer minimum, Integer maximum) {
+            this(type, description, title, hint, name, required, minLength, maxLength, minimum, maximum, null, null);
         }
     }
 

@@ -1,5 +1,6 @@
 package com.slack.api.model.manifest;
 
+import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import lombok.*;
 
@@ -393,10 +394,16 @@ public class AppManifest {
         private Map<String, ParameterProperty> inputParameters;
         private Map<String, ParameterProperty> outputParameters;
     }
+    /**
+     * A function input or output parameter. The integer {@code minimum} and {@code maximum} fields are
+     * deprecated in favor of {@link #minimumDecimal} and {@link #maximumDecimal}, which keep decimal bounds.
+     * Integral bounds still populate the integer fields.
+     */
     @Data
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
+    @JsonAdapter(ParameterPropertyAdapters.AppManifestAdapter.class)
     public static class ParameterProperty {
         // TODO: this type definition does not cover all the available options yet
         private String type; // "string", "slack#/types/interactivity" etc.
@@ -410,8 +417,23 @@ public class AppManifest {
         private Integer minLength; // type: string
         @SerializedName("maxLength")
         private Integer maxLength; // type: string
+        /**
+         * @deprecated Use {@link #minimumDecimal} instead. This field only holds integral bounds.
+         */
+        @Deprecated
         private Integer minimum; // type: number
+        /**
+         * @deprecated Use {@link #maximumDecimal} instead. This field only holds integral bounds.
+         */
+        @Deprecated
         private Integer maximum; // type: number
+        private BigDecimal minimumDecimal; // type: number
+        private BigDecimal maximumDecimal; // type: number
+
+        public ParameterProperty(String type, String name, boolean required, String description, String title,
+                String hint, Integer minLength, Integer maxLength, Integer minimum, Integer maximum) {
+            this(type, name, required, description, title, hint, minLength, maxLength, minimum, maximum, null, null);
+        }
     }
 
     /**
