@@ -1,0 +1,45 @@
+{
+  "ok": false,
+  "permissions": {
+    "F00000000": {
+      "permission": "",
+      "user_ids": [
+        "U00000000"
+      ],
+      "team_ids": [
+        "T00000000"
+      ],
+      "org_ids": [
+        "E00000000"
+      ]
+    },
+    "F00000001": {
+      "permission": "",
+      "user_ids": [
+        "U00000000"
+      ],
+      "team_ids": [
+        "T00000000"
+      ],
+      "org_ids": [
+        "E00000000"
+      ]
+    }
+  },
+  "metadata": {
+    "F00000000": {
+      "date_released": 123,
+      "workflows_using": 123,
+      "available_in_workflow_builder": false
+    },
+    "F00000001": {
+      "date_released": 123,
+      "workflows_using": 123,
+      "available_in_workflow_builder": false
+    }
+  },
+  "error": "",
+  "needed": "",
+  "provided": "",
+  "warning": ""
+}

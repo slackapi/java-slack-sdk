@@ -68,6 +68,7 @@ import com.slack.api.methods.request.admin.users.access.AdminUsersAccessPauseReq
 import com.slack.api.methods.request.admin.users.access.AdminUsersAccessResumeRequest;
 import com.slack.api.methods.request.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportRequest;
 import com.slack.api.methods.request.admin.workflows.*;
+import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsArchiveRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsCreateRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsGetCanvasRequest;
@@ -314,6 +315,7 @@ import com.slack.api.methods.response.admin.users.access.AdminUsersAccessPauseRe
 import com.slack.api.methods.response.admin.users.access.AdminUsersAccessResumeResponse;
 import com.slack.api.methods.response.admin.users.unsupported_versions.AdminUsersUnsupportedVersionsExportResponse;
 import com.slack.api.methods.response.admin.workflows.*;
+import com.slack.api.methods.response.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupResponse;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsArchiveResponse;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsCreateResponse;
 import com.slack.api.methods.response.agents.conversations.AgentsConversationsGetCanvasResponse;
@@ -1574,6 +1576,15 @@ public interface MethodsClient {
 
     AdminWorkflowsUnpublishResponse adminWorkflowsUnpublish(
             RequestConfigurator<AdminWorkflowsUnpublishRequest.AdminWorkflowsUnpublishRequestBuilder> req)
+            throws IOException, SlackApiException;
+
+    // ------------------------------
+    // admin.workflows.triggers.types.permissions
+    // ------------------------------
+
+    AdminWorkflowsTriggersTypesPermissionsLookupResponse adminWorkflowsTriggersTypesPermissionsLookup(AdminWorkflowsTriggersTypesPermissionsLookupRequest req) throws IOException, SlackApiException;
+
+    AdminWorkflowsTriggersTypesPermissionsLookupResponse adminWorkflowsTriggersTypesPermissionsLookup(RequestConfigurator<AdminWorkflowsTriggersTypesPermissionsLookupRequest.AdminWorkflowsTriggersTypesPermissionsLookupRequestBuilder> req)
             throws IOException, SlackApiException;
 
     // ------------------------------

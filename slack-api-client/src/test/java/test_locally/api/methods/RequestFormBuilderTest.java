@@ -40,6 +40,7 @@ import com.slack.api.methods.request.admin.users.AdminUsersSessionInvalidateRequ
 import com.slack.api.methods.request.admin.users.access.AdminUsersAccessPauseRequest;
 import com.slack.api.methods.request.admin.users.access.AdminUsersAccessResumeRequest;
 import com.slack.api.methods.request.admin.workflows.AdminWorkflowsSearchRequest;
+import com.slack.api.methods.request.admin.workflows.triggers.types.permissions.AdminWorkflowsTriggersTypesPermissionsLookupRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetPropertiesRequest;
 import com.slack.api.methods.request.agents.conversations.AgentsConversationsSetViewRequest;
 import com.slack.api.methods.request.apps.AppsConnectManagerRequest;
@@ -767,6 +768,16 @@ public class RequestFormBuilderTest {
         assertThat(form.size(), is(1));
         assertThat(form.name(0), is("collaborator_ids"));
         assertThat(form.value(0), is("U0123456789,W0123456789"));
+    }
+
+    @Test
+    public void adminWorkflowsTriggersTypesPermissionsLookup() {
+        FormBody form = RequestFormBuilder.toForm(AdminWorkflowsTriggersTypesPermissionsLookupRequest.builder()
+                .triggerTypeIds(Arrays.asList("FTT01", "FTT02", "FTT03"))
+                .build()).build();
+        assertThat(form.size(), is(1));
+        assertThat(form.name(0), is("trigger_type_ids"));
+        assertThat(form.value(0), is("FTT01,FTT02,FTT03"));
     }
 
     @Test
