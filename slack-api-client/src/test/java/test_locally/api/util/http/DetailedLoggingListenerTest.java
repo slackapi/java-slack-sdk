@@ -250,6 +250,41 @@ public class DetailedLoggingListenerTest {
     }
 
     @Test
+    public void redactsSecretFieldsInResponseBody() {
+        String logged = logResponse("https://slack.com/api/apps.manifest.create",
+                "{\"ok\":true,\"token\":\"xoxe.xoxp-1\",\"id_token\":\"secret-id-token\","
+                        + "\"bot\":{\"bot_access_token\":\"xoxb-secret-bot\"},"
+                        + "\"credentials\":{\"client_id\":\"111.222\",\"client_secret\":\"secret-client\","
+                        + "\"signing_secret\":\"secret-signing\",\"verification_token\":\"secret-verification\"},"
+                        + "\"incoming_webhook\":{\"channel\":\"#general\","
+                        + "\"configuration_url\":\"https://example.slack.com/services/B1\","
+                        + "\"url\":\"https://hooks.slack.com/services/T1/B1/secret-webhook\"}}");
+
+        assertThat(logged, not(containsString("xoxe.xoxp-1")));
+        assertThat(logged, not(containsString("secret-id-token")));
+        assertThat(logged, not(containsString("xoxb-secret-bot")));
+        assertThat(logged, not(containsString("secret-client")));
+        assertThat(logged, not(containsString("secret-signing")));
+        assertThat(logged, not(containsString("secret-verification")));
+        assertThat(logged, not(containsString("secret-webhook")));
+        assertThat(logged, containsString("\"token\":\"(redacted)\""));
+        assertThat(logged, containsString("\"client_id\":\"111.222\""));
+        assertThat(logged, containsString("\"configuration_url\":\"https://example.slack.com/services/B1\""));
+        assertThat(logged, containsString("\"url\":\"(redacted)\""));
+    }
+
+    @Test
+    public void redactsSocketModeUrlOnlyForAppsConnectionsOpen() {
+        String body = "{\"ok\":true,\"url\":\"wss://wss-primary.slack.com/link/?ticket=secret-ticket\"}";
+
+        String logged = logResponse("https://slack.com/api/apps.connections.open", body);
+        assertThat(logged, not(containsString("secret-ticket")));
+        assertThat(logged, containsString("\"url\":\"(redacted)\""));
+
+        assertThat(logResponse("https://slack.com/api/auth.test", body), containsString("secret-ticket"));
+    }
+
+    @Test
     public void redactsNewTokenInBeginShortTokenRotationResponseBody() {
         Logger logger = (Logger) LoggerFactory.getLogger(DetailedLoggingListener.class);
         Level originalLevel = logger.getLevel();
@@ -326,6 +361,29 @@ public class DetailedLoggingListenerTest {
             assertThat(logged, containsString("\"token\":\"(redacted)\""));
             assertThat(logged, not(containsString("xoxp-1-2-3-new-secret-request-token")));
             assertThat(logged, not(containsString("xoxp-1-2-3-new-secret-response-token")));
+        } finally {
+            logger.detachAppender(appender);
+            logger.setLevel(originalLevel);
+        }
+    }
+
+    private static String logResponse(String url, String responseBody) {
+        Logger logger = (Logger) LoggerFactory.getLogger(DetailedLoggingListener.class);
+        Level originalLevel = logger.getLevel();
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        logger.setLevel(Level.DEBUG);
+        try {
+            Response response = new Response.Builder()
+                    .request(new Request.Builder().url(url).build())
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(200)
+                    .message("OK")
+                    .build();
+            new DetailedLoggingListener().accept(
+                    new HttpResponseListener.State(new SlackConfig(), response, responseBody));
+            return appender.list.get(0).getFormattedMessage();
         } finally {
             logger.detachAppender(appender);
             logger.setLevel(originalLevel);
