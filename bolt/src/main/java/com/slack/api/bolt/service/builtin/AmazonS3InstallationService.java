@@ -159,101 +159,103 @@ public class AmazonS3InstallationService implements InstallationService {
 
     @Override
     public Bot findBot(String enterpriseId, String teamId) {
-        S3Client s3 = this.createS3Client();
-        if (enterpriseId != null) {
-            // try finding org-level bot token first - teamId is intentionally null here
-            String fullKey = getBotKey(enterpriseId, null);
+        try (S3Client s3 = this.createS3Client()) {
+            if (enterpriseId != null) {
+                // try finding org-level bot token first - teamId is intentionally null here
+                String fullKey = getBotKey(enterpriseId, null);
+                if (isHistoricalDataEnabled()) {
+                    fullKey = fullKey + "-latest";
+                }
+                if (getObjectMetadata(s3, fullKey) != null) {
+                    ResponseBytes<GetObjectResponse> s3Object = getObject(s3, fullKey);
+                    try {
+                        return toBot(s3Object);
+                    } catch (IOException e) {
+                        log.error("Failed to load org-level Bot installation for enterprise_id: {}", enterpriseId);
+                    }
+                }
+                // not found - going to find workspace level installation
+            }
+            String fullKey = getBotKey(enterpriseId, teamId);
             if (isHistoricalDataEnabled()) {
                 fullKey = fullKey + "-latest";
             }
-            if (getObjectMetadata(s3, fullKey) != null) {
-                ResponseBytes<GetObjectResponse> s3Object = getObject(s3, fullKey);
-                try {
-                    return toBot(s3Object);
-                } catch (IOException e) {
-                    log.error("Failed to load org-level Bot installation for enterprise_id: {}", enterpriseId);
+            if (getObjectMetadata(s3, fullKey) == null && enterpriseId != null) {
+                String nonGridKey = getBotKey(null, teamId);
+                if (isHistoricalDataEnabled()) {
+                    nonGridKey = nonGridKey + "-latest";
+                }
+                ResponseBytes<GetObjectResponse> nonGridObject = getObject(s3, nonGridKey);
+                if (nonGridObject != null) {
+                    try {
+                        Bot bot = toBot(nonGridObject);
+                        bot.setEnterpriseId(enterpriseId); // the workspace seems to be in a Grid org now
+                        save(s3, fullKey, JsonOps.toJsonString(bot), "AWS S3 putObject result of Bot data - {}");
+                        return bot;
+                    } catch (Exception e) {
+                        log.error("Failed to save a new Bot data for enterprise_id: {}, team_id: {}", enterpriseId, teamId);
+                    }
                 }
             }
-            // not found - going to find workspace level installation
-        }
-        String fullKey = getBotKey(enterpriseId, teamId);
-        if (isHistoricalDataEnabled()) {
-            fullKey = fullKey + "-latest";
-        }
-        if (getObjectMetadata(s3, fullKey) == null && enterpriseId != null) {
-            String nonGridKey = getBotKey(null, teamId);
-            if (isHistoricalDataEnabled()) {
-                nonGridKey = nonGridKey + "-latest";
+            ResponseBytes<GetObjectResponse> s3Object = getObject(s3, fullKey);
+            try {
+                return toBot(s3Object);
+            } catch (IOException e) {
+                log.error("Failed to load Bot data for enterprise_id: {}, team_id: {}", enterpriseId, teamId);
+                return null;
             }
-            ResponseBytes<GetObjectResponse> nonGridObject = getObject(s3, nonGridKey);
-            if (nonGridObject != null) {
-                try {
-                    Bot bot = toBot(nonGridObject);
-                    bot.setEnterpriseId(enterpriseId); // the workspace seems to be in a Grid org now
-                    save(s3, fullKey, JsonOps.toJsonString(bot), "AWS S3 putObject result of Bot data - {}");
-                    return bot;
-                } catch (Exception e) {
-                    log.error("Failed to save a new Bot data for enterprise_id: {}, team_id: {}", enterpriseId, teamId);
-                }
-            }
-        }
-        ResponseBytes<GetObjectResponse> s3Object = getObject(s3, fullKey);
-        try {
-            return toBot(s3Object);
-        } catch (IOException e) {
-            log.error("Failed to load Bot data for enterprise_id: {}, team_id: {}", enterpriseId, teamId);
-            return null;
         }
     }
 
     @Override
     public Installer findInstaller(String enterpriseId, String teamId, String userId) {
-        S3Client s3 = this.createS3Client();
-        if (enterpriseId != null) {
-            // try finding org-level user token first - teamId is intentionally null here
-            String fullKey = getInstallerKey(enterpriseId, null, userId);
+        try (S3Client s3 = this.createS3Client()) {
+            if (enterpriseId != null) {
+                // try finding org-level user token first - teamId is intentionally null here
+                String fullKey = getInstallerKey(enterpriseId, null, userId);
+                if (isHistoricalDataEnabled()) {
+                    fullKey = fullKey + "-latest";
+                }
+                if (getObjectMetadata(s3, fullKey) != null) {
+                    ResponseBytes<GetObjectResponse> s3Object = getObject(s3, fullKey);
+                    try {
+                        return toInstaller(s3Object);
+                    } catch (IOException e) {
+                        log.error("Failed to load org-level installation for enterprise_id: {}, user_id: {}", enterpriseId, userId);
+                    }
+                }
+                // not found - going to find workspace level installation
+            }
+            String fullKey = getInstallerKey(enterpriseId, teamId, userId);
             if (isHistoricalDataEnabled()) {
                 fullKey = fullKey + "-latest";
             }
-            if (getObjectMetadata(s3, fullKey) != null) {
-                ResponseBytes<GetObjectResponse> s3Object = getObject(s3, fullKey);
-                try {
-                    return toInstaller(s3Object);
-                } catch (IOException e) {
-                    log.error("Failed to load org-level installation for enterprise_id: {}, user_id: {}", enterpriseId, userId);
+            if (getObjectMetadata(s3, fullKey) == null && enterpriseId != null) {
+                String nonGridKey = getInstallerKey(null, teamId, userId);
+                if (isHistoricalDataEnabled()) {
+                    nonGridKey = nonGridKey + "-latest";
+                }
+                ResponseBytes<GetObjectResponse> nonGridObject = getObject(s3, nonGridKey);
+                if (nonGridObject != null) {
+                    try {
+                        Installer installer = toInstaller(nonGridObject);
+                        installer.setEnterpriseId(enterpriseId); // the workspace seems to be in a Grid org now
+                        saveInstallerAndBot(installer);
+                        return installer;
+                    } catch (Exception e) {
+                        log.error("Failed to save a new Installer data for enterprise_id: {}, team_id: {}, user_id: {}",
+                                enterpriseId, teamId, userId);
+                    }
                 }
             }
-            // not found - going to find workspace level installation
-        }
-        String fullKey = getInstallerKey(enterpriseId, teamId, userId);
-        if (isHistoricalDataEnabled()) {
-            fullKey = fullKey + "-latest";
-        }
-        if (getObjectMetadata(s3, fullKey) == null && enterpriseId != null) {
-            String nonGridKey = getInstallerKey(null, teamId, userId);
-            if (isHistoricalDataEnabled()) {
-                nonGridKey = nonGridKey + "-latest";
+            ResponseBytes<GetObjectResponse> s3Object = getObject(s3, fullKey);
+            try {
+                return toInstaller(s3Object);
+            } catch (Exception e) {
+                log.error("Failed to save a new Installer data for enterprise_id: {}, team_id: {}, user_id: {}",
+                        enterpriseId, teamId, userId);
+                return null;
             }
-            ResponseBytes<GetObjectResponse> nonGridObject = getObject(s3, nonGridKey);
-            if (nonGridObject != null) {
-                try {
-                    Installer installer = toInstaller(nonGridObject);
-                    installer.setEnterpriseId(enterpriseId); // the workspace seems to be in a Grid org now
-                    saveInstallerAndBot(installer);
-                    return installer;
-                } catch (Exception e) {
-                    log.error("Failed to save a new Installer data for enterprise_id: {}, team_id: {}, user_id: {}",
-                            enterpriseId, teamId, userId);
-                }
-            }
-        }
-        ResponseBytes<GetObjectResponse> s3Object = getObject(s3, fullKey);
-        try {
-            return toInstaller(s3Object);
-        } catch (Exception e) {
-            log.error("Failed to save a new Installer data for enterprise_id: {}, team_id: {}, user_id: {}",
-                    enterpriseId, teamId, userId);
-            return null;
         }
     }
 
