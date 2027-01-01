@@ -21,13 +21,16 @@ public class QueryStringParser {
         Map<String, List<String>> queryParams = new LinkedHashMap<>();
         String[] pairs = query.split("&");
         for (String pair : pairs) {
+            if (pair.trim().isEmpty()) {
+                continue;
+            }
             int idx = pair.indexOf("=");
+            // A parameter can have no "=" (e.g., "?foo"). Its value is an empty string
+            String rawKey = idx >= 0 ? pair.substring(0, idx) : pair;
+            String rawValue = idx >= 0 ? pair.substring(idx + 1) : "";
             try {
-                if (pair == null || pair.trim().isEmpty()) {
-                    continue;
-                }
-                String key = URLDecoder.decode(pair.substring(0, idx), "UTF-8");
-                String value = URLDecoder.decode(pair.substring(idx + 1), "UTF-8");
+                String key = URLDecoder.decode(rawKey, "UTF-8");
+                String value = URLDecoder.decode(rawValue, "UTF-8");
                 List<String> values = queryParams.get(key);
                 if (values == null) {
                     values = new ArrayList<>();
@@ -35,14 +38,12 @@ public class QueryStringParser {
                 values.add(value);
                 queryParams.put(key, values);
             } catch (UnsupportedEncodingException e) {
-                String key = pair.substring(0, idx);
-                String value = pair.substring(idx + 1);
-                List<String> values = queryParams.get(key);
+                List<String> values = queryParams.get(rawKey);
                 if (values == null) {
                     values = new ArrayList<>();
                 }
-                values.add(value);
-                queryParams.put(key, values);
+                values.add(rawValue);
+                queryParams.put(rawKey, values);
             }
         }
         return queryParams;
