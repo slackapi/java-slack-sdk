@@ -97,13 +97,14 @@ public class Assistant implements Middleware {
             EventRequest request = (EventRequest) req;
             EventContext context = request.getContext();
 
-            if (getThreadContextService() == null) {
-                setThreadContextService(new DefaultAssistantThreadContextService(request.getContext()));
-            }
-            context.setThreadContextService(this.getThreadContextService());
+            // The default service uses the bot token of the request, so it must not be shared with other requests
+            AssistantThreadContextService threadContextService = this.getThreadContextService() != null
+                    ? this.getThreadContextService()
+                    : new DefaultAssistantThreadContextService(context);
+            context.setThreadContextService(threadContextService);
 
             if (isThreadContextAutoSave() && context.getThreadContext() != null) {
-                this.getThreadContextService().saveCurrentContext(context.getChannelId(), context.getThreadTs(), context.getThreadContext());
+                threadContextService.saveCurrentContext(context.getChannelId(), context.getThreadTs(), context.getThreadContext());
             }
             switch (request.getEventType()) {
                 case AssistantThreadStartedEvent.TYPE_NAME:
@@ -131,7 +132,7 @@ public class Assistant implements Middleware {
                         // the default implementation automatically save the new context and does not do anything else
                         getExecutorService().submit(() -> {
                             try {
-                                this.getThreadContextService().saveCurrentContext(
+                                threadContextService.saveCurrentContext(
                                         context.getChannelId(),
                                         context.getThreadTs(),
                                         context.getThreadContext()
@@ -222,7 +223,7 @@ public class Assistant implements Middleware {
     // -------------------------------------------------------------------
 
     private void loadCurrentThreadContext(EventContext context) {
-        Optional<AssistantThreadContext> threadContext = getThreadContextService().findCurrentContext(context.getChannelId(), context.getThreadTs());
+        Optional<AssistantThreadContext> threadContext = context.getThreadContextService().findCurrentContext(context.getChannelId(), context.getThreadTs());
         if (threadContext != null && threadContext.isPresent()) {
             context.setThreadContext(threadContext.get());
         }
