@@ -4420,6 +4420,126 @@ public class BlockKitTest {
     }
 
     @Test
+    public void parseQuestionBlock() {
+        String json = "{\"blocks\":[\n" +
+                "  {\n" +
+                "    \"type\": \"question\",\n" +
+                "    \"block_id\": \"deploy_questions\",\n" +
+                "    \"questions\": [\n" +
+                "      {\n" +
+                "        \"question\": \"Which environment should I deploy the web app to?\",\n" +
+                "        \"header\": \"Environment\",\n" +
+                "        \"options\": [\n" +
+                "          {\"label\": \"Staging\", \"description\": \"Deploy to staging for the QA team to review.\", \"preview\": \"slack deploy --env staging\"},\n" +
+                "          {\"label\": \"Production\", \"description\": \"Deploy to production for all customers.\", \"preview\": \"slack deploy --env production\"}\n" +
+                "        ]\n" +
+                "      },\n" +
+                "      {\n" +
+                "        \"question\": \"Which checks should I run before deploying?\",\n" +
+                "        \"header\": \"Checks\",\n" +
+                "        \"multi_select\": true,\n" +
+                "        \"options\": [\n" +
+                "          {\"label\": \"Unit tests\", \"description\": \"Run the unit test suite.\"},\n" +
+                "          {\"label\": \"Smoke tests\", \"description\": \"Run the smoke tests against the deployed app.\"},\n" +
+                "          {\"label\": \"Accessibility audit\", \"description\": \"Check the changed pages for accessibility issues.\"}\n" +
+                "        ]\n" +
+                "      }\n" +
+                "    ]\n" +
+                "  }\n" +
+                "]}";
+        Gson gson = GsonFactory.createSnakeCase();
+        Message message = gson.fromJson(json, Message.class);
+        assertThat(message.getBlocks().size(), is(1));
+
+        QuestionBlock block = (QuestionBlock) message.getBlocks().get(0);
+        assertThat(block.getType(), is("question"));
+        assertThat(block.getBlockId(), is("deploy_questions"));
+        assertThat(block.getQuestions().size(), is(2));
+        QuestionBlockQuestion environment = block.getQuestions().get(0);
+        assertThat(environment.getQuestion(), is("Which environment should I deploy the web app to?"));
+        assertThat(environment.getHeader(), is("Environment"));
+        assertThat(environment.getMultiSelect(), is(nullValue()));
+        assertThat(environment.getOptions().size(), is(2));
+        assertThat(environment.getOptions().get(0).getLabel(), is("Staging"));
+        assertThat(environment.getOptions().get(0).getDescription(), is("Deploy to staging for the QA team to review."));
+        assertThat(environment.getOptions().get(0).getPreview(), is("slack deploy --env staging"));
+        assertThat(block.getQuestions().get(1).getMultiSelect(), is(true));
+        assertThat(block.getQuestions().get(1).getOptions().size(), is(3));
+        assertThat(block.getSubmitted(), is(nullValue()));
+        assertThat(block.getAnswers(), is(nullValue()));
+
+        Message roundTrip = gson.fromJson(gson.toJson(message), Message.class);
+        assertThat(roundTrip.getBlocks().get(0), is(block));
+    }
+
+    @Test
+    public void parseQuestionBlockSubmitted() {
+        String json = "{\"blocks\":[\n" +
+                "  {\n" +
+                "    \"type\": \"question\",\n" +
+                "    \"block_id\": \"deploy_questions\",\n" +
+                "    \"questions\": [\n" +
+                "      {\n" +
+                "        \"question\": \"Which checks should I run before deploying?\",\n" +
+                "        \"header\": \"Checks\",\n" +
+                "        \"multi_select\": true,\n" +
+                "        \"options\": [{\"label\": \"Unit tests\"}, {\"label\": \"Smoke tests\"}]\n" +
+                "      }\n" +
+                "    ],\n" +
+                "    \"submitted\": true,\n" +
+                "    \"answers\": [\n" +
+                "      {\n" +
+                "        \"question\": \"Which checks should I run before deploying?\",\n" +
+                "        \"answer\": \"Unit tests, Other: Lint\",\n" +
+                "        \"header\": \"Checks\",\n" +
+                "        \"selected_options\": [\"Unit tests\"],\n" +
+                "        \"other_text\": \"Lint\"\n" +
+                "      }\n" +
+                "    ],\n" +
+                "    \"answered_by\": \"U0123456789\",\n" +
+                "    \"fallback\": [\n" +
+                "      {\"type\": \"section\", \"text\": {\"type\": \"mrkdwn\", \"text\": \"*Checks*\\nUnit tests, Other: Lint\"}}\n" +
+                "    ]\n" +
+                "  }\n" +
+                "]}";
+        Gson gson = GsonFactory.createSnakeCase();
+        Message message = gson.fromJson(json, Message.class);
+
+        QuestionBlock block = (QuestionBlock) message.getBlocks().get(0);
+        assertThat(block.getSubmitted(), is(true));
+        assertThat(block.getAnsweredBy(), is("U0123456789"));
+        assertThat(block.getAnswers().size(), is(1));
+        QuestionBlockAnswer answer = block.getAnswers().get(0);
+        assertThat(answer.getQuestion(), is("Which checks should I run before deploying?"));
+        assertThat(answer.getAnswer(), is("Unit tests, Other: Lint"));
+        assertThat(answer.getHeader(), is("Checks"));
+        assertThat(answer.getSelectedOptions(), is(Arrays.asList("Unit tests")));
+        assertThat(answer.getOtherText(), is("Lint"));
+        assertThat(block.getFallback().size(), is(1));
+        assertThat(block.getFallback().get(0), is(instanceOf(SectionBlock.class)));
+
+        Message roundTrip = gson.fromJson(gson.toJson(message), Message.class);
+        assertThat(roundTrip.getBlocks().get(0), is(block));
+    }
+
+    @Test
+    public void buildQuestionBlock() {
+        QuestionBlock block = question(q -> q
+                .blockId("ship_questions")
+                .questions(Arrays.asList(QuestionBlockQuestion.builder()
+                        .question("Ship it?")
+                        .header("Ship")
+                        .options(Arrays.asList(
+                                QuestionBlockOption.builder().label("Yes").build(),
+                                QuestionBlockOption.builder().label("No").build()))
+                        .build())));
+
+        String json = GsonFactory.createSnakeCase().toJson(block);
+        assertThat(json, is("{\"type\":\"question\",\"questions\":[{\"question\":\"Ship it?\",\"header\":\"Ship\"," +
+                "\"options\":[{\"label\":\"Yes\"},{\"label\":\"No\"}]}],\"block_id\":\"ship_questions\"}"));
+    }
+
+    @Test
     public void parseTableBlock() {
         // https://docs.slack.dev/reference/block-kit/blocks/table-block
         String json = "{\n" +
