@@ -2,6 +2,7 @@ package com.slack.api.util.http.listener;
 
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.Headers;
+import okhttp3.HttpUrl;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import okio.Buffer;
@@ -113,6 +114,26 @@ public class DetailedLoggingListener extends HttpResponseListener {
             }
             String requestHeaderLines = requestHeaders.stream().collect(joining("\n")) + "\n";
 
+            HttpUrl url = response.request().url();
+            String requestUrl = url.toString();
+            // The path of a webhook URL (including response_url) is a secret
+            if (!state.getConfig().isLibraryMaintainerMode() && isWebhookHost(url)) {
+                requestUrl = redactWebhookUrl(url);
+            }
+
+            Headers responseHeaders = response.headers();
+            if (!state.getConfig().isLibraryMaintainerMode()) {
+                String location = responseHeaders.get("Location");
+                if (location != null) {
+                    HttpUrl locationUrl = url.resolve(location);
+                    if (isWebhookHost(locationUrl)) {
+                        responseHeaders = responseHeaders.newBuilder()
+                                .set("Location", redactWebhookUrl(locationUrl))
+                                .build();
+                    }
+                }
+            }
+
             log.debug("\n[Request URL]\n{} {}\n" +
                             "[Specified Request Headers]\n{}" +
                             "[Request Body]\n{}\n\n" +
@@ -123,15 +144,30 @@ public class DetailedLoggingListener extends HttpResponseListener {
                             "[Response Headers]\n{}" +
                             "[Response Body]\n{}\n",
                     response.request().method(),
-                    response.request().url(),
+                    requestUrl,
                     requestHeaderLines,
                     textRequestBody,
                     requestBodyObj != null ? requestBodyObj.contentType() : null,
                     contentLength,
                     response.code(),
                     response.message(),
-                    response.headers(),
+                    responseHeaders,
                     body);
         }
+    }
+
+    private static boolean isWebhookHost(HttpUrl url) {
+        if (url == null) {
+            return false;
+        }
+        String host = url.host();
+        if (host.endsWith(".")) {
+            host = host.substring(0, host.length() - 1);
+        }
+        return "hooks.slack.com".equals(host) || "hooks.slack-gov.com".equals(host);
+    }
+
+    private static String redactWebhookUrl(HttpUrl url) {
+        return url.scheme() + "://" + url.host() + "/(redacted)";
     }
 }
