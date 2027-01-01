@@ -11,6 +11,8 @@ import com.slack.api.bolt.service.InstallationService;
 import com.slack.api.methods.MethodsClient;
 import com.slack.api.methods.SlackApiException;
 import com.slack.api.methods.response.auth.AuthTestResponse;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
@@ -18,6 +20,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 import static com.slack.api.bolt.middleware.MiddlewareOps.isNoAuthRequiredRequest;
@@ -34,6 +38,16 @@ public class SingleTeamAuthorization implements Middleware {
 
     private Optional<AuthTestResponse> cachedAuthTestResponse = Optional.empty();
     private AtomicLong lastCachedMillis = new AtomicLong(0L);
+
+    @Data
+    @AllArgsConstructor
+    static class CachedAuthTestResponse {
+        private AuthTestResponse response;
+        private long cachedMillis;
+    }
+
+    // user token -> auth.test response
+    private final ConcurrentMap<String, CachedAuthTestResponse> userTokenToAuthTestCache = new ConcurrentHashMap<>();
 
     public SingleTeamAuthorization(AppConfig appConfig, InstallationService installationService) {
         this(appConfig, null, installationService);
@@ -84,10 +98,10 @@ public class SingleTeamAuthorization implements Middleware {
                             context.getTeamId(),
                             context.getRequestUserId()
                     );
-                    if (installer != null) {
-                        String userToken = installer.getInstallerUserAccessToken();
+                    String userToken = installer != null ? installer.getInstallerUserAccessToken() : null;
+                    if (userToken != null) {
                         context.setRequestUserToken(userToken);
-                        AuthTestResponse userAuthTestResponse = callAuthTest(userToken, appConfig, context.client());
+                        AuthTestResponse userAuthTestResponse = callUserAuthTest(userToken, appConfig, context.client());
                         Map<String, List<String>> userHeaders = userAuthTestResponse.getHttpResponseHeaders();
                         List<String> userScopesHeader = userHeaders != null ? userHeaders.get("x-oauth-scopes") : null;
                         context.setRequestUserScopes(userScopesHeader != null ? Arrays.asList(userScopesHeader.get(0).split(",")) : null);
@@ -120,8 +134,28 @@ public class SingleTeamAuthorization implements Middleware {
             }
         }
         AuthTestResponse response = client.authTest(r -> r.token(token));
-        cachedAuthTestResponse = Optional.of(response); // response here is non-null for sure
-        lastCachedMillis.set(System.currentTimeMillis());
+        if (response.isOk()) {
+            // An error can be temporary, so the next request must call the API again
+            cachedAuthTestResponse = Optional.of(response);
+            lastCachedMillis.set(System.currentTimeMillis());
+        }
+        return response;
+    }
+
+    private AuthTestResponse callUserAuthTest(String userToken, AppConfig config, MethodsClient client) throws IOException, SlackApiException {
+        long expirationMillis = config.getAuthTestCacheExpirationMillis();
+        if (expirationMillis >= 0) {
+            long oldestMillis = System.currentTimeMillis() - expirationMillis;
+            userTokenToAuthTestCache.values().removeIf(each -> each.getCachedMillis() <= oldestMillis);
+        }
+        CachedAuthTestResponse cachedResponse = userTokenToAuthTestCache.get(userToken);
+        if (cachedResponse != null) {
+            return cachedResponse.getResponse();
+        }
+        AuthTestResponse response = client.authTest(r -> r.token(userToken));
+        if (response.isOk()) {
+            userTokenToAuthTestCache.put(userToken, new CachedAuthTestResponse(response, System.currentTimeMillis()));
+        }
         return response;
     }
 

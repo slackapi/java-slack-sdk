@@ -285,8 +285,11 @@ public class MultiTeamsAuthorization implements Middleware {
                 }
             }
             AuthTestResponse response = client.authTest(r -> r.token(token));
-            CachedAuthTestResponse newCache = new CachedAuthTestResponse(response, System.currentTimeMillis());
-            tokenToAuthTestCache.put(token, newCache);
+            if (response.isOk()) {
+                // An error can be temporary, so the next request must call the API again
+                CachedAuthTestResponse newCache = new CachedAuthTestResponse(response, System.currentTimeMillis());
+                tokenToAuthTestCache.put(token, newCache);
+            }
             return response;
         } else {
             return client.authTest(r -> r.token(token));
