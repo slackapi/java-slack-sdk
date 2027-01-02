@@ -68,7 +68,9 @@
       ],
       "edited": {
         "user": "B00000000",
-        "ts": "0000000000.000000"
+        "ts": "0000000000.000000",
+        "app_id": "A00000000",
+        "bot_id": "B00000000"
       },
       "topic": "",
       "purpose": "",
@@ -37402,7 +37404,9 @@
                 "purpose": "",
                 "edited": {
                   "user": "",
-                  "ts": ""
+                  "ts": "",
+                  "app_id": "",
+                  "bot_id": ""
                 },
                 "unfurl_links": false,
                 "unfurl_media": false,
@@ -37452,7 +37456,9 @@
                   },
                   "edited": {
                     "user": "",
-                    "ts": ""
+                    "ts": "",
+                    "app_id": "",
+                    "bot_id": ""
                   },
                   "replies": [],
                   "reply_count": 123,
@@ -37967,7 +37973,9 @@
                     "purpose": "",
                     "edited": {
                       "user": "",
-                      "ts": ""
+                      "ts": "",
+                      "app_id": "",
+                      "bot_id": ""
                     },
                     "unfurl_links": false,
                     "unfurl_media": false,
@@ -38017,7 +38025,9 @@
                       },
                       "edited": {
                         "user": "",
-                        "ts": ""
+                        "ts": "",
+                        "app_id": "",
+                        "bot_id": ""
                       },
                       "replies": [],
                       "reply_count": 123,
@@ -38581,7 +38591,9 @@
                     "purpose": "",
                     "edited": {
                       "user": "",
-                      "ts": ""
+                      "ts": "",
+                      "app_id": "",
+                      "bot_id": ""
                     },
                     "unfurl_links": false,
                     "unfurl_media": false,
@@ -38631,7 +38643,9 @@
                       },
                       "edited": {
                         "user": "",
-                        "ts": ""
+                        "ts": "",
+                        "app_id": "",
+                        "bot_id": ""
                       },
                       "replies": [],
                       "reply_count": 123,
@@ -71431,6 +71445,11 @@
             "status": "",
             "is_stoppable": false,
             "date_status_processing_expire": 12345
+          },
+          {
+            "agent_bot_user_id": "U00000000",
+            "status": "",
+            "is_stoppable": false
           }
         ],
         "title": "",

@@ -47099,7 +47099,9 @@
                   "purpose": "",
                   "edited": {
                     "user": "",
-                    "ts": ""
+                    "ts": "",
+                    "app_id": "",
+                    "bot_id": ""
                   },
                   "unfurl_links": false,
                   "unfurl_media": false,
@@ -47149,7 +47151,9 @@
                     },
                     "edited": {
                       "user": "",
-                      "ts": ""
+                      "ts": "",
+                      "app_id": "",
+                      "bot_id": ""
                     },
                     "replies": [],
                     "reply_count": 123,
@@ -47664,7 +47668,9 @@
                       "purpose": "",
                       "edited": {
                         "user": "",
-                        "ts": ""
+                        "ts": "",
+                        "app_id": "",
+                        "bot_id": ""
                       },
                       "unfurl_links": false,
                       "unfurl_media": false,
@@ -47714,7 +47720,9 @@
                         },
                         "edited": {
                           "user": "",
-                          "ts": ""
+                          "ts": "",
+                          "app_id": "",
+                          "bot_id": ""
                         },
                         "replies": [],
                         "reply_count": 123,
@@ -48278,7 +48286,9 @@
                       "purpose": "",
                       "edited": {
                         "user": "",
-                        "ts": ""
+                        "ts": "",
+                        "app_id": "",
+                        "bot_id": ""
                       },
                       "unfurl_links": false,
                       "unfurl_media": false,
@@ -48328,7 +48338,9 @@
                         },
                         "edited": {
                           "user": "",
-                          "ts": ""
+                          "ts": "",
+                          "app_id": "",
+                          "bot_id": ""
                         },
                         "replies": [],
                         "reply_count": 123,
